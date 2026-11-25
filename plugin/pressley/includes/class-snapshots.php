@@ -87,6 +87,8 @@ final class Snapshots {
 				return self::capture_product( (int) $object_id );
 			case 'option':
 				return self::capture_option( $object_id );
+			case 'meta':
+				return self::capture_meta( $object_id );
 		}
 		return new WP_Error( 'pressley_snapshot_type', __( 'This kind of item cannot be copied.', 'pressley' ), array( 'status' => 500 ) );
 	}
@@ -201,6 +203,8 @@ final class Snapshots {
 					return self::restore_product( (int) $object_id, $payload, $fields );
 				case 'option':
 					return self::restore_option( $object_id, $payload );
+				case 'meta':
+					return self::restore_meta( $object_id, $payload );
 			}
 			return new WP_Error( 'pressley_snapshot_type', __( 'This kind of item cannot be restored.', 'pressley' ), array( 'status' => 500 ) );
 		} finally {
@@ -379,6 +383,75 @@ final class Snapshots {
 			'exists' => true,
 			'value'  => $value,
 		);
+	}
+
+	/**
+	 * ID of a single post meta entry, for protect( 'meta', … ).
+	 *
+	 * @param int    $post_id  Post ID.
+	 * @param string $meta_key Meta key.
+	 */
+	public static function meta_id( int $post_id, string $meta_key ): string {
+		return $post_id . ':' . $meta_key;
+	}
+
+	/**
+	 * Splits a meta snapshot ID ("123:_yoast_wpseo_title").
+	 *
+	 * @param string $object_id Meta snapshot ID.
+	 * @return array{0:int,1:string}|null
+	 */
+	private static function parse_meta_id( string $object_id ): ?array {
+		if ( ! preg_match( '/^(\d+):(.+)$/s', $object_id, $parts ) || '' === $parts[2] ) {
+			return null;
+		}
+		return array( (int) $parts[1], $parts[2] );
+	}
+
+	/**
+	 * Captures every value of one post meta key (SEO fields, custom fields).
+	 * Like options, values must survive a JSON round trip to be restorable.
+	 *
+	 * @param string $object_id "post_id:meta_key".
+	 * @return array<string,mixed>|WP_Error
+	 */
+	private static function capture_meta( string $object_id ) {
+		$parsed = self::parse_meta_id( $object_id );
+		if ( ! $parsed || ! get_post( $parsed[0] ) ) {
+			return new WP_Error( 'pressley_not_found', __( 'That item does not exist.', 'pressley' ), array( 'status' => 404 ) );
+		}
+		$values = get_post_meta( $parsed[0], $parsed[1], false );
+		$json   = wp_json_encode( $values );
+		// phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- value equality is what matters after decoding.
+		if ( false === $json || json_decode( $json, true ) != $values ) {
+			return new WP_Error( 'pressley_snapshot_failed', __( 'This field cannot be copied safely, so it was not changed.', 'pressley' ), array( 'status' => 500 ) );
+		}
+		return array(
+			'exists' => metadata_exists( 'post', $parsed[0], $parsed[1] ),
+			'values' => $values,
+		);
+	}
+
+	/**
+	 * Restores every value of one post meta key.
+	 *
+	 * @param string              $object_id "post_id:meta_key".
+	 * @param array<string,mixed> $payload   Captured state.
+	 * @return true|WP_Error
+	 */
+	private static function restore_meta( string $object_id, array $payload ) {
+		$parsed = self::parse_meta_id( $object_id );
+		if ( ! $parsed || ! get_post( $parsed[0] ) ) {
+			return new WP_Error( 'pressley_gone', __( 'This item was deleted permanently and cannot be restored from here.', 'pressley' ), array( 'status' => 410 ) );
+		}
+		delete_post_meta( $parsed[0], $parsed[1] );
+		if ( ! empty( $payload['exists'] ) ) {
+			foreach ( (array) ( $payload['values'] ?? array() ) as $value ) {
+				add_post_meta( $parsed[0], $parsed[1], wp_slash( $value ) );
+			}
+		}
+		clean_post_cache( $parsed[0] );
+		return true;
 	}
 
 	/**

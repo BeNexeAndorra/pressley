@@ -38,6 +38,9 @@ final class Plugin {
 		Installer::maybe_upgrade();
 		Assistant_User::register();
 		Recorder::register();
+		if ( class_exists( Foreign_Abilities::class ) ) {
+			Foreign_Abilities::register();
+		}
 		Abilities\Registry::register();
 		Abilities\Elementor_Tools::register_hooks();
 

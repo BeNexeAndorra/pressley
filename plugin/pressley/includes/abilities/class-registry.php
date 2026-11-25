@@ -65,6 +65,17 @@ final class Registry {
 		if ( Site_Detector::has_elementor() ) {
 			$groups[] = new Elementor_Tools();
 		}
+		// Integrations: each group exists only when its plugin is active.
+		$optional = array(
+			Seo_Tools::class         => '' !== Site_Detector::seo_plugin(),
+			Acf_Tools::class         => Site_Detector::has_acf(),
+			Translation_Tools::class => '' !== Site_Detector::multilingual_plugin(),
+		);
+		foreach ( $optional as $class => $active ) {
+			if ( $active && class_exists( $class ) ) {
+				$groups[] = new $class();
+			}
+		}
 		return $groups;
 	}
 

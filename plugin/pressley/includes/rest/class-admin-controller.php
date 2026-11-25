@@ -136,7 +136,7 @@ final class Admin_Controller {
 	 */
 	public function save_settings( WP_REST_Request $request ): array {
 		$body    = (array) $request->get_json_params();
-		$allowed = array_intersect_key( $body, array_flip( array( 'areas', 'locked_posts', 'retention_days', 'allow_structural_on_live', 'environment', 'write_limit' ) ) );
+		$allowed = array_intersect_key( $body, array_flip( array( 'areas', 'locked_posts', 'retention_days', 'allow_structural_on_live', 'environment', 'write_limit', 'require_approval' ) ) );
 		if ( isset( $allowed['locked_posts'] ) && is_array( $allowed['locked_posts'] ) ) {
 			$allowed['locked_posts'] = array_values( array_filter( array_map( 'absint', $allowed['locked_posts'] ), 'get_post' ) );
 		}

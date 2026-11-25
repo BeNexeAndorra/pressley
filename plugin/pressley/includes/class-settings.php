@@ -48,6 +48,7 @@ final class Settings {
 			'allow_structural_on_live' => false,
 			'environment'              => '',
 			'write_limit'              => 60,
+			'require_approval'         => false,
 		);
 	}
 
@@ -178,6 +179,7 @@ final class Settings {
 			'allow_structural_on_live' => ! empty( $raw['allow_structural_on_live'] ),
 			'environment'              => $environment,
 			'write_limit'              => max( 1, min( 1000, absint( $raw['write_limit'] ?? $defaults['write_limit'] ) ) ),
+			'require_approval'         => ! empty( $raw['require_approval'] ),
 		);
 	}
 }

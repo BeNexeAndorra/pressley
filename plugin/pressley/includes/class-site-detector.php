@@ -59,12 +59,19 @@ final class Site_Detector {
 			),
 			'mcp_adapter'      => self::has_mcp_adapter(),
 			'image_generation' => Images::ready(),
+			'seo'              => self::seo_plugin(),
+			'acf'              => self::has_acf(),
+			'multilingual'     => self::multilingual_plugin(),
+			'requires_approval' => (bool) Settings::get( 'require_approval' ),
 			'modules'          => array_values(
 				array_filter(
 					array(
 						'core',
 						self::has_elementor() ? 'elementor' : '',
 						self::has_woocommerce() ? 'woocommerce' : '',
+						'' !== self::seo_plugin() ? 'seo' : '',
+						self::has_acf() ? 'acf' : '',
+						'' !== self::multilingual_plugin() ? 'multilingual' : '',
 					)
 				)
 			),
@@ -108,6 +115,39 @@ final class Site_Detector {
 	 */
 	public static function has_woocommerce(): bool {
 		return class_exists( 'WooCommerce' );
+	}
+
+	/**
+	 * Active SEO plugin: "yoast", "rankmath" or "".
+	 */
+	public static function seo_plugin(): string {
+		if ( defined( 'WPSEO_VERSION' ) ) {
+			return 'yoast';
+		}
+		if ( defined( 'RANK_MATH_VERSION' ) || class_exists( 'RankMath' ) ) {
+			return 'rankmath';
+		}
+		return '';
+	}
+
+	/**
+	 * Whether Advanced Custom Fields (free or Pro) is active.
+	 */
+	public static function has_acf(): bool {
+		return function_exists( 'acf_get_field_groups' ) && function_exists( 'get_field_objects' );
+	}
+
+	/**
+	 * Active multilingual plugin: "wpml", "polylang" or "".
+	 */
+	public static function multilingual_plugin(): string {
+		if ( defined( 'ICL_SITEPRESS_VERSION' ) && has_filter( 'wpml_active_languages' ) ) {
+			return 'wpml';
+		}
+		if ( function_exists( 'pll_languages_list' ) && function_exists( 'pll_get_post_translations' ) ) {
+			return 'polylang';
+		}
+		return '';
 	}
 
 	/**
