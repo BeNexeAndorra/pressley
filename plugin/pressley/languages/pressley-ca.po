@@ -1,0 +1,1255 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Pressley 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/BeNexeAndorra/pressley/issues\n"
+"POT-Creation-Date: 2026-11-25 20:24+0000\n"
+"PO-Revision-Date: 2026-11-25 20:24+0000\n"
+"Last-Translator: Pressley\n"
+"Language-Team: Catalan\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Pressley tools/i18n/build.mjs\n"
+"X-Domain: pressley\n"
+
+#: pressley.php
+#. Plugin Name of the plugin
+msgid "Pressley"
+msgstr "Pressley"
+
+#: pressley.php
+#. Description of the plugin
+msgid "The butler for your website. Connect an AI assistant to WordPress safely: you decide what it may touch, every change is logged and can be undone."
+msgstr "El majordom del teu web. Connecta un assistent d'IA a WordPress amb seguretat: tu decideixes què pot tocar, i cada canvi queda registrat i es pot desfer."
+
+#: pressley.php:39
+#. translators: 1: required PHP version, 2: current PHP version.
+#, php-format
+msgid "Pressley needs PHP %1$s or newer. This site runs PHP %2$s."
+msgstr "Pressley necessita PHP %1$s o posterior. Aquest web funciona amb PHP %2$s."
+
+#: pressley.php:43
+#. translators: %s: required WordPress version.
+#, php-format
+msgid "Pressley needs WordPress %s or newer."
+msgstr "Pressley necessita WordPress %s o posterior."
+
+#: includes/abilities/class-block-tools.php:297
+msgid "The assistant is not allowed to change global styles."
+msgstr "L'assistent no té permís per canviar els estils globals."
+
+#: includes/abilities/class-block-tools.php:333
+msgid "Global styles"
+msgstr "Estils globals"
+
+#: includes/abilities/class-change-tools.php:132
+msgid "Copy kept"
+msgstr "Còpia guardada"
+
+#: includes/abilities/class-change-tools.php:152
+msgid "Note"
+msgstr "Nota"
+
+#: includes/abilities/class-content-tools.php:335
+msgid "The assistant is not allowed to create this kind of content."
+msgstr "L'assistent no té permís per crear aquest tipus de contingut."
+
+#: includes/abilities/class-content-tools.php:445
+msgid "The assistant is not allowed to publish this item."
+msgstr "L'assistent no té permís per publicar aquest element."
+
+#: includes/abilities/class-content-tools.php:529
+msgid "This is the home page or the blog page of the site, so it cannot be moved to the bin."
+msgstr "Aquesta és la pàgina d'inici o la pàgina del blog del web, així que no es pot moure a la paperera."
+
+#: includes/abilities/class-elementor-tools.php:438
+#. translators: %d: number of elements.
+#, php-format
+msgid "Page rebuilt (%d elements)"
+msgstr "Pàgina refeta (%d elements)"
+
+#: includes/abilities/class-elementor-tools.php:466
+msgid "Elementor CSS regenerated"
+msgstr "CSS d'Elementor regenerat"
+
+#: includes/abilities/class-elementor-tools.php:766
+msgid "This change adds an event handler, which the assistant is not allowed to write. Nothing was changed."
+msgstr "Aquest canvi afegeix un gestor d'esdeveniments, i l'assistent no té permís per escriure'n. No s'ha canviat res."
+
+#: includes/abilities/class-image-tools.php:53
+msgid "The assistant is not allowed to add images."
+msgstr "L'assistent no té permís per afegir imatges."
+
+#: includes/abilities/class-image-tools.php:64
+msgid "Media library"
+msgstr "Biblioteca de mitjans"
+
+#: includes/abilities/class-media-tools.php:182
+msgid "The assistant is not allowed to upload files."
+msgstr "L'assistent no té permís per pujar fitxers."
+
+#: includes/abilities/class-menu-tools.php:171
+#: includes/abilities/class-menu-tools.php:272
+msgid "Menu"
+msgstr "Menú"
+
+#: includes/abilities/class-menu-tools.php:192
+#: includes/abilities/class-menu-tools.php:296
+msgid "The assistant is not allowed to edit menus."
+msgstr "L'assistent no té permís per editar menús."
+
+#: includes/abilities/class-system-tools.php:83
+msgid "Cache"
+msgstr "Memòria cau"
+
+#: includes/abilities/class-system-tools.php:85
+msgid "Cache cleared"
+msgstr "Memòria cau buidada"
+
+#: includes/abilities/class-theme-tools.php:136
+msgid "The assistant is not allowed to change theme options."
+msgstr "L'assistent no té permís per canviar les opcions del tema."
+
+#: includes/abilities/class-theme-tools.php:176
+msgid "Theme options"
+msgstr "Opcions del tema"
+
+#: includes/abilities/class-theme-tools.php:229
+msgid "The assistant is not allowed to edit widgets."
+msgstr "L'assistent no té permís per editar els ginys."
+
+#: includes/abilities/class-theme-tools.php:280
+msgid "Widgets"
+msgstr "Ginys"
+
+#: includes/abilities/class-theme-tools.php:300
+msgid "The assistant is not allowed to change the CSS."
+msgstr "L'assistent no té permís per canviar el CSS."
+
+#: includes/abilities/class-theme-tools.php:326
+msgid "Additional CSS"
+msgstr "CSS addicional"
+
+#: includes/abilities/class-woo-tools.php:167
+msgid "This product is locked: the assistant can never modify it."
+msgstr "Aquest producte està bloquejat: l'assistent no el pot modificar mai."
+
+#: includes/abilities/class-woo-tools.php:170
+msgid "The assistant is not allowed to change this product."
+msgstr "L'assistent no té permís per canviar aquest producte."
+
+#: includes/abilities/class-woo-tools.php:314
+msgid "Name"
+msgstr "Nom"
+
+#: includes/abilities/class-woo-tools.php:315
+msgid "Price"
+msgstr "Preu"
+
+#: includes/abilities/class-woo-tools.php:316
+msgid "Sale price"
+msgstr "Preu rebaixat"
+
+#: includes/abilities/class-woo-tools.php:317
+msgid "Stock"
+msgstr "Estoc"
+
+#: includes/abilities/class-woo-tools.php:318
+msgid "Stock status"
+msgstr "Estat de l'estoc"
+
+#: includes/abilities/class-woo-tools.php:319
+msgid "Status"
+msgstr "Estat"
+
+#: includes/admin/class-admin.php:28
+msgid "Home"
+msgstr "Inici"
+
+#: includes/admin/class-admin.php:32
+#: src/views/home.js:84
+msgid "Connection"
+msgstr "Connexió"
+
+#: includes/admin/class-admin.php:36
+#: src/views/changes.js:248
+msgid "Change log"
+msgstr "Registre de canvis"
+
+#: includes/admin/class-admin.php:40
+#: src/views/permissions.js:43
+msgid "Permissions"
+msgstr "Permisos"
+
+#: includes/admin/class-admin.php:44
+#: src/views/images.js:81
+msgid "Images"
+msgstr "Imatges"
+
+#: includes/admin/class-admin.php:79
+msgid "Pressley needs JavaScript to show this screen."
+msgstr "Pressley necessita JavaScript per mostrar aquesta pantalla."
+
+#: includes/admin/class-admin.php:97
+msgid "Pressley is missing its built files. Install the plugin from a release package, or run “npm run build” in the plugin folder."
+msgstr "A Pressley li falten els fitxers compilats. Instal·la l'extensió des d'un paquet publicat o executa «npm run build» a la carpeta de l'extensió."
+
+#: includes/admin/class-admin.php:134
+#: src/views/changes.js:315
+#: src/views/home.js:77
+msgid "Connect an assistant"
+msgstr "Connecta un assistent"
+
+#: includes/class-assistant-user.php:208
+msgid "This site cannot create secure access keys yet. They need HTTPS. Ask your hosting provider to enable it, then try again."
+msgstr "Aquest web encara no pot crear claus d'accés segures, perquè necessiten HTTPS. Demana al teu proveïdor d'allotjament que l'activi i torna-ho a provar."
+
+#: includes/class-assistant-user.php:396
+msgid "This account is reserved for the AI assistant and cannot sign in here."
+msgstr "Aquest compte està reservat per a l'assistent d'IA i no pot iniciar la sessió aquí."
+
+#: includes/class-assistant-user.php:428
+#: includes/class-guard.php:49
+msgid "Access for the assistant has been revoked on this site."
+msgstr "S'ha revocat l'accés de l'assistent a aquest web."
+
+#: includes/class-assistant-user.php:446
+msgid "The assistant can only change this site through Pressley tools, so that every change is copied first and can be undone."
+msgstr "L'assistent només pot canviar aquest web amb les eines de Pressley, perquè cada canvi es copiï abans i es pugui desfer."
+
+#: includes/class-assistant-user.php:465
+#. translators: %s: user name.
+#, php-format
+msgid "A user called “%s” already exists and was not created by Pressley. Rename or remove it, then try again."
+msgstr "Ja existeix un usuari anomenat «%s» que no ha creat Pressley. Canvia-li el nom o elimina'l i torna-ho a provar."
+
+#: includes/class-assistant-user.php:482
+msgid "Account used by the AI assistant connected with Pressley. It cannot sign in to the dashboard."
+msgstr "Compte que fa servir l'assistent d'IA connectat amb Pressley. No pot iniciar la sessió al tauler."
+
+#: includes/class-changes.php:200
+msgid "This change is already undone."
+msgstr "Aquest canvi ja està desfet."
+
+#: includes/class-changes.php:206
+msgid "This kind of change has nothing to restore."
+msgstr "Aquest tipus de canvi no té res per restaurar."
+
+#: includes/class-changes.php:207
+msgid "The copy of the previous version has expired."
+msgstr "La còpia de la versió anterior ha caducat."
+
+#: includes/class-changes.php:226
+#: includes/class-changes.php:282
+#: includes/rest/class-admin-controller.php:177
+msgid "That change does not exist."
+msgstr "Aquest canvi no existeix."
+
+#: includes/class-changes.php:285
+msgid "This change is already applied."
+msgstr "Aquest canvi ja està aplicat."
+
+#: includes/class-changes.php:298
+msgid "This change created something that was removed when it was undone, so it cannot be applied again. Ask for it again instead."
+msgstr "Aquest canvi va crear una cosa que es va eliminar en desfer-lo, així que no es pot tornar a aplicar. En comptes d'això, torna a demanar el canvi."
+
+#: includes/class-guard.php:60
+#. translators: %s: area name, e.g. "Design".
+#, php-format
+msgid "The site owner has switched off “%s” for the assistant. It can be turned on in Pressley → Permissions."
+msgstr "El propietari del web ha desactivat «%s» per a l'assistent. Es pot activar a Pressley → Permisos."
+
+#: includes/class-guard.php:72
+msgid "This is a structural change (templates, header, footer or global styles). On the live site these are made on staging first. The site owner can allow them in Pressley → Permissions."
+msgstr "Aquest és un canvi estructural (plantilles, capçalera, peu de pàgina o estils globals). Al web en línia, aquests canvis es fan primer en una còpia de proves. El propietari del web els pot permetre a Pressley → Permisos."
+
+#: includes/class-guard.php:89
+#: includes/class-snapshots.php:224
+#: includes/class-snapshots.php:421
+msgid "That item does not exist."
+msgstr "Aquest element no existeix."
+
+#: includes/class-guard.php:93
+msgid "The assistant is not allowed to read this item."
+msgstr "L'assistent no té permís per llegir aquest element."
+
+#: includes/class-guard.php:102
+#. translators: %s: page title.
+#, php-format
+msgid "“%s” is a locked page: the assistant can never modify it. The site owner can unlock it in Pressley → Permissions."
+msgstr "«%s» és una pàgina bloquejada: l'assistent no la pot modificar mai. El propietari del web la pot desbloquejar a Pressley → Permisos."
+
+#: includes/class-guard.php:115
+msgid "The assistant is not allowed to change this item."
+msgstr "L'assistent no té permís per canviar aquest element."
+
+#: includes/class-guard.php:127
+#: src/utils.js:163
+msgid "Content"
+msgstr "Contingut"
+
+#: includes/class-guard.php:128
+#: src/utils.js:168
+msgid "Design"
+msgstr "Disseny"
+
+#: includes/class-guard.php:129
+#: src/utils.js:176
+msgid "Store"
+msgstr "Botiga"
+
+#: includes/class-guard.php:130
+#: src/utils.js:184
+msgid "System"
+msgstr "Sistema"
+
+#: includes/class-guard.php:143
+#. translators: %d: post ID.
+#, php-format
+msgid "Untitled (#%d)"
+msgstr "Sense títol (#%d)"
+
+#: includes/class-guard.php:174
+msgid "Too many changes in a short time. Wait a few minutes and try again."
+msgstr "Massa canvis en poc temps. Espera uns minuts i torna-ho a provar."
+
+#: includes/class-html-guard.php:198
+#. translators: %s: HTML tag or URL scheme, e.g. "script".
+#, php-format
+msgid "This change adds code the assistant is not allowed to write (%s). Nothing was changed. Embedded code such as scripts, iframes and event handlers has to be added by the site owner."
+msgstr "Aquest canvi afegeix codi que l'assistent no té permís per escriure (%s). No s'ha canviat res. El codi incrustat, com ara scripts, iframes i gestors d'esdeveniments, l'ha d'afegir el propietari del web."
+
+#: includes/class-html-guard.php:199
+msgid "This change contains unfinished HTML. Nothing was changed."
+msgstr "Aquest canvi conté HTML incomplet. No s'ha canviat res."
+
+#: includes/class-images.php:145
+msgid "That image provider is not available."
+msgstr "Aquest proveïdor d'imatges no està disponible."
+
+#: includes/class-images.php:152
+msgid "That model name is not valid."
+msgstr "Aquest nom de model no és vàlid."
+
+#: includes/class-images.php:161
+#: includes/class-images.php:328
+msgid "The API address must be a public https:// address."
+msgstr "L'adreça de l'API ha de ser una adreça https:// pública."
+
+#: includes/class-images.php:213
+msgid "Image generation is not set up on this site. The site owner can add an API key in Pressley → Images."
+msgstr "La creació d'imatges no està configurada en aquest web. El propietari del web pot afegir una clau d'API a Pressley → Imatges."
+
+#: includes/class-images.php:220
+#. translators: %d: number of images.
+#, php-format
+msgid "This site has reached its limit of %d generated images this month. The site owner can raise it in Pressley → Images."
+msgstr "Aquest web ha arribat al límit de %d imatges creades aquest mes. El propietari del web el pot augmentar a Pressley → Imatges."
+
+#: includes/class-images.php:226
+msgid "Describe the image you want in a few words."
+msgstr "Descriu en poques paraules la imatge que vols."
+
+#: includes/class-images.php:239
+#: includes/class-images.php:474
+msgid "The image service did not return a usable image."
+msgstr "El servei d'imatges no ha retornat cap imatge utilitzable."
+
+#: includes/class-images.php:283
+msgid "The Hugging Face model must look like “owner/model”."
+msgstr "El model de Hugging Face ha de tenir la forma «propietari/model»."
+
+#: includes/class-images.php:405
+msgid "This server cannot encrypt the key. Define PRESSLEY_IMAGE_API_KEY in wp-config.php instead."
+msgstr "Aquest servidor no pot xifrar la clau. En comptes d'això, defineix PRESSLEY_IMAGE_API_KEY a wp-config.php."
+
+#: includes/class-images.php:446
+msgid "The image service could not be reached. Try again in a moment."
+msgstr "No s'ha pogut contactar amb el servei d'imatges. Torna-ho a provar d'aquí a una estona."
+
+#: includes/class-images.php:460
+msgid "The image service rejected the API key. The site owner can check it in Pressley → Images."
+msgstr "El servei d'imatges ha rebutjat la clau d'API. El propietari del web la pot revisar a Pressley → Imatges."
+
+#: includes/class-images.php:462
+msgid "The image service is busy or the account has run out of credit. Try again later."
+msgstr "El servei d'imatges està saturat o el compte s'ha quedat sense crèdit. Torna-ho a provar més tard."
+
+#: includes/class-images.php:465
+#. translators: %d: HTTP status code.
+#, php-format
+msgid "The image service returned an error (%d)."
+msgstr "El servei d'imatges ha retornat un error (%d)."
+
+#: includes/class-recorder.php:90
+msgid "The change log is not available, so nothing was changed."
+msgstr "El registre de canvis no està disponible, així que no s'ha canviat res."
+
+#: includes/class-recorder.php:106
+msgid "The change could not be completed. Anything already modified was put back."
+msgstr "No s'ha pogut completar el canvi. S'ha deixat com estava tot el que ja s'havia modificat."
+
+#: includes/class-recorder.php:228
+#. translators: %s: tool name, e.g. "elementor/update-element".
+#, php-format
+msgid "Changed with %s"
+msgstr "Canviat amb %s"
+
+#: includes/class-recorder.php:228
+msgid "Changed outside Pressley tools"
+msgstr "Canviat fora de les eines de Pressley"
+
+#: includes/class-snapshots.php:93
+msgid "This kind of item cannot be copied."
+msgstr "Aquest tipus d'element no es pot copiar."
+
+#: includes/class-snapshots.php:110
+#: includes/class-snapshots.php:127
+msgid "A copy could not be saved, so nothing was changed."
+msgstr "No s'ha pogut guardar una còpia, així que no s'ha canviat res."
+
+#: includes/class-snapshots.php:209
+msgid "This kind of item cannot be restored."
+msgstr "Aquest tipus d'element no es pot restaurar."
+
+#: includes/class-snapshots.php:262
+#: includes/class-snapshots.php:445
+msgid "This item was deleted permanently and cannot be restored from here."
+msgstr "Aquest element s'ha eliminat definitivament i no es pot restaurar des d'aquí."
+
+#: includes/class-snapshots.php:328
+msgid "That product does not exist."
+msgstr "Aquest producte no existeix."
+
+#: includes/class-snapshots.php:351
+msgid "This product no longer exists and cannot be restored from here."
+msgstr "Aquest producte ja no existeix i no es pot restaurar des d'aquí."
+
+#: includes/class-snapshots.php:380
+msgid "This setting cannot be copied safely, so it was not changed."
+msgstr "Aquest ajust no es pot copiar amb seguretat, així que no s'ha canviat."
+
+#: includes/class-snapshots.php:427
+msgid "This field cannot be copied safely, so it was not changed."
+msgstr "Aquest camp no es pot copiar amb seguretat, així que no s'ha canviat."
+
+#: includes/rest/class-admin-controller.php:352
+msgid "You are not allowed to add images."
+msgstr "No tens permís per afegir imatges."
+
+#: src/app.js:43
+msgid "Pressley could not load. Reload the page to try again."
+msgstr "Pressley no s'ha pogut carregar. Torna a carregar la pàgina per provar-ho de nou."
+
+#: src/app.js:67
+#: src/views/changes.js:299
+msgid "Loading…"
+msgstr "S'està carregant…"
+
+#: src/components/brand.js:14
+msgid "The butler for your website"
+msgstr "El majordom del teu web"
+
+#: src/components/permissions-card.js:31
+#: src/views/images.js:58
+#: src/views/permissions.js:33
+msgid "That could not be saved. Try again."
+msgstr "No s'ha pogut guardar. Torna-ho a provar."
+
+#: src/components/permissions-card.js:67
+msgid "What the assistant may touch"
+msgstr "Què pot tocar l'assistent"
+
+#: src/components/permissions-card.js:68
+msgid "Changes that are switched off are refused, and the assistant explains why."
+msgstr "Els canvis desactivats es rebutgen i l'assistent t'explica per què."
+
+#: src/components/permissions-card.js:77
+msgid "This connection is in Light mode: only Content is available. Create a new access in Full mode to use the other areas."
+msgstr "Aquesta connexió està en mode Lleuger: només hi ha disponible Contingut. Crea un accés nou en mode Complet per fer servir les altres àrees."
+
+#: src/components/permissions-card.js:107
+msgid "Locked pages"
+msgstr "Pàgines bloquejades"
+
+#: src/components/permissions-card.js:108
+msgid "The assistant can never modify them."
+msgstr "L'assistent no les pot modificar mai."
+
+#: src/components/permissions-card.js:119
+#. translators: %s: page title.
+#, javascript-format
+msgid "Unlock “%s”"
+msgstr "Desbloqueja «%s»"
+
+#: src/components/permissions-card.js:134
+msgid "Add a page"
+msgstr "Afegeix una pàgina"
+
+#: src/components/permissions-card.js:144
+msgid "Page to lock"
+msgstr "Pàgina per bloquejar"
+
+#: src/components/permissions-card.js:156
+#: src/components/revoke-card.js:47
+#: src/views/changes.js:160
+msgid "Cancel"
+msgstr "Cancel·la"
+
+#: src/components/revoke-card.js:26
+msgid "Access"
+msgstr "Accés"
+
+#: src/components/revoke-card.js:28
+msgid "Revoke access"
+msgstr "Revocar l'accés"
+
+#: src/components/revoke-card.js:30
+msgid "The assistant stops seeing the site at once. The change log is kept."
+msgstr "L'assistent deixa de veure el web immediatament. El registre de canvis es conserva."
+
+#: src/components/revoke-card.js:33
+msgid "Revoke"
+msgstr "Revoca"
+
+#: src/components/revoke-card.js:36
+msgid "Revoke the assistant’s access?"
+msgstr "Vols revocar l'accés de l'assistent?"
+
+#: src/components/revoke-card.js:41
+msgid "Its access key is deleted now. To connect it again you will need to create a new access in Connection."
+msgstr "La seva clau d'accés s'elimina ara mateix. Per tornar-lo a connectar, hauràs de crear un accés nou a Connexió."
+
+#: src/components/revoke-card.js:49
+msgid "Yes, revoke it"
+msgstr "Sí, revoca'l"
+
+#: src/components/ui.js:89
+msgid "Copied"
+msgstr "Copiat"
+
+#: src/components/ui.js:89
+#: src/views/changes.js:110
+msgid "Copy"
+msgstr "Copia"
+
+#: src/components/ui.js:93
+msgid "Copied to the clipboard."
+msgstr "S'ha copiat al porta-retalls."
+
+#: src/utils.js:48
+#: src/views/changes.js:15
+msgid "Today"
+msgstr "Avui"
+
+#: src/utils.js:50
+msgid "Yesterday"
+msgstr "Ahir"
+
+#: src/utils.js:66
+#. translators: 1: day, e.g. "Today". 2: time, e.g. "10:42".
+#, javascript-format
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+#: src/utils.js:92
+msgid "just now"
+msgstr "ara mateix"
+
+#: src/utils.js:100
+msgid "Desktop, web or mobile"
+msgstr "Escriptori, web o mòbil"
+
+#: src/utils.js:105
+msgid "With connectors enabled"
+msgstr "Amb els connectors activats"
+
+#: src/utils.js:110
+msgid "With your own API key"
+msgstr "Amb la teva pròpia clau d'API"
+
+#: src/utils.js:114
+msgid "Local model"
+msgstr "Model local"
+
+#: src/utils.js:115
+msgid "Ollama or LM Studio, on your computer"
+msgstr "Ollama o LM Studio, al teu ordinador"
+
+#: src/utils.js:119
+msgid "Another MCP client"
+msgstr "Un altre client MCP"
+
+#: src/utils.js:120
+msgid "Cursor, Claude Code and others"
+msgstr "Cursor, Claude Code i altres"
+
+#: src/utils.js:132
+#: src/utils.js:155
+msgid "Assistant"
+msgstr "Assistent"
+
+#: src/utils.js:145
+msgid "Email"
+msgstr "Correu electrònic"
+
+#: src/utils.js:149
+msgid "Form"
+msgstr "Formulari"
+
+#: src/utils.js:151
+msgid "Portal"
+msgstr "Portal"
+
+#: src/utils.js:153
+msgid "Dashboard"
+msgstr "Tauler"
+
+#: src/utils.js:164
+msgid "Texts, pages, posts, images and menus"
+msgstr "Textos, pàgines, entrades, imatges i menús"
+
+#: src/utils.js:169
+msgid "Templates, header, footer, colours and fonts. Tried on staging first."
+msgstr "Plantilles, capçalera, peu de pàgina, colors i tipus de lletra. Es proven primer en una còpia de proves."
+
+#: src/utils.js:177
+msgid "Products, prices and stock. Orders can only be consulted."
+msgstr "Productes, preus i estoc. Les comandes només es poden consultar."
+
+#: src/utils.js:185
+msgid "Updates, plugins and cache"
+msgstr "Actualitzacions, extensions i memòria cau"
+
+#: src/views/changes.js:14
+msgid "All"
+msgstr "Tots"
+
+#: src/views/changes.js:16
+msgid "This week"
+msgstr "Aquesta setmana"
+
+#: src/views/changes.js:25
+msgid "Undone"
+msgstr "Desfet"
+
+#: src/views/changes.js:27
+msgid "Applied"
+msgstr "Aplicat"
+
+#: src/views/changes.js:45
+msgid "This change could not be loaded."
+msgstr "No s'ha pogut carregar aquest canvi."
+
+#: src/views/changes.js:60
+#: src/views/changes.js:242
+msgid "That did not work. Try again."
+msgstr "No ha funcionat. Torna-ho a provar."
+
+#: src/views/changes.js:66
+#: src/views/changes.js:76
+msgid "Change details"
+msgstr "Detalls del canvi"
+
+#: src/views/changes.js:87
+msgid "Before"
+msgstr "Abans"
+
+#: src/views/changes.js:91
+msgid "After"
+msgstr "Després"
+
+#: src/views/changes.js:100
+msgid "Where"
+msgstr "On"
+
+#: src/views/changes.js:106
+msgid "Asked by"
+msgstr "Demanat per"
+
+#: src/views/changes.js:115
+#. translators: %d: number of days.
+#, javascript-format
+msgid "Kept for %d day"
+msgid_plural "Kept for %d days"
+msgstr[0] "Guardada %d dia"
+msgstr[1] "Guardada %d dies"
+
+#: src/views/changes.js:118
+msgid "Not needed for this kind of change"
+msgstr "No cal per a aquest tipus de canvi"
+
+#: src/views/changes.js:130
+msgid "Undo this change"
+msgstr "Desfer aquest canvi"
+
+#: src/views/changes.js:133
+msgid "View the page"
+msgstr "Veure la pàgina"
+
+#: src/views/changes.js:140
+msgid "Confirm undo"
+msgstr "Confirmació per desfer el canvi"
+
+#: src/views/changes.js:143
+msgid "The version from before this change will be restored. Later changes are not touched."
+msgstr "Es restaurarà la versió d'abans d'aquest canvi. Els canvis posteriors no es toquen."
+
+#: src/views/changes.js:146
+#. translators: %d: number of later changes.
+#, javascript-format
+msgid "The version from before this change will be restored. %d later change to the same place will be undone too."
+msgid_plural "The version from before this change will be restored. %d later changes to the same place will be undone too."
+msgstr[0] "Es restaurarà la versió d'abans d'aquest canvi. També es desfarà %d canvi posterior fet al mateix lloc."
+msgstr[1] "Es restaurarà la versió d'abans d'aquest canvi. També es desfaran %d canvis posteriors fets al mateix lloc."
+
+#: src/views/changes.js:157
+msgid "Yes, undo it"
+msgstr "Sí, desfés-lo"
+
+#: src/views/changes.js:171
+msgid "This change is undone. The site shows the earlier version."
+msgstr "Aquest canvi està desfet. El web mostra la versió anterior."
+
+#: src/views/changes.js:175
+#: src/views/changes.js:292
+msgid "Apply it again"
+msgstr "Torna'l a aplicar"
+
+#: src/views/changes.js:217
+msgid "The change log could not be loaded."
+msgstr "No s'ha pogut carregar el registre de canvis."
+
+#: src/views/changes.js:249
+msgid "Everything the assistant has changed, with a copy of each earlier version."
+msgstr "Tot el que ha canviat l'assistent, amb una còpia de cada versió anterior."
+
+#: src/views/changes.js:252
+msgid "Period"
+msgstr "Període"
+
+#: src/views/changes.js:266
+msgid "Search the change log"
+msgstr "Cerca al registre de canvis"
+
+#: src/views/changes.js:272
+msgid "Search a change or a page"
+msgstr "Cerca un canvi o una pàgina"
+
+#: src/views/changes.js:289
+msgid "Change undone."
+msgstr "Canvi desfet."
+
+#: src/views/changes.js:290
+msgid "The site shows the earlier version again."
+msgstr "El web torna a mostrar la versió anterior."
+
+#: src/views/changes.js:306
+msgid "Nothing matches"
+msgstr "No hi ha cap coincidència"
+
+#: src/views/changes.js:306
+msgid "No changes yet"
+msgstr "Encara no hi ha cap canvi"
+
+#: src/views/changes.js:310
+msgid "Try another period or a different word."
+msgstr "Prova un altre període o una altra paraula."
+
+#: src/views/changes.js:311
+msgid "When your assistant changes something on the site, it will appear here with the version from before."
+msgstr "Quan el teu assistent canviï alguna cosa del web, apareixerà aquí amb la versió d'abans."
+
+#: src/views/changes.js:323
+msgid "Changes"
+msgstr "Canvis"
+
+#: src/views/changes.js:344
+msgid "Show older changes"
+msgstr "Mostra canvis més antics"
+
+#: src/views/connect.js:34
+msgid "Choose the assistant"
+msgstr "Tria l'assistent"
+
+#: src/views/connect.js:35
+#: src/views/connect.js:153
+#: src/views/connect.js:338
+msgid "Generate the access"
+msgstr "Genera l'accés"
+
+#: src/views/connect.js:36
+msgid "Connect"
+msgstr "Connecta"
+
+#: src/views/connect.js:97
+msgid "The access could not be created. Try again."
+msgstr "No s'ha pogut crear l'accés. Torna-ho a provar."
+
+#: src/views/connect.js:113
+#: src/views/home.js:30
+msgid "Connect your AI assistant"
+msgstr "Connecta el teu assistent d'IA"
+
+#: src/views/connect.js:114
+msgid "Pressley connects your assistant to the site in three steps. Every change is logged and can be undone."
+msgstr "Pressley connecta el teu assistent al web en tres passos. Cada canvi queda registrat i es pot desfer."
+
+#: src/views/connect.js:131
+msgid "Which assistant do you use?"
+msgstr "Quin assistent fas servir?"
+
+#: src/views/connect.js:133
+msgid "It works with your own key or with a model on your computer."
+msgstr "Funciona amb la teva pròpia clau o amb un model al teu ordinador."
+
+#: src/views/connect.js:158
+#. translators: %s: what was detected, e.g. "Elementor and WooCommerce".
+#, javascript-format
+msgid "We detected <strong>%s</strong> on this site."
+msgstr "Hem detectat <strong>%s</strong> en aquest web."
+
+#: src/views/connect.js:159
+msgid "and"
+msgstr "i"
+
+#: src/views/connect.js:167
+msgid "Full (recommended)"
+msgstr "Complet (recomanat)"
+
+#: src/views/connect.js:168
+msgid "Every tool, including design and the store when you allow them. Uses this plugin, which you already have installed."
+msgstr "Totes les eines, incloent-hi el disseny i la botiga quan ho permetis. Fa servir aquesta extensió de WordPress, que ja tens instal·lada."
+
+#: src/views/connect.js:176
+#: src/views/home.js:91
+msgid "Light"
+msgstr "Lleuger"
+
+#: src/views/connect.js:177
+msgid "Only content, media and menus. It cannot edit the design or the store."
+msgstr "Només contingut, mitjans i menús. No pot editar el disseny ni la botiga."
+
+#: src/views/connect.js:187
+msgid "An assistant is already connected. Generating a new access replaces the current one, which stops working at once."
+msgstr "Ja hi ha un assistent connectat. Si generes un accés nou, substituirà l'actual, que deixarà de funcionar immediatament."
+
+#: src/views/connect.js:195
+msgid "This site cannot create secure access keys because it does not use HTTPS. Ask your hosting provider to enable it."
+msgstr "Aquest web no pot crear claus d'accés segures perquè no fa servir HTTPS. Demana al teu proveïdor d'allotjament que l'activi."
+
+#: src/views/connect.js:203
+msgid "You can limit what the assistant may touch in <a>Permissions</a>. Access can be revoked at any time."
+msgstr "Pots limitar què pot tocar l'assistent a <a>Permisos</a>. L'accés es pot revocar en qualsevol moment."
+
+#: src/views/connect.js:220
+#. translators: %s: assistant name, e.g. "Claude".
+#, javascript-format
+msgid "Connect it to %s"
+msgstr "Connecta'l a %s"
+
+#: src/views/connect.js:225
+msgid "Choose whichever suits you. There is no file to edit by hand."
+msgstr "Tria l'opció que et vagi millor. No cal editar cap fitxer a mà."
+
+#: src/views/connect.js:230
+msgid "The connection code below works like a password and is shown only this once. Keep this page open until you have finished."
+msgstr "El codi de connexió de sota funciona com una contrasenya i només es mostra aquesta vegada. Mantén aquesta pàgina oberta fins que hagis acabat."
+
+#: src/views/connect.js:239
+msgid "On your computer"
+msgstr "Al teu ordinador"
+
+#: src/views/connect.js:242
+msgid "Install the extension with a double click, then paste the code when it asks."
+msgstr "Instal·la l'extensió amb un doble clic i enganxa el codi quan te'l demani."
+
+#: src/views/connect.js:243
+msgid "Add this configuration to your assistant. The access is already inside it."
+msgstr "Afegeix aquesta configuració al teu assistent. L'accés ja hi és inclòs."
+
+#: src/views/connect.js:248
+msgid "Download the extension"
+msgstr "Descarrega l'extensió"
+
+#: src/views/connect.js:253
+msgid "The extension file is not included in this copy of the plugin. Ask Nexe for it, or use the configuration file below."
+msgstr "El fitxer de l'extensió no s'inclou en aquesta còpia de Pressley. Demana'l a Nexe o fes servir el fitxer de configuració de sota."
+
+#: src/views/connect.js:261
+msgid "Connection code"
+msgstr "Codi de connexió"
+
+#: src/views/connect.js:267
+msgid "Download the configuration file"
+msgstr "Descarrega el fitxer de configuració"
+
+#: src/views/connect.js:273
+msgid "Command for Claude Code"
+msgstr "Ordre per a Claude Code"
+
+#: src/views/connect.js:282
+msgid "In the browser or on mobile"
+msgstr "Al navegador o al mòbil"
+
+#: src/views/connect.js:285
+msgid "Add this address as a connector."
+msgstr "Afegeix aquesta adreça com a connector."
+
+#: src/views/connect.js:286
+msgid "Needs a connector address, which comes with the managed service. Ask Nexe to enable it for this site."
+msgstr "Necessita una adreça de connector, que s'inclou amb el servei gestionat. Demana a Nexe que l'activi per a aquest web."
+
+#: src/views/connect.js:295
+msgid "Connector address"
+msgstr "Adreça del connector"
+
+#: src/views/connect.js:305
+msgid "Test the connection"
+msgstr "Prova la connexió"
+
+#: src/views/connect.js:308
+msgid "Check that the assistant can see the site before you start."
+msgstr "Comprova que l'assistent pot veure el web abans de començar."
+
+#: src/views/connect.js:311
+msgid "Connected. Try asking it: “Change the lunch menu price to 16 €”."
+msgstr "Connectat. Prova de demanar-li: «Canvia el preu del menú del migdia a 16 €»."
+
+#: src/views/connect.js:318
+#. translators: %s: assistant name.
+#, javascript-format
+msgid "%s has not reached the site yet. Finish the step above, ask it to “detect my site”, then test again."
+msgstr "%s encara no ha arribat al web. Acaba el pas anterior, demana-li «detecta el meu web» i torna a fer la prova."
+
+#: src/views/connect.js:331
+msgid "Back"
+msgstr "Enrere"
+
+#: src/views/connect.js:335
+msgid "Continue"
+msgstr "Continua"
+
+#: src/views/connect.js:341
+msgid "Done, see the change log"
+msgstr "Fet! Veure el registre de canvis"
+
+#: src/views/home.js:31
+msgid "Three steps and your assistant can update this site for you. Every change is logged and can be undone."
+msgstr "En tres passos, el teu assistent podrà actualitzar aquest web per tu. Cada canvi queda registrat i es pot desfer."
+
+#: src/views/home.js:36
+msgid "All in order"
+msgstr "Tot en ordre"
+
+#: src/views/home.js:37
+msgid "The assistant is connected and works within the limits you set here."
+msgstr "L'assistent està connectat i treballa dins dels límits que fixes aquí."
+
+#: src/views/home.js:39
+msgid "Access revoked"
+msgstr "Accés revocat"
+
+#: src/views/home.js:40
+msgid "The assistant cannot see this site. You can connect it again whenever you like."
+msgstr "L'assistent no pot veure aquest web. El pots tornar a connectar quan vulguis."
+
+#: src/views/home.js:43
+msgid "Not connected"
+msgstr "No connectat"
+
+#: src/views/home.js:44
+msgid "No assistant has access"
+msgstr "Cap assistent no hi té accés"
+
+#: src/views/home.js:46
+msgid "Active"
+msgstr "Activa"
+
+#: src/views/home.js:49
+#. translators: 1: assistant name, e.g. "Claude". 2: relative time, e.g. "3 days ago".
+#, javascript-format
+msgid "%1$s, connected %2$s"
+msgstr "%1$s, connectat %2$s"
+
+#: src/views/home.js:54
+msgid "Revoked"
+msgstr "Revocada"
+
+#: src/views/home.js:62
+#. translators: 1: number of undone changes. 2: relative time of the last change.
+#, javascript-format
+msgid "%1$d undone · last %2$s"
+msgstr "Desfets: %1$d · últim canvi %2$s"
+
+#: src/views/home.js:66
+msgid "Nothing yet"
+msgstr "Encara res"
+
+#: src/views/home.js:75
+msgid "See the change log"
+msgstr "Veure el registre de canvis"
+
+#: src/views/home.js:90
+msgid "Mode"
+msgstr "Mode"
+
+#: src/views/home.js:91
+msgid "Full"
+msgstr "Complet"
+
+#: src/views/home.js:94
+msgid "Content, media and menus only"
+msgstr "Només contingut, mitjans i menús"
+
+#: src/views/home.js:95
+msgid "All tools available"
+msgstr "Totes les eines disponibles"
+
+#: src/views/home.js:99
+msgid "Builder detected"
+msgstr "Constructor detectat"
+
+#: src/views/home.js:101
+msgid "and WooCommerce"
+msgstr "i WooCommerce"
+
+#: src/views/home.js:104
+msgid "This month"
+msgstr "Aquest mes"
+
+#: src/views/home.js:107
+#. translators: %d: number of changes.
+#, javascript-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] "%d canvi"
+msgstr[1] "%d canvis"
+
+#: src/views/images.js:14
+msgid "Landscape (3:2)"
+msgstr "Horitzontal (3:2)"
+
+#: src/views/images.js:15
+msgid "Square"
+msgstr "Quadrada"
+
+#: src/views/images.js:16
+msgid "Portrait (2:3)"
+msgstr "Vertical (2:3)"
+
+#: src/views/images.js:17
+msgid "Wide banner (16:9)"
+msgstr "Bàner panoràmic (16:9)"
+
+#: src/views/images.js:55
+#: src/views/permissions.js:30
+msgid "Saved."
+msgstr "Guardat."
+
+#: src/views/images.js:73
+msgid "The image could not be created. Try again."
+msgstr "No s'ha pogut crear la imatge. Torna-ho a provar."
+
+#: src/views/images.js:82
+msgid "Create images from a description and save them to your media library. Your assistant can do it for you too."
+msgstr "Crea imatges a partir d'una descripció i guarda-les a la teva biblioteca de mitjans. El teu assistent també ho pot fer per tu."
+
+#: src/views/images.js:89
+msgid "Create an image"
+msgstr "Crea una imatge"
+
+#: src/views/images.js:94
+#. translators: 1: images created this month. 2: monthly limit.
+#, javascript-format
+msgid "%1$d of %2$d images used this month."
+msgstr "%1$d de %2$d imatges utilitzades aquest mes."
+
+#: src/views/images.js:98
+msgid "Connect an image service below to start."
+msgstr "Per començar, connecta un servei d'imatges aquí sota."
+
+#: src/views/images.js:108
+msgid "What should the image show?"
+msgstr "Què ha de mostrar la imatge?"
+
+#: src/views/images.js:109
+msgid "Describe the subject, the place and the style. English usually gives the best results."
+msgstr "Descriu el tema, el lloc i l'estil. Normalment, en anglès s'obtenen els millors resultats."
+
+#: src/views/images.js:110
+msgid "For example: a cosy mountain restaurant dining room decorated for Christmas, warm light, photo"
+msgstr "Per exemple: menjador acollidor d'un restaurant de muntanya decorat per Nadal, llum càlida, fotografia"
+
+#: src/views/images.js:120
+msgid "Shape"
+msgstr "Format"
+
+#: src/views/images.js:129
+msgid "Alternative text"
+msgstr "Text alternatiu"
+
+#: src/views/images.js:130
+msgid "What the image shows, for people who cannot see it."
+msgstr "Què mostra la imatge, per a les persones que no la poden veure."
+
+#: src/views/images.js:142
+msgid "Creating… this can take a minute"
+msgstr "S'està creant… pot trigar un minut"
+
+#: src/views/images.js:142
+msgid "Create the image"
+msgstr "Crea la imatge"
+
+#: src/views/images.js:149
+msgid "Saved to your media library."
+msgstr "S'ha guardat a la teva biblioteca de mitjans."
+
+#: src/views/images.js:150
+msgid "Open it in the media library"
+msgstr "Obre-la a la biblioteca de mitjans"
+
+#: src/views/images.js:157
+msgid "Image service"
+msgstr "Servei d'imatges"
+
+#: src/views/images.js:158
+msgid "You use your own account with the service, and pay it directly for what you create."
+msgstr "Fas servir el teu propi compte del servei i li pagues directament el que creïs."
+
+#: src/views/images.js:169
+msgid "Service"
+msgstr "Servei"
+
+#: src/views/images.js:172
+msgid "None (image creation off)"
+msgstr "Cap (creació d'imatges desactivada)"
+
+#: src/views/images.js:184
+msgid "Model"
+msgstr "Model"
+
+#: src/views/images.js:189
+#. translators: %s: model name.
+#, javascript-format
+msgid "Leave empty to use %s."
+msgstr "Deixa-ho buit per fer servir %s."
+
+#: src/views/images.js:192
+msgid "The model name your service expects."
+msgstr "El nom del model que espera el teu servei."
+
+#: src/views/images.js:203
+msgid "API address"
+msgstr "Adreça de l'API"
+
+#: src/views/images.js:204
+msgid "The https:// address of an OpenAI-compatible images API, e.g. https://api.example.com/v1"
+msgstr "L'adreça https:// d'una API d'imatges compatible amb OpenAI, p. ex. https://api.example.com/v1"
+
+#: src/views/images.js:215
+msgid "API key"
+msgstr "Clau d'API"
+
+#: src/views/images.js:219
+msgid "Set in wp-config.php (PRESSLEY_IMAGE_API_KEY)."
+msgstr "Definida a wp-config.php (PRESSLEY_IMAGE_API_KEY)."
+
+#: src/views/images.js:222
+msgid "A key is saved. Type a new one to replace it. It is stored encrypted and never shown again."
+msgstr "Hi ha una clau guardada. Escriu-ne una de nova per substituir-la. Es guarda xifrada i no es torna a mostrar mai."
+
+#: src/views/images.js:226
+msgid "Paste the key from <a>your account with the service</a>. It is stored encrypted and never shown again."
+msgstr "Enganxa la clau del <a>teu compte del servei</a>. Es guarda xifrada i no es torna a mostrar mai."
+
+#: src/views/images.js:230
+msgid "It is stored encrypted and never shown again."
+msgstr "Es guarda xifrada i no es torna a mostrar mai."
+
+#: src/views/images.js:242
+msgid "Images allowed per month"
+msgstr "Imatges permeses al mes"
+
+#: src/views/images.js:243
+msgid "A ceiling on what you and the assistant can create, to keep the cost under control. 0 means no limit."
+msgstr "Un límit del que podeu crear tu i l'assistent, per tenir el cost controlat. 0 vol dir sense límit."
+
+#: src/views/images.js:249
+msgid "When an image is created, its description is sent to the service you chose. Nothing else from your site is shared."
+msgstr "Quan es crea una imatge, se n'envia la descripció al servei que has triat. No es comparteix res més del teu web."
+
+#: src/views/images.js:256
+#: src/views/permissions.js:128
+msgid "Save"
+msgstr "Guarda"
+
+#: src/views/images.js:260
+msgid "Remove the saved key"
+msgstr "Elimina la clau guardada"
+
+#: src/views/permissions.js:44
+msgid "You decide what the assistant may change. These limits apply however it connects."
+msgstr "Tu decideixes què pot canviar l'assistent. Aquests límits s'apliquen sigui com sigui que es connecti."
+
+#: src/views/permissions.js:50
+msgid "Advanced"
+msgstr "Avançat"
+
+#: src/views/permissions.js:51
+msgid "Safety rules. The defaults suit most sites."
+msgstr "Normes de seguretat. Els valors per defecte van bé per a la majoria de webs."
+
+#: src/views/permissions.js:61
+msgid "Allow structural changes on the live site"
+msgstr "Permet canvis estructurals al web en línia"
+
+#: src/views/permissions.js:64
+msgid "Off: templates, global styles and theme options are refused here and should be tried on a staging copy first."
+msgstr "Desactivat: aquí es rebutgen les plantilles, els estils globals i les opcions del tema, que s'haurien de provar primer en una còpia de proves."
+
+#: src/views/permissions.js:68
+msgid "This site is not marked as live, so structural changes are already allowed here."
+msgstr "Aquest web no està marcat com a web en línia, així que aquí ja s'hi permeten els canvis estructurals."
+
+#: src/views/permissions.js:83
+msgid "This site is"
+msgstr "Aquest web és"
+
+#: src/views/permissions.js:84
+msgid "Detected from the site settings unless you say otherwise."
+msgstr "Es detecta a partir dels ajustos del web, tret que indiquis el contrari."
+
+#: src/views/permissions.js:91
+msgid "Detected automatically (live)"
+msgstr "Detectat automàticament (en línia)"
+
+#: src/views/permissions.js:92
+msgid "Detected automatically (staging or test)"
+msgstr "Detectat automàticament (còpia de proves)"
+
+#: src/views/permissions.js:94
+msgid "The live site"
+msgstr "El web en línia"
+
+#: src/views/permissions.js:95
+msgid "A staging or test copy"
+msgstr "Una còpia de proves"
+
+#: src/views/permissions.js:105
+msgid "Keep copies for (days)"
+msgstr "Conserva les còpies durant (dies)"
+
+#: src/views/permissions.js:106
+msgid "After this, a change can no longer be undone."
+msgstr "Passat aquest temps, un canvi ja no es pot desfer."
+
+#: src/views/permissions.js:116
+msgid "Changes allowed every 10 minutes"
+msgstr "Canvis permesos cada 10 minuts"
+
+#: src/views/permissions.js:117
+msgid "Stops an assistant that gets stuck repeating itself."
+msgstr "Atura un assistent que s'encalla repetint el mateix."
