@@ -1,0 +1,169 @@
+<?php
+/**
+ * The one place that decides whether a tool call may go ahead.
+ *
+ * @package Pressley
+ */
+
+namespace Pressley;
+
+use WP_Error;
+use WP_Post;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Checks, in order: who is calling, whether access was revoked, whether the
+ * area is switched on, whether a structural change is allowed here, and how
+ * many changes were made recently. Every refusal says why in plain words, so
+ * the assistant can explain it to the person.
+ */
+final class Guard {
+
+	private const RATE_WINDOW = 10 * MINUTE_IN_SECONDS;
+
+	/**
+	 * Permission callback shared by every Pressley ability: an authenticated
+	 * user who is either the (active) assistant or a site administrator.
+	 */
+	public static function can_use_tools(): bool {
+		if ( ! is_user_logged_in() ) {
+			return false;
+		}
+		if ( Assistant_User::is_current() ) {
+			return Assistant_User::is_active();
+		}
+		return current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Authorizes a tool call for an area.
+	 *
+	 * @param string $area       One of Settings::AREAS.
+	 * @param bool   $write      Whether the tool changes anything.
+	 * @param bool   $structural Whether it changes templates, global styles or similar.
+	 * @return true|WP_Error
+	 */
+	public static function authorize( string $area, bool $write, bool $structural = false ) {
+		if ( ! self::can_use_tools() ) {
+			return new WP_Error( 'pressley_revoked', __( 'Access for the assistant has been revoked on this site.', 'pressley' ), array( 'status' => 403 ) );
+		}
+		if ( ! $write && ! in_array( $area, array( 'store', 'system' ), true ) ) {
+			// Reading content and design is always allowed while connected.
+			return true;
+		}
+		if ( ! Settings::area_enabled( $area ) ) {
+			return new WP_Error(
+				'pressley_area_disabled',
+				sprintf(
+					/* translators: %s: area name, e.g. "Design". */
+					__( 'The site owner has switched off “%s” for the assistant. It can be turned on in Pressley → Permissions.', 'pressley' ),
+					self::area_label( $area )
+				),
+				array( 'status' => 403 )
+			);
+		}
+		if ( ! $write ) {
+			return true;
+		}
+		if ( $structural && Settings::is_live() && ! Settings::get( 'allow_structural_on_live' ) ) {
+			return new WP_Error(
+				'pressley_staging_first',
+				__( 'This is a structural change (templates, header, footer or global styles). On the live site these are made on staging first. The site owner can allow them in Pressley → Permissions.', 'pressley' ),
+				array( 'status' => 403 )
+			);
+		}
+		return self::rate_limit();
+	}
+
+	/**
+	 * Authorizes work on one post and returns it.
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param string $cap     Meta capability: edit_post, delete_post or read_post.
+	 * @return WP_Post|WP_Error
+	 */
+	public static function authorize_post( int $post_id, string $cap = 'edit_post' ) {
+		$post = $post_id > 0 ? get_post( $post_id ) : null;
+		if ( ! $post instanceof WP_Post ) {
+			return new WP_Error( 'pressley_not_found', __( 'That item does not exist.', 'pressley' ), array( 'status' => 404 ) );
+		}
+		if ( 'read_post' === $cap ) {
+			if ( ! current_user_can( 'read_post', $post->ID ) ) {
+				return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to read this item.', 'pressley' ), array( 'status' => 403 ) );
+			}
+			return $post;
+		}
+		if ( Settings::is_locked( (int) $post->ID ) ) {
+			return new WP_Error(
+				'pressley_page_locked',
+				sprintf(
+					/* translators: %s: page title. */
+					__( '“%s” is a locked page: the assistant can never modify it. The site owner can unlock it in Pressley → Permissions.', 'pressley' ),
+					self::title( $post )
+				),
+				array( 'status' => 403 )
+			);
+		}
+		if ( in_array( $post->post_type, Assistant_User::DESIGN_POST_TYPES, true ) ) {
+			$allowed = self::authorize( 'design', true, true );
+			if ( is_wp_error( $allowed ) ) {
+				return $allowed;
+			}
+		}
+		if ( ! current_user_can( $cap, $post->ID ) ) {
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to change this item.', 'pressley' ), array( 'status' => 403 ) );
+		}
+		return $post;
+	}
+
+	/**
+	 * Human name of an area.
+	 *
+	 * @param string $area Area key.
+	 */
+	public static function area_label( string $area ): string {
+		$labels = array(
+			'content' => __( 'Content', 'pressley' ),
+			'design'  => __( 'Design', 'pressley' ),
+			'store'   => __( 'Store', 'pressley' ),
+			'system'  => __( 'System', 'pressley' ),
+		);
+		return $labels[ $area ] ?? $area;
+	}
+
+	/**
+	 * Title of a post, or a fallback when it has none.
+	 *
+	 * @param WP_Post $post Post.
+	 */
+	public static function title( WP_Post $post ): string {
+		$title = trim( wp_strip_all_tags( $post->post_title ) );
+		/* translators: %d: post ID. */
+		return '' !== $title ? $title : sprintf( __( 'Untitled (#%d)', 'pressley' ), $post->ID );
+	}
+
+	/**
+	 * Limits how many changes one account can make in ten minutes, to contain
+	 * a model stuck in a loop.
+	 *
+	 * @return true|WP_Error
+	 */
+	private static function rate_limit() {
+		$limit = (int) Settings::get( 'write_limit' );
+		$key   = 'pressley_rl_' . get_current_user_id();
+		$state = get_transient( $key );
+		if ( ! is_array( $state ) || time() - (int) $state['start'] >= self::RATE_WINDOW ) {
+			$state = array(
+				'start' => time(),
+				'count' => 0,
+			);
+		}
+		if ( (int) $state['count'] >= $limit ) {
+			return new WP_Error( 'pressley_rate_limited', __( 'Too many changes in a short time. Wait a few minutes and try again.', 'pressley' ), array( 'status' => 429 ) );
+		}
+		++$state['count'];
+		set_transient( $key, $state, self::RATE_WINDOW );
+		return true;
+	}
+}
