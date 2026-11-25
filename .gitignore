@@ -1,0 +1,39 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+plugin/pressley/build/
+*.mcpb
+release/
+
+# Local runtime data (never commit secrets, vaults, databases or logs)
+.env
+.env.*
+!.env.example
+*.vault
+*.sqlite
+*.sqlite-*
+*.db
+*.log
+.pressley/
+data/
+tmp/
+.playground/
+
+# Original business documents (pricing, plan). Kept local; the design spec
+# in docs/ is the tracked source of truth for the build.
+/*.docx
+/*.pdf
+/Maquetes*.html
+/maquetes/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test artefacts
+coverage/
+test-results/
+playwright-report/

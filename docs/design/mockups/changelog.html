@@ -1,0 +1,164 @@
+<!-- Design reference extracted from the approved mockups. Template markup ({{ }} and sc-* tags are placeholders); fonts stripped. Not shipped. -->
+<!DOCTYPE html>
+<html lang="ca"><head>
+<meta charset="utf-8">
+<title>Registre de canvis</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style></style>
+<style>
+body{margin:0}
+a{color:#1B2A41;text-decoration-color:#C9A24A}a:hover{color:#0E1A2B}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #FBF8F2; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, sans-serif; font-size: 14px; color: #1d2327">
+<header style="height: 32px; background: #1d2327; color: #EFE9DC; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 13px">
+<span style="font-weight: 600">Restaurant El Roure</span>
+<span>Hola, Anna</span>
+</header>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<nav aria-label="Menú d'administració" style="flex: 1 1 160px; max-width: 100%; background: #1d2327; color: #EFE9DC; padding: 8px 0">
+<div style="display: flex; flex-direction: column">
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Tauler</a>
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Entrades</a>
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Mitjans</a>
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Pàgines</a>
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Aparença</a>
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Extensions</a>
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Ajustos</a>
+<div style="background: #0E1A2B; color: #E3C47E; padding: 8px 13px; font-weight: 600; margin-top: 8px; border-left: 3px solid #C9A24A">Pressley</div>
+<div style="background: #2c3338; display: flex; flex-direction: column; padding: 4px 0">
+<a href="Inici.dc.html" style="color: #c3c4c7; text-decoration: none; padding: 6px 16px 6px 24px">Inici</a>
+<a href="Main.dc.html" style="color: #c3c4c7; text-decoration: none; padding: 6px 16px 6px 24px">Connexió</a>
+<a href="Registre.dc.html" style="color: #ffffff; font-weight: 600; text-decoration: none; padding: 6px 16px 6px 24px">Registre de canvis</a>
+<a href="Inici.dc.html#permisos" style="color: #c3c4c7; text-decoration: none; padding: 6px 16px 6px 24px">Permisos</a>
+</div>
+</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 24px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #E7E1D4"><svg width="36" height="36" sc-camel-view-box="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#0E1A2B"></rect><path d="M7 12 L16 16.5 L16 19.5 L7 24 Z" fill="#E3C47E"></path><path d="M29 12 L20 16.5 L20 19.5 L29 24 Z" fill="#E3C47E"></path><rect x="15.5" y="15" width="5" height="6" rx="1.5" fill="#C9A24A"></rect></svg><span style="font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 600; color: #0E1A2B">Pressley</span><span style="color: #5E574A; font-size: 13px">El majordom del teu web</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; color: #0E1A2B; font-size: 26px; font-weight: 600">Registre de canvis</h1>
+<p style="margin: 0; color: #5E574A; font-size: 15px">Tot el que ha canviat l'assistent, amb una còpia de cada versió anterior.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<div role="group" aria-label="Període" style="display: flex; border: 1px solid #8F877A; border-radius: 6px; overflow: hidden; background: #ffffff">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+<button type="button" sc-camel-on-click="{{f.pick}}" aria-pressed="{{f.selected}}" style="border: 0; padding: 0 14px; min-height: 40px; background: {{f.bg}}; color: {{f.fg}}; font-weight: 600">{{f.label}}</button>
+</sc-for>
+</div>
+<label for="cerca" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Cerca al registre</label>
+<input id="cerca" placeholder="Cerca un canvi o una pàgina" style="border: 1px solid #8F877A; border-radius: 6px; padding: 0 12px; min-height: 40px; width: 240px; max-width: 100%; font: inherit; box-sizing: border-box">
+</div>
+</div>
+<sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #ffffff; border: 1px solid #E7E1D4; border-radius: 8px; padding: 12px 16px">
+<span><strong>Canvi desfet.</strong> El web torna a mostrar la versió anterior.</span>
+<button type="button" sc-camel-on-click="{{redo}}" style="background: none; border: 0; color: #0E1A2B; font-weight: 600; min-height: 40px">Torna'l a aplicar</button>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-label="Canvis" style="flex: 3 1 420px; min-width: 0; background: #ffffff; border: 1px solid #E7E1D4; border-radius: 8px; overflow: hidden">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<button type="button" sc-camel-on-click="{{r.pick}}" aria-pressed="{{r.selected}}" style="width: 100%; text-align: left; display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; padding: 14px 16px; border: 0; border-bottom: 1px solid #EFE9DC; border-left: 4px solid {{r.mark}}; background: {{r.bg}}">
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-weight: 600; color: #1d2327">{{r.title}}</span>
+<span style="color: #5E574A; font-size: 13px">{{r.page}} · {{r.origin}} · {{r.who}}</span>
+</span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0">
+<span style="color: #5E574A; font-size: 13px">{{r.when}}</span>
+<span style="font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: {{r.chipBg}}; color: {{r.chipFg}}">{{r.status}}</span>
+</span>
+</button>
+</sc-for>
+</section>
+<aside aria-label="Detall del canvi" style="flex: 2 1 320px; min-width: 0; background: #ffffff; border: 1px solid #E7E1D4; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="color: #5E574A; font-size: 13px">{{sel.when}} · {{sel.origin}}</span>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; color: #0E1A2B; font-size: 18px; font-weight: 600; line-height: 1.35">{{sel.title}}</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="border: 1px solid #E7E1D4; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: #5E574A; text-transform: uppercase; letter-spacing: 0.04em">Abans</span>
+<span style="color: #1d2327; line-height: 1.45">{{sel.before}}</span>
+</div>
+<div style="border: 1px solid #C9A24A; background: #F6F0E2; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: #7A5A17; text-transform: uppercase; letter-spacing: 0.04em">Després</span>
+<span style="color: #1d2327; line-height: 1.45">{{sel.after}}</span>
+</div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 13px">
+<dt style="color: #5E574A">Pàgina</dt><dd style="margin: 0">{{sel.page}}</dd>
+<dt style="color: #5E574A">Demanat per</dt><dd style="margin: 0">{{sel.who}}</dd>
+<dt style="color: #5E574A">Còpia</dt><dd style="margin: 0">Guardada 30 dies</dd>
+</dl>
+<sc-if value="{{canUndo}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" sc-camel-on-click="{{askUndo}}" style="background: #ffffff; color: #b32d2e; border: 1px solid #b32d2e; border-radius: 6px; padding: 0 16px; min-height: 44px; font-weight: 600">Desfer aquest canvi</button>
+<a href="#" style="display: inline-flex; align-items: center; padding: 0 16px; min-height: 44px; border-radius: 6px; border: 1px solid #8F877A; color: #1d2327; text-decoration: none; font-weight: 600">Veure la pàgina</a>
+</div>
+</sc-if>
+<sc-if value="{{confirming}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #b32d2e; border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #fcf0f1">
+<span>Es restaurarà la versió d'abans d'aquest canvi. Els canvis posteriors no es toquen.</span>
+<div style="display: flex; gap: 8px">
+<button type="button" sc-camel-on-click="{{doUndo}}" style="background: #b32d2e; color: #ffffff; border: 0; border-radius: 6px; padding: 0 16px; min-height: 44px; font-weight: 600">Sí, desfés-lo</button>
+<button type="button" sc-camel-on-click="{{cancel}}" style="background: #ffffff; color: #1d2327; border: 1px solid #8F877A; border-radius: 6px; padding: 0 16px; min-height: 44px; font-weight: 600">Cancel·la</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isUndone}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #5E574A">Aquest canvi està desfet. El web mostra la versió anterior.</p>
+</sc-if>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'c1', filter: 'tots', confirming: false, undone: { c4: true }, toast: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const data = [
+      { id: 'c1', day: 'avui', when: 'Avui, 10:42', title: 'Preu del menú de migdia actualitzat', page: 'Carta', origin: 'Claude Desktop', who: 'Anna', before: 'Menú de migdia: 15 €', after: 'Menú de migdia: 16 €' },
+      { id: 'c2', day: 'avui', when: 'Avui, 09:15', title: 'Nova foto al banner d\'inici', page: 'Inici', origin: 'WhatsApp', who: 'Nexe', before: 'Foto de la terrassa a l\'estiu', after: 'Foto del menjador amb la decoració de Nadal' },
+      { id: 'c3', day: 'setmana', when: 'Ahir, 18:03', title: 'Horari de Nadal al peu de pàgina', page: 'Totes les pàgines', origin: 'Email', who: 'Nexe', before: 'Obert cada dia de 12 a 16 h i de 20 a 23 h', after: 'Del 24 al 26 de desembre, només migdia' },
+      { id: 'c4', day: 'setmana', when: 'Ahir, 12:30', title: 'Estoc del vals regal de 50 €', page: 'Botiga', origin: 'Claude Desktop', who: 'Anna', before: '20 unitats', after: '15 unitats' },
+      { id: 'c5', day: 'setmana', when: 'Dilluns, 17:20', title: 'Text de la secció Qui som revisat', page: 'Qui som', origin: 'Formulari', who: 'Nexe', before: 'Restaurant familiar des de 1998.', after: 'Cuina de muntanya, de la mateixa família des de 1998.' }
+    ];
+    const shown = data.filter((d) => s.filter === 'tots' || (s.filter === 'avui' ? d.day === 'avui' : true));
+    const rows = shown.map((d) => {
+      const on = d.id === s.sel, un = !!s.undone[d.id];
+      return { ...d, selected: on, bg: on ? '#F6F0E2' : '#ffffff', mark: on ? '#0E1A2B' : '#ffffff',
+        status: un ? 'Desfet' : 'Aplicat', chipBg: un ? '#EFE9DC' : '#edfaef', chipFg: un ? '#5E574A' : '#00691c',
+        pick: () => this.setState({ sel: d.id, confirming: false }) };
+    });
+    const sel = data.find((d) => d.id === s.sel) || data[0];
+    const isUndone = !!s.undone[sel.id];
+    const fl = [{ id: 'tots', label: 'Tots' }, { id: 'avui', label: 'Avui' }, { id: 'setmana', label: 'Aquesta setmana' }];
+    const filters = fl.map((f) => ({ ...f, selected: s.filter === f.id, bg: s.filter === f.id ? '#0E1A2B' : '#ffffff', fg: s.filter === f.id ? '#ffffff' : '#1d2327', pick: () => this.setState({ filter: f.id }) }));
+    return {
+      rows, sel, filters, isUndone,
+      canUndo: !isUndone && !s.confirming, confirming: s.confirming && !isUndone, showToast: s.toast,
+      askUndo: () => this.setState({ confirming: true }),
+      cancel: () => this.setState({ confirming: false }),
+      doUndo: () => this.setState({ confirming: false, toast: true, undone: { ...s.undone, [sel.id]: true } }),
+      redo: () => { const u = { ...s.undone }; delete u[sel.id]; this.setState({ undone: u, toast: false }); }
+    };
+  }
+}
+</script>
+
+
+</body></html>

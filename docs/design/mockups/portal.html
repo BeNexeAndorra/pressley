@@ -1,0 +1,131 @@
+<!-- Design reference extracted from the approved mockups. Template markup ({{ }} and sc-* tags are placeholders); fonts stripped. Not shipped. -->
+<!DOCTYPE html>
+<html lang="ca"><head>
+<meta charset="utf-8">
+<title>Portal de peticions</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style></style>
+<style>
+body{margin:0}
+a{color:#1B2A41;text-decoration-color:#C9A24A}a:hover{color:#0E1A2B}
+button,textarea{font:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FBF8F2; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, sans-serif; font-size: 14px; color: #1d2327">
+<header style="background: #ffffff; border-bottom: 1px solid #E7E1D4">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<span style="display: flex; align-items: center; gap: 10px"><svg width="32" height="32" sc-camel-view-box="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#0E1A2B"></rect><path d="M7 12 L16 16.5 L16 19.5 L7 24 Z" fill="#E3C47E"></path><path d="M29 12 L20 16.5 L20 19.5 L29 24 Z" fill="#E3C47E"></path><rect x="15.5" y="15" width="5" height="6" rx="1.5" fill="#C9A24A"></rect></svg><span style="font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; color: #0E1A2B">Pressley</span></span>
+<div style="display: flex; align-items: center; gap: 16px">
+<span style="color: #5E574A">Restaurant El Roure</span>
+<a href="#" style="font-weight: 600; text-decoration: none">Surt</a>
+</div>
+</div>
+</header>
+<main style="max-width: 1080px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; color: #0E1A2B; font-size: 28px; font-weight: 600">Les teves peticions</h1>
+<a href="#" style="display: inline-flex; align-items: center; border: 1px solid #8F877A; color: #1d2327; text-decoration: none; border-radius: 6px; padding: 0 16px; min-height: 44px; font-weight: 600; background: #ffffff">Descarrega l'informe de novembre</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 3 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<form sc-camel-on-submit="{{submit}}" style="background: #ffffff; border: 1px solid #E7E1D4; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<label for="peticio" style="font-weight: 600; font-size: 16px">Què vols canviar?</label>
+<textarea id="peticio" rows="3" value="{{draft}}" sc-camel-on-change="{{type}}" placeholder="Per exemple: canvia el preu del menú de migdia a 16 € a la carta" style="border: 1px solid #8F877A; border-radius: 6px; padding: 12px; resize: vertical; line-height: 1.45"></textarea>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<button type="button" style="background: none; border: 0; color: #0E1A2B; font-weight: 600; padding: 0; min-height: 44px">Adjunta una imatge o un document</button>
+<button type="submit" style="background: #0E1A2B; color: #ffffff; border: 0; border-radius: 6px; padding: 0 20px; min-height: 44px; font-weight: 600">Envia la petició</button>
+</div>
+</form>
+<section aria-label="Peticions" style="background: #ffffff; border: 1px solid #E7E1D4; border-radius: 8px; overflow: hidden">
+<div role="tablist" aria-label="Estat" style="display: flex; border-bottom: 1px solid #E7E1D4; padding: 0 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{t.selected}}" sc-camel-on-click="{{t.pick}}" style="background: none; border: 0; border-bottom: 3px solid {{t.line}}; padding: 0 14px; min-height: 48px; font-weight: 600; color: {{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+<sc-for list="{{items}}" as="i" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #EFE9DC">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-weight: 600; line-height: 1.4">{{i.text}}</span>
+<span style="color: #5E574A; font-size: 13px">{{i.when}} · {{i.channel}}</span>
+</div>
+<span style="flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px; background: {{i.chipBg}}; color: {{i.chipFg}}">{{i.status}}</span>
+</div>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 24px 20px; color: #5E574A">No hi ha peticions obertes.</p>
+</sc-if>
+</section>
+</div>
+<aside style="flex: 2 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section aria-labelledby="pla" style="background: #ffffff; border: 1px solid #E7E1D4; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 id="pla" style="margin: 0; font-family: Fraunces, Georgia, serif; color: #0E1A2B; font-size: 16px; font-weight: 600">Pla Pro</h2>
+<span style="color: #5E574A; font-size: 13px">Novembre</span>
+</div>
+<span style="font-size: 22px; font-weight: 600">{{used}} de 10 canvis</span>
+<div role="progressbar" aria-label="Canvis utilitzats" aria-valuemin="0" aria-valuemax="10" aria-valuenow="{{used}}" style="height: 8px; border-radius: 4px; background: #EFE9DC; overflow: hidden">
+<div style="height: 8px; width: {{usedPct}}; background: #0E1A2B"></div>
+</div>
+<span style="color: #5E574A; font-size: 13px">Resposta en menys de 24 h. Es renova l'1 de desembre.</span>
+</section>
+<section aria-labelledby="canals" style="background: #ffffff; border: 1px solid #E7E1D4; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="canals" style="margin: 0; font-family: Fraunces, Georgia, serif; color: #0E1A2B; font-size: 16px; font-weight: 600">També pots demanar-ho per</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 600">WhatsApp</span><span style="color: #5E574A">[EL TEU NÚMERO]</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 600">Email</span><span style="color: #5E574A">[EL TEU EMAIL]</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 600">Claude</span><a href="Main.dc.html" style="text-decoration: none; font-weight: 600">Connecta'l</a></div>
+</div>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      tab: 'obertes', draft: '',
+      list: [
+        { text: 'Afegir el menú de Cap d\'Any a la carta', when: 'Avui, 11:05', channel: 'Formulari', status: 'rebuda' },
+        { text: 'Canviar la foto del banner d\'inici per una de Nadal', when: 'Avui, 09:02', channel: 'WhatsApp', status: 'encurs' },
+        { text: 'Preu del menú de migdia a 16 €', when: 'Avui, 10:40', channel: 'Claude', status: 'feta' },
+        { text: 'Horari de Nadal al peu de pàgina', when: 'Ahir, 17:48', channel: 'Email', status: 'feta' },
+        { text: 'Revisar el text de Qui som', when: 'Dilluns, 16:30', channel: 'Formulari', status: 'feta' }
+      ]
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const look = {
+      rebuda: { status: 'Rebuda', chipBg: '#EFE9DC', chipFg: '#5E574A' },
+      encurs: { status: 'En curs', chipBg: '#F6F0E2', chipFg: '#7A5A17' },
+      feta: { status: 'Feta', chipBg: '#edfaef', chipFg: '#00691c' }
+    };
+    const open = s.list.filter((x) => x.status !== 'feta');
+    const done = s.list.filter((x) => x.status === 'feta');
+    const items = (s.tab === 'obertes' ? open : done).map((x) => ({ ...x, ...look[x.status] }));
+    const tl = [{ id: 'obertes', label: 'Obertes (' + open.length + ')' }, { id: 'fetes', label: 'Fetes (' + done.length + ')' }];
+    const tabs = tl.map((t) => ({ ...t, selected: s.tab === t.id, line: s.tab === t.id ? '#0E1A2B' : 'transparent', fg: s.tab === t.id ? '#1d2327' : '#5E574A', pick: () => this.setState({ tab: t.id }) }));
+    const used = 6;
+    return {
+      items, tabs, empty: items.length === 0, draft: s.draft, used, usedPct: (used * 10) + '%',
+      type: (e) => this.setState({ draft: e.target.value }),
+      submit: (e) => {
+        e.preventDefault();
+        const t = (s.draft || '').trim();
+        if (!t) return;
+        this.setState({ draft: '', tab: 'obertes', list: [{ text: t, when: 'Ara mateix', channel: 'Portal', status: 'rebuda' }, ...s.list] });
+      }
+    };
+  }
+}
+</script>
+
+
+</body></html>

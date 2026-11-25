@@ -1,0 +1,25 @@
+{
+	"name": "pressley",
+	"private": true,
+	"version": "0.1.0",
+	"description": "Pressley — WordPress maintenance with AI: MCP server, WordPress plugin and request portal.",
+	"license": "SEE LICENSE IN LICENSE.md",
+	"type": "module",
+	"engines": {
+		"node": ">=22.13"
+	},
+	"scripts": {
+		"install:all": "npm install && npm install --prefix packages/mcp-server && npm install --prefix plugin/pressley && npm install --prefix apps/portal",
+		"build": "npm run build --prefix packages/mcp-server && npm run build --prefix plugin/pressley",
+		"test": "npm test --prefix packages/mcp-server && npm test --prefix apps/portal",
+		"playground": "node tools/playground/start.mjs",
+		"e2e": "node --test --test-concurrency=1 tools/e2e/",
+		"screenshots": "node tools/screenshots/capture.mjs",
+		"i18n": "node tools/i18n/build.mjs"
+	},
+	"devDependencies": {
+		"@wp-playground/cli": "3.1.66",
+		"gettext-parser": "^8.0.0",
+		"playwright-core": "^1.65.1"
+	}
+}

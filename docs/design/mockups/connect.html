@@ -1,0 +1,202 @@
+<!-- Design reference extracted from the approved mockups. Template markup ({{ }} and sc-* tags are placeholders); fonts stripped. Not shipped. -->
+<!DOCTYPE html>
+<html lang="ca"><head>
+<meta charset="utf-8">
+<title>Connecta el teu assistent</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style></style>
+<style>
+body{margin:0}
+a{color:#1B2A41;text-decoration-color:#C9A24A}a:hover{color:#0E1A2B}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #FBF8F2; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, sans-serif; font-size: 14px; color: #1d2327">
+<header style="height: 32px; background: #1d2327; color: #EFE9DC; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 13px">
+<span style="font-weight: 600">Restaurant El Roure</span>
+<span>Hola, Anna</span>
+</header>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<nav aria-label="Menú d'administració" style="flex: 1 1 160px; max-width: 100%; background: #1d2327; color: #EFE9DC; padding: 8px 0">
+<div style="display: flex; flex-direction: column">
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Tauler</a>
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Entrades</a>
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Mitjans</a>
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Pàgines</a>
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Aparença</a>
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Extensions</a>
+<a href="#" style="color: #EFE9DC; text-decoration: none; padding: 8px 16px">Ajustos</a>
+<div style="background: #0E1A2B; color: #E3C47E; padding: 8px 13px; font-weight: 600; margin-top: 8px; border-left: 3px solid #C9A24A">Pressley</div>
+<div style="background: #2c3338; display: flex; flex-direction: column; padding: 4px 0">
+<a href="Inici.dc.html" style="color: #c3c4c7; text-decoration: none; padding: 6px 16px 6px 24px">Inici</a>
+<a href="Main.dc.html" style="color: #ffffff; font-weight: 600; text-decoration: none; padding: 6px 16px 6px 24px">Connexió</a>
+<a href="Registre.dc.html" style="color: #c3c4c7; text-decoration: none; padding: 6px 16px 6px 24px">Registre de canvis</a>
+<a href="Inici.dc.html#permisos" style="color: #c3c4c7; text-decoration: none; padding: 6px 16px 6px 24px">Permisos</a>
+</div>
+</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 24px">
+<div style="max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #E7E1D4"><svg width="36" height="36" sc-camel-view-box="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#0E1A2B"></rect><path d="M7 12 L16 16.5 L16 19.5 L7 24 Z" fill="#E3C47E"></path><path d="M29 12 L20 16.5 L20 19.5 L29 24 Z" fill="#E3C47E"></path><rect x="15.5" y="15" width="5" height="6" rx="1.5" fill="#C9A24A"></rect></svg><span style="font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 600; color: #0E1A2B">Pressley</span><span style="color: #5E574A; font-size: 13px">El majordom del teu web</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; color: #0E1A2B; font-size: 26px; font-weight: 600">Connecta el teu assistent d'IA</h1>
+<p style="margin: 0; color: #5E574A; font-size: 15px; line-height: 1.5">Pressley connecta el teu assistent amb el web en tres passos. Cada canvi queda registrat i es pot desfer.</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; background: {{s.dotBg}}; color: {{s.dotFg}}; border: 1px solid {{s.dotBorder}}">{{s.mark}}</span>
+<span style="font-weight: {{s.weight}}; color: {{s.labelColor}}">{{s.label}}</span>
+</li>
+</sc-for>
+</ol>
+<section style="background: #ffffff; border: 1px solid #E7E1D4; border-radius: 8px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{isStep1}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; color: #0E1A2B; font-size: 18px; font-weight: 600">Quin assistent fas servir?</h2>
+<p style="margin: 0; color: #5E574A">Funciona amb la teva pròpia clau o amb un model al teu ordinador.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px">
+<sc-for list="{{assistants}}" as="a" hint-placeholder-count="5">
+<button type="button" sc-camel-on-click="{{a.pick}}" aria-pressed="{{a.selected}}" style="text-align: left; background: {{a.bg}}; border: 2px solid {{a.border}}; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-height: 76px">
+<span style="font-weight: 600; font-size: 15px; color: #1d2327">{{a.name}}</span>
+<span style="color: #5E574A; font-size: 13px">{{a.hint}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isStep2}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; color: #0E1A2B; font-size: 18px; font-weight: 600">Genera l'accés</h2>
+<p style="margin: 0; color: #5E574A">Hem detectat <strong style="color: #1d2327">Elementor</strong> i <strong style="color: #1d2327">WooCommerce</strong> en aquest web.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<button type="button" sc-camel-on-click="{{m.pick}}" aria-pressed="{{m.selected}}" style="text-align: left; background: {{m.bg}}; border: 2px solid {{m.border}}; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 600; font-size: 15px; color: #1d2327">{{m.name}}</span>
+<span style="color: #5E574A; font-size: 13px; line-height: 1.45">{{m.hint}}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; color: #5E574A; font-size: 13px">Pots limitar què pot tocar l'assistent a <a href="Inici.dc.html#permisos">Permisos</a>. L'accés es pot revocar en qualsevol moment.</p>
+</div>
+</sc-if>
+<sc-if value="{{isStep3}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; color: #0E1A2B; font-size: 18px; font-weight: 600">Connecta-ho a {{assistantName}}</h2>
+<p style="margin: 0; color: #5E574A">Tria la manera que et vagi millor. No cal tocar cap fitxer.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px">
+<div style="border: 1px solid #E7E1D4; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 600; font-size: 15px">A l'ordinador</span>
+<span style="color: #5E574A; font-size: 13px">Instal·la l'extensió amb un doble clic.</span>
+</div>
+<button type="button" style="align-self: flex-start; background: #0E1A2B; color: #ffffff; border: 0; border-radius: 6px; padding: 10px 16px; min-height: 44px; font-weight: 600">Descarrega l'extensió</button>
+</div>
+<div style="border: 1px solid #E7E1D4; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 600; font-size: 15px">Al navegador o al mòbil</span>
+<label for="url-connector" style="color: #5E574A; font-size: 13px">Afegeix aquesta adreça com a connector</label>
+</div>
+<div style="display: flex; gap: 8px">
+<input id="url-connector" readonly="" value="https://mcp.exemple.com/el-roure" style="flex: 1; min-width: 0; border: 1px solid #8F877A; border-radius: 6px; padding: 10px 12px; font: inherit; font-size: 13px; color: #1d2327; background: #F8F4EB">
+<button type="button" sc-camel-on-click="{{copy}}" style="background: #ffffff; color: #0E1A2B; border: 1px solid #0E1A2B; border-radius: 6px; padding: 0 14px; min-height: 44px; font-weight: 600">{{copyLabel}}</button>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; border-radius: 8px; background: {{testBg}}">
+<button type="button" sc-camel-on-click="{{test}}" style="background: #ffffff; color: #1d2327; border: 1px solid #8F877A; border-radius: 6px; padding: 10px 16px; min-height: 44px; font-weight: 600">Prova la connexió</button>
+<sc-if value="{{tested}}" hint-placeholder-val="{{ false }}">
+<span style="color: #00691c; font-weight: 600">Connectat. Prova a demanar-li: «Canvia el preu del menú de migdia a 16 €».</span>
+</sc-if>
+<sc-if value="{{notTested}}" hint-placeholder-val="{{ true }}">
+<span style="color: #5E574A">Comprova que l'assistent veu el web abans de començar.</span>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #EFE9DC; padding-top: 20px">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+<button type="button" sc-camel-on-click="{{back}}" style="background: none; border: 0; color: #0E1A2B; padding: 10px 0; min-height: 44px; font-weight: 600">Enrere</button>
+</sc-if>
+<sc-if value="{{noBack}}" hint-placeholder-val="{{ true }}">
+<span></span>
+</sc-if>
+<sc-if value="{{canNext}}" hint-placeholder-val="{{ true }}">
+<button type="button" sc-camel-on-click="{{next}}" style="background: #0E1A2B; color: #ffffff; border: 0; border-radius: 6px; padding: 10px 20px; min-height: 44px; font-weight: 600">{{nextLabel}}</button>
+</sc-if>
+<sc-if value="{{isStep3}}" hint-placeholder-val="{{ false }}">
+<a href="Registre.dc.html" style="background: #0E1A2B; color: #ffffff; border-radius: 6px; padding: 12px 20px; font-weight: 600; text-decoration: none">Fet, veure el registre</a>
+</sc-if>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, picked: 'claude', mode: 'complet', copied: false, tested: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const blue = '#0E1A2B';
+    const list = [
+      { id: 'claude', name: 'Claude', hint: 'Escriptori, web o mòbil' },
+      { id: 'chatgpt', name: 'ChatGPT', hint: 'Amb connectors activats' },
+      { id: 'gemini', name: 'Gemini', hint: 'Amb la teva clau API' },
+      { id: 'local', name: 'Model local', hint: 'Ollama o LM Studio, al teu ordinador' },
+      { id: 'altres', name: 'Un altre client MCP', hint: 'Cursor, Claude Code i altres' }
+    ];
+    const assistants = list.map((a) => {
+      const on = s.picked === a.id;
+      return { ...a, selected: on, bg: on ? '#F6F0E2' : '#ffffff', border: on ? blue : '#E7E1D4', pick: () => this.setState({ picked: a.id }) };
+    });
+    const modeList = [
+      { id: 'complet', name: 'Complet (recomanat)', hint: 'Totes les eines, incloses Elementor i la botiga. Fa servir aquest plugin, que ja tens instal·lat.' },
+      { id: 'lleuger', name: 'Lleuger', hint: 'Només contingut, mitjans i menús. No pot editar el disseny d\'Elementor.' }
+    ];
+    const modes = modeList.map((m) => {
+      const on = s.mode === m.id;
+      return { ...m, selected: on, bg: on ? '#F6F0E2' : '#ffffff', border: on ? blue : '#E7E1D4', pick: () => this.setState({ mode: m.id }) };
+    });
+    const labels = ['Tria l\'assistent', 'Genera l\'accés', 'Connecta'];
+    const steps = labels.map((label, i) => {
+      const n = i + 1, done = n < s.step, cur = n === s.step;
+      return {
+        label, mark: done ? '✓' : String(n),
+        dotBg: done || cur ? blue : '#ffffff', dotFg: done || cur ? '#ffffff' : '#5E574A', dotBorder: done || cur ? blue : '#8F877A',
+        weight: cur ? 600 : 400, labelColor: cur ? '#1d2327' : '#5E574A'
+      };
+    });
+    const picked = list.find((a) => a.id === s.picked);
+    return {
+      steps, assistants, modes,
+      isStep1: s.step === 1, isStep2: s.step === 2, isStep3: s.step === 3,
+      canBack: s.step > 1, noBack: s.step === 1, canNext: s.step < 3,
+      nextLabel: s.step === 2 ? 'Genera l\'accés' : 'Continua',
+      assistantName: picked ? picked.name : 'Claude',
+      copyLabel: s.copied ? 'Copiat' : 'Copia',
+      tested: s.tested, notTested: !s.tested, testBg: s.tested ? '#edfaef' : '#F8F4EB',
+      next: () => this.setState({ step: Math.min(3, s.step + 1) }),
+      back: () => this.setState({ step: Math.max(1, s.step - 1), tested: false, copied: false }),
+      copy: () => this.setState({ copied: true }),
+      test: () => this.setState({ tested: true })
+    };
+  }
+}
+</script>
+
+
+</body></html>
