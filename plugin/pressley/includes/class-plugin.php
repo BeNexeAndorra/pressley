@@ -1,0 +1,51 @@
+<?php
+/**
+ * Plugin bootstrap.
+ *
+ * @package Pressley
+ */
+
+namespace Pressley;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Wires the services together.
+ */
+final class Plugin {
+
+	/**
+	 * Singleton instance.
+	 *
+	 * @var Plugin|null
+	 */
+	private static ?Plugin $instance = null;
+
+	/**
+	 * Returns the instance.
+	 */
+	public static function instance(): Plugin {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	/**
+	 * Registers every hook. Called once, on `plugins_loaded`.
+	 */
+	public function boot(): void {
+		Installer::maybe_upgrade();
+		Assistant_User::register();
+		Recorder::register();
+		Abilities\Registry::register();
+		Abilities\Elementor_Tools::register_hooks();
+
+		add_action( Installer::CRON_HOOK, array( Snapshots::class, 'prune' ) );
+		add_action( 'rest_api_init', array( new Rest\Admin_Controller(), 'register_routes' ) );
+
+		if ( is_admin() ) {
+			( new Admin\Admin() )->register();
+		}
+	}
+}
