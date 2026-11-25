@@ -15,6 +15,7 @@
 		"playground": "node tools/playground/start.mjs",
 		"e2e": "node --test --test-concurrency=1 tools/e2e/",
 		"screenshots": "node tools/screenshots/capture.mjs",
+		"guide": "node tools/guide/build-pdf.mjs",
 		"i18n": "node tools/i18n/build.mjs"
 	},
 	"devDependencies": {

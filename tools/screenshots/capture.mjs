@@ -34,6 +34,22 @@ async function shot( page, name, options = {} ) {
 	console.log( `  ✓ ${ name }.png` );
 }
 
+/**
+ * Saves just the Pressley column (with a little cream margin), so the guide
+ * shows the screen large enough to read. Full-window shots keep the context.
+ */
+async function shotColumn( page, name ) {
+	await page.waitForTimeout( 250 );
+	const box = await page.locator( '.pressley__column' ).boundingBox();
+	const pad = 28;
+	await page.screenshot( {
+		path: path.join( out, `${ name }.png` ),
+		fullPage: true,
+		clip: { x: Math.max( 0, box.x - pad ), y: Math.max( 0, box.y - pad ), width: box.width + pad * 2, height: box.height + pad * 2 },
+	} );
+	console.log( `  ✓ ${ name }.png` );
+}
+
 /** Blurs secrets before a screenshot: they are real, even on a demo site. */
 async function blurSecrets( page ) {
 	await page.addStyleTag( { content: '#pressley-code,#pressley-claude-code{filter:blur(5px)}' } );
@@ -64,15 +80,15 @@ async function wordpress() {
 
 	// 2–4. The connection wizard.
 	await openScreen( page, 'pressley-connect' );
-	await shot( page, '02-connect-choose' );
+	await shotColumn( page, '02-connect-choose' );
 	await page.getByRole( 'button', { name: 'Continue' } ).click();
 	await page.waitForSelector( 'text=Generate the access' );
-	await shot( page, '03-connect-mode' );
+	await shotColumn( page, '03-connect-mode' );
 	await page.locator( '.pressley-wizard__footer' ).getByRole( 'button', { name: 'Generate the access' } ).click();
 	await page.waitForSelector( '#pressley-code' );
 	const code = await page.inputValue( '#pressley-code' );
 	await blurSecrets( page );
-	await shot( page, '04-connect-done', { fullPage: true } );
+	await shotColumn( page, '04-connect-done' );
 
 	// The assistant connects and works through the morning.
 	const creds = decode( code );
@@ -115,7 +131,7 @@ async function wordpress() {
 	// 5. Back in the wizard: the connection test now succeeds.
 	await page.getByRole( 'button', { name: 'Test the connection' } ).click();
 	await page.waitForSelector( '.pressley-test.is-ok' );
-	await shot( page, '05-connect-tested', { fullPage: true } );
+	await shotColumn( page, '05-connect-tested' );
 
 	// 6. Home, connected.
 	await openScreen( page, 'pressley' );
@@ -124,10 +140,10 @@ async function wordpress() {
 	// 7–9. The change log, the undo confirmation, and the undo itself.
 	await openScreen( page, 'pressley-changes' );
 	await page.waitForSelector( '.pressley-diff' );
-	await shot( page, '07-change-log' );
+	await shotColumn( page, '07-change-log' );
 	await page.getByRole( 'button', { name: 'Undo this change' } ).click();
 	await page.waitForSelector( '.pressley-confirm' );
-	await shot( page, '08-undo-confirm' );
+	await shotColumn( page, '08-undo-confirm' );
 	await page.getByRole( 'button', { name: 'Cancel' } ).click();
 
 	await page.locator( '.pressley-row', { hasText: 'Children’s menu added' } ).click();
@@ -135,11 +151,11 @@ async function wordpress() {
 	await page.getByRole( 'button', { name: 'Undo this change' } ).click();
 	await page.getByRole( 'button', { name: 'Yes, undo it' } ).click();
 	await page.waitForSelector( '.pressley-toast' );
-	await shot( page, '09-undone' );
+	await shotColumn( page, '09-undone' );
 
 	// 10–11. Permissions.
 	await openScreen( page, 'pressley-permissions' );
-	await shot( page, '10-permissions', { fullPage: true } );
+	await shotColumn( page, '10-permissions' );
 	await page.getByRole( 'button', { name: 'Add a page' } ).click();
 	await page.getByLabel( 'Page to lock' ).fill( 'Con' );
 	await page.waitForSelector( '.components-form-token-field__suggestion, .components-combobox-control__suggestions-container li', { timeout: 5000 } ).catch( () => {} );
@@ -152,7 +168,7 @@ async function wordpress() {
 	await openScreen( page, 'pressley-images' );
 	await page.getByLabel( 'What should the image show?' ).fill( 'A cosy mountain restaurant dining room decorated for Christmas, warm light, photo' );
 	await page.getByLabel( 'Alternative text' ).fill( 'Dining room with Christmas decorations' );
-	await shot( page, '12-images', { fullPage: true } );
+	await shotColumn( page, '12-images' );
 	await page.evaluate( async () => {
 		await window.wp.apiFetch( { path: '/pressley/v1/images', method: 'POST', data: { provider: '', api_key: '' } } );
 	} );

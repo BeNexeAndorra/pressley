@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pressley — User Guide</title>
+<link rel="stylesheet" href="../../plugin/pressley/assets/fonts/fonts.css">
+<style>
+	:root {
+		--navy: #0e1a2b;
+		--ink: #1d2327;
+		--gold: #c9a24a;
+		--gold-light: #e3c47e;
+		--gold-ink: #7a5a17;
+		--tint: #f6f0e2;
+		--field: #f8f4eb;
+		--cream: #fbf8f2;
+		--border: #e7e1d4;
+		--line: #efe9dc;
+		--muted: #5e574a;
+		--success: #00691c;
+		--success-bg: #edfaef;
+		--danger: #b32d2e;
+		--danger-bg: #fcf0f1;
+		--display: "Fraunces", Georgia, serif;
+		--body: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+	}
+	@page { size: A4; margin: 20mm 18mm 22mm; }
+	@page cover { margin: 0; }
+	* { box-sizing: border-box; }
+	html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	body { margin: 0; font-family: var(--body); color: var(--ink); font-size: 10.2pt; line-height: 1.55; background: #fff; }
+	h1, h2, h3, h4 { font-family: var(--display); color: var(--navy); font-weight: 600; line-height: 1.2; }
+	h2 { font-size: 22pt; margin: 0 0 4mm; padding-top: 2mm; break-after: avoid; }
+	h3 { font-size: 13.5pt; margin: 8mm 0 2mm; break-after: avoid; }
+	h4 { font-size: 11pt; margin: 5mm 0 1.5mm; break-after: avoid; }
+	p { margin: 0 0 3mm; }
+	ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+	li { margin-bottom: 1.2mm; }
+	a { color: var(--navy); text-decoration-color: var(--gold); }
+	strong { font-weight: 600; }
+	code, kbd { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 8.8pt; background: var(--field); border: 1px solid var(--border); border-radius: 3px; padding: 0 1.2mm; }
+	pre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 8.4pt; line-height: 1.5; background: var(--navy); color: #f1ece0; border-radius: 2mm; padding: 4mm 5mm; white-space: pre-wrap; word-break: break-all; break-inside: avoid; margin: 0 0 4mm; }
+	.lead { font-size: 11.5pt; color: var(--muted); margin-bottom: 6mm; }
+
+	/* Cover */
+	.cover { page: cover; height: 297mm; width: 210mm; background: var(--navy); color: #f1ece0; position: relative; padding: 34mm 24mm; display: flex; flex-direction: column; break-after: page; overflow: hidden; }
+	.cover::after { content: ""; position: absolute; right: -40mm; bottom: -40mm; width: 150mm; height: 150mm; border-radius: 50%; border: 1px solid rgba(227,196,126,.22); }
+	.cover::before { content: ""; position: absolute; right: -10mm; bottom: -10mm; width: 90mm; height: 90mm; border-radius: 50%; border: 1px solid rgba(227,196,126,.18); }
+	.cover__brand { display: flex; align-items: center; gap: 5mm; }
+	.cover__brand span { font-family: var(--display); font-size: 26pt; color: #fff; }
+	.cover h1 { color: #fff; font-size: 40pt; margin: 46mm 0 6mm; max-width: 150mm; }
+	.cover__sub { font-size: 14pt; color: var(--gold-light); max-width: 140mm; }
+	.cover__meta { margin-top: auto; font-size: 9.5pt; color: #c9c2b4; display: grid; grid-template-columns: auto 1fr; gap: 1.5mm 8mm; position: relative; z-index: 1; }
+	.cover__meta b { color: #fff; font-weight: 600; }
+
+	/* Sections */
+	section.chapter { break-before: page; }
+	.kicker { font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); font-weight: 600; margin-bottom: 1mm; }
+
+	/* Contents */
+	.toc { list-style: none; padding: 0; margin: 6mm 0 0; counter-reset: toc; }
+	.toc li { display: flex; gap: 5mm; align-items: baseline; padding: 3mm 0; border-bottom: 1px solid var(--line); margin: 0; }
+	.toc li span.n { font-family: var(--display); color: var(--gold-ink); width: 8mm; font-size: 12pt; }
+	.toc li a { text-decoration: none; font-weight: 600; font-size: 11pt; }
+	.toc li small { display: block; color: var(--muted); font-size: 9pt; font-weight: 400; }
+
+	/* Figures */
+	figure { margin: 3mm 0 6mm; break-inside: avoid; }
+	figure img { display: block; width: 100%; border: 1px solid var(--border); border-radius: 2mm; box-shadow: 0 1mm 3mm rgba(14,26,43,.08); }
+	figure.half img { width: 62%; margin: 0 auto; }
+	figure.phone img { width: 38%; margin: 0 auto; }
+	figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 2mm; }
+	figcaption b { color: var(--navy); }
+
+	/* Callouts */
+	.note, .warn, .tip { border-radius: 2mm; padding: 3.5mm 4.5mm; margin: 0 0 4mm; break-inside: avoid; font-size: 9.6pt; }
+	.note { background: var(--field); border-left: 1.2mm solid var(--navy); }
+	.tip { background: var(--tint); border-left: 1.2mm solid var(--gold); }
+	.warn { background: var(--danger-bg); border-left: 1.2mm solid var(--danger); }
+	.note b:first-child, .tip b:first-child, .warn b:first-child { display: block; margin-bottom: .8mm; color: var(--navy); }
+
+	/* Steps */
+	ol.steps { list-style: none; padding: 0; counter-reset: step; }
+	ol.steps > li { position: relative; padding-left: 10mm; margin-bottom: 2.5mm; counter-increment: step; }
+	ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: .2mm; width: 6.2mm; height: 6.2mm; border-radius: 50%; background: var(--navy); color: #fff; font-size: 8.5pt; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+
+	/* Tables */
+	table { width: 100%; border-collapse: collapse; margin: 0 0 5mm; font-size: 9.2pt; break-inside: auto; }
+	th { text-align: left; font-weight: 600; color: var(--navy); background: var(--field); border-bottom: 1px solid var(--border); padding: 2mm 2.5mm; }
+	td { border-bottom: 1px solid var(--line); padding: 2mm 2.5mm; vertical-align: top; }
+	tr { break-inside: avoid; }
+	td code { white-space: nowrap; }
+
+	/* Chat transcript */
+	.chat { border: 1px solid var(--border); border-radius: 2mm; padding: 4mm; background: #fff; margin: 0 0 5mm; break-inside: avoid; }
+	.msg { padding: 2.5mm 3.5mm; border-radius: 2mm; margin-bottom: 2.5mm; max-width: 88%; font-size: 9.4pt; }
+	.msg:last-child { margin-bottom: 0; }
+	.msg.user { background: var(--navy); color: #fff; margin-left: auto; }
+	.msg.ai { background: var(--field); }
+	.msg .tool { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 8pt; color: var(--gold-ink); background: var(--tint); border: 1px solid #e6d6ae; border-radius: 1.5mm; padding: .3mm 1.5mm; margin: .5mm 0 1.5mm; }
+	.msg.refused { background: var(--danger-bg); }
+
+	.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+	.card { border: 1px solid var(--border); border-radius: 2mm; padding: 4mm; break-inside: avoid; }
+	.card h4 { margin-top: 0; }
+	.pill { display: inline-block; font-size: 8pt; font-weight: 600; padding: .3mm 2mm; border-radius: 3mm; background: var(--success-bg); color: var(--success); }
+	.pill.off { background: var(--line); color: var(--muted); }
+	.end { margin-top: 12mm; text-align: center; color: var(--muted); font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<!-- Cover -------------------------------------------------------------- -->
+<div class="cover">
+	<div class="cover__brand">
+		<svg width="56" height="56" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#ffffff" fill-opacity=".08"/><path d="M7 12 L16 16.5 L16 19.5 L7 24 Z" fill="#E3C47E"/><path d="M29 12 L20 16.5 L20 19.5 L29 24 Z" fill="#E3C47E"/><rect x="15.5" y="15" width="5" height="6" rx="1.5" fill="#C9A24A"/></svg>
+		<span>Pressley</span>
+	</div>
+	<h1>User Guide</h1>
+	<p class="cover__sub">Connect an AI assistant to your WordPress site — and stay in control of every change it makes.</p>
+	<div class="cover__meta">
+		<span>Version</span><b>Pressley 0.1 · November 2026</b>
+		<span>For</span><b>Site owners, editors and the Nexe team</b>
+		<span>Requires</span><b>WordPress 6.9 or newer · PHP 8.1 or newer</b>
+		<span>Publisher</span><b>Nexe · Andorra</b>
+	</div>
+</div>
+
+<!-- Contents ----------------------------------------------------------- -->
+<section>
+	<div class="kicker">Contents</div>
+	<h2>What is in this guide</h2>
+	<ol class="toc">
+		<li><span class="n">1</span><a href="#intro">Pressley in five minutes<small>What it does, and the four promises behind it</small></a></li>
+		<li><span class="n">2</span><a href="#install">Installing the plugin<small>Requirements and first activation</small></a></li>
+		<li><span class="n">3</span><a href="#connect">Connecting your assistant<small>The three-step wizard, for Claude, ChatGPT, Gemini, local models and others</small></a></li>
+		<li><span class="n">4</span><a href="#asking">Asking for changes<small>What you can ask, how the assistant works, and what it will refuse</small></a></li>
+		<li><span class="n">5</span><a href="#log">The change log and Undo<small>Seeing every change, and taking any of them back</small></a></li>
+		<li><span class="n">6</span><a href="#permissions">Permissions<small>Areas, locked pages, staging first, and revoking access</small></a></li>
+		<li><span class="n">7</span><a href="#images">Creating images<small>Your own image service, straight into the media library</small></a></li>
+		<li><span class="n">8</span><a href="#portal">The request portal<small>For clients of the Nexe maintenance service</small></a></li>
+		<li><span class="n">9</span><a href="#security">How Pressley keeps your site safe<small>The safeguards, explained without jargon</small></a></li>
+		<li><span class="n">10</span><a href="#faq">Troubleshooting and questions</a></li>
+		<li><span class="n">A</span><a href="#tools">Appendix: the tools your assistant can use</a></li>
+		<li><span class="n">B</span><a href="#operators">Appendix: notes for Nexe operators</a></li>
+	</ol>
+</section>
+
+<!-- 1. Intro ------------------------------------------------------------ -->
+<section class="chapter" id="intro">
+	<div class="kicker">Chapter 1</div>
+	<h2>Pressley in five minutes</h2>
+	<p class="lead">Pressley is a WordPress plugin that lets an AI assistant update your website for you — a price, an opening time, a new photo, a page — while you keep the last word on everything.</p>
+
+	<p>You talk to your assistant the way you would talk to a colleague: <em>“Change the lunch menu price to 16 € on the Menu page.”</em> The assistant finds the right place, makes the change, and tells you it is done. Pressley sits between the assistant and your site and makes sure that happens safely.</p>
+
+	<h3>Four promises</h3>
+	<div class="cols">
+		<div class="card"><h4>A copy before every change</h4><p>Before the assistant touches anything, Pressley keeps a copy of how it was. Copies are kept for 30 days.</p></div>
+		<div class="card"><h4>Every change can be undone</h4><p>Each change appears in the change log with a before-and-after. One button puts the old version back.</p></div>
+		<div class="card"><h4>You decide what it may touch</h4><p>Switch whole areas on or off — content, design, the store, the system — and lock pages it must never modify.</p></div>
+		<div class="card"><h4>No passwords in the chat</h4><p>The assistant gets its own restricted account and key. Your password is never shared, and access can be revoked in one click.</p></div>
+	</div>
+
+	<h3>Who it is for</h3>
+	<ul>
+		<li><strong>Site owners</strong> who want quick updates without learning WordPress, using the assistant they already have.</li>
+		<li><strong>Clients of the Nexe maintenance service</strong>, whose requests by email, WhatsApp or the request portal are carried out by the Nexe team with the same tools — and appear in the same change log.</li>
+		<li><strong>Agencies and freelancers</strong> who look after several sites and want every AI-made change to be traceable and reversible.</li>
+	</ul>
+
+	<h3>What you need</h3>
+	<table>
+		<tr><th>You need</th><th>Why</th></tr>
+		<tr><td>WordPress 6.9 or newer, PHP 8.1 or newer</td><td>Pressley is built on WordPress’s Abilities API, introduced in 6.9.</td></tr>
+		<tr><td>HTTPS on your site</td><td>WordPress only creates secure access keys (Application Passwords) on HTTPS sites.</td></tr>
+		<tr><td>An AI assistant that supports MCP</td><td>Claude (desktop, web or mobile), ChatGPT with connectors, Gemini, Cursor, Claude Code, or a local model in LM Studio. MCP is the open standard assistants use to work with other software.</td></tr>
+		<tr><td>An administrator account</td><td>To install the plugin and choose what the assistant may do.</td></tr>
+	</table>
+	<p>Pressley works with the block editor, classic themes and Elementor, and adds store tools when WooCommerce is active.</p>
+</section>
+
+<!-- 2. Install ---------------------------------------------------------- -->
+<section class="chapter" id="install">
+	<div class="kicker">Chapter 2</div>
+	<h2>Installing the plugin</h2>
+	<p class="lead">Installation takes a minute and changes nothing on your site until you connect an assistant.</p>
+
+	<ol class="steps">
+		<li>In your WordPress dashboard, go to <strong>Plugins → Add New → Upload Plugin</strong> and choose the <code>pressley.zip</code> file.</li>
+		<li>Click <strong>Install Now</strong>, then <strong>Activate</strong>.</li>
+		<li>A new <strong>Pressley</strong> entry appears in the left-hand menu, with five screens: Home, Connection, Change log, Permissions and Images.</li>
+	</ol>
+
+	<p>On activation Pressley creates two database tables (the change log and the copies), a reduced <em>Pressley Assistant</em> role, and a daily clean-up task that removes copies older than the retention period. It does not create any user yet, and nothing is sent anywhere.</p>
+
+	<figure>
+		<img src="screenshots/01-home-not-connected.png" alt="Pressley Home screen before an assistant is connected">
+		<figcaption><b>Figure 1.</b> Pressley right after activation. Only the Content area is switched on, and two legal pages are already locked in this example.</figcaption>
+	</figure>
+
+	<div class="note"><b>Safe defaults</b>Out of the box the assistant may only change content (texts, pages, posts, images and menus). Design, store and system changes stay off until you switch them on.</div>
+</section>
+
+<!-- 3. Connect ---------------------------------------------------------- -->
+<section class="chapter" id="connect">
+	<div class="kicker">Chapter 3</div>
+	<h2>Connecting your assistant</h2>
+	<p class="lead">Open <strong>Pressley → Connection</strong>. Three steps, no files to edit by hand.</p>
+
+	<h3>Step 1 — Choose the assistant</h3>
+	<p>Pick the assistant you use. The choice adapts the instructions in step 3; Pressley itself works the same with all of them.</p>
+	<figure>
+		<img src="screenshots/02-connect-choose.png" alt="Step 1 of the connection wizard: choose the assistant">
+		<figcaption><b>Figure 2.</b> Claude, ChatGPT, Gemini, a local model (Ollama, LM Studio) or any other MCP client such as Cursor or Claude Code.</figcaption>
+	</figure>
+
+	<h3>Step 2 — Generate the access</h3>
+	<p>Pressley tells you what it found on your site (the page builder, and WooCommerce if present) and asks for a mode:</p>
+	<ul>
+		<li><strong>Full (recommended)</strong> — every tool, including design and the store when you allow them.</li>
+		<li><strong>Light</strong> — content, media and menus only, whatever the Permissions screen says.</li>
+	</ul>
+	<figure>
+		<img src="screenshots/03-connect-mode.png" alt="Step 2 of the connection wizard: choose Full or Light mode">
+		<figcaption><b>Figure 3.</b> Clicking <b>Generate the access</b> creates the restricted assistant account and its key.</figcaption>
+	</figure>
+	<div class="tip"><b>Already connected?</b>Generating a new access replaces the old one, which stops working immediately. That is also the fastest way to “change the locks”.</div>
+
+	<h3>Step 3 — Connect</h3>
+	<p>Pressley shows a <strong>connection code</strong>: a single line that contains your site address and the assistant’s key. It works like a password and is shown <strong>only once</strong>.</p>
+	<figure>
+		<img src="screenshots/04-connect-done.png" alt="Step 3 of the connection wizard with the connection code (blurred)">
+		<figcaption><b>Figure 4.</b> The connection code (blurred here), a ready-made configuration file, and — for clients of the managed service — a connector address for the browser and mobile apps.</figcaption>
+	</figure>
+
+	<h4>Claude Desktop</h4>
+	<ol class="steps">
+		<li>Click <strong>Download the extension</strong> and open the file: Claude Desktop installs it with one click.</li>
+		<li>When Claude asks for the connection code, click <strong>Copy</strong> in Pressley and paste it. Claude stores it in your computer’s secure keychain.</li>
+	</ol>
+
+	<h4>Claude Code, Cursor, LM Studio and other MCP clients</h4>
+	<p>Click <strong>Download the configuration file</strong>. It is a standard MCP configuration with the code already inside, so you can paste its contents into your client’s MCP settings. For Claude Code, choose “Another MCP client” in step 1 to get a one-line command:</p>
+	<pre>claude mcp add pressley --env PRESSLEY_CONNECTION=pressley1.… -- npx -y pressley-mcp</pre>
+
+	<h4>Claude or ChatGPT in the browser and on mobile</h4>
+	<p>Web and mobile apps connect to a hosted address rather than a program on your computer. That address is part of the Nexe managed service; when it is enabled for your site it appears in step 3, ready to copy into <em>Settings → Connectors</em>.</p>
+
+	<h3>Test the connection</h3>
+	<p>Ask your assistant something simple, such as <em>“Detect my site”</em>, then click <strong>Test the connection</strong>. When the assistant has reached the site, the box turns green.</p>
+	<figure>
+		<img src="screenshots/05-connect-tested.png" alt="Connection test showing a successful connection">
+		<figcaption><b>Figure 5.</b> Connected. Pressley suggests a first request to try.</figcaption>
+	</figure>
+</section>
+
+<!-- 4. Asking ----------------------------------------------------------- -->
+<section class="chapter" id="asking">
+	<div class="kicker">Chapter 4</div>
+	<h2>Asking for changes</h2>
+	<p class="lead">Talk to your assistant normally. Name the page if you know it; the assistant can find it if you don’t.</p>
+
+	<h3>A typical conversation</h3>
+	<div class="chat">
+		<div class="msg user">The lunch menu now costs 16 €. Can you update the website?</div>
+		<div class="msg ai"><span class="tool">pressley · content-find “Lunch menu”</span><br>I found “Lunch menu: 15 €” on the <strong>Menu</strong> page.<br><span class="tool">pressley · content-update</span><br>Done: the Menu page now says “Lunch menu: 16 €”. Pressley kept a copy of the previous version, so you can undo it from <em>Pressley → Change log</em> if needed.</div>
+	</div>
+
+	<h3>Good things to ask</h3>
+	<table>
+		<tr><th>Area</th><th>Examples</th></tr>
+		<tr><td>Content</td><td>“Add our Christmas opening hours to the home page.” · “Rewrite the About us paragraph in a warmer tone.” · “Create a draft page for the New Year’s Eve menu.” · “Put the Contact page back in the menu.”</td></tr>
+		<tr><td>Images</td><td>“Use the new terrace photo as the featured image of the Summer post.” · “Write alternative text for the images on the home page.” · “Create a photo of a cosy dining room at Christmas for the banner.”</td></tr>
+		<tr><td>Design</td><td>“Make the footer text say ‘© 2027’.” · “Use our gold colour for buttons.” (Design area on; tried on staging first.)</td></tr>
+		<tr><td>Store</td><td>“The 50 € gift voucher is sold out.” · “Put the walking boots on sale at 89 € until Sunday.” (Store area on.)</td></tr>
+		<tr><td>Checking</td><td>“What changed on the site this week?” · “Are there plugin updates pending?” · “Undo the last change on the Menu page.”</td></tr>
+	</table>
+
+	<h3>How the assistant works on your site</h3>
+	<ul>
+		<li><strong>It looks before it touches.</strong> The assistant first detects how your site is built and reads the page it is about to change.</li>
+		<li><strong>It changes exactly what you asked.</strong> For small edits it replaces precise pieces of text, leaving everything else as it was. If the text appears in several places, it is told so and must be more specific.</li>
+		<li><strong>It writes a title for the change log</strong> in your language, such as “Lunch menu price updated”.</li>
+		<li><strong>Elementor pages</strong> are edited inside their Elementor widgets, and Elementor’s styles are refreshed automatically afterwards.</li>
+	</ul>
+
+	<h3>When the assistant says no</h3>
+	<p>If a request goes beyond what you allowed, Pressley refuses it and tells the assistant why in plain words, so it can explain to you:</p>
+	<div class="chat">
+		<div class="msg user">Change the footer colour to dark green.</div>
+		<div class="msg ai refused"><span class="tool">pressley · refused</span><br>I can’t do that yet: the site owner has switched off <strong>Design</strong> for the assistant. You can turn it on in <em>Pressley → Permissions</em>, and I’ll try again.</div>
+	</div>
+	<p>Other common refusals: the page is <strong>locked</strong>; a structural change on the <strong>live site</strong> (Pressley asks for staging first); <strong>unsafe code</strong> such as scripts or embedded frames; or <strong>too many changes in a short time</strong>, which stops an assistant stuck in a loop. Nothing is changed when a request is refused, and nothing is logged.</p>
+</section>
+
+<!-- 5. Change log -------------------------------------------------------- -->
+<section class="chapter" id="log">
+	<div class="kicker">Chapter 5</div>
+	<h2>The change log and Undo</h2>
+	<p class="lead"><strong>Pressley → Change log</strong> lists everything that changed, newest first, whoever asked for it and however it arrived.</p>
+
+	<figure>
+		<img src="screenshots/07-change-log.png" alt="Change log with the details of a change: before and after">
+		<figcaption><b>Figure 6.</b> Each line shows what changed, where, through which channel (Claude Desktop, email, WhatsApp, form…) and who asked. The panel on the right shows the text before and after.</figcaption>
+	</figure>
+
+	<ul>
+		<li>Filter by <strong>All</strong>, <strong>Today</strong> or <strong>This week</strong>, or search for a word or a page.</li>
+		<li><strong>View the page</strong> opens the public page so you can check the result.</li>
+		<li>The <strong>Copy</strong> line says how long the earlier version is kept (30 days by default).</li>
+	</ul>
+
+	<h3>Undoing a change</h3>
+	<ol class="steps">
+		<li>Select the change and click <strong>Undo this change</strong>.</li>
+		<li>Pressley explains what will happen. When later changes touched the same place, it says whether they stay or are undone too.</li>
+		<li>Click <strong>Yes, undo it</strong>. The site shows the earlier version immediately.</li>
+	</ol>
+	<div class="cols">
+		<figure>
+			<img src="screenshots/08-undo-confirm.png" alt="Undo confirmation">
+			<figcaption><b>Figure 7.</b> Confirming. Small text edits are reverted on their own, so later changes to the same page are kept.</figcaption>
+		</figure>
+		<figure>
+			<img src="screenshots/09-undone.png" alt="A change after being undone">
+			<figcaption><b>Figure 8.</b> Undone. <b>Apply it again</b> restores the change if you change your mind.</figcaption>
+		</figure>
+	</div>
+	<div class="note"><b>Undo is for the change, not the whole page</b>When the assistant replaced a precise piece of text, Undo reverts just that piece. When it rewrote a page completely, Undo restores the whole earlier version of that page.</div>
+	<p>Your assistant can undo too: <em>“Undo the change you just made”</em> works, within the same permissions.</p>
+</section>
+
+<!-- 6. Permissions ------------------------------------------------------ -->
+<section class="chapter" id="permissions">
+	<div class="kicker">Chapter 6</div>
+	<h2>Permissions</h2>
+	<p class="lead">You decide what the assistant may change. These limits apply however it connects — even if someone tried to use its key outside Pressley.</p>
+
+	<figure>
+		<img src="screenshots/06-home.png" alt="Pressley Home with connection status and permission switches">
+		<figcaption><b>Figure 9.</b> Home: connection status, mode, the builder detected, this month’s changes, and what the assistant may touch.</figcaption>
+	</figure>
+
+	<h3>Areas</h3>
+	<table>
+		<tr><th>Area</th><th>Includes</th><th>Default</th></tr>
+		<tr><td><strong>Content</strong></td><td>Texts, pages, posts, images, media details and menus.</td><td><span class="pill">On</span></td></tr>
+		<tr><td><strong>Design</strong></td><td>Templates, header and footer, colours and fonts, theme options, widgets, additional CSS.</td><td><span class="pill off">Off</span></td></tr>
+		<tr><td><strong>Store</strong></td><td>WooCommerce products, prices and stock. Orders can be consulted but never changed, and never include customer details.</td><td><span class="pill off">Off</span></td></tr>
+		<tr><td><strong>System</strong></td><td>Clearing the cache and other maintenance tasks.</td><td><span class="pill off">Off</span></td></tr>
+	</table>
+
+	<h3>Locked pages</h3>
+	<p>Pages on this list can never be modified by the assistant — typically the legal notice, the privacy policy or a page a designer built by hand. Click <strong>Add a page</strong>, type part of its title, and choose it. Click the × on a page to unlock it.</p>
+	<figure class="half">
+		<img src="screenshots/11-lock-a-page.png" alt="Locking a page">
+		<figcaption><b>Figure 10.</b> Locking another page. Products can be locked too.</figcaption>
+	</figure>
+
+	<h3>Advanced</h3>
+	<figure>
+		<img src="screenshots/10-permissions.png" alt="The Permissions screen with advanced settings">
+		<figcaption><b>Figure 11.</b> The Permissions screen.</figcaption>
+	</figure>
+	<ul>
+		<li><strong>Allow structural changes on the live site.</strong> Off by default: templates, global styles and theme options are refused on the live site and should be tried on a staging copy first. Content changes are always allowed.</li>
+		<li><strong>This site is</strong> the live site or a staging copy. Pressley detects it from WordPress’s environment setting; you can override it.</li>
+		<li><strong>Keep copies for</strong> — 30 days by default, up to a year. After that a change can no longer be undone.</li>
+		<li><strong>Changes allowed every 10 minutes</strong> — 60 by default. A safety net for an assistant that gets stuck repeating itself.</li>
+	</ul>
+
+	<h3>Revoking access</h3>
+	<p>At the bottom of Home and Permissions, <strong>Revoke</strong> deletes the assistant’s key at once. From that moment it cannot read or change anything. The change log is kept. To reconnect, run the wizard again.</p>
+
+	<h3>On a phone</h3>
+	<figure class="phone">
+		<img src="screenshots/13-home-phone.png" alt="Pressley Home on a phone">
+		<figcaption><b>Figure 12.</b> Every Pressley screen works on a phone, so you can check a change or revoke access from anywhere.</figcaption>
+	</figure>
+</section>
+
+<!-- 7. Images ----------------------------------------------------------- -->
+<section class="chapter" id="images">
+	<div class="kicker">Chapter 7</div>
+	<h2>Creating images</h2>
+	<p class="lead">Pressley can create images from a description and save them straight to your media library — from <strong>Pressley → Images</strong>, or by asking your assistant.</p>
+
+	<figure>
+		<img src="screenshots/12-images.png" alt="The Images screen">
+		<figcaption><b>Figure 13.</b> Describe the image, choose its shape, add alternative text, and click <b>Create the image</b>.</figcaption>
+	</figure>
+
+	<h3>Setting up an image service</h3>
+	<p>You use your own account with an image service and pay it directly for what you create. Under <strong>Image service</strong>:</p>
+	<table>
+		<tr><th>Service</th><th>What to enter</th></tr>
+		<tr><td><strong>Hugging Face</strong></td><td>An access token with “Inference Providers” permission, from huggingface.co → Settings → Access Tokens. Default model: <code>black-forest-labs/FLUX.1-schnell</code>; any text-to-image model name (“owner/model”) can be used instead.</td></tr>
+		<tr><td><strong>OpenAI</strong></td><td>An API key from platform.openai.com. Default model: <code>gpt-image-1</code>.</td></tr>
+		<tr><td><strong>OpenAI-compatible API</strong></td><td>The https address of any service that offers the OpenAI images API (many hosted and self-hosted model servers do), its key and model name.</td></tr>
+	</table>
+	<ul>
+		<li>The key is <strong>stored encrypted</strong> and never shown again — not to you, not to the assistant. Type a new one to replace it, or remove it.</li>
+		<li><strong>Images allowed per month</strong> caps what you and the assistant can create (50 by default), so costs never surprise you.</li>
+		<li>Only the image description is sent to the service. Nothing else from your site is shared.</li>
+		<li>Every created image appears in the change log, and undoing it removes it from the media library.</li>
+	</ul>
+	<div class="tip"><b>For technical owners</b>The key can also be set in <code>wp-config.php</code> with <code>define( 'PRESSLEY_IMAGE_API_KEY', '…' );</code>, which keeps it out of the database entirely.</div>
+</section>
+
+<!-- 8. Portal ----------------------------------------------------------- -->
+<section class="chapter" id="portal">
+	<div class="kicker">Chapter 8</div>
+	<h2>The request portal</h2>
+	<p class="lead">Clients of the Nexe maintenance service can ask for changes without any assistant at all — by email, WhatsApp, a form, or the request portal — and follow them in one place.</p>
+
+	<figure>
+		<img src="screenshots/20-portal.png" alt="The request portal">
+		<figcaption><b>Figure 14.</b> “Your requests”: write what you want to change (attach a photo or a document if useful), see open and done requests, and how much of this month’s plan you have used.</figcaption>
+	</figure>
+
+	<ul>
+		<li><strong>Signing in</strong> needs no password: enter your email address and open the link Pressley sends you.</li>
+		<li><strong>Requests</strong> move from <em>Received</em> to <em>In progress</em> to <em>Done</em>. Requests sent by email or WhatsApp appear here too.</li>
+		<li><strong>The plan card</strong> shows the changes included this month and when the plan renews. Changes you make yourself through your assistant count as well.</li>
+		<li><strong>The monthly report</strong> lists every request and every change, ready to print or save as PDF.</li>
+		<li>The portal speaks <strong>Catalan, Spanish, French and English</strong> — choose at the bottom of any page.</li>
+	</ul>
+	<div class="cols">
+		<figure>
+			<img src="screenshots/21-portal-report.png" alt="Monthly report">
+			<figcaption><b>Figure 15.</b> The monthly report.</figcaption>
+		</figure>
+		<figure>
+			<img src="screenshots/24-portal-catalan.png" alt="The portal in Catalan">
+			<figcaption><b>Figure 16.</b> The same page in Catalan.</figcaption>
+		</figure>
+	</div>
+	<figure class="phone">
+		<img src="screenshots/23-portal-phone.png" alt="The portal on a phone">
+		<figcaption><b>Figure 17.</b> The portal on a phone.</figcaption>
+	</figure>
+</section>
+
+<!-- 9. Security --------------------------------------------------------- -->
+<section class="chapter" id="security">
+	<div class="kicker">Chapter 9</div>
+	<h2>How Pressley keeps your site safe</h2>
+	<p class="lead">Letting software change your website calls for more than good intentions. These are the safeguards, and what each one protects you from.</p>
+	<div class="warn"><b>Keep a regular backup too</b>Pressley’s copies cover the changes made through Pressley. Keep the full daily backup your hosting provider or backup plugin offers: it protects you from everything else.</div>
+
+	<table>
+		<tr><th style="width:34%">Safeguard</th><th>What it means for you</th></tr>
+		<tr><td><strong>A separate, limited account</strong></td><td>The assistant never uses your account. It has its own, with fewer rights than an editor: it cannot install plugins, change themes, manage users or change site settings, and it cannot sign in to the dashboard.</td></tr>
+		<tr><td><strong>Permissions enforced inside WordPress</strong></td><td>Your switches and locked pages are applied by WordPress itself, not just by the assistant’s good behaviour. Even if someone obtained the key, they could do no more than you allowed.</td></tr>
+		<tr><td><strong>Only through Pressley</strong></td><td>The assistant’s key works only through Pressley’s tools, so there is no side door that skips the copy and the log.</td></tr>
+		<tr><td><strong>A copy before every write</strong></td><td>If a change fails half-way, everything already modified is put back automatically. If it succeeds, you can still undo it for 30 days.</td></tr>
+		<tr><td><strong>No unsafe code</strong></td><td>The assistant cannot add scripts, embedded frames, event handlers or script links to your pages. Code that you or your designer added before — a map, a booking widget — is left exactly as it was.</td></tr>
+		<tr><td><strong>Safe uploads</strong></td><td>Only images and PDFs, up to 8 MB, checked by their real content rather than their name. No SVG files, which can carry code.</td></tr>
+		<tr><td><strong>Staging first</strong></td><td>Changes that affect the whole site (templates, global styles) are refused on the live site unless you allow them.</td></tr>
+		<tr><td><strong>A brake</strong></td><td>A limit on changes per ten minutes stops a confused assistant from making a mess.</td></tr>
+		<tr><td><strong>Keys handled carefully</strong></td><td>The connection code is shown once and stored in your computer’s keychain by Claude Desktop. Image service keys are encrypted and never shown again. A client’s own AI subscription never passes through Nexe.</td></tr>
+		<tr><td><strong>Privacy</strong></td><td>Store orders are shown without customer names, addresses or contact details. Pressley sends nothing to Nexe or anyone else unless you use the managed service or an image service you set up.</td></tr>
+		<tr><td><strong>One-click revoke</strong></td><td>Revoking deletes the key immediately; the history stays.</td></tr>
+	</table>
+
+</section>
+
+<!-- 10. FAQ ------------------------------------------------------------- -->
+<section class="chapter" id="faq">
+	<div class="kicker">Chapter 10</div>
+	<h2>Troubleshooting and questions</h2>
+
+	<h4>The wizard says it cannot create secure access keys.</h4>
+	<p>WordPress only allows Application Passwords on HTTPS sites. Ask your hosting provider to enable HTTPS (it is usually free), then try again. Some security plugins also disable Application Passwords; allow them for the <em>pressley-assistant</em> user.</p>
+
+	<h4>“Test the connection” stays grey.</h4>
+	<p>The assistant has not reached the site yet. Check that you pasted the whole connection code, restart your assistant, ask it to “detect my site”, then test again. If you generated a new access since, use the newest code: older ones stop working.</p>
+
+	<h4>The assistant says an area is switched off.</h4>
+	<p>That is Pressley doing its job. Switch the area on in <strong>Pressley → Permissions</strong> if you want to allow it, and ask again.</p>
+
+	<h4>The assistant says the text appears several times.</h4>
+	<p>Tell it which one: “the price in the Lunch section”, or give a longer piece of the sentence.</p>
+
+	<h4>I lost the connection code.</h4>
+	<p>It cannot be shown again, by design. Run the wizard again: it creates a new code and the old one stops working.</p>
+
+	<h4>An Elementor page looks the same after a change.</h4>
+	<p>Pressley refreshes Elementor’s styles after every change, but a caching plugin or your host’s cache may still serve the old page for a few minutes. Ask the assistant to clear the cache (System area) or clear it from your caching plugin.</p>
+
+	<h4>“Undo” is not available for a change.</h4>
+	<p>Either the copy has expired (older than the retention period) or the change had nothing to restore — for example a note added to the log, or clearing the cache.</p>
+
+	<h4>Does Pressley work with Divi, WPBakery or Bricks?</h4>
+	<p>The assistant can list those pages and manage their titles, status and plain text, but cannot edit their visual layout.</p>
+
+	<h4>What happens if I deactivate or delete the plugin?</h4>
+	<p>Deactivating stops everything and keeps your data. Deleting the plugin also removes the assistant account (its content is handed to an administrator), the change log, the copies and Pressley’s settings.</p>
+</section>
+
+<!-- A. Tools ------------------------------------------------------------ -->
+<section class="chapter" id="tools">
+	<div class="kicker">Appendix A</div>
+	<h2>The tools your assistant can use</h2>
+	<p class="lead">Each tool is a WordPress ability named <code>pressley/…</code>. Tools that change something take a copy first and appear in the change log.</p>
+	<table>
+		<tr><th style="width:30%">Tool</th><th>What it does</th><th style="width:12%">Area</th></tr>
+		<tr><td><code>site-detect</code> · <code>site-status</code></td><td>How the site is built and what is allowed; versions, pending updates, health.</td><td>—</td></tr>
+		<tr><td><code>content-list</code> · <code>content-get</code> · <code>content-find</code></td><td>List and read pages and posts; find where a piece of text appears, including inside Elementor widgets.</td><td>Content</td></tr>
+		<tr><td><code>content-create</code> · <code>content-update</code> · <code>content-trash</code></td><td>Create (as a draft by default), edit by exact replacements or whole content, move to the bin.</td><td>Content</td></tr>
+		<tr><td><code>terms-list</code></td><td>Categories, tags and other taxonomies.</td><td>Content</td></tr>
+		<tr><td><code>media-list</code> · <code>media-update</code> · <code>media-upload</code></td><td>Browse the library, edit titles and alternative text, upload images and PDFs.</td><td>Content</td></tr>
+		<tr><td><code>image-generate</code></td><td>Create an image with your image service and save it to the library.</td><td>Content</td></tr>
+		<tr><td><code>menus-list</code> · <code>menu-item-update</code> · <code>menu-item-add</code> · <code>menu-item-hide</code></td><td>Read and edit classic navigation menus.</td><td>Content</td></tr>
+		<tr><td><code>blocks-get</code> · <code>blocks-update</code> · <code>blocks-insert</code> · <code>patterns-list</code></td><td>Work block by block in the block editor; insert patterns.</td><td>Content</td></tr>
+		<tr><td><code>global-styles-get</code> · <code>global-styles-update</code></td><td>Colours, fonts and global styles of block themes.</td><td>Design</td></tr>
+		<tr><td><code>theme-mods-get</code> · <code>theme-mods-update</code> · <code>widgets-list</code> · <code>widget-update</code> · <code>custom-css-get</code> · <code>custom-css-update</code></td><td>Classic themes: customizer options, widgets (often the footer), additional CSS.</td><td>Design</td></tr>
+		<tr><td><code>elementor-get</code> · <code>elementor-replace-text</code> · <code>elementor-update-element</code> · <code>elementor-set-data</code> · <code>elementor-css-regenerate</code></td><td>Elementor pages: read the layout, replace text across widgets, change one element, rebuild a page, refresh styles.</td><td>Content</td></tr>
+		<tr><td><code>products-list</code> · <code>product-get</code> · <code>product-update</code> · <code>orders-list</code></td><td>WooCommerce: products, prices and stock; recent orders without customer data.</td><td>Store</td></tr>
+		<tr><td><code>changes-list</code> · <code>change-undo</code> · <code>change-redo</code> · <code>snapshot-create</code> · <code>changelog-write</code></td><td>The change log, from the assistant’s side.</td><td>Content</td></tr>
+		<tr><td><code>cache-flush</code></td><td>Clear WordPress and caching-plugin caches.</td><td>System</td></tr>
+	</table>
+	<p>Abilities published by other plugins — for example Elementor’s own — are also available to the assistant. Pressley applies the same switches to them: an unknown plugin’s abilities count as <strong>System</strong>, the most restricted area.</p>
+</section>
+
+<!-- B. Operators -------------------------------------------------------- -->
+<section class="chapter" id="operators">
+	<div class="kicker">Appendix B</div>
+	<h2>Notes for Nexe operators</h2>
+	<p class="lead">How the parts fit together for the managed service.</p>
+	<table>
+		<tr><th style="width:26%">Part</th><th>Role</th></tr>
+		<tr><td><strong>WordPress plugin</strong></td><td>On each client site: tools, permissions, copies, change log, dashboard screens. GPL-2.0-or-later.</td></tr>
+		<tr><td><strong>MCP server</strong> (<code>pressley-mcp</code>)</td><td>One program for many sites. Runs on a person’s computer (from a connection code) or on Nexe’s server with a registry of client sites, an encrypted credential vault, scoped access tokens and an audit log. Sites without the plugin can be served in Light mode with an Application Password. MIT.</td></tr>
+		<tr><td><strong>Request portal</strong></td><td>Client requests, plan usage and monthly reports. Receives requests from n8n and change events from the MCP server through HMAC-signed APIs.</td></tr>
+		<tr><td><strong>n8n workflow</strong></td><td>Email, WhatsApp and form requests into the portal’s queue.</td></tr>
+	</table>
+	<h3>Working a request</h3>
+	<ol class="steps">
+		<li>A request arrives in the portal queue (any channel). Open it in <strong>Staff</strong> and set it to <em>In progress</em>.</li>
+		<li>Make the change through the MCP server for that client’s site. Pass the channel and the client’s name so the change log reads, for example, “WhatsApp · Nexe”.</li>
+		<li>Check the result with <strong>View the page</strong> in the change log.</li>
+		<li>Mark the request <em>Done</em> with a short summary and the minutes spent. It counts towards the client’s plan and appears in the monthly report.</li>
+	</ol>
+	<figure>
+		<img src="screenshots/22-portal-staff.png" alt="Staff queue in the request portal">
+		<figcaption><b>Figure 18.</b> The staff queue across all client sites.</figcaption>
+	</figure>
+	<div class="note"><b>House rules</b>Structural changes go to staging first. Never paste a client’s credentials into a chat: sites are registered once from the command line and tools only ever see site names. Keep the daily full backup independent of Pressley.</div>
+
+	<p class="end">Pressley · The butler for your website · A Nexe product · © 2026 Nexe</p>
+</section>
+
+</body>
+</html>
