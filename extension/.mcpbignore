@@ -1,0 +1,17 @@
+# Only the bundle contents: manifest, icon, licence, readme and server/.
+/node_modules/
+/dist/
+/build.mjs
+/make-icon.mjs
+/package.json
+/package-lock.json
+/.mcpbignore
+server/package-lock.json
+server/node_modules/**/test/
+server/node_modules/**/tests/
+server/node_modules/**/*.md
+server/node_modules/**/*.d.ts
+server/node_modules/**/*.d.cts
+server/node_modules/**/*.d.mts
+server/dist/**/*.d.ts
+/README.md

@@ -1,0 +1,15 @@
+{
+	"name": "pressley-extension",
+	"private": true,
+	"version": "0.1.0",
+	"description": "Builds the Pressley Claude Desktop extension (.mcpb).",
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"build": "node build.mjs",
+		"validate": "mcpb validate manifest.json"
+	},
+	"devDependencies": {
+		"@anthropic-ai/mcpb": "2.1.2"
+	}
+}

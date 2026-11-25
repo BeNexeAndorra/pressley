@@ -1,0 +1,576 @@
+{
+	"name": "Pressley — request intake (email, WhatsApp, form)",
+	"nodes": [
+		{
+			"id": "a1",
+			"name": "Email (IMAP)",
+			"type": "n8n-nodes-base.emailReadImap",
+			"typeVersion": 2,
+			"position": [
+				0,
+				0
+			],
+			"parameters": {
+				"mailbox": "INBOX",
+				"postProcessAction": "read",
+				"format": "simple",
+				"options": {}
+			},
+			"credentials": {
+				"imap": {
+					"id": "",
+					"name": "Pressley requests mailbox (IMAP)"
+				}
+			}
+		},
+		{
+			"id": "a2",
+			"name": "WhatsApp",
+			"type": "n8n-nodes-base.whatsAppTrigger",
+			"typeVersion": 1,
+			"position": [
+				0,
+				220
+			],
+			"parameters": {
+				"updates": [
+					"messages"
+				]
+			},
+			"credentials": {
+				"whatsAppTriggerApi": {
+					"id": "",
+					"name": "WhatsApp Business (trigger)"
+				}
+			}
+		},
+		{
+			"id": "a3",
+			"name": "Form webhook",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2,
+			"position": [
+				0,
+				440
+			],
+			"webhookId": "pressley-form",
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "pressley-form",
+				"authentication": "headerAuth",
+				"responseMode": "responseNode",
+				"options": {
+					"rawBody": false
+				}
+			},
+			"credentials": {
+				"httpHeaderAuth": {
+					"id": "",
+					"name": "Pressley form webhook key"
+				}
+			}
+		},
+		{
+			"id": "b1",
+			"name": "Normalize email",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [
+				260,
+				0
+			],
+			"parameters": {
+				"language": "javaScript",
+				"jsCode": "// Email (IMAP) → { channel, from, text, external_id }.\n// Works with the \"simple\" and \"resolved\" output formats of the Email Trigger (IMAP) node.\nfunction address( value ) {\n\tif ( ! value ) return '';\n\tif ( typeof value === 'object' ) {\n\t\tconst first = Array.isArray( value.value ) ? value.value[ 0 ] : null;\n\t\tif ( first && first.address ) return String( first.address );\n\t\tif ( value.text ) value = value.text;\n\t}\n\tconst text = String( value );\n\tconst match = /<([^<>\\s]+@[^<>\\s]+)>/.exec( text ) || /([^\\s<>\"]+@[^\\s<>\"]+)/.exec( text );\n\treturn match ? match[ 1 ] : text.trim();\n}\n\nfunction plain( html ) {\n\treturn String( html || '' )\n\t\t.replace( /<(script|style)[\\s\\S]*?<\\/\\1>/gi, ' ' )\n\t\t.replace( /<br\\s*\\/?>|<\\/p>/gi, '\\n' )\n\t\t.replace( /<[^>]+>/g, ' ' )\n\t\t.replace( /&nbsp;/g, ' ' )\n\t\t.replace( /[ \\t]+/g, ' ' )\n\t\t.trim();\n}\n\nconst out = [];\nfor ( const item of $input.all() ) {\n\tconst mail = item.json || {};\n\tconst subject = String( mail.subject || '' ).trim();\n\tconst body = String( mail.textPlain || mail.text || '' ).trim() || plain( mail.textHtml || mail.html );\n\tconst text = [ subject, body ].filter( Boolean ).join( '\\n\\n' );\n\tif ( ! text ) continue;\n\tconst metadata = mail.metadata || mail.headers || {};\n\tconst externalId = mail.messageId || metadata[ 'message-id' ] || metadata[ 'Message-ID' ] || ( mail.attributes && mail.attributes.uid ? `imap-${ mail.attributes.uid }` : '' );\n\tout.push( { json: { channel: 'email', from: address( mail.from ).toLowerCase(), text, external_id: String( externalId || '' ) } } );\n}\nreturn out;\n"
+			}
+		},
+		{
+			"id": "b2",
+			"name": "Normalize WhatsApp",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [
+				260,
+				220
+			],
+			"parameters": {
+				"language": "javaScript",
+				"jsCode": "// WhatsApp Business Cloud API → { channel, from, text, external_id }.\n// Accepts the WhatsApp Trigger node's output (one \"value\" object per event)\n// and the raw webhook payload ({ entry: [ { changes: [ { value } ] } ] }).\n// Status updates and messages without text or caption are skipped.\nfunction values( payload ) {\n\tif ( payload && Array.isArray( payload.entry ) ) {\n\t\treturn payload.entry.flatMap( ( entry ) => ( entry.changes || [] ).map( ( change ) => change.value || {} ) );\n\t}\n\tif ( payload && payload.body && Array.isArray( payload.body.entry ) ) return values( payload.body );\n\treturn [ payload || {} ];\n}\n\nconst out = [];\nfor ( const item of $input.all() ) {\n\tfor ( const value of values( item.json ) ) {\n\t\tfor ( const message of value.messages || [] ) {\n\t\t\tconst text = ( message.text && message.text.body ) || ( message.image && message.image.caption ) || ( message.document && message.document.caption ) || ( message.button && message.button.text ) || '';\n\t\t\tif ( ! String( text ).trim() ) continue;\n\t\t\tconst contact = ( value.contacts || [] ).find( ( c ) => c.wa_id === message.from );\n\t\t\tout.push( { json: {\n\t\t\t\tchannel: 'whatsapp',\n\t\t\t\tfrom: String( message.from || '' ),\n\t\t\t\tfrom_name: contact && contact.profile ? String( contact.profile.name || '' ) : '',\n\t\t\t\ttext: String( text ).trim(),\n\t\t\t\texternal_id: String( message.id || '' ),\n\t\t\t\tphone_number_id: value.metadata ? String( value.metadata.phone_number_id || '' ) : '',\n\t\t\t} } );\n\t\t}\n\t}\n}\nreturn out;\n"
+			}
+		},
+		{
+			"id": "b3",
+			"name": "Normalize form",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [
+				260,
+				440
+			],
+			"parameters": {
+				"language": "javaScript",
+				"jsCode": "// Generic form webhook (JSON or urlencoded) → { channel, from, text, external_id, site_hint }.\n// Expected fields: email (or from), name, message (or text), site (optional site key),\n// id (optional idempotency key from the form plugin).\nconst out = [];\nfor ( const item of $input.all() ) {\n\tconst body = ( item.json && item.json.body ) || item.json || {};\n\tconst pick = ( ...keys ) => keys.map( ( key ) => body[ key ] ).find( ( value ) => typeof value === 'string' && value.trim() ) || '';\n\tconst email = pick( 'email', 'from', 'your-email' ).trim().toLowerCase();\n\tconst name = pick( 'name', 'your-name' ).trim();\n\tconst text = pick( 'message', 'text', 'your-message' ).trim();\n\tout.push( { json: {\n\t\tchannel: 'form',\n\t\tfrom: name && email ? `${ name } <${ email }>` : email || name,\n\t\tsender_key: email,\n\t\ttext,\n\t\texternal_id: pick( 'id', 'submission_id', 'external_id' ).slice( 0, 200 ),\n\t\tsite_hint: pick( 'site' ).trim().toLowerCase(),\n\t} } );\n}\nreturn out;\n"
+			}
+		},
+		{
+			"id": "c1",
+			"name": "Resolve site and sign",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [
+				520,
+				220
+			],
+			"parameters": {
+				"language": "javaScript",
+				"jsCode": "// Resolves the portal site key for each request and signs the body.\n//\n// Secrets never live in this workflow. They come from n8n Variables ($vars) or,\n// on self-hosted n8n, environment variables ($env):\n//   PRESSLEY_PORTAL_URL            https://portal.example.com (no trailing slash)\n//   PRESSLEY_PORTAL_INTAKE_SECRET  the portal's PORTAL_INTAKE_SECRET\n//   PRESSLEY_SITE_MAP              optional JSON, merged over SITE_MAP below\n// Self-hosted n8n needs NODE_FUNCTION_ALLOW_BUILTIN=crypto.\nconst crypto = require( 'crypto' );\n\n// Sender → portal site key. Keys: a full email address, \"@domain\", or a\n// WhatsApp number (digits with country code). Not secret; edit to taste.\nconst SITE_MAP = {\n\t// 'anna@elroure.example': 'el-roure',\n\t// '@elroure.example': 'el-roure',\n\t// '376000000': 'el-roure',\n};\n\nfunction setting( name ) {\n\tlet value;\n\ttry { value = $vars[ name ]; } catch ( error ) { value = undefined; }\n\tif ( value === undefined || value === null || value === '' ) {\n\t\ttry { value = $env[ name ]; } catch ( error ) { value = undefined; }\n\t}\n\treturn value === undefined || value === null ? '' : String( value );\n}\n\n// Same scheme as apps/portal/src/signature.js:\n// X-Pressley-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256(secret, t + \".\" + body)>\nfunction signBody( secret, body, t ) {\n\tconst mac = crypto.createHmac( 'sha256', secret ).update( `${ t }.` ).update( body ).digest( 'hex' );\n\treturn `t=${ t },v1=${ mac }`;\n}\n\nlet map = { ...SITE_MAP };\nconst extra = setting( 'PRESSLEY_SITE_MAP' );\nif ( extra ) {\n\ttry { map = { ...map, ...JSON.parse( extra ) }; } catch ( error ) { throw new Error( 'PRESSLEY_SITE_MAP is not valid JSON' ); }\n}\nconst normalized = {};\nfor ( const [ key, site ] of Object.entries( map ) ) {\n\tconst k = String( key ).trim().toLowerCase();\n\tnormalized[ k.includes( '@' ) ? k : k.replace( /\\D+/g, '' ) || k ] = String( site );\n}\nconst knownSites = new Set( Object.values( normalized ) );\n\nfunction resolve( channel, sender, hint ) {\n\tif ( channel === 'whatsapp' ) {\n\t\treturn normalized[ String( sender ).replace( /\\D+/g, '' ) ] || '';\n\t}\n\tconst email = String( sender ).trim().toLowerCase();\n\tif ( email && normalized[ email ] ) return normalized[ email ];\n\tconst domain = email.includes( '@' ) ? email.slice( email.lastIndexOf( '@' ) ) : '';\n\tif ( domain && normalized[ domain ] ) return normalized[ domain ];\n\t// A form may name its site, but only a site that is in the map.\n\tif ( channel === 'form' && hint && knownSites.has( hint ) ) return hint;\n\treturn '';\n}\n\nconst portalUrl = setting( 'PRESSLEY_PORTAL_URL' ).replace( /\\/+$/, '' );\nconst secret = setting( 'PRESSLEY_PORTAL_INTAKE_SECRET' );\nif ( ! /^(https:\\/\\/[^\\s/]+|http:\\/\\/(localhost|127\\.0\\.0\\.1)(:\\d+)?)$/.test( portalUrl ) ) {\n\tthrow new Error( 'Set PRESSLEY_PORTAL_URL (https://…, origin only) in n8n Variables or the environment.' );\n}\nif ( secret.length < 32 ) {\n\tthrow new Error( 'Set PRESSLEY_PORTAL_INTAKE_SECRET (at least 32 characters) in n8n Variables or the environment.' );\n}\n\nconst out = [];\nfor ( const item of $input.all() ) {\n\tconst request = item.json || {};\n\tconst channel = request.channel;\n\tconst sender = request.sender_key || request.from || '';\n\tconst site = resolve( channel, sender, request.site_hint || '' );\n\tconst reply = { channel, reply_to: String( channel === 'whatsapp' ? request.from || '' : sender ), phone_number_id: request.phone_number_id || '' };\n\tif ( ! site || ! String( request.text || '' ).trim() ) {\n\t\tout.push( { json: { ok: false, reason: site ? 'empty_text' : 'unknown_sender', ...reply } } );\n\t\tcontinue;\n\t}\n\tconst payload = {\n\t\tsite,\n\t\tchannel,\n\t\tfrom: String( request.from_name ? `${ request.from_name } (+${ request.from })` : request.from || '' ).slice( 0, 200 ),\n\t\ttext: String( request.text ).slice( 0, 20000 ),\n\t};\n\tif ( request.external_id ) payload.external_id = String( request.external_id ).slice( 0, 200 );\n\tconst body = JSON.stringify( payload );\n\tconst t = Math.floor( Date.now() / 1000 );\n\tout.push( { json: { ok: true, site, url: `${ portalUrl }/api/v1/intake`, body, signature: signBody( secret, body, t ), ...reply } } );\n}\nreturn out;\n"
+			}
+		},
+		{
+			"id": "c2",
+			"name": "Known sender?",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2,
+			"position": [
+				760,
+				220
+			],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict"
+					},
+					"conditions": [
+						{
+							"id": "known",
+							"leftValue": "={{ $json.ok }}",
+							"rightValue": true,
+							"operator": {
+								"type": "boolean",
+								"operation": "true",
+								"singleValue": true
+							}
+						}
+					],
+					"combinator": "and"
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "d1",
+			"name": "POST to portal intake",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.2,
+			"position": [
+				1000,
+				120
+			],
+			"onError": "continueRegularOutput",
+			"parameters": {
+				"method": "POST",
+				"url": "={{ $json.url }}",
+				"sendHeaders": true,
+				"headerParameters": {
+					"parameters": [
+						{
+							"name": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"name": "X-Pressley-Signature",
+							"value": "={{ $json.signature }}"
+						}
+					]
+				},
+				"sendBody": true,
+				"contentType": "raw",
+				"rawContentType": "application/json",
+				"body": "={{ $json.body }}",
+				"options": {
+					"timeout": 15000,
+					"redirect": {
+						"redirect": {
+							"followRedirects": false
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "e1",
+			"name": "Reply by channel",
+			"type": "n8n-nodes-base.switch",
+			"typeVersion": 3,
+			"position": [
+				1240,
+				120
+			],
+			"parameters": {
+				"rules": {
+					"values": [
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"id": "channel-email",
+										"leftValue": "={{ $('Resolve site and sign').item.json.channel }}",
+										"rightValue": "email",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "email"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"id": "channel-whatsapp",
+										"leftValue": "={{ $('Resolve site and sign').item.json.channel }}",
+										"rightValue": "whatsapp",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "whatsapp"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"id": "channel-form",
+										"leftValue": "={{ $('Resolve site and sign').item.json.channel }}",
+										"rightValue": "form",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "form"
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "f1",
+			"name": "Email acknowledgement",
+			"type": "n8n-nodes-base.emailSend",
+			"typeVersion": 2.1,
+			"position": [
+				1480,
+				0
+			],
+			"parameters": {
+				"fromEmail": "={{ $vars.PRESSLEY_REPLY_FROM }}",
+				"toEmail": "={{ $('Resolve site and sign').item.json.reply_to }}",
+				"subject": "={{ $json.id ? \"Request received #\" + $json.id : \"Request received\" }}",
+				"emailFormat": "text",
+				"text": "={{ $json.id ? \"We have received your request (#\" + $json.id + \"). We will let you know when it is done.\\n\\nHem rebut la teva petició (#\" + $json.id + \"). T'avisarem quan estigui feta.\" : \"We have received your request. / Hem rebut la teva petició.\" }}",
+				"options": {
+					"appendAttribution": false
+				}
+			},
+			"credentials": {
+				"smtp": {
+					"id": "",
+					"name": "Pressley replies (SMTP)"
+				}
+			}
+		},
+		{
+			"id": "f2",
+			"name": "WhatsApp acknowledgement",
+			"type": "n8n-nodes-base.whatsApp",
+			"typeVersion": 1,
+			"position": [
+				1480,
+				160
+			],
+			"parameters": {
+				"operation": "send",
+				"phoneNumberId": "={{ $('Resolve site and sign').item.json.phone_number_id }}",
+				"recipientPhoneNumber": "={{ $('Resolve site and sign').item.json.reply_to }}",
+				"textBody": "={{ $json.id ? \"Rebut! Petició #\" + $json.id + \". / Received! Request #\" + $json.id + \".\" : \"Rebut! / Received!\" }}",
+				"additionalFields": {}
+			},
+			"credentials": {
+				"whatsAppApi": {
+					"id": "",
+					"name": "WhatsApp Business (send)"
+				}
+			}
+		},
+		{
+			"id": "f3",
+			"name": "Form acknowledgement",
+			"type": "n8n-nodes-base.respondToWebhook",
+			"typeVersion": 1.1,
+			"position": [
+				1480,
+				320
+			],
+			"parameters": {
+				"respondWith": "json",
+				"responseBody": "={{ JSON.stringify( $json.id ? { ok: true, id: $json.id, duplicate: !! $json.duplicate } : { ok: false, error: \"The request could not be queued. Please try again later.\" } ) }}",
+				"options": {
+					"responseCode": "={{ $json.id ? 200 : 502 }}"
+				}
+			}
+		},
+		{
+			"id": "g1",
+			"name": "Unknown sender: form?",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2,
+			"position": [
+				1000,
+				380
+			],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict"
+					},
+					"conditions": [
+						{
+							"id": "is-form",
+							"leftValue": "={{ $json.channel }}",
+							"rightValue": "form",
+							"operator": {
+								"type": "string",
+								"operation": "equals"
+							}
+						}
+					],
+					"combinator": "and"
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "g2",
+			"name": "Refuse form",
+			"type": "n8n-nodes-base.respondToWebhook",
+			"typeVersion": 1.1,
+			"position": [
+				1240,
+				360
+			],
+			"parameters": {
+				"respondWith": "json",
+				"responseBody": "={{ JSON.stringify( { ok: false, error: \"This form is not linked to a site.\" } ) }}",
+				"options": {
+					"responseCode": 422
+				}
+			}
+		},
+		{
+			"id": "g3",
+			"name": "Ignore unknown sender",
+			"type": "n8n-nodes-base.noOp",
+			"typeVersion": 1,
+			"position": [
+				1240,
+				520
+			],
+			"parameters": {}
+		}
+	],
+	"connections": {
+		"Email (IMAP)": {
+			"main": [
+				[
+					{
+						"node": "Normalize email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"WhatsApp": {
+			"main": [
+				[
+					{
+						"node": "Normalize WhatsApp",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Form webhook": {
+			"main": [
+				[
+					{
+						"node": "Normalize form",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Normalize email": {
+			"main": [
+				[
+					{
+						"node": "Resolve site and sign",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Normalize WhatsApp": {
+			"main": [
+				[
+					{
+						"node": "Resolve site and sign",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Normalize form": {
+			"main": [
+				[
+					{
+						"node": "Resolve site and sign",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Resolve site and sign": {
+			"main": [
+				[
+					{
+						"node": "Known sender?",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Known sender?": {
+			"main": [
+				[
+					{
+						"node": "POST to portal intake",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Unknown sender: form?",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"POST to portal intake": {
+			"main": [
+				[
+					{
+						"node": "Reply by channel",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Reply by channel": {
+			"main": [
+				[
+					{
+						"node": "Email acknowledgement",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "WhatsApp acknowledgement",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Form acknowledgement",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Unknown sender: form?": {
+			"main": [
+				[
+					{
+						"node": "Refuse form",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Ignore unknown sender",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1",
+		"saveDataSuccessExecution": "none",
+		"saveDataErrorExecution": "all"
+	},
+	"pinData": {},
+	"meta": {
+		"templateCredsSetupCompleted": false
+	},
+	"tags": []
+}

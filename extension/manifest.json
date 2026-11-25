@@ -1,0 +1,51 @@
+{
+	"manifest_version": "0.3",
+	"name": "pressley",
+	"display_name": "Pressley",
+	"version": "0.1.0",
+	"description": "Let Claude make safe changes to your WordPress site: every change is copied first, logged and can be undone.",
+	"long_description": "Pressley connects Claude to a WordPress site that has the Pressley plugin. Paste the connection code from Pressley → Connection in your WordPress dashboard; it is stored in your operating system's keychain. Claude can then find and edit pages, menus, media and more within the permissions you set in the plugin. The plugin keeps a copy before every change, writes a readable change log and lets you undo any change with one click.",
+	"author": {
+		"name": "Nexe",
+		"url": "https://nexe.ad"
+	},
+	"license": "MIT",
+	"icon": "icon.png",
+	"keywords": [ "wordpress", "cms", "website", "maintenance", "pressley" ],
+	"server": {
+		"type": "node",
+		"entry_point": "server/dist/cli.js",
+		"mcp_config": {
+			"command": "node",
+			"args": [ "${__dirname}/server/dist/cli.js" ],
+			"env": {
+				"PRESSLEY_CONNECTION": "${user_config.connection_code}"
+			}
+		}
+	},
+	"tools_generated": true,
+	"tools": [
+		{ "name": "wp_site_detect", "description": "Describe how the site is built and what the owner allows." },
+		{ "name": "wp_content_find", "description": "Find where a piece of text appears on the site." },
+		{ "name": "wp_content_update", "description": "Change a page or post (copied first, undoable)." },
+		{ "name": "wp_changes_list", "description": "Show the change log." },
+		{ "name": "wp_change_undo", "description": "Undo a change." },
+		{ "name": "abilities_list", "description": "List every ability the site offers, including other plugins'." },
+		{ "name": "ability_run", "description": "Run any ability the site offers." }
+	],
+	"compatibility": {
+		"platforms": [ "darwin", "win32", "linux" ],
+		"runtimes": {
+			"node": ">=22.13.0"
+		}
+	},
+	"user_config": {
+		"connection_code": {
+			"type": "string",
+			"title": "Connection code",
+			"description": "Paste the code from Pressley → Connection in your WordPress dashboard. It starts with \"pressley1.\" and is kept in your system keychain.",
+			"sensitive": true,
+			"required": true
+		}
+	}
+}

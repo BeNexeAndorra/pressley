@@ -1,0 +1,42 @@
+{
+	"name": "pressley-mcp",
+	"version": "0.1.0",
+	"description": "MCP server for Pressley: connect an AI assistant to one or many WordPress sites safely (abilities API, light REST mode, audit log, encrypted vault).",
+	"license": "MIT",
+	"author": "Nexe (Andorra)",
+	"type": "module",
+	"bin": {
+		"pressley-mcp": "dist/cli.js"
+	},
+	"main": "dist/index.js",
+	"exports": {
+		".": "./dist/index.js"
+	},
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE"
+	],
+	"engines": {
+		"node": ">=22.13"
+	},
+	"keywords": [
+		"mcp",
+		"model-context-protocol",
+		"wordpress",
+		"pressley"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"test": "npm run build && node --test --test-concurrency=1 \"test/*.test.mjs\"",
+		"test:integration": "npm run build && node --test --test-concurrency=1 \"test/integration/*.test.mjs\""
+	},
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "1.32.2",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@types/node": "^22.19.0",
+		"typescript": "^5.9.3"
+	}
+}
