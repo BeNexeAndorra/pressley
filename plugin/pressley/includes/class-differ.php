@@ -45,7 +45,30 @@ final class Differ {
 	}
 
 	/**
-	 * The part that changed, with a little context, in both versions.
+	 * The visible text of a piece of markup, one entry per paragraph, heading,
+	 * list item or other block-level piece.
+	 *
+	 * @param string $html Markup, block markup or plain text.
+	 * @return string[]
+	 */
+	public static function lines( string $html ): array {
+		$text  = preg_replace( '/<!--.*?-->/s', "\n", $html ) ?? $html;
+		$text  = preg_replace( '/<(br|\/p|\/div|\/h[1-6]|\/li|\/tr|\/blockquote|\/figure|\/section)\b[^>]*>/i', "\n", $text ) ?? $text;
+		$text  = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$lines = array();
+		foreach ( preg_split( '/\R+/u', $text ) ?: array() as $line ) {
+			$line = trim( preg_replace( '/\s+/u', ' ', $line ) ?? $line );
+			if ( '' !== $line ) {
+				$lines[] = $line;
+			}
+		}
+		return $lines;
+	}
+
+	/**
+	 * What changed, as a person would describe it: the paragraphs (or other
+	 * block-level pieces) that differ, before and after. When a single long
+	 * paragraph changed, only the part around the change is kept.
 	 *
 	 * @param string $before Version before the change (markup or text).
 	 * @param string $after  Version after the change.
@@ -53,11 +76,39 @@ final class Differ {
 	 * @return array{0:string,1:string} Empty strings when the visible text did not change.
 	 */
 	public static function excerpt_pair( string $before, string $after, int $max = 200 ): array {
-		$a = self::chars( self::plain( $before ) );
-		$b = self::chars( self::plain( $after ) );
+		$a = self::lines( $before );
+		$b = self::lines( $after );
 		if ( $a === $b ) {
 			return array( '', '' );
 		}
+		$limit  = min( count( $a ), count( $b ) );
+		$prefix = 0;
+		while ( $prefix < $limit && $a[ $prefix ] === $b[ $prefix ] ) {
+			++$prefix;
+		}
+		$suffix = 0;
+		while ( $suffix < $limit - $prefix && $a[ count( $a ) - 1 - $suffix ] === $b[ count( $b ) - 1 - $suffix ] ) {
+			++$suffix;
+		}
+		$old = implode( ' · ', array_slice( $a, $prefix, count( $a ) - $prefix - $suffix ) );
+		$new = implode( ' · ', array_slice( $b, $prefix, count( $b ) - $prefix - $suffix ) );
+		if ( count( self::chars( $old ) ) <= $max && count( self::chars( $new ) ) <= $max ) {
+			return array( $old, $new );
+		}
+		return self::window( $old, $new, $max );
+	}
+
+	/**
+	 * The part that differs between two long texts, with a little context.
+	 *
+	 * @param string $before Text before.
+	 * @param string $after  Text after.
+	 * @param int    $max    Maximum length of each excerpt.
+	 * @return array{0:string,1:string}
+	 */
+	private static function window( string $before, string $after, int $max ): array {
+		$a = self::chars( $before );
+		$b = self::chars( $after );
 
 		$len_a  = count( $a );
 		$len_b  = count( $b );

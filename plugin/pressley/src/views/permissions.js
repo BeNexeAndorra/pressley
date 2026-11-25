@@ -1,0 +1,136 @@
+/**
+ * Permissions: the area switches and locked pages, plus the safety rules that
+ * rarely need touching (kept apart, under "Advanced").
+ */
+import { FormToggle, Notice, SelectControl, TextControl } from '@wordpress/components';
+import { useState } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
+
+import { api, errorMessage } from '../api';
+import PermissionsCard from '../components/permissions-card';
+import RevokeCard from '../components/revoke-card';
+import { Card, PageHeader, Primary } from '../components/ui';
+
+export default function Permissions( { status, setStatus } ) {
+	const { settings, site, connection } = status;
+	const [ retention, setRetention ] = useState( String( settings.retention_days ) );
+	const [ limit, setLimit ] = useState( String( settings.write_limit ) );
+	const [ busy, setBusy ] = useState( false );
+	const [ message, setMessage ] = useState( null );
+
+	const save = ( changes ) => {
+		setBusy( true );
+		setMessage( null );
+		return api
+			.saveSettings( changes )
+			.then( ( next ) => {
+				setStatus( next );
+				setRetention( String( next.settings.retention_days ) );
+				setLimit( String( next.settings.write_limit ) );
+				setMessage( { status: 'success', text: __( 'Saved.', 'pressley' ) } );
+			} )
+			.catch( ( reason ) =>
+				setMessage( { status: 'error', text: errorMessage( reason, __( 'That could not be saved. Try again.', 'pressley' ) ) } )
+			)
+			.finally( () => setBusy( false ) );
+	};
+
+	const live = site.environment === 'production';
+
+	return (
+		<>
+			<PageHeader
+				title={ __( 'Permissions', 'pressley' ) }
+				lead={ __( 'You decide what the assistant may change. These limits apply however it connects.', 'pressley' ) }
+			/>
+
+			<PermissionsCard status={ status } setStatus={ setStatus } />
+
+			<Card
+				title={ __( 'Advanced', 'pressley' ) }
+				hint={ __( 'Safety rules. The defaults suit most sites.', 'pressley' ) }
+			>
+				{ message && (
+					<Notice status={ message.status } isDismissible onRemove={ () => setMessage( null ) }>
+						{ message.text }
+					</Notice>
+				) }
+
+				<div className="pressley-area">
+					<label className="pressley-area__text" htmlFor="pressley-structural">
+						<span className="pressley-area__name">{ __( 'Allow structural changes on the live site', 'pressley' ) }</span>
+						<span className="pressley-muted">
+							{ live
+								? __(
+										'Off: templates, global styles and theme options are refused here and should be tried on a staging copy first.',
+										'pressley'
+								  )
+								: __( 'This site is not marked as live, so structural changes are already allowed here.', 'pressley' ) }
+						</span>
+					</label>
+					<FormToggle
+						id="pressley-structural"
+						checked={ !! settings.allow_structural_on_live }
+						disabled={ busy }
+						onChange={ () => save( { allow_structural_on_live: ! settings.allow_structural_on_live } ) }
+					/>
+				</div>
+
+				<div className="pressley-fields">
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'This site is', 'pressley' ) }
+						help={ __( 'Detected from the site settings unless you say otherwise.', 'pressley' ) }
+						value={ settings.environment }
+						disabled={ busy }
+						options={ [
+							{
+								value: '',
+								label: live
+									? __( 'Detected automatically (live)', 'pressley' )
+									: __( 'Detected automatically (staging or test)', 'pressley' ),
+							},
+							{ value: 'production', label: __( 'The live site', 'pressley' ) },
+							{ value: 'staging', label: __( 'A staging or test copy', 'pressley' ) },
+						] }
+						onChange={ ( environment ) => save( { environment } ) }
+					/>
+					<TextControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						type="number"
+						min={ 1 }
+						max={ 365 }
+						label={ __( 'Keep copies for (days)', 'pressley' ) }
+						help={ __( 'After this, a change can no longer be undone.', 'pressley' ) }
+						value={ retention }
+						onChange={ setRetention }
+					/>
+					<TextControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						type="number"
+						min={ 1 }
+						max={ 1000 }
+						label={ __( 'Changes allowed every 10 minutes', 'pressley' ) }
+						help={ __( 'Stops an assistant that gets stuck repeating itself.', 'pressley' ) }
+						value={ limit }
+						onChange={ setLimit }
+					/>
+				</div>
+				<div className="pressley-actions">
+					<Primary
+						isBusy={ busy }
+						disabled={ busy }
+						onClick={ () => save( { retention_days: Number( retention ), write_limit: Number( limit ) } ) }
+					>
+						{ __( 'Save', 'pressley' ) }
+					</Primary>
+				</div>
+			</Card>
+
+			{ connection.status === 'active' && <RevokeCard setStatus={ setStatus } /> }
+		</>
+	);
+}

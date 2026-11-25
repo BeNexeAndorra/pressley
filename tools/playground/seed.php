@@ -14,6 +14,9 @@ if ( get_option( 'pressley_demo_seeded' ) ) {
 	return;
 }
 
+// Act as the site owner: administrators may save embeds, as on a real site.
+wp_set_current_user( 1 );
+
 wp_update_user(
 	array(
 		'ID'           => 1,

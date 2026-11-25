@@ -98,7 +98,12 @@ final class Recorder {
 			if ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
 				error_log( sprintf( 'Pressley: %s failed: %s in %s:%d', $tool['name'], $error->getMessage(), $error->getFile(), $error->getLine() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- opt-in debug log.
 			}
-			$result = new WP_Error( 'pressley_tool_failed', __( 'The change could not be completed. Anything already modified was put back.', 'pressley' ), array( 'status' => 500 ) );
+			$data = array( 'status' => 500 );
+			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+				// Development sites only: say what broke.
+				$data['debug'] = sprintf( '%s in %s:%d', $error->getMessage(), basename( $error->getFile() ), $error->getLine() );
+			}
+			$result = new WP_Error( 'pressley_tool_failed', __( 'The change could not be completed. Anything already modified was put back.', 'pressley' ), $data );
 		} finally {
 			self::$active = null;
 		}
