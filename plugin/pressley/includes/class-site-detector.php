@@ -58,6 +58,7 @@ final class Site_Detector {
 				'version' => defined( 'WC_VERSION' ) ? WC_VERSION : '',
 			),
 			'mcp_adapter'      => self::has_mcp_adapter(),
+			'image_generation' => Images::ready(),
 			'modules'          => array_values(
 				array_filter(
 					array(

@@ -52,6 +52,7 @@ final class Registry {
 			new Site_Tools(),
 			new Content_Tools(),
 			new Media_Tools(),
+			new Image_Tools(),
 			new Menu_Tools(),
 			new Block_Tools(),
 			new Theme_Tools(),
@@ -120,7 +121,8 @@ final class Registry {
 					'public'       => true,
 					'show_in_rest' => true,
 					'annotations'  => array(
-						'readonly'    => ! $write,
+						// Undo and redo are not recorded as new changes, but they do modify the site.
+						'readonly'    => ! $write && empty( $tool['undo'] ),
 						'destructive' => ! empty( $tool['destructive'] ),
 						'idempotent'  => false,
 					),

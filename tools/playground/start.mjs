@@ -1,0 +1,47 @@
+#!/usr/bin/env node
+/**
+ * Starts a local WordPress (WordPress Playground: PHP compiled to WebAssembly,
+ * SQLite) with the Pressley plugin mounted from this repository. No PHP,
+ * Docker or database needed.
+ *
+ *   node tools/playground/start.mjs [--port 9400] [--wp latest] [--blueprint file.json]
+ *
+ * The site is rebuilt from the blueprint on every start, so it is always in a
+ * known state.
+ */
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const here = path.dirname( fileURLToPath( import.meta.url ) );
+const root = path.resolve( here, '..', '..' );
+
+/** Reads `--name value` from the command line. */
+function option( name, fallback ) {
+	const index = process.argv.indexOf( `--${ name }` );
+	return index > -1 && process.argv[ index + 1 ] ? process.argv[ index + 1 ] : fallback;
+}
+
+const port = option( 'port', '9400' );
+const blueprint = path.resolve( option( 'blueprint', path.join( here, 'blueprint.json' ) ) );
+const cli = path.join( root, 'node_modules', '@wp-playground', 'cli', 'wp-playground.js' );
+
+const args = [
+	cli,
+	'server',
+	`--port=${ port }`,
+	`--wp=${ option( 'wp', 'latest' ) }`,
+	`--blueprint=${ blueprint }`,
+	'--mount-dir',
+	path.join( root, 'plugin', 'pressley' ),
+	'/wordpress/wp-content/plugins/pressley',
+	'--mount-dir',
+	here,
+	'/pressley-tools',
+];
+
+const child = spawn( process.execPath, args, { cwd: root, stdio: 'inherit' } );
+child.on( 'exit', ( code ) => process.exit( code ?? 0 ) );
+for ( const signal of [ 'SIGINT', 'SIGTERM' ] ) {
+	process.on( signal, () => child.kill( signal ) );
+}
