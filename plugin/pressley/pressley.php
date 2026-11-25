@@ -52,6 +52,14 @@ register_activation_hook( __FILE__, array( 'Pressley\Installer', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'Pressley\Installer', 'deactivate' ) );
 
 add_action(
+	'init',
+	static function (): void {
+		// Bundled translations (ca, es_ES, fr_FR); translations from WordPress.org take precedence when present.
+		load_plugin_textdomain( 'pressley', false, dirname( plugin_basename( PRESSLEY_FILE ) ) . '/languages' );
+	}
+);
+
+add_action(
 	'plugins_loaded',
 	static function (): void {
 		$problem = pressley_requirements_problem();
