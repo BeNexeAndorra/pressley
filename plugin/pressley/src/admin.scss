@@ -8,6 +8,38 @@
 	margin: 0 0 0 -20px;
 }
 
+/* The Pressley menu entry, in brand colours (loaded on Pressley screens only). */
+#adminmenu #toplevel_page_pressley.wp-has-current-submenu > a.menu-top,
+#adminmenu #toplevel_page_pressley.current > a.menu-top {
+	background: #0e1a2b;
+	color: #e3c47e;
+	box-shadow: inset 3px 0 0 #c9a24a;
+
+	.wp-menu-image::before,
+	.wp-menu-image img {
+		color: #e3c47e;
+		opacity: 1;
+	}
+
+	&::after {
+		border-right-color: #fbf8f2;
+	}
+}
+
+#adminmenu #toplevel_page_pressley .wp-submenu {
+	background: #2c3338;
+
+	a {
+		color: #c3c4c7;
+	}
+
+	.current a,
+	a:focus,
+	a:hover {
+		color: #fff;
+	}
+}
+
 @media (max-width: 782px) {
 
 	.pressley-wrap {

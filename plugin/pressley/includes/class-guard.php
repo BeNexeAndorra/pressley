@@ -144,6 +144,17 @@ final class Guard {
 	}
 
 	/**
+	 * Human name of a post status ("Published", "Draft", "Trash"), in the
+	 * site's language.
+	 *
+	 * @param string $status Status slug.
+	 */
+	public static function status_label( string $status ): string {
+		$object = get_post_status_object( $status );
+		return $object && is_string( $object->label ) && '' !== $object->label ? $object->label : $status;
+	}
+
+	/**
 	 * Limits how many changes one account can make in ten minutes, to contain
 	 * a model stuck in a loop.
 	 *

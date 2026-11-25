@@ -447,8 +447,8 @@ final class Content_Tools extends Tools {
 			$data['post_status'] = $status;
 			$fields[]            = 'post_status';
 			if ( '' === $before && '' === $after ) {
-				$before = $post->post_status;
-				$after  = $status;
+				$before = Guard::status_label( $post->post_status );
+				$after  = Guard::status_label( $status );
 			}
 		}
 
@@ -540,8 +540,8 @@ final class Content_Tools extends Tools {
 				'object_type'  => 'post',
 				'object_id'    => $post->ID,
 				'object_title' => Guard::title( $post ),
-				'before'       => $post->post_status,
-				'after'        => 'trash',
+				'before'       => Guard::status_label( $post->post_status ),
+				'after'        => Guard::status_label( 'trash' ),
 				'fields'       => array( 'post_status', 'post_name' ),
 			)
 		);
