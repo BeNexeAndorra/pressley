@@ -1,0 +1,35 @@
+/*
+ * Pressley design tokens. Source: the approved mockups
+ * ("Maquetes servei WordPress amb IA"). Every surface (WordPress plugin,
+ * request portal, docs) copies these values; change them here first.
+ */
+:root {
+	--pressley-bg: #fbf8f2; /* page background (cream) */
+	--pressley-surface: #ffffff; /* cards */
+	--pressley-ink: #1d2327; /* body text (WordPress admin ink) */
+	--pressley-navy: #0e1a2b; /* brand, headings, primary buttons */
+	--pressley-navy-link: #1b2a41;
+	--pressley-gold: #c9a24a; /* accents, selected borders */
+	--pressley-gold-light: #e3c47e; /* logo, active menu label */
+	--pressley-gold-ink: #7a5a17; /* text on gold tint */
+	--pressley-tint: #f6f0e2; /* selected / "after" background */
+	--pressley-field: #f8f4eb; /* read-only fields, chips */
+	--pressley-border: #e7e1d4; /* card borders */
+	--pressley-line: #efe9dc; /* inner dividers, neutral chip */
+	--pressley-control: #8f877a; /* input borders, switch off */
+	--pressley-muted: #5e574a; /* secondary text (AA on cream/white) */
+	--pressley-success: #00691c;
+	--pressley-success-bg: #edfaef;
+	--pressley-success-dot: #00a32a;
+	--pressley-danger: #b32d2e;
+	--pressley-danger-bg: #fcf0f1;
+
+	--pressley-radius-card: 8px;
+	--pressley-radius-control: 6px;
+	--pressley-radius-chip: 16px;
+	--pressley-tap: 44px; /* minimum touch target */
+
+	--pressley-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+	--pressley-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+		Roboto, Oxygen-Sans, Ubuntu, sans-serif;
+}

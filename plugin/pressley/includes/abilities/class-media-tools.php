@@ -253,14 +253,16 @@ final class Media_Tools extends Tools {
 			$filename = $check['proper_filename'];
 		}
 
+		// wp_handle_sideload() takes the file array by reference.
+		$file  = array(
+			'name'     => $filename,
+			'type'     => $check['type'],
+			'tmp_name' => $tmp,
+			'error'    => 0,
+			'size'     => strlen( $bytes ),
+		);
 		$moved = wp_handle_sideload(
-			array(
-				'name'     => $filename,
-				'type'     => $check['type'],
-				'tmp_name' => $tmp,
-				'error'    => 0,
-				'size'     => strlen( $bytes ),
-			),
+			$file,
 			array(
 				'test_form' => false,
 				'mimes'     => array_intersect( get_allowed_mime_types(), $types ),

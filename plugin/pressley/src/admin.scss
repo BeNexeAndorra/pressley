@@ -1,0 +1,953 @@
+/*
+ * Pressley dashboard styles. Values come from brand/tokens.css (the approved
+ * mockups). Everything is scoped under .pressley so nothing leaks into the
+ * rest of the WordPress dashboard.
+ */
+
+.pressley-wrap {
+	margin: 0 0 0 -20px;
+}
+
+@media (max-width: 782px) {
+
+	.pressley-wrap {
+		margin-left: -10px;
+	}
+}
+
+.pressley {
+	--bg: #fbf8f2;
+	--surface: #fff;
+	--ink: #1d2327;
+	--navy: #0e1a2b;
+	--navy-link: #1b2a41;
+	--gold: #c9a24a;
+	--gold-ink: #7a5a17;
+	--tint: #f6f0e2;
+	--field: #f8f4eb;
+	--border: #e7e1d4;
+	--line: #efe9dc;
+	--control: #8f877a;
+	--muted: #5e574a;
+	--success: #00691c;
+	--success-bg: #edfaef;
+	--success-dot: #00a32a;
+	--danger: #b32d2e;
+	--danger-bg: #fcf0f1;
+	--display: "Fraunces", georgia, "Times New Roman", serif;
+	--body: "Inter", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, oxygen-sans, ubuntu, sans-serif;
+
+	background: var(--bg);
+	color: var(--ink);
+	font-family: var(--body);
+	font-size: 14px;
+	line-height: 1.45;
+	min-height: calc(100vh - 32px);
+	padding: 32px 24px;
+	box-sizing: border-box;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	p {
+		margin: 0;
+		font-size: inherit;
+	}
+
+	a {
+		color: var(--navy-link);
+		text-decoration-color: var(--gold);
+
+		&:hover {
+			color: var(--navy);
+		}
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--navy);
+		outline-offset: 2px;
+		box-shadow: none;
+	}
+
+	.components-notice {
+		margin: 0;
+	}
+}
+
+.pressley__column {
+	max-width: var(--pressley-width, 1080px);
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.pressley__loading {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--muted);
+}
+
+/* Brand ------------------------------------------------------------------ */
+
+.pressley-brand {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--border);
+}
+
+.pressley-brand__name {
+	font-family: var(--display);
+	font-size: 22px;
+	font-weight: 600;
+	color: var(--navy);
+}
+
+.pressley-brand__tagline {
+	color: var(--muted);
+	font-size: 13px;
+}
+
+/* Type ------------------------------------------------------------------- */
+
+.pressley-header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 16px;
+}
+
+.pressley-header__text {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.pressley .pressley-title {
+	margin: 0;
+	padding: 0;
+	font-family: var(--display);
+	font-size: 26px;
+	font-weight: 600;
+	line-height: 1.25;
+	color: var(--navy);
+}
+
+.pressley-lead {
+	color: var(--muted);
+	font-size: 15px !important;
+	line-height: 1.5;
+}
+
+.pressley-muted {
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.pressley-strong {
+	font-weight: 600;
+}
+
+.pressley-ok {
+	color: var(--success);
+}
+
+/* Cards ------------------------------------------------------------------ */
+
+.pressley-card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.pressley-card--row {
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	padding: 18px 24px;
+}
+
+.pressley-card__head {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.pressley .pressley-card__title {
+	margin: 0;
+	font-family: var(--display);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--navy);
+}
+
+.pressley-empty {
+	align-items: flex-start;
+}
+
+/* Buttons ---------------------------------------------------------------- */
+
+.pressley .pressley-button.components-button {
+	min-height: 44px;
+	height: auto;
+	padding: 10px 18px;
+	border-radius: 6px;
+	font-family: var(--body);
+	font-size: 14px;
+	font-weight: 600;
+	justify-content: center;
+	text-decoration: none;
+	box-shadow: none;
+	white-space: normal;
+	text-align: center;
+
+	&:focus:not(:disabled) {
+		box-shadow: none;
+		outline: 2px solid var(--navy);
+		outline-offset: 2px;
+	}
+
+	&:disabled,
+	&[aria-disabled="true"] {
+		opacity: 0.55;
+	}
+}
+
+.pressley .pressley-button--primary.components-button {
+	background: var(--navy);
+	color: #fff;
+
+	&:hover:not(:disabled) {
+		background: #1b2a41;
+		color: #fff;
+	}
+}
+
+.pressley .pressley-button--secondary.components-button {
+	background: var(--surface);
+	color: var(--ink);
+	border: 1px solid var(--control);
+
+	&:hover:not(:disabled) {
+		background: var(--field);
+		color: var(--ink);
+	}
+}
+
+.pressley .pressley-button--danger.components-button {
+	background: var(--surface);
+	color: var(--danger);
+	border: 1px solid var(--danger);
+
+	&:hover:not(:disabled) {
+		background: var(--danger-bg);
+		color: var(--danger);
+	}
+
+	&.is-solid {
+		background: var(--danger);
+		color: #fff;
+
+		&:hover:not(:disabled) {
+			background: #8a2424;
+			color: #fff;
+		}
+	}
+}
+
+.pressley .pressley-button--plain.components-button {
+	background: none;
+	color: var(--navy);
+	padding-left: 0;
+	padding-right: 0;
+
+	&:hover:not(:disabled) {
+		text-decoration: underline;
+		color: var(--navy);
+	}
+}
+
+.pressley-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.pressley-actions--end {
+	justify-content: flex-end;
+	margin-top: 20px;
+}
+
+/* Home ------------------------------------------------------------------- */
+
+.pressley-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 12px;
+}
+
+.pressley-stat {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.pressley-stat__value {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.pressley-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	flex-shrink: 0;
+}
+
+.pressley-dot--on {
+	background: var(--success-dot);
+}
+
+.pressley-dot--off {
+	background: var(--control);
+}
+
+/* Permissions ------------------------------------------------------------ */
+
+.pressley-areas {
+	display: flex;
+	flex-direction: column;
+}
+
+.pressley-area {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	padding: 14px 0;
+	border-top: 1px solid var(--line);
+}
+
+.pressley-area__text {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	cursor: pointer;
+}
+
+.pressley-area__name {
+	font-weight: 600;
+	font-size: 15px;
+}
+
+/* The WordPress toggle, at the size and colours of the mockup. */
+.pressley .components-form-toggle {
+	flex-shrink: 0;
+	width: 52px;
+	height: 30px;
+
+	.components-form-toggle__track {
+		width: 52px;
+		height: 30px;
+		border-radius: 15px;
+		border: 0;
+		background: var(--control);
+	}
+
+	.components-form-toggle__thumb {
+		width: 24px;
+		height: 24px;
+		top: 3px;
+		left: 3px;
+		border: 0;
+		background: #fff;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+	}
+
+	.components-form-toggle__input {
+		width: 52px;
+		height: 30px;
+	}
+
+	&.is-checked .components-form-toggle__track {
+		background: var(--navy);
+	}
+
+	&.is-checked .components-form-toggle__thumb {
+		transform: translateX(22px);
+		background: #fff;
+	}
+
+	.components-form-toggle__input:focus-visible + .components-form-toggle__track {
+		outline: 2px solid var(--navy);
+		outline-offset: 2px;
+		box-shadow: none;
+	}
+
+	&.is-disabled {
+		opacity: 0.5;
+	}
+}
+
+.pressley-locked {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	border-top: 1px solid var(--line);
+	padding-top: 18px;
+}
+
+.pressley-locked__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	li {
+		margin: 0;
+	}
+}
+
+.pressley-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
+	border: 1px solid #c3c4c7;
+	border-radius: 16px;
+	padding: 4px 6px 4px 12px;
+	background: var(--field);
+	font: inherit;
+	color: var(--ink);
+}
+
+.pressley-pill__remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--muted);
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--line);
+		color: var(--danger);
+	}
+}
+
+.pressley-pill--add {
+	background: none;
+	border: 1px dashed var(--navy);
+	color: var(--navy);
+	font-weight: 600;
+	padding: 0 14px;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--field);
+	}
+}
+
+.pressley-locked__picker {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+	max-width: 520px;
+
+	.components-base-control {
+		flex: 1 1 280px;
+	}
+}
+
+.pressley-fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 16px;
+	align-items: start;
+}
+
+/* Wizard ----------------------------------------------------------------- */
+
+.pressley-steps {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+}
+
+.pressley-step {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	color: var(--muted);
+
+	&.is-current {
+		color: var(--ink);
+		font-weight: 600;
+	}
+}
+
+.pressley-step__dot {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 600;
+	font-size: 13px;
+	background: #fff;
+	color: var(--muted);
+	border: 1px solid var(--control);
+
+	.is-current &,
+	.is-done & {
+		background: var(--navy);
+		color: #fff;
+		border-color: var(--navy);
+	}
+}
+
+.pressley-wizard {
+	padding: 28px;
+}
+
+.pressley-choices {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 12px;
+}
+
+.pressley-choices--wide {
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.pressley-choice {
+	text-align: left;
+	background: #fff;
+	border: 2px solid var(--border);
+	border-radius: 8px;
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-height: 76px;
+	font: inherit;
+	color: var(--ink);
+	cursor: pointer;
+
+	&:hover {
+		border-color: var(--control);
+	}
+
+	&.is-selected {
+		background: var(--tint);
+		border-color: var(--navy);
+	}
+}
+
+.pressley-choice__name {
+	font-weight: 600;
+	font-size: 15px;
+}
+
+.pressley-ways {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 12px;
+}
+
+.pressley-way {
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+	min-width: 0;
+
+	.pressley-copy {
+		width: 100%;
+	}
+}
+
+.pressley-way__title {
+	font-weight: 600;
+	font-size: 15px;
+}
+
+.pressley-copy {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.pressley-copy__label {
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.pressley-copy__row {
+	display: flex;
+	gap: 8px;
+}
+
+.pressley .pressley-copy__input {
+	flex: 1;
+	min-width: 0;
+	min-height: 44px;
+	border: 1px solid var(--control);
+	border-radius: 6px;
+	padding: 10px 12px;
+	font-family: var(--body);
+	font-size: 13px;
+	color: var(--ink);
+	background: var(--field);
+
+	&.is-mono {
+		font-family: ui-monospace, sfmono-regular, menlo, consolas, monospace;
+		font-size: 12px;
+	}
+}
+
+.pressley-test {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	padding: 16px;
+	border-radius: 8px;
+	background: var(--field);
+	color: var(--muted);
+
+	&.is-ok {
+		background: var(--success-bg);
+	}
+}
+
+.pressley-wizard__footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	border-top: 1px solid var(--line);
+	padding-top: 20px;
+}
+
+/* Change log ------------------------------------------------------------- */
+
+.pressley-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.pressley-segment {
+	display: flex;
+	border: 1px solid var(--control);
+	border-radius: 6px;
+	overflow: hidden;
+	background: #fff;
+
+	button {
+		border: 0;
+		padding: 0 14px;
+		min-height: 40px;
+		background: #fff;
+		color: var(--ink);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+
+		&.is-selected {
+			background: var(--navy);
+			color: #fff;
+		}
+
+		&:focus-visible {
+			outline-offset: -3px;
+		}
+	}
+}
+
+.pressley .pressley-search {
+	border: 1px solid var(--control);
+	border-radius: 6px;
+	padding: 0 12px;
+	min-height: 40px;
+	width: 240px;
+	max-width: 100%;
+	font: inherit;
+	background: #fff;
+	color: var(--ink);
+}
+
+.pressley-toast {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	background: #fff;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 6px 16px;
+}
+
+.pressley-log {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	align-items: flex-start;
+}
+
+.pressley-log__list {
+	flex: 3 1 420px;
+	min-width: 0;
+	padding: 0;
+	gap: 0;
+	overflow: hidden;
+}
+
+.pressley-log__more {
+	padding: 4px 16px;
+}
+
+.pressley-row {
+	width: 100%;
+	text-align: left;
+	display: flex;
+	gap: 16px;
+	justify-content: space-between;
+	align-items: flex-start;
+	padding: 14px 16px;
+	border: 0;
+	border-bottom: 1px solid var(--line);
+	border-left: 4px solid #fff;
+	background: #fff;
+	font: inherit;
+	color: var(--ink);
+	cursor: pointer;
+
+	&:hover {
+		background: var(--field);
+		border-left-color: var(--field);
+	}
+
+	&.is-selected {
+		background: var(--tint);
+		border-left-color: var(--navy);
+	}
+
+	&:focus-visible {
+		outline-offset: -3px;
+	}
+}
+
+.pressley-row__main {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.pressley-row__side {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.pressley-chip {
+	font-size: 12px;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 10px;
+	white-space: nowrap;
+}
+
+.pressley-chip--success {
+	background: var(--success-bg);
+	color: var(--success);
+}
+
+.pressley-chip--neutral {
+	background: var(--line);
+	color: var(--muted);
+}
+
+.pressley-detail {
+	flex: 2 1 320px;
+	min-width: 0;
+	padding: 20px;
+	gap: 16px;
+}
+
+.pressley-diff {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.pressley-diff__side {
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+
+	&.is-after {
+		border-color: var(--gold);
+		background: var(--tint);
+
+		.pressley-diff__label {
+			color: var(--gold-ink);
+		}
+	}
+}
+
+.pressley-diff__label {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.pressley-facts {
+	margin: 0;
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 16px;
+	font-size: 13px;
+
+	dt {
+		color: var(--muted);
+	}
+
+	dd {
+		margin: 0;
+	}
+}
+
+.pressley-confirm {
+	border: 1px solid var(--danger);
+	border-radius: 6px;
+	padding: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	background: var(--danger-bg);
+}
+
+/* Images ----------------------------------------------------------------- */
+
+.pressley-result {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	align-items: flex-start;
+
+	img {
+		max-width: 100%;
+		max-height: 420px;
+		height: auto;
+		border-radius: 8px;
+		border: 1px solid var(--border);
+	}
+
+	figcaption {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+		color: var(--success);
+		font-weight: 600;
+	}
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 600px) {
+
+	.pressley {
+		padding: 20px 16px;
+	}
+
+	.pressley-card,
+	.pressley-wizard {
+		padding: 16px;
+	}
+
+	.pressley-diff {
+		grid-template-columns: 1fr;
+	}
+
+	.pressley-row {
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.pressley-row__side {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.pressley .pressley-search {
+		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.pressley * {
+		transition: none !important;
+		animation: none !important;
+	}
+}
