@@ -56,14 +56,23 @@ export default function Home( { status, setStatus } ) {
 
 	const light = connection.mode === 'light';
 	const total = stats.applied + stats.undone;
-	const monthDetail = total
+	const waiting = stats.pending || 0;
+	let monthDetail = total
 		? sprintf(
-				/* translators: 1: number of undone changes. 2: relative time of the last change. */
-				__( '%1$d undone · last %2$s', 'pressley' ),
+				/* translators: 1: number of undone changes. 2: relative time of the last change, e.g. "12 minutes ago". */
+				_n( '%1$d undone · last change %2$s', '%1$d undone · last change %2$s', stats.undone, 'pressley' ),
 				stats.undone,
 				timeAgo( stats.last )
 		  )
 		: __( 'Nothing yet', 'pressley' );
+	if ( waiting > 0 ) {
+		const waitingText = sprintf(
+			/* translators: %d: number of changes waiting for the owner's approval. */
+			_n( '%d waiting for your approval', '%d waiting for your approval', waiting, 'pressley' ),
+			waiting
+		);
+		monthDetail = total ? `${ waitingText } · ${ monthDetail }` : waitingText;
+	}
 
 	return (
 		<>
@@ -98,7 +107,7 @@ export default function Home( { status, setStatus } ) {
 				<Stat
 					label={ __( 'Builder detected', 'pressley' ) }
 					value={ site.builder_label }
-					detail={ site.woocommerce ? __( 'and WooCommerce', 'pressley' ) : site.name }
+					detail={ site.woocommerce ? __( 'with WooCommerce', 'pressley' ) : site.name }
 				/>
 				<Stat
 					label={ __( 'This month', 'pressley' ) }
@@ -107,7 +116,15 @@ export default function Home( { status, setStatus } ) {
 						_n( '%d change', '%d changes', total, 'pressley' ),
 						total
 					) }
-					detail={ monthDetail }
+					detail={
+						waiting > 0 ? (
+							<a className="pressley-stat__waiting" href={ urls.changes }>
+								{ monthDetail }
+							</a>
+						) : (
+							monthDetail
+						)
+					}
 				/>
 			</div>
 

@@ -39,7 +39,7 @@ export default function RevokeCard( { setStatus } ) {
 				>
 					<p>
 						{ __(
-							'Its access key is deleted now. To connect it again you will need to create a new access in Connection.',
+							'Its access key is deleted now. To connect it again, create a new access key in Connection.',
 							'pressley'
 						) }
 					</p>

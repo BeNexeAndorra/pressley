@@ -44,7 +44,9 @@ final class Plugin {
 		Abilities\Registry::register();
 		Abilities\Elementor_Tools::register_hooks();
 
-		add_action( Installer::CRON_HOOK, array( Snapshots::class, 'prune' ) );
+		// Expire stale proposals first, so their copies are released before pruning.
+		add_action( Installer::CRON_HOOK, array( Changes::class, 'daily' ), 5 );
+		add_action( Installer::CRON_HOOK, array( Snapshots::class, 'prune' ), 10 );
 		add_action( 'rest_api_init', array( new Rest\Admin_Controller(), 'register_routes' ) );
 
 		if ( is_admin() ) {

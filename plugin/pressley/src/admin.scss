@@ -917,6 +917,164 @@
 	background: var(--danger-bg);
 }
 
+/* Approval --------------------------------------------------------------- */
+/* "Review changes before they go live": proposals waiting for the owner. */
+
+.pressley-chip--gold {
+	background: var(--tint);
+	color: var(--gold-ink);
+	box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.pressley-row.is-pending:not(.is-selected) {
+	border-left-color: var(--gold);
+}
+
+.pressley-detail__status {
+	margin-top: 8px;
+}
+
+.pressley-approval {
+	border: 1px solid var(--gold);
+	border-radius: 6px;
+	background: var(--tint);
+	padding: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+
+	.pressley-confirm {
+		background: var(--surface);
+	}
+}
+
+.pressley-approval__lead {
+	color: var(--gold-ink);
+	font-weight: 600;
+}
+
+.pressley .pressley-waiting-filter {
+	min-height: 40px;
+	padding: 0 14px;
+	border: 1px solid var(--gold);
+	border-radius: 6px;
+	background: var(--tint);
+	color: var(--gold-ink);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+
+	&:hover {
+		background: #efe4c8;
+	}
+
+	&.is-selected {
+		background: var(--gold-ink);
+		border-color: var(--gold-ink);
+		color: #fff;
+	}
+}
+
+.pressley .pressley-stat__waiting {
+	color: var(--gold-ink);
+	font-weight: 600;
+}
+
+/* Approval: review of a proposal ("What approving changes"). */
+
+.pressley-review {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	border-top: 1px solid var(--border);
+	padding-top: 14px;
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	code {
+		display: block;
+		font-size: 12px;
+		line-height: 1.5;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		background: none;
+		padding: 0;
+	}
+}
+
+.pressley-review__title {
+	margin: 0;
+	font-size: 14px;
+}
+
+.pressley-review__label {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.pressley-review__item {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.pressley-review__field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.pressley-review__hunk {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.pressley-review__side {
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 8px 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+
+	&.is-after {
+		border-color: var(--gold);
+		background: var(--tint);
+	}
+}
+
+.pressley-review__links {
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 10px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+
+	&.is-added {
+		border-color: var(--danger);
+		background: var(--danger-bg);
+	}
+}
+
+@media (max-width: 600px) {
+
+	.pressley-review__hunk {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* End of approval review. */
+
 /* Images ----------------------------------------------------------------- */
 
 .pressley-result {

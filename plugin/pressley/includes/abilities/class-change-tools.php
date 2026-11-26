@@ -10,12 +10,17 @@ namespace Pressley\Abilities;
 use Pressley\Change;
 use Pressley\Changes;
 use Pressley\Guard;
+use Pressley\Settings;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * changes-list, change-undo, change-redo, snapshot-create and changelog-write.
+ *
+ * There is deliberately no approve tool: when the owner reviews changes
+ * before they go live, only the owner can approve the assistant's proposals,
+ * from the dashboard.
  */
 final class Change_Tools extends Tools {
 
@@ -27,12 +32,12 @@ final class Change_Tools extends Tools {
 			array(
 				'name'        => 'changes-list',
 				'label'       => 'List recent changes',
-				'description' => 'The change log of this site, newest first: what changed, where, before and after, who asked, and whether it is still applied.',
+				'description' => 'The change log of this site, newest first: what changed, where, before and after, who asked, and its status. "pending" changes are waiting for the site owner\'s approval and are not live yet; only the owner can approve or reject them, from the dashboard. "rejected" and "expired" ones never went live.',
 				'area'        => 'content',
 				'write'       => false,
 				'input'       => array(
 					'period'   => self::string( 'all (default), today or week.', array( 'all', 'today', 'week' ) ),
-					'status'   => self::string( 'Only applied or undone changes.', array( 'applied', 'undone' ) ),
+					'status'   => self::string( 'Only changes with this status: applied, undone, pending (waiting for the owner\'s approval), rejected or expired.', Changes::LISTED ),
 					'search'   => self::string( 'Only changes that mention this.' ),
 					'page'     => self::integer( 'Page of results.' ),
 					'per_page' => self::integer( 'Items per page (max 50).' ),
@@ -42,7 +47,7 @@ final class Change_Tools extends Tools {
 			array(
 				'name'        => 'change-undo',
 				'label'       => 'Undo a change',
-				'description' => 'Puts back the version from before a change. A copy of the current version is kept so it can be applied again.',
+				'description' => 'Puts back the version from before a change. A copy of the current version is kept so it can be applied again. Not available for changes waiting for approval, nor while the owner reviews changes before they go live.',
 				'area'        => 'content',
 				'write'       => false,
 				'undo'        => true,
@@ -83,6 +88,8 @@ final class Change_Tools extends Tools {
 				'description' => 'Records work done outside these tools (for example a plugin update over WP-CLI) so it appears in the change log and the monthly report. It stores no copy and cannot be undone.',
 				'area'        => 'content',
 				'write'       => true,
+				// Only adds a line to the log: nothing visitors see, so nothing to review.
+				'approval'    => 'exempt',
 				'input'       => array(
 					'where'  => self::string( 'Where the change was made, in a few words, e.g. "Plugins".' ),
 					'before' => self::string( 'How it was before, if relevant.' ),
@@ -102,10 +109,15 @@ final class Change_Tools extends Tools {
 	public function list_changes( array $input ): array {
 		$input['per_page'] = self::per_page( $input );
 		$result            = Changes::query( $input );
-		return array(
-			'items' => array_map( array( Changes::class, 'present' ), $result['items'] ),
-			'total' => $result['total'],
+		$out               = array(
+			'items'   => array_map( array( Changes::class, 'present' ), $result['items'] ),
+			'total'   => $result['total'],
+			'pending' => Changes::pending_count(),
 		);
+		if ( Settings::get( 'require_approval' ) ) {
+			$out['note'] = 'The site owner reviews every change before it goes live: what you change is saved as "pending" until they approve it. You cannot approve, undo or re-apply changes yourself here.';
+		}
+		return $out;
 	}
 
 	/**
@@ -129,7 +141,7 @@ final class Change_Tools extends Tools {
 				'object_type'  => 'post',
 				'object_id'    => $post->ID,
 				'object_title' => Guard::title( $post ),
-				'summary'      => __( 'Copy kept', 'pressley' ),
+				'summary'      => __( 'Copy saved', 'pressley' ),
 			)
 		);
 		return array( 'id' => $post->ID );

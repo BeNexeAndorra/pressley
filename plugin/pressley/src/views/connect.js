@@ -11,7 +11,7 @@ import { __, sprintf } from '@wordpress/i18n';
 
 import { api, errorMessage } from '../api';
 import { Card, CopyField, PageHeader, Plain, Primary, Secondary } from '../components/ui';
-import { assistantName, assistants, urls } from '../utils';
+import { assistantName, assistants, listOf, urls } from '../utils';
 
 /** A large selectable tile. */
 function Choice( { selected, onSelect, name, hint } ) {
@@ -28,11 +28,11 @@ function Choice( { selected, onSelect, name, hint } ) {
 	);
 }
 
-/** "1 Choose the assistant · 2 Generate the access · 3 Connect". */
+/** "1 Choose the assistant · 2 Create an access key · 3 Connect". */
 function Steps( { current } ) {
 	const labels = [
 		__( 'Choose the assistant', 'pressley' ),
-		__( 'Generate the access', 'pressley' ),
+		__( 'Create an access key', 'pressley' ),
 		__( 'Connect', 'pressley' ),
 	];
 	return (
@@ -150,13 +150,13 @@ export default function Connect( { status, setStatus } ) {
 				{ step === 2 && (
 					<>
 						<div className="pressley-card__head">
-							<h3 className="pressley-card__title">{ __( 'Generate the access', 'pressley' ) }</h3>
+							<h3 className="pressley-card__title">{ __( 'Create an access key', 'pressley' ) }</h3>
 							<p className="pressley-muted">
 								{ createInterpolateElement(
 									sprintf(
 										/* translators: %s: what was detected, e.g. "Elementor and WooCommerce". */
 										__( 'We detected <strong>%s</strong> on this site.', 'pressley' ),
-										detected.join( ` ${ __( 'and', 'pressley' ) } ` )
+										listOf( detected )
 									),
 									{ strong: <strong /> }
 								) }
@@ -185,7 +185,7 @@ export default function Connect( { status, setStatus } ) {
 						{ connection.status === 'active' && (
 							<Notice status="warning" isDismissible={ false }>
 								{ __(
-									'An assistant is already connected. Generating a new access replaces the current one, which stops working at once.',
+									'An assistant is already connected. A new access key replaces the current one, which stops working at once.',
 									'pressley'
 								) }
 							</Notice>
@@ -335,10 +335,10 @@ export default function Connect( { status, setStatus } ) {
 					{ step === 1 && <Primary onClick={ () => setStep( 2 ) }>{ __( 'Continue', 'pressley' ) }</Primary> }
 					{ step === 2 && (
 						<Primary onClick={ generate } isBusy={ busy } disabled={ busy || ! requirements.app_passwords }>
-							{ __( 'Generate the access', 'pressley' ) }
+							{ __( 'Create the access key', 'pressley' ) }
 						</Primary>
 					) }
-					{ step === 3 && <Primary href={ urls.changes }>{ __( 'Done, see the change log', 'pressley' ) }</Primary> }
+					{ step === 3 && <Primary href={ urls.changes }>{ __( 'Done — see the change log', 'pressley' ) }</Primary> }
 				</div>
 			</Card>
 		</>

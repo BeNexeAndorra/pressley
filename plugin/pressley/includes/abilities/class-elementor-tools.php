@@ -21,16 +21,38 @@ defined( 'ABSPATH' ) || exit;
  * elementor-set-data and elementor-css-regenerate.
  *
  * These work on the document JSON directly, so they also work when the
- * Elementor editor is not loaded. Atomic (V4) editing is left to Elementor's
- * own abilities, which the MCP server surfaces as they are.
+ * Elementor editor is not loaded. Texts and links of atomic (V4) elements,
+ * whose settings are {"$$type", "value"} pairs, are read and replaced the same
+ * way; building atomic layouts is left to Elementor's own abilities.
  */
 final class Elementor_Tools extends Tools {
 
 	private const META       = '_elementor_data';
 	private const MAX_BYTES  = 3 * MB_IN_BYTES;
 	private const MAX_NODES  = 3000;
-	private const FIELDS     = array( 'meta:_elementor_data', 'post_content' );
+	// The last-editor record is restored with the data (it comes after it in Snapshots::meta_keys()).
+	private const FIELDS     = array( 'meta:_elementor_data', 'post_content', 'meta:_elementor_data_last_editor' );
 	private const SKIP_TEXTS = '/(^_|color|typography|font|size|align|position|animation|spacing|padding|margin|border|background|shadow|css|class|html_tag|view|skin|layout|width|height|gap|direction|icon|library|source|_id$|^id$|type$|unit$)/i';
+
+	/**
+	 * Deepest settings nesting the tools read and validate. Atomic (V4)
+	 * settings nest {"$$type", "value"} pairs, so they go deeper than classic
+	 * ones; anything deeper is refused rather than saved unchecked.
+	 */
+	private const MAX_SETTINGS_DEPTH = 16;
+
+	/**
+	 * Setting keys whose values are links or sources, at any level of the path
+	 * (classic link.url, atomic link.value.destination.value, image.url…).
+	 */
+	private const URL_KEYS = array( 'url', 'link', 'href', 'src', 'destination', 'srcset', 'action' );
+
+	/**
+	 * Meta key in which Elementor records who last saved `_elementor_data`.
+	 * Atomic elements print unfiltered custom attributes only when that user
+	 * has `unfiltered_html`.
+	 */
+	private const LAST_EDITOR = '_elementor_data_last_editor';
 
 	/**
 	 * Hooks used whether or not the tools are registered (restores must still
@@ -40,6 +62,22 @@ final class Elementor_Tools extends Tools {
 		add_action( 'pressley_post_restored', array( __CLASS__, 'refresh' ), 10, 1 );
 		add_filter( 'pressley_can_revert_exactly', array( __CLASS__, 'can_revert_exactly' ), 10, 3 );
 		add_filter( 'pressley_revert_exactly', array( __CLASS__, 'revert_exactly' ), 10, 3 );
+		add_filter( 'pressley_snapshot_meta_keys', array( __CLASS__, 'snapshot_meta_keys' ) );
+	}
+
+	/**
+	 * Copies Elementor's "last editor" record with the page. Restoring a copy
+	 * rewrites `_elementor_data` as whoever clicks Undo or Apply again, and
+	 * Elementor would then trust what the assistant wrote as if that person had
+	 * written it. Restoring the record with the data keeps the trust it had.
+	 *
+	 * @param string[] $keys Meta keys.
+	 * @return string[]
+	 */
+	public static function snapshot_meta_keys( $keys ): array {
+		$keys   = (array) $keys;
+		$keys[] = self::LAST_EDITOR;
+		return $keys;
 	}
 
 	/**
@@ -70,7 +108,7 @@ final class Elementor_Tools extends Tools {
 					'id'         => self::integer( 'Page ID.' ),
 					'search'     => self::string( 'Text exactly as it appears now.' ),
 					'replace'    => self::string( 'New text.' ),
-					'element_id' => self::string( 'Only look inside this element.' ),
+					'element_id' => self::string( 'Only look inside this element and the elements it contains (e.g. one container or section).' ),
 					'all'        => self::boolean( 'Replace every occurrence instead of requiring a single match.' ),
 				),
 				'required'    => array( 'id', 'search', 'replace' ),
@@ -79,7 +117,7 @@ final class Elementor_Tools extends Tools {
 			array(
 				'name'        => 'elementor-update-element',
 				'label'       => 'Change the settings of an Elementor element',
-				'description' => 'Sets settings of one element, e.g. {"title":"New heading"} or {"image":{"id":12,"url":"https://…"}}. Each key you give replaces that setting completely; other settings are kept. Read the element first with elementor-get.',
+				'description' => 'Sets settings of one element, e.g. {"title":"New heading"} or {"image":{"id":12,"url":"https://…"}}. Each key you give replaces that setting completely; other settings are kept. Atomic (V4) elements (types starting with "e-") store each setting as {"$$type":…,"value":…}: keep that shape, e.g. {"title":{"$$type":"escaped-html","value":"New heading"}}. Read the element first with elementor-get.',
 				'area'        => 'content',
 				'write'       => true,
 				'input'       => array(
@@ -184,13 +222,28 @@ final class Elementor_Tools extends Tools {
 			return new WP_Error( 'pressley_bad_replacement', 'Give a non-empty "search" text.', array( 'status' => 400 ) );
 		}
 
+		// With element_id, only that element and everything inside it is searched.
+		$searched = $elements;
+		if ( '' !== $scope ) {
+			$found = null;
+			self::walk(
+				$elements,
+				static function ( array &$element ) use ( &$found, $scope ): void {
+					if ( null === $found && (string) $element['id'] === $scope ) {
+						$found = $element;
+					}
+				}
+			);
+			if ( null === $found ) {
+				return new WP_Error( 'pressley_not_found', 'There is no element with that ID on this page. Call elementor-get for the outline.', array( 'status' => 404 ) );
+			}
+			$searched = array( $found );
+		}
+
 		$hits = array();
 		self::walk(
-			$elements,
-			static function ( array &$element ) use ( &$hits, $search, $scope ): void {
-				if ( '' !== $scope && (string) $element['id'] !== $scope ) {
-					return;
-				}
+			$searched,
+			static function ( array &$element ) use ( &$hits, $search ): void {
 				foreach ( self::strings( (array) ( $element['settings'] ?? array() ) ) as $leaf ) {
 					$count = substr_count( $leaf['value'], $search );
 					if ( $count > 0 ) {
@@ -229,12 +282,17 @@ final class Elementor_Tools extends Tools {
 			if ( is_wp_error( $valid ) ) {
 				return $valid;
 			}
+			// Undo only takes this back in place while the setting still holds
+			// exactly what this change wrote; it then puts back the value from
+			// the copy taken before (see inverted()).
 			$ops[] = array(
 				'element_id' => $hit['element_id'],
 				'path'       => $hit['path'],
 				'search'     => $search,
 				'replace'    => $replace,
-				'count'      => substr_count( $new, $replace ),
+				'count'      => $hit['count'],
+				'before'     => self::digest( $hit['value'] ),
+				'after'      => self::digest( $new ),
 				'new'        => $new,
 			);
 		}
@@ -297,6 +355,10 @@ final class Elementor_Tools extends Tools {
 		if ( ! $settings ) {
 			return new WP_Error( 'pressley_nothing_to_do', 'Give at least one setting to change.', array( 'status' => 400 ) );
 		}
+		$valid = self::check_depth( $settings );
+		if ( is_wp_error( $valid ) ) {
+			return $valid;
+		}
 		$target = (string) $input['element_id'];
 		$old    = null;
 		self::walk(
@@ -309,6 +371,16 @@ final class Elementor_Tools extends Tools {
 		);
 		if ( null === $old ) {
 			return new WP_Error( 'pressley_not_found', 'There is no element with that ID on this page.', array( 'status' => 404 ) );
+		}
+		// An atomic setting given as a plain value keeps its type tag, so the
+		// element does not break: "New heading" becomes {"$$type":"escaped-html","value":"New heading"}.
+		foreach ( $settings as $key => $value ) {
+			if ( is_scalar( $value ) && is_array( $old[ $key ] ?? null ) && isset( $old[ $key ]['$$type'] ) && is_scalar( $old[ $key ]['value'] ?? null ) ) {
+				$settings[ $key ] = array(
+					'$$type' => $old[ $key ]['$$type'],
+					'value'  => $value,
+				);
+			}
 		}
 
 		$old_strings = array();
@@ -388,15 +460,17 @@ final class Elementor_Tools extends Tools {
 			return $valid;
 		}
 
-		// Every text that was not already on the page must be clean.
+		// Every text that was not already on the page, in the same setting, must
+		// be clean. Atomic elements also carry styles and interactions next to
+		// their settings, so everything but the children is checked.
 		$current = self::load( $post->ID );
 		$known   = array();
 		if ( ! is_wp_error( $current ) ) {
 			self::walk(
 				$current,
 				static function ( array &$element ) use ( &$known ): void {
-					foreach ( self::strings( (array) ( $element['settings'] ?? array() ) ) as $leaf ) {
-						$known[ $leaf['value'] ] = true;
+					foreach ( self::element_strings( $element ) as $leaf ) {
+						$known[ implode( "\x1f", $leaf['path'] ) . "\x1e" . $leaf['value'] ] = true;
 					}
 				}
 			);
@@ -405,8 +479,8 @@ final class Elementor_Tools extends Tools {
 		self::walk(
 			$elements,
 			static function ( array &$element ) use ( &$problem, $known ): void {
-				foreach ( self::strings( (array) ( $element['settings'] ?? array() ) ) as $leaf ) {
-					if ( null === $problem && ! isset( $known[ $leaf['value'] ] ) ) {
+				foreach ( self::element_strings( $element ) as $leaf ) {
+					if ( null === $problem && ! isset( $known[ implode( "\x1f", $leaf['path'] ) . "\x1e" . $leaf['value'] ] ) ) {
 						$valid = self::validate_leaf( $leaf['path'], '', $leaf['value'] );
 						if ( is_wp_error( $valid ) ) {
 							$problem = $valid;
@@ -514,6 +588,8 @@ final class Elementor_Tools extends Tools {
 		}
 		delete_post_meta( $post_id, '_elementor_css' );
 		delete_post_meta( $post_id, '_elementor_element_cache' );
+		// The list of widget scripts and styles the page needs; Elementor rebuilds it on the next visit.
+		delete_post_meta( $post_id, '_elementor_page_assets' );
 		if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
 			try {
 				\Elementor\Core\Files\CSS\Post::create( $post_id )->delete();
@@ -572,9 +648,18 @@ final class Elementor_Tools extends Tools {
 		if ( null === $elements ) {
 			return false;
 		}
+		// Taking replacements back does not make the rest of the document the
+		// work of whoever clicked Undo: keep Elementor's "last editor" as it was.
+		$had_editor           = metadata_exists( 'post', $post_id, self::LAST_EDITOR );
+		$editor               = get_post_meta( $post_id, self::LAST_EDITOR, true );
 		$was                  = Snapshots::$restoring;
 		Snapshots::$restoring = true;
 		$saved                = self::save( $post_id, $elements );
+		if ( $had_editor ) {
+			update_post_meta( $post_id, self::LAST_EDITOR, $editor );
+		} else {
+			delete_post_meta( $post_id, self::LAST_EDITOR );
+		}
 		Snapshots::$restoring = $was;
 		return ! is_wp_error( $saved );
 	}
@@ -674,6 +759,10 @@ final class Elementor_Tools extends Tools {
 	private static function strings( array $settings, array $path = array() ): array {
 		$out = array();
 		foreach ( $settings as $key => $value ) {
+			// Atomic (V4) type tags ("string", "url", "link"…) are structure, never text.
+			if ( '$$type' === $key ) {
+				continue;
+			}
 			$here = array_merge( $path, array( (string) $key ) );
 			if ( is_string( $value ) ) {
 				if ( '' !== $value ) {
@@ -682,11 +771,66 @@ final class Elementor_Tools extends Tools {
 						'value' => $value,
 					);
 				}
-			} elseif ( is_array( $value ) && count( $here ) < 8 ) {
+			} elseif ( is_array( $value ) && count( $here ) < self::MAX_SETTINGS_DEPTH ) {
 				$out = array_merge( $out, self::strings( $value, $here ) );
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Everything an element stores besides its identity and children:
+	 * settings and, for atomic elements, styles, interactions and the like.
+	 *
+	 * @param array<string,mixed> $element Element.
+	 * @return array<string,mixed>
+	 */
+	private static function element_data( array $element ): array {
+		return array_diff_key(
+			$element,
+			array(
+				'id'         => true,
+				'elType'     => true,
+				'widgetType' => true,
+				'elements'   => true,
+				'isInner'    => true,
+				'version'    => true,
+			)
+		);
+	}
+
+	/**
+	 * Every string an element stores besides its identity and children, with
+	 * the key path to it (starting with "settings", "styles"…).
+	 *
+	 * @param array<string,mixed> $element Element.
+	 * @return array<int,array{path:string[],value:string}>
+	 */
+	private static function element_strings( array $element ): array {
+		return self::strings( self::element_data( $element ) );
+	}
+
+	/**
+	 * Refuses settings nested deeper than the tools can check.
+	 *
+	 * @param array<mixed> $settings Settings.
+	 * @param int          $depth    Current depth.
+	 * @return true|WP_Error
+	 */
+	private static function check_depth( array $settings, int $depth = 1 ) {
+		foreach ( $settings as $value ) {
+			if ( ! is_array( $value ) ) {
+				continue;
+			}
+			if ( $depth >= self::MAX_SETTINGS_DEPTH ) {
+				return new WP_Error( 'pressley_bad_json', sprintf( 'Element settings may be nested at most %d levels deep.', self::MAX_SETTINGS_DEPTH ), array( 'status' => 400 ) );
+			}
+			$valid = self::check_depth( $value, $depth + 1 );
+			if ( is_wp_error( $valid ) ) {
+				return $valid;
+			}
+		}
+		return true;
 	}
 
 	/**
@@ -758,11 +902,37 @@ final class Elementor_Tools extends Tools {
 		if ( is_wp_error( $valid ) ) {
 			return $valid;
 		}
-		$key = strtolower( (string) end( $path ) );
-		if ( in_array( $key, array( 'url', 'link', 'href', 'src' ), true ) || str_ends_with( $key, '_url' ) ) {
-			return Html_Guard::validate_url( $new );
+		// Look at every key on the way to the value: atomic (V4) settings keep
+		// the actual text one or two levels below the setting's name, e.g.
+		// link.value.destination.value or attributes.value.0.value.key.value.
+		$is_url        = false;
+		$in_attributes = false;
+		$is_css        = false;
+		foreach ( $path as $segment ) {
+			$segment = strtolower( (string) $segment );
+			if ( in_array( $segment, self::URL_KEYS, true ) || str_ends_with( $segment, '_url' ) ) {
+				$is_url = true;
+			}
+			if ( str_contains( $segment, 'attributes' ) ) {
+				$in_attributes = true;
+			}
+			if ( str_contains( $segment, 'css' ) || 'styles' === $segment ) {
+				$is_css = true;
+			}
 		}
-		if ( Html_Guard::needed() && str_contains( $key, 'attributes' ) && preg_match( '/(^|[\s,|])on[a-z]+\s*\|/i', $new ) ) {
+		if ( Html_Guard::needed() && $is_css && $new !== $old && preg_match( '/expression\s*\(|javascript\s*:|vbscript\s*:|behaviou?r\s*:|-moz-binding|@import|<\s*\/?\s*style/i', $new ) ) {
+			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds CSS the assistant is not allowed to write (scripts, imports or a closing style tag). Nothing was changed.', 'pressley' ), array( 'status' => 400 ) );
+		}
+		if ( $is_url || $in_attributes ) {
+			$valid = Html_Guard::validate_url( $new );
+			if ( is_wp_error( $valid ) ) {
+				return $valid;
+			}
+		}
+		// Classic custom attributes are "name|value" lines; atomic ones store the name on its own.
+		$handler = preg_match( '/(^|[\s,|])on[a-z]+\s*\|/i', $new )
+			|| ( in_array( 'key', array_map( 'strtolower', array_map( 'strval', $path ) ), true ) && preg_match( '/^on[a-z]+$/i', trim( $new ) ) );
+		if ( Html_Guard::needed() && $in_attributes && $handler ) {
 			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds an event handler, which the assistant is not allowed to write. Nothing was changed.', 'pressley' ), array( 'status' => 400 ) );
 		}
 		return true;
@@ -793,6 +963,10 @@ final class Elementor_Tools extends Tools {
 				|| ( isset( $element['elements'] ) && ! is_array( $element['elements'] ) )
 			) {
 				return new WP_Error( 'pressley_bad_json', 'Every element needs a string "id" (6–12 letters or digits), an "elType", and array "settings" and "elements".', array( 'status' => 400 ) );
+			}
+			$valid = self::check_depth( self::element_data( $element ) );
+			if ( is_wp_error( $valid ) ) {
+				return $valid;
 			}
 			$valid = self::validate_tree( (array) ( $element['elements'] ?? array() ), $depth + 1, $nodes );
 			if ( is_wp_error( $valid ) ) {

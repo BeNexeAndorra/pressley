@@ -1,14 +1,15 @@
 /**
  * Change log: everything the assistant changed, with the version before, and
- * a button to take any of it back.
+ * a button to take any of it back. When the owner reviews changes first, the
+ * assistant's proposals wait here to be approved or rejected.
  */
 import { Notice, Spinner } from '@wordpress/components';
 import { useCallback, useEffect, useRef, useState } from '@wordpress/element';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf, _x } from '@wordpress/i18n';
 
 import { api, errorMessage } from '../api';
-import { Chip, Danger, PageHeader, Plain, Secondary } from '../components/ui';
-import { friendlyDate, originLabel, urls } from '../utils';
+import { Chip, Danger, PageHeader, Plain, Primary, Secondary } from '../components/ui';
+import { friendlyDate, originLabel, statusInfo, toastMessage, urls } from '../utils';
 
 const periods = () => [
 	{ id: 'all', label: __( 'All', 'pressley' ) },
@@ -21,10 +22,165 @@ const byline = ( change ) =>
 	[ change.object_title, originLabel( change ), change.requested_by ].filter( Boolean ).join( ' · ' );
 
 function StatusChip( { status } ) {
-	return status === 'undone' ? (
-		<Chip tone="neutral">{ __( 'Undone', 'pressley' ) }</Chip>
-	) : (
-		<Chip tone="success">{ __( 'Applied', 'pressley' ) }</Chip>
+	const { label, tone } = statusInfo( status );
+	return <Chip tone={ tone }>{ label }</Chip>;
+}
+
+/** One changed field: the whole value, or the places where a long one differs. */
+function ReviewField( { field } ) {
+	const hunks = field.hunks || [ { before: field.before, after: field.after } ];
+	return (
+		<li className="pressley-review__field">
+			<span className="pressley-review__label">{ field.label }</span>
+			{ hunks.map( ( hunk, index ) => (
+				<div className="pressley-review__hunk" key={ index }>
+					<div className="pressley-review__side">
+						<span className="pressley-diff__label">{ __( 'Now', 'pressley' ) }</span>
+						<code>{ hunk.before || '—' }</code>
+					</div>
+					<div className="pressley-review__side is-after">
+						<span className="pressley-diff__label">{ __( 'Proposed', 'pressley' ) }</span>
+						<code>{ hunk.after || '—' }</code>
+					</div>
+				</div>
+			) ) }
+			{ field.more > 0 && (
+				<span className="pressley-muted">
+					{ sprintf(
+						/* translators: %d: number of other places that change. */
+						_n( 'And %d more place in this field.', 'And %d more places in this field.', field.more, 'pressley' ),
+						field.more
+					) }
+				</span>
+			) }
+		</li>
+	);
+}
+
+/**
+ * Everything approving would put live: every field, link and setting that
+ * differs, markup included. The summary is written by the assistant and the
+ * excerpt shows only visible text, so this is what the owner checks.
+ */
+function Review( { review } ) {
+	if ( ! review || ( ! review.items.length && ! review.links_added.length ) ) {
+		return null;
+	}
+	return (
+		<section className="pressley-review" aria-label={ __( 'What approving changes', 'pressley' ) }>
+			<h4 className="pressley-review__title">{ __( 'What approving changes', 'pressley' ) }</h4>
+			{ review.text_unchanged && (
+				<Notice status="warning" isDismissible={ false }>
+					{ __(
+						'The visible text stays the same: only the markup, links or settings change. Check them below before you approve.',
+						'pressley'
+					) }
+				</Notice>
+			) }
+			{ review.links_added.length > 0 && (
+				<div className="pressley-review__links is-added">
+					<span className="pressley-review__label">{ __( 'New or changed links', 'pressley' ) }</span>
+					<ul>
+						{ review.links_added.map( ( url ) => (
+							<li key={ url }>
+								<code>{ url }</code>
+							</li>
+						) ) }
+					</ul>
+				</div>
+			) }
+			{ review.links_removed.length > 0 && (
+				<div className="pressley-review__links">
+					<span className="pressley-review__label">{ __( 'Links that disappear', 'pressley' ) }</span>
+					<ul>
+						{ review.links_removed.map( ( url ) => (
+							<li key={ url }>
+								<code>{ url }</code>
+							</li>
+						) ) }
+					</ul>
+				</div>
+			) }
+			{ review.items.map( ( item, index ) => (
+				<div className="pressley-review__item" key={ index }>
+					<span className="pressley-strong">
+						{ item.title }
+						{ item.created && (
+							<>
+								{ ' ' }
+								<Chip tone="gold">{ __( 'New', 'pressley' ) }</Chip>
+							</>
+						) }
+					</span>
+					{ item.fields.length > 0 && (
+						<ul className="pressley-review__fields">
+							{ item.fields.map( ( field, position ) => (
+								<ReviewField key={ position } field={ field } />
+							) ) }
+						</ul>
+					) }
+				</div>
+			) ) }
+		</section>
+	);
+}
+
+/** Approve and publish / Reject, for a change waiting for approval. */
+function Approval( { change, busy, act } ) {
+	const [ confirming, setConfirming ] = useState( false );
+	const approve = change.approve || { possible: false, reason: '', expires: '' };
+
+	return (
+		<div className="pressley-approval">
+			<p className="pressley-approval__lead">
+				{ __( 'Waiting for your approval. The site still shows the version from before.', 'pressley' ) }
+			</p>
+			{ ! approve.possible && approve.reason && (
+				<Notice status="warning" isDismissible={ false }>
+					{ approve.reason }
+				</Notice>
+			) }
+
+			{ ! confirming && (
+				<div className="pressley-actions">
+					<Primary isBusy={ busy } disabled={ busy || ! approve.possible } onClick={ () => act( 'approve' ) }>
+						{ __( 'Approve and publish', 'pressley' ) }
+					</Primary>
+					<Danger disabled={ busy } onClick={ () => setConfirming( true ) }>
+						{ __( 'Reject', 'pressley' ) }
+					</Danger>
+					{ change.view_url && (
+						<Secondary href={ change.view_url } target="_blank" rel="noreferrer">
+							{ __( 'View the live page', 'pressley' ) }
+						</Secondary>
+					) }
+				</div>
+			) }
+
+			{ confirming && (
+				<div className="pressley-confirm" role="alertdialog" aria-label={ __( 'Confirm rejection', 'pressley' ) }>
+					<span>
+						{ __(
+							'Reject this change? It will never go live, and anything it created (a draft page, a menu item) is removed, unless you have edited it since.',
+							'pressley'
+						) }
+					</span>
+					<div className="pressley-actions">
+						<Danger
+							className="is-solid"
+							isBusy={ busy }
+							disabled={ busy }
+							onClick={ () => act( 'reject' ).then( () => setConfirming( false ) ) }
+						>
+							{ __( 'Yes, reject it', 'pressley' ) }
+						</Danger>
+						<Secondary disabled={ busy } onClick={ () => setConfirming( false ) }>
+							{ __( 'Cancel', 'pressley' ) }
+						</Secondary>
+					</div>
+				</div>
+			) }
+		</div>
 	);
 }
 
@@ -51,13 +207,17 @@ function Detail( { id, onChanged } ) {
 	const act = ( action ) => {
 		setBusy( true );
 		setError( '' );
-		api[ action ]( id )
+		return api[ action ]( id )
 			.then( ( result ) => {
 				setChange( result );
 				setConfirming( false );
 				onChanged( result, action );
 			} )
-			.catch( ( reason ) => setError( errorMessage( reason, __( 'That did not work. Try again.', 'pressley' ) ) ) )
+			.catch( ( reason ) => {
+				setError( errorMessage( reason, __( 'That did not work. Try again.', 'pressley' ) ) );
+				// Show why, as things stand now (a page may have been locked meanwhile).
+				api.change( id ).then( setChange ).catch( () => {} );
+			} )
 			.finally( () => setBusy( false ) );
 	};
 
@@ -69,8 +229,30 @@ function Detail( { id, onChanged } ) {
 		);
 	}
 
+	const pending = change.status === 'pending';
+	const closed = change.status === 'rejected' || change.status === 'expired';
 	const undone = change.status === 'undone';
+	const applied = change.status === 'applied';
 	const undo = change.undo || { possible: false, reason: '', exact: true, later: 0 };
+
+	let copy = __( 'Not needed for this kind of change', 'pressley' );
+	if ( pending ) {
+		copy = change.approve?.expires
+			? sprintf(
+					/* translators: %s: date, e.g. "3 December, 10:42". */
+					__( 'The proposal is kept until %s', 'pressley' ),
+					friendlyDate( change.approve.expires )
+			  )
+			: __( 'The proposal is kept until you decide', 'pressley' );
+	} else if ( closed ) {
+		copy = __( 'Not kept: this change never went live', 'pressley' );
+	} else if ( change.undoable ) {
+		copy = sprintf(
+			/* translators: %d: number of days. */
+			_n( 'Kept for %d day', 'Kept for %d days', change.retention_days, 'pressley' ),
+			change.retention_days
+		);
+	}
 
 	return (
 		<aside className="pressley-card pressley-detail" aria-label={ __( 'Change details', 'pressley' ) }>
@@ -79,6 +261,16 @@ function Detail( { id, onChanged } ) {
 					{ [ friendlyDate( change.created ), originLabel( change ) ].join( ' · ' ) }
 				</span>
 				<h3 className="pressley-card__title">{ change.summary }</h3>
+				{ pending && (
+					<span className="pressley-muted">
+						{ __( 'Title written by the assistant. Check what really changes below.', 'pressley' ) }
+					</span>
+				) }
+				{ ( pending || closed ) && (
+					<div className="pressley-detail__status">
+						<StatusChip status={ change.status } />
+					</div>
+				) }
 			</div>
 
 			{ ( change.before || change.after ) && (
@@ -88,11 +280,15 @@ function Detail( { id, onChanged } ) {
 						<span>{ change.before || '—' }</span>
 					</div>
 					<div className="pressley-diff__side is-after">
-						<span className="pressley-diff__label">{ __( 'After', 'pressley' ) }</span>
+						<span className="pressley-diff__label">
+							{ pending || closed ? __( 'Proposed', 'pressley' ) : __( 'After', 'pressley' ) }
+						</span>
 						<span>{ change.after || '—' }</span>
 					</div>
 				</div>
 			) }
+
+			{ pending && <Review review={ change.review } /> }
 
 			<dl className="pressley-facts">
 				{ change.object_title && (
@@ -107,16 +303,30 @@ function Detail( { id, onChanged } ) {
 						<dd>{ change.requested_by }</dd>
 					</>
 				) }
-				<dt>{ __( 'Copy', 'pressley' ) }</dt>
-				<dd>
-					{ change.undoable
-						? sprintf(
-								/* translators: %d: number of days. */
-								_n( 'Kept for %d day', 'Kept for %d days', change.retention_days, 'pressley' ),
-								change.retention_days
-						  )
-						: __( 'Not needed for this kind of change', 'pressley' ) }
-				</dd>
+				{ change.approval?.state === 'unreviewed' && (
+					<>
+						<dt>{ __( 'Review', 'pressley' ) }</dt>
+						<dd>{ __( 'Went live without review: this kind of change cannot be held back.', 'pressley' ) }</dd>
+					</>
+				) }
+				{ change.approval?.kept > 0 && (
+					<>
+						<dt>{ __( 'Kept', 'pressley' ) }</dt>
+						<dd>
+							{ __( 'What this proposal created was kept, because it was edited or used after it was proposed.', 'pressley' ) }
+						</dd>
+					</>
+				) }
+				{ change.approval?.decided && change.approval.state !== 'pending' && (
+					<>
+						<dt>
+							{ change.approval.state === 'approved' ? __( 'Approved', 'pressley' ) : __( 'Decided', 'pressley' ) }
+						</dt>
+						<dd>{ [ friendlyDate( change.approval.decided ), change.approval.decided_by ].filter( Boolean ).join( ' · ' ) }</dd>
+					</>
+				) }
+				<dt>{ _x( 'Copy', 'noun: the saved earlier version', 'pressley' ) }</dt>
+				<dd>{ copy }</dd>
 			</dl>
 
 			{ error && (
@@ -125,7 +335,17 @@ function Detail( { id, onChanged } ) {
 				</Notice>
 			) }
 
-			{ ! undone && undo.possible && ! confirming && (
+			{ pending && <Approval change={ change } busy={ busy } act={ act } /> }
+
+			{ closed && (
+				<p className="pressley-muted">
+					{ change.status === 'rejected'
+						? __( 'This change was rejected. The site keeps the version from before.', 'pressley' )
+						: __( 'Nobody approved this change in time, so it expired. The site keeps the version from before.', 'pressley' ) }
+				</p>
+			) }
+
+			{ applied && undo.possible && ! confirming && (
 				<div className="pressley-actions">
 					<Danger onClick={ () => setConfirming( true ) }>{ __( 'Undo this change', 'pressley' ) }</Danger>
 					{ change.view_url && (
@@ -136,7 +356,7 @@ function Detail( { id, onChanged } ) {
 				</div>
 			) }
 
-			{ ! undone && undo.possible && confirming && (
+			{ applied && undo.possible && confirming && (
 				<div className="pressley-confirm" role="alertdialog" aria-label={ __( 'Confirm undo', 'pressley' ) }>
 					<span>
 						{ undo.exact
@@ -163,7 +383,7 @@ function Detail( { id, onChanged } ) {
 				</div>
 			) }
 
-			{ ! undone && ! undo.possible && undo.reason && <p className="pressley-muted">{ undo.reason }</p> }
+			{ applied && ! undo.possible && undo.reason && <p className="pressley-muted">{ undo.reason }</p> }
 
 			{ undone && (
 				<>
@@ -181,12 +401,30 @@ function Detail( { id, onChanged } ) {
 	);
 }
 
-export default function Changes() {
+/** Message shown above the list after an action. */
+function Toast( { toast, onRedo } ) {
+	const message = toastMessage( toast.action );
+	if ( ! message ) {
+		return null;
+	}
+	return (
+		<div className="pressley-toast" role="status">
+			<span>
+				<strong>{ message.title }</strong> { message.text }
+			</span>
+			{ toast.action === 'undo' && <Plain onClick={ onRedo }>{ __( 'Apply it again', 'pressley' ) }</Plain> }
+		</div>
+	);
+}
+
+export default function Changes( { reload } ) {
 	const [ period, setPeriod ] = useState( 'all' );
+	const [ waiting, setWaiting ] = useState( false );
 	const [ search, setSearch ] = useState( '' );
 	const [ query, setQuery ] = useState( '' );
 	const [ items, setItems ] = useState( null );
 	const [ total, setTotal ] = useState( 0 );
+	const [ pendingCount, setPendingCount ] = useState( 0 );
 	const [ page, setPage ] = useState( 1 );
 	const [ selected, setSelected ] = useState( null );
 	const [ toast, setToast ] = useState( null );
@@ -202,12 +440,17 @@ export default function Changes() {
 	const load = useCallback(
 		( nextPage ) => {
 			const current = ++request.current;
-			api.changes( { period, search: query, page: nextPage } )
+			const args = { period, search: query, page: nextPage };
+			if ( waiting ) {
+				args.status = 'pending';
+			}
+			api.changes( args )
 				.then( ( result ) => {
 					if ( current !== request.current ) {
 						return;
 					}
 					setTotal( result.total );
+					setPendingCount( result.pending || 0 );
 					setPage( nextPage );
 					setItems( ( previous ) => ( nextPage === 1 ? result.items : [ ...( previous || [] ), ...result.items ] ) );
 					if ( nextPage === 1 ) {
@@ -216,7 +459,7 @@ export default function Changes() {
 				} )
 				.catch( ( reason ) => setError( errorMessage( reason, __( 'The change log could not be loaded.', 'pressley' ) ) ) );
 		},
-		[ period, query ]
+		[ period, query, waiting ]
 	);
 
 	useEffect( () => {
@@ -224,23 +467,45 @@ export default function Changes() {
 		load( 1 );
 	}, [ load ] );
 
-	const onChanged = ( change, action ) => {
+	const updateItem = ( change ) =>
 		setItems( ( previous ) => ( previous || [] ).map( ( item ) => ( item.id === change.id ? { ...item, status: change.status } : item ) ) );
-		setToast( action === 'undo' ? change.id : null );
+
+	const onChanged = ( change, action ) => {
+		updateItem( change );
+		setToast( { action, id: change.id } );
+		if ( action === 'approve' || action === 'reject' ) {
+			setPendingCount( ( count ) => Math.max( 0, count - 1 ) );
+			if ( reload ) {
+				reload();
+			}
+		}
 	};
 
 	const redoFromToast = () => {
-		const id = toast;
+		const id = toast.id;
 		setToast( null );
 		api.redo( id )
 			.then( ( change ) => {
-				setItems( ( previous ) => ( previous || [] ).map( ( item ) => ( item.id === change.id ? { ...item, status: change.status } : item ) ) );
+				updateItem( change );
 				// Reload the open panel so it shows the new state.
 				setSelected( null );
 				setTimeout( () => setSelected( id ), 0 );
 			} )
 			.catch( ( reason ) => setError( errorMessage( reason, __( 'That did not work. Try again.', 'pressley' ) ) ) );
 	};
+
+	const filtered = query || period !== 'all' || waiting;
+	const empty = {
+		title: __( 'No changes yet', 'pressley' ),
+		hint: __( 'When your assistant changes something on the site, it will appear here with the version from before.', 'pressley' ),
+	};
+	if ( waiting && ! query && period === 'all' ) {
+		empty.title = __( 'Nothing is waiting for approval', 'pressley' );
+		empty.hint = __( 'Changes the assistant proposes wait here until you approve or reject them.', 'pressley' );
+	} else if ( filtered ) {
+		empty.title = __( 'Nothing matches', 'pressley' );
+		empty.hint = __( 'Try another period or a different word.', 'pressley' );
+	}
 
 	return (
 		<>
@@ -262,6 +527,20 @@ export default function Changes() {
 								</button>
 							) ) }
 						</div>
+						{ ( pendingCount > 0 || waiting ) && (
+							<button
+								type="button"
+								className={ `pressley-waiting-filter${ waiting ? ' is-selected' : '' }` }
+								aria-pressed={ waiting }
+								onClick={ () => setWaiting( ! waiting ) }
+							>
+								{ sprintf(
+									/* translators: %d: number of changes waiting for approval. */
+									_n( '%d waiting for approval', '%d waiting for approval', pendingCount, 'pressley' ),
+									pendingCount
+								) }
+							</button>
+						) }
 						<label htmlFor="pressley-search" className="screen-reader-text">
 							{ __( 'Search the change log', 'pressley' ) }
 						</label>
@@ -269,7 +548,7 @@ export default function Changes() {
 							id="pressley-search"
 							type="search"
 							className="pressley-search"
-							placeholder={ __( 'Search a change or a page', 'pressley' ) }
+							placeholder={ __( 'Search for a change or a page', 'pressley' ) }
 							value={ search }
 							onChange={ ( event ) => setSearch( event.target.value ) }
 						/>
@@ -283,15 +562,7 @@ export default function Changes() {
 				</Notice>
 			) }
 
-			{ toast && (
-				<div className="pressley-toast" role="status">
-					<span>
-						<strong>{ __( 'Change undone.', 'pressley' ) }</strong>{ ' ' }
-						{ __( 'The site shows the earlier version again.', 'pressley' ) }
-					</span>
-					<Plain onClick={ redoFromToast }>{ __( 'Apply it again', 'pressley' ) }</Plain>
-				</div>
-			) }
+			{ toast && <Toast toast={ toast } onRedo={ redoFromToast } /> }
 
 			{ items === null && (
 				<div className="pressley__loading" role="status">
@@ -302,15 +573,9 @@ export default function Changes() {
 
 			{ items && items.length === 0 && (
 				<div className="pressley-card pressley-empty">
-					<h3 className="pressley-card__title">
-						{ query || period !== 'all' ? __( 'Nothing matches', 'pressley' ) : __( 'No changes yet', 'pressley' ) }
-					</h3>
-					<p className="pressley-muted">
-						{ query || period !== 'all'
-							? __( 'Try another period or a different word.', 'pressley' )
-							: __( 'When your assistant changes something on the site, it will appear here with the version from before.', 'pressley' ) }
-					</p>
-					{ ! query && period === 'all' && (
+					<h3 className="pressley-card__title">{ empty.title }</h3>
+					<p className="pressley-muted">{ empty.hint }</p>
+					{ ! filtered && (
 						<div className="pressley-actions">
 							<Secondary href={ urls.connect }>{ __( 'Connect an assistant', 'pressley' ) }</Secondary>
 						</div>
@@ -325,7 +590,7 @@ export default function Changes() {
 							<button
 								key={ change.id }
 								type="button"
-								className={ `pressley-row${ selected === change.id ? ' is-selected' : '' }` }
+								className={ `pressley-row${ selected === change.id ? ' is-selected' : '' }${ change.status === 'pending' ? ' is-pending' : '' }` }
 								aria-pressed={ selected === change.id }
 								onClick={ () => setSelected( change.id ) }
 							>

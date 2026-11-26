@@ -57,6 +57,30 @@ export default function Permissions( { status, setStatus } ) {
 				) }
 
 				<div className="pressley-area">
+					<label className="pressley-area__text" htmlFor="pressley-approval">
+						<span className="pressley-area__name">{ __( 'Review changes before they go live', 'pressley' ) }</span>
+						<span className="pressley-muted">
+							{ __(
+								'The assistant’s changes wait in the change log until you approve them. Your own changes are not affected.',
+								'pressley'
+							) }
+						</span>
+						<span className="pressley-muted">
+							{ __(
+								'While this is on, the assistant cannot add files to the media library, because uploaded files are public at once.',
+								'pressley'
+							) }
+						</span>
+					</label>
+					<FormToggle
+						id="pressley-approval"
+						checked={ !! settings.require_approval }
+						disabled={ busy }
+						onChange={ () => save( { require_approval: ! settings.require_approval } ) }
+					/>
+				</div>
+
+				<div className="pressley-area">
 					<label className="pressley-area__text" htmlFor="pressley-structural">
 						<span className="pressley-area__name">{ __( 'Allow structural changes on the live site', 'pressley' ) }</span>
 						<span className="pressley-muted">
@@ -80,7 +104,7 @@ export default function Permissions( { status, setStatus } ) {
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'This site is', 'pressley' ) }
+						label={ __( 'Type of site', 'pressley' ) }
 						help={ __( 'Detected from the site settings unless you say otherwise.', 'pressley' ) }
 						value={ settings.environment }
 						disabled={ busy }

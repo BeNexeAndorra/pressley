@@ -40,6 +40,8 @@ final class Admin_Controller {
 			array( '/changes/(?P<id>\d+)', WP_REST_Server::READABLE, 'change' ),
 			array( '/changes/(?P<id>\d+)/undo', WP_REST_Server::CREATABLE, 'undo' ),
 			array( '/changes/(?P<id>\d+)/redo', WP_REST_Server::CREATABLE, 'redo' ),
+			array( '/changes/(?P<id>\d+)/approve', WP_REST_Server::CREATABLE, 'approve' ),
+			array( '/changes/(?P<id>\d+)/reject', WP_REST_Server::CREATABLE, 'reject' ),
 			array( '/connect', WP_REST_Server::CREATABLE, 'connect' ),
 			array( '/connect/test', WP_REST_Server::CREATABLE, 'test' ),
 			array( '/revoke', WP_REST_Server::CREATABLE, 'revoke' ),
@@ -110,9 +112,11 @@ final class Admin_Controller {
 				'environment'    => $site['environment'],
 			),
 			'stats'        => array(
-				'applied' => $stats['applied'],
-				'undone'  => $stats['undone'],
-				'last'    => self::iso( $stats['last_gmt'] ),
+				'applied'  => $stats['applied'],
+				'undone'   => $stats['undone'],
+				'rejected' => $stats['rejected'],
+				'pending'  => $stats['pending'],
+				'last'     => self::iso( $stats['last_gmt'] ),
 			),
 			'settings'     => array_merge( $settings, array( 'locked' => $locked ) ),
 			'requirements' => array(
@@ -154,14 +158,16 @@ final class Admin_Controller {
 		$result = Changes::query(
 			array(
 				'period'   => sanitize_key( (string) $request->get_param( 'period' ) ),
+				'status'   => sanitize_key( (string) $request->get_param( 'status' ) ),
 				'search'   => sanitize_text_field( (string) $request->get_param( 'search' ) ),
 				'page'     => (int) $request->get_param( 'page' ),
 				'per_page' => 20,
 			)
 		);
 		return array(
-			'items' => array_map( array( Changes::class, 'present' ), $result['items'] ),
-			'total' => $result['total'],
+			'items'   => array_map( array( Changes::class, 'present' ), $result['items'] ),
+			'total'   => $result['total'],
+			'pending' => Changes::pending_count(),
 		);
 	}
 
@@ -200,6 +206,29 @@ final class Admin_Controller {
 	public function redo( WP_REST_Request $request ) {
 		$this->as_admin();
 		$row = Changes::redo( (int) $request['id'] );
+		return is_wp_error( $row ) ? $row : Changes::present( $row, true );
+	}
+
+	/**
+	 * Approves a change the assistant proposed, putting it live. Permissions
+	 * are checked again, as they are now.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return array<string,mixed>|WP_Error
+	 */
+	public function approve( WP_REST_Request $request ) {
+		$row = Changes::approve( (int) $request['id'] );
+		return is_wp_error( $row ) ? $row : Changes::present( $row, true );
+	}
+
+	/**
+	 * Rejects a change the assistant proposed. It never goes live.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return array<string,mixed>|WP_Error
+	 */
+	public function reject( WP_REST_Request $request ) {
+		$row = Changes::reject( (int) $request['id'] );
 		return is_wp_error( $row ) ? $row : Changes::present( $row, true );
 	}
 

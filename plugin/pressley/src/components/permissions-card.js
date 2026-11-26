@@ -75,7 +75,7 @@ export default function PermissionsCard( { status, setStatus } ) {
 			{ light && (
 				<Notice status="info" isDismissible={ false }>
 					{ __(
-						'This connection is in Light mode: only Content is available. Create a new access in Full mode to use the other areas.',
+						'This connection is in Light mode: only Content is available. Create a new access key in Full mode to use the other areas.',
 						'pressley'
 					) }
 				</Notice>

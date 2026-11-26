@@ -42,14 +42,25 @@ final class Change {
 	/**
 	 * Copies an object before it is modified. Safe to call more than once.
 	 *
-	 * @param string     $type      "post", "product" or "option".
-	 * @param int|string $object_id Object ID or option name.
+	 * The assistant may not touch an object that already has a change waiting
+	 * for the owner's approval: approving that change would overwrite the
+	 * newer work.
+	 *
+	 * @param string     $type          "post", "product", "meta" or "option".
+	 * @param int|string $object_id     Object ID or option name.
+	 * @param bool       $check_pending Whether to refuse objects with a change waiting for approval.
 	 * @return true|WP_Error When the copy fails the tool must stop.
 	 */
-	public function protect( string $type, $object_id ) {
+	public function protect( string $type, $object_id, bool $check_pending = true ) {
 		$key = $type . ':' . $object_id;
 		if ( isset( $this->protected[ $key ] ) ) {
 			return true;
+		}
+		if ( $check_pending && Assistant_User::is_current() ) {
+			$pending = Changes::pending_conflict( $type, (string) $object_id, $this->id );
+			if ( $pending ) {
+				return self::pending_error( $pending );
+			}
 		}
 		$payload = Snapshots::capture( $type, (string) $object_id );
 		if ( is_wp_error( $payload ) ) {
@@ -104,5 +115,26 @@ final class Change {
 	 */
 	public function has_snapshots(): bool {
 		return (bool) $this->protected;
+	}
+
+	/**
+	 * Refusal for a write to something with a change waiting for approval.
+	 *
+	 * @param array{id:int,title:string} $pending The waiting change.
+	 */
+	public static function pending_error( array $pending ): WP_Error {
+		return new WP_Error(
+			'pressley_pending_approval',
+			sprintf(
+				/* translators: 1: page or item title. 2: change ID. */
+				__( '“%1$s” already has a change waiting for the site owner’s approval (change #%2$d), so nothing was changed. Further changes to it are refused until the owner approves or rejects that one, so that approving it cannot overwrite newer work.', 'pressley' ),
+				$pending['title'],
+				$pending['id']
+			),
+			array(
+				'status'    => 409,
+				'change_id' => $pending['id'],
+			)
+		);
 	}
 }

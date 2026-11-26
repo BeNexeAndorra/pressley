@@ -10,6 +10,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Test helpers (development only): copied into mu-plugins so they load on every request.
+if ( defined( 'WPMU_PLUGIN_DIR' ) && wp_mkdir_p( WPMU_PLUGIN_DIR ) ) {
+	foreach ( glob( __DIR__ . '/mu-plugins/*.php' ) ?: array() as $pressley_helper ) {
+		copy( $pressley_helper, WPMU_PLUGIN_DIR . '/' . basename( $pressley_helper ) );
+	}
+}
+
 if ( get_option( 'pressley_demo_seeded' ) ) {
 	return;
 }

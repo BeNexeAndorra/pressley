@@ -170,6 +170,10 @@ final class Woo_Tools extends Tools {
 			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to change this product.', 'pressley' ), array( 'status' => 403 ) );
 		}
 
+		if ( $product->is_type( 'variable' ) && ( isset( $input['regular_price'] ) || isset( $input['sale_price'] ) ) ) {
+			return new WP_Error( 'pressley_variable_price', 'This is a variable product: its prices belong to its variations. Read it with pressley/product-get and change the price of each variation by its own ID.', array( 'status' => 400 ) );
+		}
+
 		$props = array();
 		foreach ( array( 'regular_price', 'sale_price' ) as $price ) {
 			if ( isset( $input[ $price ] ) ) {
@@ -179,6 +183,11 @@ final class Woo_Tools extends Tools {
 				}
 				$props[ $price ] = '' === $value ? '' : wc_format_decimal( $value );
 			}
+		}
+		$regular = $props['regular_price'] ?? (string) $product->get_regular_price( 'edit' );
+		$sale    = $props['sale_price'] ?? (string) $product->get_sale_price( 'edit' );
+		if ( '' !== $sale && ( '' === $regular || (float) $sale >= (float) $regular ) && ( isset( $props['sale_price'] ) || isset( $props['regular_price'] ) ) ) {
+			return new WP_Error( 'pressley_bad_price', sprintf( 'The sale price (%1$s) must be lower than the regular price (%2$s). Change both, or pass "" as sale_price to remove the sale.', $sale, '' === $regular ? 'none' : $regular ), array( 'status' => 400 ) );
 		}
 		if ( isset( $input['name'] ) ) {
 			$props['name'] = sanitize_text_field( (string) $input['name'] );
@@ -296,6 +305,8 @@ final class Woo_Tools extends Tools {
 			'sku'            => $product->get_sku(),
 			'regular_price'  => $product->get_regular_price( 'edit' ),
 			'sale_price'     => $product->get_sale_price( 'edit' ),
+			// What a customer pays now; for a variable product, the lowest variation price.
+			'price'          => (string) $product->get_price(),
 			'stock_status'   => $product->get_stock_status(),
 			'stock_quantity' => $product->get_stock_quantity(),
 			'link'           => $product->get_permalink(),

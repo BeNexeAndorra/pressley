@@ -26,6 +26,21 @@ const startOfDay = ( date ) =>
 const capitalize = ( text ) => text.charAt( 0 ).toUpperCase() + text.slice( 1 );
 
 /**
+ * "Elementor and WooCommerce" in the viewer's language ("Elementor i WooCommerce", "Elementor y WooCommerce"…).
+ *
+ * @param {string[]} items Items to list.
+ * @return {string} The list as a phrase.
+ */
+export function listOf( items ) {
+	const list = items.filter( Boolean );
+	try {
+		return new Intl.ListFormat( locale, { style: 'long', type: 'conjunction' } ).format( list );
+	} catch {
+		return list.join( ', ' );
+	}
+}
+
+/**
  * "Today, 10:42" · "Yesterday, 18:03" · "Monday, 17:20" · "3 November, 09:15".
  *
  * @param {string} iso ISO 8601 date.
@@ -153,6 +168,61 @@ export function originLabel( change ) {
 			return __( 'Dashboard', 'pressley' );
 		default:
 			return change.origin || __( 'Assistant', 'pressley' );
+	}
+}
+
+/**
+ * Label and chip tone of a change status.
+ *
+ * @param {string} status applied, undone, pending, rejected or expired.
+ * @return {{label: string, tone: string}} Label and tone.
+ */
+export function statusInfo( status ) {
+	switch ( status ) {
+		case 'pending':
+			return { label: __( 'Waiting for approval', 'pressley' ), tone: 'gold' };
+		case 'rejected':
+			return { label: __( 'Rejected', 'pressley' ), tone: 'neutral' };
+		case 'expired':
+			return { label: __( 'Expired', 'pressley' ), tone: 'neutral' };
+		case 'undone':
+			return { label: __( 'Undone', 'pressley' ), tone: 'neutral' };
+		default:
+			return { label: __( 'Applied', 'pressley' ), tone: 'success' };
+	}
+}
+
+/**
+ * What the change log says after the owner acted on a change, or null for
+ * an action it has no message for.
+ *
+ * @param {string} action undo, redo, approve or reject.
+ * @return {{title: string, text: string}|null} Message.
+ */
+export function toastMessage( action ) {
+	switch ( action ) {
+		case 'undo':
+			return {
+				title: __( 'Change undone.', 'pressley' ),
+				text: __( 'The site shows the earlier version again.', 'pressley' ),
+			};
+		case 'redo':
+			return {
+				title: __( 'Change applied again.', 'pressley' ),
+				text: __( 'It is live again, and can still be undone from here.', 'pressley' ),
+			};
+		case 'approve':
+			return {
+				title: __( 'Change approved.', 'pressley' ),
+				text: __( 'It is live now, and can still be undone from here.', 'pressley' ),
+			};
+		case 'reject':
+			return {
+				title: __( 'Change rejected.', 'pressley' ),
+				text: __( 'The site keeps the version from before.', 'pressley' ),
+			};
+		default:
+			return null;
 	}
 }
 
