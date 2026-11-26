@@ -426,7 +426,13 @@ test( 'a translation the assistant may not open is reported as taken, without it
 		assert.equal( again.body.data?.id, undefined );
 	} finally {
 		await settings( { locked_posts: seededLocks } );
+		// The owner deletes the binned page for good, so the suite can run again on the same site.
+		await admin.call( 'DELETE', `/wp/v2/pages/${ hidden }?force=true` );
 	}
+	const cleaned = await translations( about );
+	assert.equal( cleaned.translations.es, undefined );
+	assert.deepEqual( cleaned.not_readable, [] );
+	assert.deepEqual( cleaned.missing, [ 'es', 'en' ] );
 } );
 
 test( 'an Elementor page is only translated as a plain draft when the AI confirms it', async () => {

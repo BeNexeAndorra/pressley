@@ -24,7 +24,8 @@ defined( 'ABSPATH' ) || exit;
  *   3. Writes that duplicate a Pressley tool are refused, naming the tool.
  *   4. Writes that change orders, delete things or change site structure or
  *      settings are refused outright.
- *   5. Other read-only abilities are allowed.
+ *   5. Other read-only abilities are allowed while their Permissions area
+ *      allows reading (Store and System must be switched on).
  *   6. Anything else falls through to Recorder's area gate (unknown
  *      namespaces belong to "system", the most restricted area).
  *
@@ -177,6 +178,13 @@ final class Foreign_Abilities {
 		}
 		$annotations = is_object( $ability ) && method_exists( $ability, 'get_meta_item' ) ? (array) $ability->get_meta_item( 'annotations', array() ) : array();
 		$decision    = self::decide( $name, ! empty( $annotations['readonly'] ), self::policy() );
+		if ( 'allow' === $decision['verdict'] ) {
+			// Reading still needs its area: with Store or System switched off
+			// the assistant reads neither through Pressley's tools nor through
+			// another plugin's (content and design are always readable).
+			$allowed = Guard::authorize( self::area( $name ), false );
+			return is_wp_error( $allowed ) ? $allowed : null;
+		}
 		if ( 'refuse' !== $decision['verdict'] ) {
 			return null;
 		}
@@ -206,6 +214,23 @@ final class Foreign_Abilities {
 				'instead' => $instead,
 			)
 		);
+	}
+
+	/**
+	 * The Permissions area an ability of another plugin belongs to. Unknown
+	 * namespaces belong to "system", the most restricted area.
+	 *
+	 * @param string $name Ability name.
+	 */
+	public static function area( string $name ): string {
+		$areas     = array(
+			'elementor'   => 'content',
+			'core'        => 'content',
+			'woocommerce' => 'store',
+		);
+		$namespace = (string) strtok( $name, '/' );
+		/** This filter is documented in includes/class-recorder.php */
+		return (string) apply_filters( 'pressley_ability_area', $areas[ $namespace ] ?? 'system', $name );
 	}
 
 	/**

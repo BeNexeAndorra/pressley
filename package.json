@@ -19,7 +19,8 @@
 		"i18n": "node tools/i18n/build.mjs",
 		"lint:php": "node node_modules/@wp-playground/cli/wp-playground.js php --php=8.1 --wordpress-install-mode=do-not-attempt-installing --skip-sqlite-setup --mount-dir plugin/pressley /plugin --mount-dir tools/lint /lint -- /lint/lint.php",
 		"playground:integrations": "node tools/playground/start.mjs --port 9420 --blueprint tools/playground/blueprint-integrations.json",
-		"e2e:integrations": "node --test --test-concurrency=1 tools/e2e/seo.test.mjs tools/e2e/acf.test.mjs tools/e2e/multilingual.test.mjs tools/e2e/builders.test.mjs"
+		"e2e:integrations": "node --test --test-concurrency=1 tools/e2e/seo.test.mjs tools/e2e/acf.test.mjs tools/e2e/multilingual.test.mjs tools/e2e/builders.test.mjs",
+		"release": "node tools/release/build-zip.mjs"
 	},
 	"devDependencies": {
 		"@wp-playground/cli": "3.1.66",

@@ -137,11 +137,13 @@
 		<li><span class="n">3</span><a href="#connect">Connecting your assistant<small>The three-step wizard, for Claude, ChatGPT, Gemini, local models and others</small></a></li>
 		<li><span class="n">4</span><a href="#asking">Asking for changes<small>What you can ask, how the assistant works, and what it will refuse</small></a></li>
 		<li><span class="n">5</span><a href="#log">The change log and Undo<small>Seeing every change, and taking any of them back</small></a></li>
-		<li><span class="n">6</span><a href="#permissions">Permissions<small>Areas, locked pages, staging first, and revoking access</small></a></li>
-		<li><span class="n">7</span><a href="#images">Creating images<small>Your own image service, straight into the media library</small></a></li>
-		<li><span class="n">8</span><a href="#portal">The request portal<small>For clients of the Nexe maintenance service</small></a></li>
-		<li><span class="n">9</span><a href="#security">How Pressley keeps your site safe<small>The safeguards, explained without jargon</small></a></li>
-		<li><span class="n">10</span><a href="#faq">Troubleshooting and questions</a></li>
+		<li><span class="n">6</span><a href="#approval">Reviewing changes before they go live<small>Approval mode: nothing is published until you say so</small></a></li>
+		<li><span class="n">7</span><a href="#permissions">Permissions<small>Areas, locked pages, staging first, and revoking access</small></a></li>
+		<li><span class="n">8</span><a href="#images">Creating images<small>Your own image service, straight into the media library</small></a></li>
+		<li><span class="n">9</span><a href="#plugins">Working with your plugins<small>Elementor, WooCommerce, Yoast SEO, Rank Math, ACF, Polylang and WPML</small></a></li>
+		<li><span class="n">10</span><a href="#portal">The request portal<small>For clients of the Nexe maintenance service</small></a></li>
+		<li><span class="n">11</span><a href="#security">How Pressley keeps your site safe<small>The safeguards, explained without jargon</small></a></li>
+		<li><span class="n">12</span><a href="#faq">Troubleshooting and questions</a></li>
 		<li><span class="n">A</span><a href="#tools">Appendix: the tools your assistant can use</a></li>
 		<li><span class="n">B</span><a href="#operators">Appendix: notes for Nexe operators</a></li>
 	</ol>
@@ -332,15 +334,44 @@
 	<p>Your assistant can undo too: <em>“Undo the change you just made”</em> works, within the same permissions.</p>
 </section>
 
-<!-- 6. Permissions ------------------------------------------------------ -->
-<section class="chapter" id="permissions">
+<section class="chapter" id="approval">
 	<div class="kicker">Chapter 6</div>
+	<h2>Reviewing changes before they go live</h2>
+	<p class="lead">With approval mode on, the assistant prepares changes but nothing reaches your visitors until you approve it.</p>
+
+	<p>Turn it on in <strong>Pressley → Permissions → Advanced → Review changes before they go live</strong>. From then on:</p>
+	<ol class="steps">
+		<li>The assistant makes the change as usual. Pressley keeps the new version aside and puts the page back as it was, so <strong>the live site does not change</strong>.</li>
+		<li>The assistant tells you the change is waiting for your approval. The Home screen shows how many are waiting.</li>
+		<li>In the change log, the change is marked <strong>Waiting for your approval</strong>, with the text before and after.</li>
+		<li>Click <strong>Approve and publish</strong> to put it live, or <strong>Reject</strong> to discard it. Either way it stays in the log.</li>
+	</ol>
+	<figure>
+		<img src="screenshots/14-approval-waiting.png" alt="A change waiting for approval in the change log">
+		<figcaption><b>Figure 9.</b> A change waiting for approval. The site keeps showing the earlier version until you approve it.</figcaption>
+	</figure>
+
+	<h3>The rules that keep it safe</h3>
+	<ul>
+		<li><strong>One proposal per page at a time.</strong> While a change to a page is waiting, the assistant cannot change that page again. Otherwise approving the first would wipe out the second.</li>
+		<li><strong>Approving checks again.</strong> If you locked the page, switched its area off, or edited the page yourself in the meantime, Pressley does not approve over your work and tells you why.</li>
+		<li><strong>New pages wait as drafts.</strong> A page the assistant creates stays a draft until you approve it. Rejecting removes it.</li>
+		<li><strong>No uploads while you review.</strong> Uploaded files are public as soon as they exist, so uploads and generated images are refused while approval mode is on.</li>
+		<li><strong>Proposals expire.</strong> A change nobody approves within the retention period (30 days by default) expires and is discarded.</li>
+		<li><strong>The assistant cannot approve its own changes.</strong> Only a site administrator can, from the dashboard.</li>
+	</ul>
+	<div class="tip"><b>When to use it</b>Approval mode suits the first weeks with a new assistant, busy periods such as the Christmas menus, and sites where several people ask for changes. Switch it off when you are comfortable: changes then go live immediately and can still be undone.</div>
+</section>
+
+<!-- 7. Permissions ------------------------------------------------------ -->
+<section class="chapter" id="permissions">
+	<div class="kicker">Chapter 7</div>
 	<h2>Permissions</h2>
 	<p class="lead">You decide what the assistant may change. These limits apply however it connects — even if someone tried to use its key outside Pressley.</p>
 
 	<figure>
 		<img src="screenshots/06-home.png" alt="Pressley Home with connection status and permission switches">
-		<figcaption><b>Figure 9.</b> Home: connection status, mode, the builder detected, this month’s changes, and what the assistant may touch.</figcaption>
+		<figcaption><b>Figure 10.</b> Home: connection status, mode, the builder detected, this month’s changes, and what the assistant may touch.</figcaption>
 	</figure>
 
 	<h3>Areas</h3>
@@ -356,15 +387,16 @@
 	<p>Pages on this list can never be modified by the assistant — typically the legal notice, the privacy policy or a page a designer built by hand. Click <strong>Add a page</strong>, type part of its title, and choose it. Click the × on a page to unlock it.</p>
 	<figure class="half">
 		<img src="screenshots/11-lock-a-page.png" alt="Locking a page">
-		<figcaption><b>Figure 10.</b> Locking another page. Products can be locked too.</figcaption>
+		<figcaption><b>Figure 11.</b> Locking another page. Products can be locked too.</figcaption>
 	</figure>
 
 	<h3>Advanced</h3>
 	<figure>
 		<img src="screenshots/10-permissions.png" alt="The Permissions screen with advanced settings">
-		<figcaption><b>Figure 11.</b> The Permissions screen.</figcaption>
+		<figcaption><b>Figure 12.</b> The Permissions screen.</figcaption>
 	</figure>
 	<ul>
+		<li><strong>Review changes before they go live.</strong> Turns on approval mode (chapter 6).</li>
 		<li><strong>Allow structural changes on the live site.</strong> Off by default: templates, global styles and theme options are refused on the live site and should be tried on a staging copy first. Content changes are always allowed.</li>
 		<li><strong>This site is</strong> the live site or a staging copy. Pressley detects it from WordPress’s environment setting; you can override it.</li>
 		<li><strong>Keep copies for</strong> — 30 days by default, up to a year. After that a change can no longer be undone.</li>
@@ -377,19 +409,19 @@
 	<h3>On a phone</h3>
 	<figure class="phone">
 		<img src="screenshots/13-home-phone.png" alt="Pressley Home on a phone">
-		<figcaption><b>Figure 12.</b> Every Pressley screen works on a phone, so you can check a change or revoke access from anywhere.</figcaption>
+		<figcaption><b>Figure 13.</b> Every Pressley screen works on a phone, so you can check a change or revoke access from anywhere.</figcaption>
 	</figure>
 </section>
 
-<!-- 7. Images ----------------------------------------------------------- -->
+<!-- 8. Images ----------------------------------------------------------- -->
 <section class="chapter" id="images">
-	<div class="kicker">Chapter 7</div>
+	<div class="kicker">Chapter 8</div>
 	<h2>Creating images</h2>
 	<p class="lead">Pressley can create images from a description and save them straight to your media library — from <strong>Pressley → Images</strong>, or by asking your assistant.</p>
 
 	<figure>
 		<img src="screenshots/12-images.png" alt="The Images screen">
-		<figcaption><b>Figure 13.</b> Describe the image, choose its shape, add alternative text, and click <b>Create the image</b>.</figcaption>
+		<figcaption><b>Figure 14.</b> Describe the image, choose its shape, add alternative text, and click <b>Create the image</b>.</figcaption>
 	</figure>
 
 	<h3>Setting up an image service</h3>
@@ -409,15 +441,47 @@
 	<div class="tip"><b>For technical owners</b>The key can also be set in <code>wp-config.php</code> with <code>define( 'PRESSLEY_IMAGE_API_KEY', '…' );</code>, which keeps it out of the database entirely.</div>
 </section>
 
-<!-- 8. Portal ----------------------------------------------------------- -->
+<section class="chapter" id="plugins">
+	<div class="kicker">Chapter 9</div>
+	<h2>Working with your plugins</h2>
+	<p class="lead">Pressley detects the main plugins on your site and gives the assistant tools made for them. They follow the same rules as everything else: a copy first, a log entry, and Undo.</p>
+
+	<table>
+		<tr><th style="width:24%">Plugin</th><th>What the assistant can do</th><th style="width:13%">Area</th></tr>
+		<tr><td><strong>Elementor</strong></td><td>Read the layout of a page, replace a piece of text across its widgets (a price, an opening time), change one element’s settings, and refresh Elementor’s styles afterwards. It cannot add code to widgets.</td><td>Content</td></tr>
+		<tr><td><strong>WooCommerce</strong></td><td>List and read products; change names, prices, sale prices, stock and descriptions, including single variations. Orders can be listed but never changed, and never show customer details.</td><td>Store</td></tr>
+		<tr><td><strong>Yoast SEO</strong> or <strong>Rank Math</strong></td><td>Read and update the SEO title, meta description, focus keyphrase, canonical address and “noindex” of a page, and check the whole site for missing or too-long titles and descriptions.</td><td>Content</td></tr>
+		<tr><td><strong>Advanced Custom Fields</strong></td><td>Read the custom fields of a page and update text, numbers, choices, dates, links, images and rich text, checked against each field’s own rules. Complex field types (repeaters, flexible content) are listed but not changed.</td><td>Content</td></tr>
+		<tr><td><strong>Polylang</strong> or <strong>WPML</strong></td><td>List the site’s languages, show which translations a page has and which are missing, create a translation as a draft linked to the original, and set the language of a page.</td><td>Content</td></tr>
+	</table>
+
+	<h3>An example</h3>
+	<div class="chat">
+		<div class="msg user">Which pages have no meta description?</div>
+		<div class="msg ai"><span class="tool">pressley · seo-audit</span><br>Three published pages have none: <strong>Menu</strong>, <strong>About us</strong> and <strong>Contact</strong>. Shall I write them? I would keep each between 120 and 158 characters.</div>
+		<div class="msg user">Yes, and translate the Menu page into Spanish too.</div>
+		<div class="msg ai"><span class="tool">pressley · seo-update ×3</span> <span class="tool">pressley · translation-create</span><br>Done. The three descriptions are set, and “Menú” is ready as a Spanish <strong>draft</strong> linked to the original. Have a look before you publish it.</div>
+	</div>
+
+	<h3>Tools from other plugins</h3>
+	<p>Some plugins publish their own tools for assistants. Pressley lets the assistant use the ones that only read information, and refuses the ones that would:</p>
+	<ul>
+		<li><strong>change something Pressley has a safer tool for</strong> — the assistant is told which Pressley tool to use instead, so a copy is taken first;</li>
+		<li><strong>change orders, delete things, or change the structure or settings of the site</strong>;</li>
+		<li><strong>expose personal data</strong>, such as customer details in orders.</li>
+	</ul>
+	<p>Administrators are not affected: these limits apply only to the assistant.</p>
+</section>
+
+<!-- 10. Portal ----------------------------------------------------------- -->
 <section class="chapter" id="portal">
-	<div class="kicker">Chapter 8</div>
+	<div class="kicker">Chapter 10</div>
 	<h2>The request portal</h2>
 	<p class="lead">Clients of the Nexe maintenance service can ask for changes without any assistant at all — by email, WhatsApp, a form, or the request portal — and follow them in one place.</p>
 
 	<figure>
 		<img src="screenshots/20-portal.png" alt="The request portal">
-		<figcaption><b>Figure 14.</b> “Your requests”: write what you want to change (attach a photo or a document if useful), see open and done requests, and how much of this month’s plan you have used.</figcaption>
+		<figcaption><b>Figure 15.</b> “Your requests”: write what you want to change (attach a photo or a document if useful), see open and done requests, and how much of this month’s plan you have used.</figcaption>
 	</figure>
 
 	<ul>
@@ -430,22 +494,22 @@
 	<div class="cols">
 		<figure>
 			<img src="screenshots/21-portal-report.png" alt="Monthly report">
-			<figcaption><b>Figure 15.</b> The monthly report.</figcaption>
+			<figcaption><b>Figure 16.</b> The monthly report.</figcaption>
 		</figure>
 		<figure>
 			<img src="screenshots/24-portal-catalan.png" alt="The portal in Catalan">
-			<figcaption><b>Figure 16.</b> The same page in Catalan.</figcaption>
+			<figcaption><b>Figure 17.</b> The same page in Catalan.</figcaption>
 		</figure>
 	</div>
 	<figure class="phone">
 		<img src="screenshots/23-portal-phone.png" alt="The portal on a phone">
-		<figcaption><b>Figure 17.</b> The portal on a phone.</figcaption>
+		<figcaption><b>Figure 18.</b> The portal on a phone.</figcaption>
 	</figure>
 </section>
 
-<!-- 9. Security --------------------------------------------------------- -->
+<!-- 11. Security --------------------------------------------------------- -->
 <section class="chapter" id="security">
-	<div class="kicker">Chapter 9</div>
+	<div class="kicker">Chapter 11</div>
 	<h2>How Pressley keeps your site safe</h2>
 	<p class="lead">Letting software change your website calls for more than good intentions. These are the safeguards, and what each one protects you from.</p>
 	<div class="warn"><b>Keep a regular backup too</b>Pressley’s copies cover the changes made through Pressley. Keep the full daily backup your hosting provider or backup plugin offers: it protects you from everything else.</div>
@@ -459,6 +523,8 @@
 		<tr><td><strong>No unsafe code</strong></td><td>The assistant cannot add scripts, embedded frames, event handlers or script links to your pages. Code that you or your designer added before — a map, a booking widget — is left exactly as it was.</td></tr>
 		<tr><td><strong>Safe uploads</strong></td><td>Only images and PDFs, up to 8 MB, checked by their real content rather than their name. No SVG files, which can carry code.</td></tr>
 		<tr><td><strong>Staging first</strong></td><td>Changes that affect the whole site (templates, global styles) are refused on the live site unless you allow them.</td></tr>
+		<tr><td><strong>Approval mode</strong></td><td>When you want it, nothing the assistant prepares reaches visitors until you approve it (chapter 6).</td></tr>
+		<tr><td><strong>Other plugins’ tools</strong></td><td>Tools from other plugins that would skip Pressley’s copy, change orders, delete things or expose personal data are refused for the assistant (chapter 9).</td></tr>
 		<tr><td><strong>A brake</strong></td><td>A limit on changes per ten minutes stops a confused assistant from making a mess.</td></tr>
 		<tr><td><strong>Keys handled carefully</strong></td><td>The connection code is shown once and stored in your computer’s keychain by Claude Desktop. Image service keys are encrypted and never shown again. A client’s own AI subscription never passes through Nexe.</td></tr>
 		<tr><td><strong>Privacy</strong></td><td>Store orders are shown without customer names, addresses or contact details. Pressley sends nothing to Nexe or anyone else unless you use the managed service or an image service you set up.</td></tr>
@@ -467,9 +533,9 @@
 
 </section>
 
-<!-- 10. FAQ ------------------------------------------------------------- -->
+<!-- 12. FAQ ------------------------------------------------------------- -->
 <section class="chapter" id="faq">
-	<div class="kicker">Chapter 10</div>
+	<div class="kicker">Chapter 12</div>
 	<h2>Troubleshooting and questions</h2>
 
 	<h4>The wizard says it cannot create secure access keys.</h4>
@@ -519,10 +585,13 @@
 		<tr><td><code>theme-mods-get</code> · <code>theme-mods-update</code> · <code>widgets-list</code> · <code>widget-update</code> · <code>custom-css-get</code> · <code>custom-css-update</code></td><td>Classic themes: customizer options, widgets (often the footer), additional CSS.</td><td>Design</td></tr>
 		<tr><td><code>elementor-get</code> · <code>elementor-replace-text</code> · <code>elementor-update-element</code> · <code>elementor-set-data</code> · <code>elementor-css-regenerate</code></td><td>Elementor pages: read the layout, replace text across widgets, change one element, rebuild a page, refresh styles.</td><td>Content</td></tr>
 		<tr><td><code>products-list</code> · <code>product-get</code> · <code>product-update</code> · <code>orders-list</code></td><td>WooCommerce: products, prices and stock; recent orders without customer data.</td><td>Store</td></tr>
+		<tr><td><code>seo-get</code> · <code>seo-update</code> · <code>seo-audit</code></td><td>Yoast SEO or Rank Math: titles, descriptions, focus keyphrase, canonical, noindex; a site-wide check.</td><td>Content</td></tr>
+		<tr><td><code>acf-fields-get</code> · <code>acf-fields-update</code></td><td>Advanced Custom Fields: read and update a page’s fields, validated by type.</td><td>Content</td></tr>
+		<tr><td><code>languages-list</code> · <code>translations-get</code> · <code>translation-create</code> · <code>language-set</code></td><td>Polylang or WPML: languages, translations of a page, a new translation as a linked draft.</td><td>Content</td></tr>
 		<tr><td><code>changes-list</code> · <code>change-undo</code> · <code>change-redo</code> · <code>snapshot-create</code> · <code>changelog-write</code></td><td>The change log, from the assistant’s side.</td><td>Content</td></tr>
 		<tr><td><code>cache-flush</code></td><td>Clear WordPress and caching-plugin caches.</td><td>System</td></tr>
 	</table>
-	<p>Abilities published by other plugins — for example Elementor’s own — are also available to the assistant. Pressley applies the same switches to them: an unknown plugin’s abilities count as <strong>System</strong>, the most restricted area.</p>
+	<p>Tools for Elementor, WooCommerce, SEO, custom fields and translations appear only when the matching plugin is active. Abilities published by other plugins follow the policy in chapter 9: read-only ones are allowed, risky ones are refused, and an unknown plugin’s abilities count as <strong>System</strong>, the most restricted area.</p>
 </section>
 
 <!-- B. Operators -------------------------------------------------------- -->
@@ -546,7 +615,7 @@
 	</ol>
 	<figure>
 		<img src="screenshots/22-portal-staff.png" alt="Staff queue in the request portal">
-		<figcaption><b>Figure 18.</b> The staff queue across all client sites.</figcaption>
+		<figcaption><b>Figure 19.</b> The staff queue across all client sites.</figcaption>
 	</figure>
 	<div class="note"><b>House rules</b>Structural changes go to staging first. Never paste a client’s credentials into a chat: sites are registered once from the command line and tools only ever see site names. Keep the daily full backup independent of Pressley.</div>
 

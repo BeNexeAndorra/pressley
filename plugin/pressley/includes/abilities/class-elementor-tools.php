@@ -629,7 +629,7 @@ final class Elementor_Tools extends Tools {
 		if ( 'elementor' !== ( $row['meta']['module'] ?? '' ) ) {
 			return $answer;
 		}
-		return null !== self::inverted( (int) $snapshot['object_id'], (array) ( $row['meta']['ops'] ?? array() ) );
+		return null !== self::inverted( (int) $snapshot['object_id'], (array) ( $row['meta']['ops'] ?? array() ), (array) $snapshot );
 	}
 
 	/**
@@ -644,7 +644,7 @@ final class Elementor_Tools extends Tools {
 			return (bool) $handled;
 		}
 		$post_id  = (int) $snapshot['object_id'];
-		$elements = self::inverted( $post_id, (array) ( $row['meta']['ops'] ?? array() ) );
+		$elements = self::inverted( $post_id, (array) ( $row['meta']['ops'] ?? array() ), (array) $snapshot );
 		if ( null === $elements ) {
 			return false;
 		}
@@ -665,27 +665,54 @@ final class Elementor_Tools extends Tools {
 	}
 
 	/**
-	 * The document with a set of replacements applied backwards, or null when
-	 * the texts have changed too much since.
+	 * The document with each replaced setting put back to its value in the
+	 * copy taken before the change, or null when that cannot be done exactly.
 	 *
-	 * @param int                            $post_id Post ID.
-	 * @param array<int,array<string,mixed>> $ops     Replacements that were made.
+	 * A setting is only put back while it still holds exactly what the change
+	 * wrote (same digest), and the value put back is the one from the copy
+	 * (same digest as recorded). Running the replacement backwards on the
+	 * current text instead would also turn text that was already there, or
+	 * was written since, into the searched text, and could assemble markup
+	 * that was never checked.
+	 *
+	 * @param int                            $post_id  Post ID.
+	 * @param array<int,array<string,mixed>> $ops      Replacements that were made.
+	 * @param array<string,mixed>            $snapshot "Before" snapshot of the post.
 	 * @return array<int,array<string,mixed>>|null
 	 */
-	private static function inverted( int $post_id, array $ops ): ?array {
+	private static function inverted( int $post_id, array $ops, array $snapshot ): ?array {
 		$elements = self::load( $post_id );
-		if ( is_wp_error( $elements ) || ! $ops ) {
+		$stored   = $snapshot['payload']['meta'][ self::META ][0] ?? null;
+		$copy     = is_string( $stored ) ? json_decode( $stored, true ) : $stored;
+		if ( is_wp_error( $elements ) || ! $ops || ! is_array( $copy ) ) {
 			return null;
 		}
 		foreach ( $ops as $op ) {
-			$replace = (string) ( $op['replace'] ?? '' );
-			$current = self::get_leaf( $elements, (string) ( $op['element_id'] ?? '' ), (array) ( $op['path'] ?? array() ) );
-			if ( '' === $replace || ! is_string( $current ) || substr_count( $current, $replace ) !== (int) ( $op['count'] ?? 0 ) ) {
+			if ( ! is_array( $op ) || ! isset( $op['before'], $op['after'], $op['element_id'], $op['path'] ) || ! is_array( $op['path'] ) ) {
+				return null; // Recorded without digests: only a full restore is exact.
+			}
+			$element_id = (string) $op['element_id'];
+			$path       = array_map( 'strval', $op['path'] );
+			$current    = self::get_leaf( $elements, $element_id, $path );
+			$previous   = self::get_leaf( $copy, $element_id, $path );
+			if (
+				! is_string( $current ) || ! hash_equals( (string) $op['after'], self::digest( $current ) )
+				|| ! is_string( $previous ) || ! hash_equals( (string) $op['before'], self::digest( $previous ) )
+			) {
 				return null;
 			}
-			self::set_leaf( $elements, (string) $op['element_id'], (array) $op['path'], str_replace( $replace, (string) $op['search'], $current ) );
+			self::set_leaf( $elements, $element_id, $path, $previous );
 		}
 		return $elements;
+	}
+
+	/**
+	 * Fingerprint of a setting value, recorded instead of the value itself.
+	 *
+	 * @param string $value Value.
+	 */
+	private static function digest( string $value ): string {
+		return hash( 'sha256', $value );
 	}
 
 	/**
@@ -719,6 +746,14 @@ final class Elementor_Tools extends Tools {
 		}
 		// The slash is needed because update_post_meta() removes one level of slashes.
 		update_post_meta( $post_id, self::META, wp_slash( $json ) );
+		// Elementor trusts the custom attributes of a page only while its last
+		// editor has unfiltered_html. Record the writer ourselves rather than
+		// rely on Elementor's own meta hook being loaded; restores put back the
+		// record from their copy instead (see snapshot_meta_keys()).
+		$user_id = get_current_user_id();
+		if ( ! Snapshots::$restoring && $user_id > 0 ) {
+			update_post_meta( $post_id, self::LAST_EDITOR, $user_id );
+		}
 		self::refresh( $post_id );
 		if ( class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->db ) && method_exists( \Elementor\Plugin::$instance->db, 'save_plain_text' ) ) {
 			try {
@@ -920,7 +955,7 @@ final class Elementor_Tools extends Tools {
 				$is_css = true;
 			}
 		}
-		if ( Html_Guard::needed() && $is_css && $new !== $old && preg_match( '/expression\s*\(|javascript\s*:|vbscript\s*:|behaviou?r\s*:|-moz-binding|@import|<\s*\/?\s*style/i', $new ) ) {
+		if ( Html_Guard::needed() && $is_css && $new !== $old && self::css_adds_unsafe( $old, $new ) ) {
 			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds CSS the assistant is not allowed to write (scripts, imports or a closing style tag). Nothing was changed.', 'pressley' ), array( 'status' => 400 ) );
 		}
 		if ( $is_url || $in_attributes ) {
@@ -935,7 +970,86 @@ final class Elementor_Tools extends Tools {
 		if ( Html_Guard::needed() && $in_attributes && $handler ) {
 			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds an event handler, which the assistant is not allowed to write. Nothing was changed.', 'pressley' ), array( 'status' => 400 ) );
 		}
+		if ( Html_Guard::needed() && $in_attributes && $new !== $old && ! self::safe_atomic_attribute( $path, $new ) ) {
+			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds an attribute the assistant is not allowed to write (an event handler, a script-like name, or a value that breaks out of its quotes). Nothing was changed.', 'pressley' ), array( 'status' => 400 ) );
+		}
 		return true;
+	}
+
+	/**
+	 * Checks one string of an atomic (V4) custom attribute, stored as
+	 * attributes.value.N.value.key.value (the name) and
+	 * attributes.value.N.value.value.value (the value).
+	 *
+	 * Names must be plain (letters, digits, "-" and "_"), and may not be an
+	 * event handler ("on…"), an Alpine-style directive ("x-…") or srcdoc,
+	 * which holds a whole HTML document. Values may not contain quotes or
+	 * angle brackets, which could end the attribute and start another. Elementor
+	 * filters these when it saves through its editor, but Pressley writes the
+	 * document directly, so it checks them itself. Other strings pass.
+	 *
+	 * @param string[] $path  Key path of the setting.
+	 * @param string   $value New value.
+	 */
+	private static function safe_atomic_attribute( array $path, string $value ): bool {
+		$path = array_values( array_map( 'strval', $path ) );
+		$at   = array_search( 'attributes', array_map( 'strtolower', $path ), true );
+		if ( false === $at || ! isset( $path[ $at + 4 ] ) || ! is_numeric( $path[ $at + 2 ] ?? '' ) ) {
+			return true;
+		}
+		$role = strtolower( $path[ $at + 4 ] );
+		if ( 'key' === $role ) {
+			return 1 === preg_match( '/^[a-z0-9_-]+$/iD', $value )
+				&& 1 !== preg_match( '/^(on|x-)/i', $value )
+				&& 'srcdoc' !== strtolower( $value );
+		}
+		if ( 'value' === $role ) {
+			return 1 !== preg_match( '/["\'<>`]/', $value );
+		}
+		return true;
+	}
+
+	/**
+	 * Whether a CSS value gains a construct the assistant may not write
+	 * (imports, script URLs, expressions, bindings, a style tag) that the
+	 * previous value did not already contain word for word. CSS the owner
+	 * wrote with an @import can then still be edited elsewhere, while a new
+	 * or altered import is refused.
+	 *
+	 * @param string $old Previous value.
+	 * @param string $new New value.
+	 */
+	private static function css_adds_unsafe( string $old, string $new ): bool {
+		$constructs = static function ( string $css ): array {
+			// Read the CSS the way a browser would: without comments and with
+			// escapes decoded, so "@\69mport" or "java/**/script:" is caught too.
+			$css = (string) preg_replace( '#/\*.*?(\*/|$)#s', '', $css );
+			$css = (string) preg_replace_callback(
+				'/\\\\([0-9a-f]{1,6})\s?|\\\\(.)/is',
+				static function ( array $match ): string {
+					if ( '' !== $match[1] ) {
+						$code = hexdec( $match[1] );
+						return ( $code > 0 && $code <= 0x10FFFF ) ? (string) mb_chr( (int) $code, 'UTF-8' ) : "\u{FFFD}";
+					}
+					return $match[2];
+				},
+				$css
+			);
+			preg_match_all( '/@import[^;{}]*|expression\s*\([^)]*|(?:java|vb)script\s*:[^)\'";]*|behaviou?r\s*:[^;}]*|-moz-binding[^;}]*|<\s*\/?\s*style/i', $css, $found );
+			$out = array();
+			foreach ( $found[0] as $construct ) {
+				$key         = strtolower( (string) preg_replace( '/\s+/', ' ', trim( $construct ) ) );
+				$out[ $key ] = ( $out[ $key ] ?? 0 ) + 1;
+			}
+			return $out;
+		};
+		$had = $constructs( $old );
+		foreach ( $constructs( $new ) as $construct => $count ) {
+			if ( $count > ( $had[ $construct ] ?? 0 ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

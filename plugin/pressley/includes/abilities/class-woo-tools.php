@@ -236,6 +236,14 @@ final class Woo_Tools extends Tools {
 		}
 		Html_Guard::without_kses( static fn() => $product->save() );
 
+		// WooCommerce works the stock status out from the stock when it manages
+		// it, so a stock change can also change the status (a product sold out
+		// by hand becomes "in stock"). Undo and Apply again must put it back too.
+		$fields = array_keys( $props );
+		if ( isset( $props['manage_stock'] ) || isset( $props['stock_quantity'] ) ) {
+			$fields[] = 'stock_status';
+		}
+
 		$change->describe(
 			array(
 				'object_type'  => 'product',
@@ -243,7 +251,7 @@ final class Woo_Tools extends Tools {
 				'object_title' => $product->get_name(),
 				'before'       => implode( ' · ', $before ),
 				'after'        => implode( ' · ', $after ),
-				'fields'       => array_keys( $props ),
+				'fields'       => array_values( array_unique( $fields ) ),
 			)
 		);
 		return self::summarize( wc_get_product( $id ) );

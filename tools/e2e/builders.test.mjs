@@ -279,6 +279,27 @@ test( 'undo of a replacement whose new text was already in the same setting rest
 	assert.deepEqual( await elementorState( ids.menu ), original );
 } );
 
+test( 'undo of a replacement that runs into the text around it restores exactly', async () => {
+	const original = await elementorState( ids.menu );
+
+	// ": 15 €" becomes ":   " (three spaces): the two new spaces cannot be told
+	// apart from the one before them, so running the replacement backwards
+	// would give ":15 € " instead of ": 15 €".
+	const update = await write( 'pressley/elementor-replace-text', { id: ids.menu, search: '15 €', replace: '  ', summary: 'Lunch price removed' } );
+	assert.equal( update.status, 200, JSON.stringify( update.body ) );
+	const change = update.body.change.id;
+	const log = await admin.call( 'GET', `/pressley/v1/changes/${ change }` );
+	assert.equal( log.body.undo.exact, true );
+	const edited = await elementorState( ids.menu );
+
+	await undo( change );
+	assert.deepEqual( await elementorState( ids.menu ), original, 'the text around the replacement is unchanged' );
+	await redo( change );
+	assert.deepEqual( await elementorState( ids.menu ), edited );
+	await undo( change );
+	assert.deepEqual( await elementorState( ids.menu ), original );
+} );
+
 test( 'elementor-replace-text can delete text, and undo puts it back', async () => {
 	const original = await elementorState( ids.menu );
 
@@ -373,6 +394,9 @@ test( 'CSS the owner wrote with an @import can still be edited, but no new impor
 		`${ css }\n@import url(https://evil.example/x.css);`,
 		css.replace( 'fonts.googleapis.com', 'evil.example' ),
 		`${ css }\nselector { background: url(javascript:alert(1)); }`,
+		// The same, written with CSS escapes and comments.
+		`${ css }\n@\\69mport url(https://evil.example/x.css);`,
+		`${ css }\nselector { background: url(java/**/script:alert(1)); }`,
 	] ) {
 		const response = await write( 'pressley/elementor-update-element', { id: ids.menu, element_id: ids.heading, settings: { custom_css } } );
 		assert.equal( response.status, 400, `should refuse ${ custom_css }: ${ JSON.stringify( response.body ) }` );
@@ -731,6 +755,20 @@ test( 'as the assistant, read-only abilities without personal data still work', 
 
 	const me = await run( 'GET', 'core/get-user-info', {} );
 	assert.equal( me.status, 200, JSON.stringify( me.body ) );
+
+	// Reading the shop still needs the Store area, as with Pressley's own tools.
+	await admin.call( 'POST', '/pressley/v1/settings', { areas: { store: false } } );
+	try {
+		const off = await run( 'GET', 'woocommerce/products-query', {} );
+		assert.equal( off.status, 403, JSON.stringify( off.body ) );
+		assert.equal( off.body.code, 'pressley_area_disabled' );
+		assert.ok( ! JSON.stringify( off.body ).includes( 'Gift voucher' ) );
+		const own = await read( 'pressley/products-list' );
+		assert.equal( own.status, 403, JSON.stringify( own.body ) );
+		assert.equal( ( await run( 'GET', 'core/get-user-info', {} ) ).status, 200, 'content is always readable' );
+	} finally {
+		await admin.call( 'POST', '/pressley/v1/settings', { areas: { store: true } } );
+	}
 } );
 
 test( 'the refusals also hold over MCP, which runs abilities without the REST permission check', async ( t ) => {

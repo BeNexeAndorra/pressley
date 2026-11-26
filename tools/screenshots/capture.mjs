@@ -161,6 +161,23 @@ async function wordpress() {
 	await page.waitForSelector( '.components-form-token-field__suggestion, .components-combobox-control__suggestions-container li', { timeout: 5000 } ).catch( () => {} );
 	await shot( page, '11-lock-a-page', { clip: await page.locator( '.pressley-locked' ).boundingBox().then( ( box ) => ( { x: box.x - 24, y: box.y - 24, width: box.width + 48, height: box.height + 220 } ) ) } );
 
+	// 14. Approval mode: a change waiting for the owner.
+	await page.evaluate( async () => {
+		await window.wp.apiFetch( { path: '/pressley/v1/settings', method: 'POST', data: { require_approval: true } } );
+	} );
+	await must( claude, 'pressley/content-update', {
+		id: id( 'Contact' ),
+		replacements: [ { search: 'Call us on +376 000 000', replace: 'Call or WhatsApp us on +376 000 000' } ],
+		summary: 'WhatsApp added to the contact details',
+	} );
+	await openScreen( page, 'pressley-changes' );
+	await page.locator( '.pressley-row', { hasText: 'WhatsApp added to the contact details' } ).click();
+	await page.getByRole( 'button', { name: 'Approve and publish' } ).waitFor();
+	await shotColumn( page, '14-approval-waiting' );
+	await page.evaluate( async () => {
+		await window.wp.apiFetch( { path: '/pressley/v1/settings', method: 'POST', data: { require_approval: false } } );
+	} );
+
 	// 12. Images, with a service configured (the key is a placeholder; nothing is generated).
 	await page.evaluate( async () => {
 		await window.wp.apiFetch( { path: '/pressley/v1/images', method: 'POST', data: { provider: 'huggingface', api_key: 'hf_placeholder_for_screenshots', monthly_limit: 50 } } );
