@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php-lint:
+    name: PHP ${{ matrix.php }} syntax
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.4']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: Lint every plugin file
+        shell: bash
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" > /dev/null || status=1
+          done < <(find plugin/pressley -name '*.php' -not -path '*/node_modules/*' -print0)
+          exit $status
+
+  portal:
+    name: Portal tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci --workspaces=false
+        working-directory: apps/portal
+      - run: npm test
+        working-directory: apps/portal
+
+  plugin-e2e:
+    name: Plugin end-to-end (WordPress Playground)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install root tools
+        run: npm ci
+      - name: Build the dashboard
+        working-directory: plugin/pressley
+        run: |
+          npm ci
+          npm run build
+      - name: Start WordPress
+        run: |
+          node tools/playground/start.mjs --port 9400 > playground.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://127.0.0.1:9400/wp-json/ && exit 0
+            sleep 5
+          done
+          cat playground.log
+          exit 1
+      - name: End-to-end tests
+        run: npm run e2e
+      - name: WordPress log on failure
+        if: failure()
+        run: cat playground.log || true
