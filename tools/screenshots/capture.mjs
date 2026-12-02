@@ -13,13 +13,13 @@
  * Run it against a freshly started Playground: it expects no connection yet.
  */
 import { spawn } from 'node:child_process';
+import { createHash, randomBytes } from 'node:crypto';
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { abilityClient } from '../e2e/lib.mjs';
-import { openDashboard, openScreen } from './browser.mjs';
+import { BASE, openDashboard, openScreen } from './browser.mjs';
 
 const root = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
 const out = path.join( root, 'docs', 'guide', 'screenshots' );
@@ -55,7 +55,7 @@ async function blurSecrets( page ) {
 	await page.addStyleTag( { content: '#pressley-code,#pressley-claude-code{filter:blur(5px)}' } );
 }
 
-/** Decodes the wizard's connection code into credentials. */
+/** Decodes the wizard's connection code into credentials (kept for scripts that use an access key). */
 function decode( code ) {
 	const json = JSON.parse( Buffer.from( code.slice( 'pressley1.'.length ), 'base64url' ).toString( 'utf8' ) );
 	return { username: json.n, password: json.p };
@@ -78,30 +78,104 @@ async function wordpress() {
 	await openScreen( page, 'pressley' );
 	await shot( page, '01-home-not-connected' );
 
-	// 2–4. The connection wizard.
+	// 2–4. The connection wizard: choose the assistant, copy the connector address, authorize.
 	await openScreen( page, 'pressley-connect' );
 	await shotColumn( page, '02-connect-choose' );
 	await page.getByRole( 'button', { name: 'Continue' } ).click();
-	await page.waitForSelector( 'text=Generate the access' );
-	await shotColumn( page, '03-connect-mode' );
-	await page.locator( '.pressley-wizard__footer' ).getByRole( 'button', { name: 'Generate the access' } ).click();
-	await page.waitForSelector( '#pressley-code' );
-	const code = await page.inputValue( '#pressley-code' );
-	await blurSecrets( page );
-	await shotColumn( page, '04-connect-done' );
+	await page.waitForSelector( '#pressley-connector' );
+	await shotColumn( page, '03-connect-address' );
 
-	// The assistant connects and works through the morning.
-	const creds = decode( code );
-	const as = ( client, channel, who ) =>
-		abilityClient( creds, {
-			'x-pressley-client': encodeURIComponent( client ),
-			'x-pressley-channel': channel,
-			'x-pressley-requested-by': encodeURIComponent( who ),
-		} );
-	const claude = as( 'Claude Desktop', 'assistant', 'Anna' );
-	const email = as( 'Nexe', 'email', 'Nexe' );
-	const whatsapp = as( 'Nexe', 'whatsapp', 'Nexe' );
-	const form = as( 'Nexe', 'form', 'Nexe' );
+	// Claude registers itself and sends the owner to the "Authorize" screen.
+	const mcp = await page.inputValue( '#pressley-connector' );
+	// Two return addresses: the real one for the screenshot, so the screen reads
+	// "Claude" as a customer sees it, and a local one for the token exchange, so
+	// nothing in this script ever has to reach claude.ai.
+	const redirect = 'https://claude.ai/api/mcp/auth_callback';
+	const localRedirect = 'http://localhost:9499/callback';
+	const metadata = await ( await fetch( `${ BASE }/wp-json/pressley/v1/oauth/.well-known/openid-configuration` ) ).json();
+	const register = async ( uri ) =>
+		(
+			await fetch( metadata.registration_endpoint, {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify( { client_name: 'Claude', redirect_uris: [ uri ], token_endpoint_auth_method: 'none' } ),
+			} )
+		).json();
+	const verifier = randomBytes( 32 ).toString( 'base64url' );
+	const challenge = createHash( 'sha256' ).update( verifier ).digest( 'base64url' );
+	const authorizeUrl = ( app, uri ) => {
+		const url = new URL( metadata.authorization_endpoint );
+		for ( const [ key, value ] of Object.entries( {
+			response_type: 'code',
+			client_id: app.client_id,
+			redirect_uri: uri,
+			code_challenge: challenge,
+			code_challenge_method: 'S256',
+			state: 'screenshots',
+		} ) ) {
+			url.searchParams.set( key, value );
+		}
+		return url.toString();
+	};
+
+	// The screen the owner sees when Claude asks for access.
+	const consent = await page.context().newPage();
+	await consent.route( ( url ) => url.href.startsWith( 'https://claude.ai' ), ( route ) => route.abort() );
+	await consent.goto( authorizeUrl( await register( redirect ), redirect ), { waitUntil: 'domcontentloaded' } );
+	await consent.evaluate( () => document.fonts.ready );
+	await shot( consent, '04-authorize', { clip: await consent.locator( 'main' ).boundingBox().then( ( box ) => ( { x: box.x - 24, y: box.y - 24, width: box.width + 48, height: box.height + 48 } ) ) } );
+
+	// The same flow against a local return address, to get real tokens.
+	const app = await register( localRedirect );
+	let returned = null;
+	await consent.route(
+		( url ) => url.href.startsWith( localRedirect ),
+		( route ) => {
+			returned = route.request().url();
+			return route.fulfill( { status: 200, contentType: 'text/html', body: '<p>ok</p>' } );
+		}
+	);
+	await consent.goto( authorizeUrl( app, localRedirect ), { waitUntil: 'domcontentloaded' } );
+	await consent.getByRole( 'button', { name: 'Authorize' } ).click();
+	await consent.waitForFunction( () => document.body.textContent.trim() === 'ok' );
+	const granted = new URL( returned ).searchParams.get( 'code' );
+	await consent.close();
+	const tokens = await (
+		await fetch( metadata.token_endpoint, {
+			method: 'POST',
+			headers: { 'content-type': 'application/x-www-form-urlencoded' },
+			body: new URLSearchParams( { grant_type: 'authorization_code', code: granted, redirect_uri: localRedirect, client_id: app.client_id, code_verifier: verifier } ).toString(),
+		} )
+	).json();
+
+	if ( ! tokens.access_token ) {
+		throw new Error( `No tokens: ${ JSON.stringify( tokens ) } (code ${ granted })` );
+	}
+	// The assistant works through the morning, over the connector.
+	const as = ( channel, who ) => ( {
+		run: async ( name, input = {} ) => {
+			const response = await fetch( mcp, {
+				method: 'POST',
+				headers: { authorization: `Bearer ${ tokens.access_token }`, 'content-type': 'application/json' },
+				body: JSON.stringify( {
+					jsonrpc: '2.0',
+					id: 1,
+					method: 'tools/call',
+					params: { name: 'ability_run', arguments: { name, input, request: { channel, requested_by: who } } },
+				} ),
+			} );
+			const reply = await response.json();
+			const text = reply.result?.content?.[ 0 ]?.text ?? JSON.stringify( reply );
+			if ( reply.error || reply.result?.isError ) {
+				return { status: 500, body: text };
+			}
+			return { status: 200, body: JSON.parse( text ) };
+		},
+	} );
+	const claude = as( 'assistant', 'Anna' );
+	const email = as( 'email', 'Nexe' );
+	const whatsapp = as( 'whatsapp', 'Nexe' );
+	const form = as( 'form', 'Nexe' );
 
 	await must( claude, 'pressley/site-detect' );
 	const pages = ( await must( claude, 'pressley/content-list', { per_page: 50 } ) ).items;
@@ -177,6 +251,17 @@ async function wordpress() {
 	await page.evaluate( async () => {
 		await window.wp.apiFetch( { path: '/pressley/v1/settings', method: 'POST', data: { require_approval: false } } );
 	} );
+
+	// 15–16. The other way in: an access key, for Claude Code, Cursor and local models.
+	await openScreen( page, 'pressley-connect' );
+	await page.getByRole( 'button', { name: 'Continue' } ).click();
+	await page.getByRole( 'button', { name: /Use an access key instead/ } ).click();
+	await page.waitForSelector( 'text=Create the access key' );
+	await shotColumn( page, '15-connect-key-mode' );
+	await page.locator( '.pressley-wizard__footer' ).getByRole( 'button', { name: 'Create the access key' } ).click();
+	await page.waitForSelector( '#pressley-code' );
+	await blurSecrets( page );
+	await shotColumn( page, '16-connect-key' );
 
 	// 12. Images, with a service configured (the key is a placeholder; nothing is generated).
 	await page.evaluate( async () => {
