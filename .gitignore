@@ -4,7 +4,7 @@ dist/
 *.tsbuildinfo
 plugin/pressley/build/
 *.mcpb
-release/
+/release/
 
 # Local runtime data (never commit secrets, vaults, databases or logs)
 .env

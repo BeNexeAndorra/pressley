@@ -9,11 +9,15 @@
 Connect Claude or ChatGPT to WordPress and let it make the changes — safely.
 Every change is copied first, written to a readable log, and can be undone with one click.
 
+[![Free](https://img.shields.io/badge/price-free-00691c)](#what-it-costs)
 [![WordPress 6.9+](https://img.shields.io/badge/WordPress-6.9%2B-0e1a2b)](https://wordpress.org/)
 [![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-0e1a2b)](https://www.php.net/)
 [![Abilities API](https://img.shields.io/badge/Abilities%20API-native-c9a24a)](https://developer.wordpress.org/)
 [![MCP](https://img.shields.io/badge/MCP-remote%20connector%20%2B%20OAuth-c9a24a)](https://modelcontextprotocol.io/)
 [![Licence](https://img.shields.io/badge/plugin-GPL--2.0--or--later-5e574a)](LICENSE.md)
+
+**Free.** Every tool, every safety feature, no limit on how often the assistant may
+work, no account with us, no relay in the middle. [What that means →](#what-it-costs)
 
 📘 **[User Guide (PDF)](docs/guide/Pressley-User-Guide.pdf)** — 38 pages, screenshots of the real product
 
@@ -232,6 +236,23 @@ tools only when the plugin they need is active.
 | Desktop extension | [extension](extension) | Claude Desktop bundle (`.mcpb`) — superseded by the connector, kept for older clients | MIT |
 
 Translated into Catalan, Spanish and French, UI and documentation.
+
+## What it costs
+
+The plugin is **free and GPL-2.0-or-later**. Not free-with-an-asterisk:
+
+- **No metered calls.** Several plugins in this category cap the assistant at 100 or
+  150 actions a day on the free plan, or route every call through the vendor's own
+  server. Pressley talks to nobody but your site.
+- **No locked safety.** Permissions, the copy before every write, the change log, Undo,
+  approval mode, locked pages and revoking access are the product, not the upsell.
+  They will never move behind a price.
+- **No account.** Nothing registers with us, nothing phones home, no key to buy. Your
+  own assistant subscription is the only thing you pay for, to Anthropic or OpenAI.
+- **Your own keys.** Image generation uses your provider and your monthly cap.
+
+A paid add-on for agencies is being designed — multi-site governance, retention and
+export, client reports, white label. Nothing in this repository moves into it.
 
 ## Install
 
