@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pressley — Guía de usuario</title>
+<link rel="stylesheet" href="../../plugin/pressley/assets/fonts/fonts.css">
+<style>
+	:root {
+		--navy: #0e1a2b;
+		--ink: #1d2327;
+		--gold: #c9a24a;
+		--gold-light: #e3c47e;
+		--gold-ink: #7a5a17;
+		--tint: #f6f0e2;
+		--tint-border: #e6d6ae;
+		--field: #f8f4eb;
+		--cream: #fbf8f2;
+		--border: #e7e1d4;
+		--line: #efe9dc;
+		--muted: #5e574a;
+		--on-navy: #f1ece0;
+		--on-navy-muted: #c9c2b4;
+		--success: #00691c;
+		--success-bg: #edfaef;
+		--danger: #b32d2e;
+		--danger-bg: #fcf0f1;
+		--display: "Fraunces", Georgia, serif;
+		--body: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+		--mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+		/* One type scale, smallest to largest. */
+		--fs-micro: 8.2pt;   /* tool chips, pills */
+		--fs-caption: 8.6pt; /* captions, code, kicker */
+		--fs-fine: 9pt;      /* contents subtitles, colophon */
+		--fs-small: 9.4pt;   /* callouts, tables, transcripts */
+		--fs-body: 10.2pt;
+		--fs-h4: 11pt;
+		--fs-lead: 11.5pt;
+		--fs-h3: 13.5pt;
+		--fs-h2: 22pt;
+	}
+	@page { size: A4; margin: 20mm 18mm 22mm; }
+	@page cover { margin: 0; }
+	* { box-sizing: border-box; }
+	html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	body { margin: 0; font-family: var(--body); color: var(--ink); font-size: var(--fs-body); line-height: 1.55; background: #fff; }
+	h1, h2, h3, h4 { font-family: var(--display); color: var(--navy); font-weight: 600; line-height: 1.2; }
+	h2 { font-size: var(--fs-h2); margin: 0 0 4mm; padding-top: 2mm; break-after: avoid; }
+	h3 { font-size: var(--fs-h3); margin: 8mm 0 2mm; break-after: avoid; }
+	h4 { font-size: var(--fs-h4); margin: 5mm 0 1.5mm; break-after: avoid; }
+	p { margin: 0 0 3mm; }
+	ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+	li { margin-bottom: 1.2mm; }
+	a { color: var(--navy); text-decoration-color: var(--gold); }
+	strong { font-weight: 600; }
+	code, kbd { font-family: var(--mono); font-size: var(--fs-caption); background: var(--field); border: 1px solid var(--border); border-radius: 3px; padding: 0 1.2mm; }
+	pre { font-family: var(--mono); font-size: var(--fs-caption); line-height: 1.5; background: var(--navy); color: var(--on-navy); border-radius: 2mm; padding: 4mm 5mm; white-space: pre-wrap; word-break: break-all; break-inside: avoid; margin: 0 0 4mm; }
+	.lead { font-size: var(--fs-lead); color: var(--muted); margin-bottom: 6mm; }
+	.aside { font-size: var(--fs-caption); color: var(--muted); font-style: italic; margin: -3mm 0 5mm; }
+
+	/* Cover */
+	.cover { page: cover; height: 297mm; width: 210mm; background: var(--navy); color: var(--on-navy); position: relative; padding: 34mm 24mm; display: flex; flex-direction: column; break-after: page; overflow: hidden; }
+	.cover::after { content: ""; position: absolute; right: -40mm; bottom: -40mm; width: 150mm; height: 150mm; border-radius: 50%; border: 1px solid rgba(227,196,126,.22); }
+	.cover::before { content: ""; position: absolute; right: -10mm; bottom: -10mm; width: 90mm; height: 90mm; border-radius: 50%; border: 1px solid rgba(227,196,126,.18); }
+	.cover__brand { display: flex; align-items: center; gap: 5mm; }
+	.cover__brand span { font-family: var(--display); font-size: 26pt; color: #fff; }
+	.cover h1 { color: #fff; font-size: 40pt; margin: 46mm 0 6mm; max-width: 150mm; }
+	.cover__sub { font-size: 14pt; color: var(--gold-light); max-width: 140mm; }
+	.cover__meta { margin-top: auto; font-size: var(--fs-small); color: var(--on-navy-muted); display: grid; grid-template-columns: auto 1fr; gap: 1.5mm 8mm; position: relative; z-index: 1; }
+	.cover__meta b { color: #fff; font-weight: 600; }
+
+	/* Sections */
+	section.chapter { break-before: page; }
+	.kicker { font-size: var(--fs-caption); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); font-weight: 600; margin-bottom: 1mm; }
+
+	/* Contents */
+	.toc { list-style: none; padding: 0; margin: 6mm 0 0; counter-reset: toc; }
+	.toc li { display: flex; gap: 5mm; align-items: baseline; padding: 2.4mm 0; border-bottom: 1px solid var(--line); margin: 0; }
+	.toc li span.n { font-family: var(--display); color: var(--gold-ink); width: 8mm; font-size: 12pt; }
+	.toc li a { text-decoration: none; font-weight: 600; font-size: var(--fs-h4); }
+	.toc li small { display: block; color: var(--muted); font-size: var(--fs-fine); font-weight: 400; }
+
+	/* Figures */
+	figure { margin: 3mm 0 6mm; break-inside: avoid; }
+	figure img { display: block; width: 100%; border: 1px solid var(--border); border-radius: 2mm; box-shadow: 0 1mm 3mm rgba(14,26,43,.08); }
+	figure.half img { width: 62%; margin: 0 auto; }
+	figure.phone img { width: 38%; margin: 0 auto; }
+	figcaption { font-size: var(--fs-caption); color: var(--muted); margin-top: 2mm; }
+	figcaption b { color: var(--navy); }
+
+	/* Callouts */
+	.note, .warn, .tip { border-radius: 2mm; padding: 3.5mm 4.5mm; margin: 0 0 4mm; break-inside: avoid; font-size: var(--fs-small); }
+	.note { background: var(--field); border-left: 1.2mm solid var(--navy); }
+	.tip { background: var(--tint); border-left: 1.2mm solid var(--gold); }
+	.warn { background: var(--danger-bg); border-left: 1.2mm solid var(--danger); }
+	.note b:first-child, .tip b:first-child, .warn b:first-child { display: block; margin-bottom: .8mm; color: var(--navy); }
+
+	/* Steps */
+	ol.steps { list-style: none; padding: 0; counter-reset: step; }
+	ol.steps > li { position: relative; padding-left: 10mm; margin-bottom: 2.5mm; counter-increment: step; }
+	ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: .2mm; width: 6.2mm; height: 6.2mm; border-radius: 50%; background: var(--navy); color: #fff; font-size: var(--fs-caption); font-weight: 600; display: flex; align-items: center; justify-content: center; }
+
+	/* Tables */
+	table { width: 100%; border-collapse: collapse; margin: 0 0 5mm; font-size: var(--fs-small); break-inside: auto; }
+	th { text-align: left; font-weight: 600; color: var(--navy); background: var(--field); border-bottom: 1px solid var(--border); padding: 2mm 2.5mm; }
+	td { border-bottom: 1px solid var(--line); padding: 2mm 2.5mm; vertical-align: top; }
+	tr { break-inside: avoid; }
+	tr:first-child { break-after: avoid; } /* never leave a header row alone at the foot of a page */
+	td code { white-space: nowrap; }
+	th.c-narrow { width: 13%; }
+	th.c-label { width: 26%; }
+	th.c-wide { width: 32%; }
+
+	/* Chat transcript */
+	.chat { border: 1px solid var(--border); border-radius: 2mm; padding: 4mm; background: #fff; margin: 0 0 5mm; break-inside: avoid; }
+	.msg { padding: 2.5mm 3.5mm; border-radius: 2mm; margin-bottom: 2.5mm; max-width: 88%; font-size: var(--fs-small); }
+	.msg:last-child { margin-bottom: 0; }
+	.msg.user { background: var(--navy); color: #fff; margin-left: auto; }
+	.msg.ai { background: var(--field); }
+	.msg .tool { display: inline-block; font-family: var(--mono); font-size: var(--fs-micro); color: var(--gold-ink); background: var(--tint); border: 1px solid var(--tint-border); border-radius: 1.5mm; padding: .3mm 1.5mm; margin: .5mm 0 1.5mm; }
+	.msg.refused { background: var(--danger-bg); }
+
+	.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+	.card { border: 1px solid var(--border); border-radius: 2mm; padding: 4mm; break-inside: avoid; }
+	.card h4 { margin-top: 0; }
+	.pill { display: inline-block; font-size: var(--fs-micro); font-weight: 600; padding: .3mm 2mm; border-radius: 3mm; background: var(--success-bg); color: var(--success); }
+	.pill.off { background: var(--line); color: var(--muted); }
+	.end { margin-top: 12mm; text-align: center; color: var(--muted); font-size: var(--fs-fine); }
+</style>
+</head>
+<body>
+
+<!-- Portada ------------------------------------------------------------ -->
+<div class="cover">
+	<div class="cover__brand">
+		<svg width="56" height="56" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#ffffff" fill-opacity=".08"/><path d="M7 12 L16 16.5 L16 19.5 L7 24 Z" fill="#E3C47E"/><path d="M29 12 L20 16.5 L20 19.5 L29 24 Z" fill="#E3C47E"/><rect x="15.5" y="15" width="5" height="6" rx="1.5" fill="#C9A24A"/></svg>
+		<span>Pressley</span>
+	</div>
+	<h1>Guía de usuario</h1>
+	<p class="cover__sub">Conecta un asistente de IA a tu web de WordPress con una dirección y un clic, y mantén la última palabra sobre todos los cambios.</p>
+	<div class="cover__meta">
+		<span>Versión</span><b>Pressley 0.2.2 · diciembre de 2026</b>
+		<span>Para</span><b>Propietarios de webs, editores y el equipo de Nexe</b>
+		<span>Necesita</span><b>WordPress 6.9 o posterior · PHP 8.1 o posterior</b>
+		<span>Edita</span><b>Nexe · Andorra</b>
+	</div>
+</div>
+
+<!-- Contenido ---------------------------------------------------------- -->
+<section>
+	<div class="kicker">Contenido</div>
+	<h2>Qué hay en esta guía</h2>
+	<ol class="toc">
+		<li><span class="n">1</span><a href="#intro">Pressley en cinco minutos<small>Qué hace y las cuatro promesas que hay detrás</small></a></li>
+		<li><span class="n">2</span><a href="#install">Instalar y actualizar el plugin<small>Requisitos, primera activación y cómo actualizar sin perder nada</small></a></li>
+		<li><span class="n">3</span><a href="#connect">Conectar tu asistente<small>Una dirección de conector, un clic en Autorizar y claves de acceso para herramientas locales</small></a></li>
+		<li><span class="n">4</span><a href="#asking">Pedir cambios<small>Qué puedes pedir, cómo trabaja el asistente y qué va a rechazar</small></a></li>
+		<li><span class="n">5</span><a href="#log">El registro de cambios y deshacer<small>Ver todos los cambios y volver atrás cuando haga falta</small></a></li>
+		<li><span class="n">6</span><a href="#approval">Revisar los cambios antes de que se publiquen<small>Modo de revisión: nada se publica hasta que tú lo dices</small></a></li>
+		<li><span class="n">7</span><a href="#permissions">Permisos<small>Áreas, páginas bloqueadas, pruebas antes de publicar y revocación</small></a></li>
+		<li><span class="n">8</span><a href="#images">Crear imágenes<small>Tu propio servicio de imágenes, directo a la biblioteca de medios</small></a></li>
+		<li><span class="n">9</span><a href="#plugins">Trabajar con tus plugins<small>Elementor, WooCommerce, Yoast SEO, Rank Math, ACF, Polylang y WPML</small></a></li>
+		<li><span class="n">10</span><a href="#portal">El portal de peticiones<small>Para los clientes del servicio de mantenimiento de Nexe</small></a></li>
+		<li><span class="n">11</span><a href="#security">Cómo protege Pressley tu web<small>Las protecciones, explicadas sin tecnicismos</small></a></li>
+		<li><span class="n">12</span><a href="#faq">Problemas y preguntas frecuentes</a></li>
+		<li><span class="n">A</span><a href="#tools">Anexo: las herramientas que puede usar tu asistente</a></li>
+		<li><span class="n">B</span><a href="#operators">Anexo: notas para el equipo de Nexe</a></li>
+	</ol>
+</section>
+
+<!-- 1. Introducción ----------------------------------------------------- -->
+<section class="chapter" id="intro">
+	<div class="kicker">Capítulo 1</div>
+	<h2>Pressley en cinco minutos</h2>
+	<p class="lead">Pressley es un plugin de WordPress que permite que un asistente de IA actualice tu web por ti —un precio, un horario, una foto nueva, una página— mientras tú mantienes la última palabra sobre todo.</p>
+
+	<p>Hablas con tu asistente como hablarías con un compañero de trabajo: <em>«Cambia el precio del menú del día a 16 € en la página Carta.»</em> El asistente encuentra el sitio exacto, hace el cambio y te avisa de que ya está. Pressley se sitúa entre el asistente y tu web y se asegura de que eso ocurra de forma segura.</p>
+
+	<p>Conectarlo lleva un minuto: copias una dirección de Pressley, la pegas en Claude o en ChatGPT y haces clic en <strong>Autorizar</strong> una vez en WordPress. No hay que pegar ningún código, ni editar ningún archivo, ni instalar nada en tu ordenador.</p>
+
+	<h3>Cuatro promesas</h3>
+	<div class="cols">
+		<div class="card"><h4>Una copia antes de cada cambio</h4><p>Antes de que el asistente toque nada, Pressley guarda una copia de cómo estaba. Las copias se conservan 30 días.</p></div>
+		<div class="card"><h4>Todos los cambios se pueden deshacer</h4><p>Cada cambio aparece en el registro de cambios con el antes y el después. Un botón vuelve a poner la versión antigua.</p></div>
+		<div class="card"><h4>Tú decides qué puede tocar</h4><p>Activa o desactiva áreas enteras —contenido, diseño, tienda, sistema— y bloquea las páginas que no debe modificar nunca.</p></div>
+		<div class="card"><h4>Ninguna contraseña en el chat</h4><p>El asistente trabaja con una cuenta propia y restringida. Tu contraseña no se comparte nunca, y puedes desconectar cualquier aplicación con un clic.</p></div>
+	</div>
+
+	<h3>Para quién es</h3>
+	<ul>
+		<li><strong>Propietarios de webs</strong> que quieren actualizaciones rápidas sin aprender WordPress, con el asistente que ya usan.</li>
+		<li><strong>Clientes del servicio de mantenimiento de Nexe</strong>, que hacen sus peticiones por correo, WhatsApp o el portal de peticiones y el equipo de Nexe las resuelve con las mismas herramientas, de modo que salen en el mismo registro de cambios.</li>
+		<li><strong>Agencias y autónomos</strong> que llevan varias webs y quieren que todos los cambios hechos con IA sean trazables y reversibles.</li>
+	</ul>
+
+	<h3>Qué necesitas</h3>
+	<table>
+		<tr><th class="c-wide">Necesitas</th><th>Por qué</th></tr>
+		<tr><td>WordPress 6.9 o posterior y PHP 8.1 o posterior</td><td>Pressley se basa en la Abilities API de WordPress, que llegó en la versión 6.9.</td></tr>
+		<tr><td>HTTPS en tu web</td><td>Las aplicaciones de IA solo se conectan a una dirección segura, y WordPress solo crea claves de acceso en webs con HTTPS.</td></tr>
+		<tr><td>Enlaces permanentes amigables</td><td>Cualquier opción que no sea «Simple» en <strong>Ajustes → Enlaces permanentes</strong>. Con enlaces simples, las direcciones que busca la aplicación no existen.</td></tr>
+		<tr><td>Un asistente de IA compatible con MCP</td><td>Claude o ChatGPT en la web, en el ordenador o en el móvil; o bien Claude Code, Cursor, Gemini y modelos locales en LM Studio u Ollama. MCP es el estándar abierto que usan los asistentes para trabajar con otros programas.</td></tr>
+		<tr><td>Una cuenta de administrador</td><td>Para instalar el plugin, autorizar al asistente y elegir qué puede hacer.</td></tr>
+	</table>
+	<p>Pressley funciona con el editor de bloques, con temas clásicos y con Elementor, y añade herramientas de tienda cuando WooCommerce está activo.</p>
+</section>
+
+<!-- 2. Instalación ------------------------------------------------------ -->
+<section class="chapter" id="install">
+	<div class="kicker">Capítulo 2</div>
+	<h2>Instalar y actualizar el plugin</h2>
+	<p class="lead">La instalación dura un minuto y no cambia nada en tu web hasta que conectas un asistente.</p>
+
+	<ol class="steps">
+		<li>En el escritorio de WordPress, ve a <strong>Plugins → Añadir nuevo → Subir plugin</strong> y elige el archivo <code>pressley.zip</code>.</li>
+		<li>Haz clic en <strong>Instalar ahora</strong> y después en <strong>Activar</strong>.</li>
+		<li>En el menú de la izquierda aparece una entrada nueva, <strong>Pressley</strong>, con cinco pantallas: Inicio, Conexión, Registro de cambios, Permisos e Imágenes.</li>
+	</ol>
+
+	<p>Al activarse, Pressley crea dos tablas en la base de datos (el registro de cambios y las copias), un rol reducido <em>Pressley Assistant</em> y una tarea diaria de limpieza que borra las copias más antiguas que el periodo de conservación. Todavía no crea ningún usuario y no envía nada a ninguna parte.</p>
+
+	<figure>
+		<img src="screenshots/01-home-not-connected.png" alt="Pantalla de inicio de Pressley antes de conectar ningún asistente">
+		<figcaption><b>Figura 1.</b> Pressley justo después de activarlo. Solo está activada el área Contenido y, en este ejemplo, ya hay dos páginas legales bloqueadas.</figcaption>
+	</figure>
+	<p class="aside">Las capturas de pantalla de esta guía están en inglés, sea cual sea el idioma de tu web.</p>
+
+	<div class="note"><b>Valores seguros por defecto</b>De serie, el asistente solo puede cambiar contenido (textos, páginas, entradas, imágenes y menús). Los cambios de diseño, de tienda y de sistema quedan desactivados hasta que los activas tú.</div>
+
+	<h3>Actualizar a una versión nueva</h3>
+	<ol class="steps">
+		<li>Ve a <strong>Plugins → Añadir nuevo → Subir plugin</strong> y elige el <code>pressley.zip</code> nuevo.</li>
+		<li>WordPress ve que Pressley ya está instalado y te ofrece comparar las dos versiones. Elige <strong>Reemplazar el actual con el subido</strong>.</li>
+		<li>El plugin sigue activo. Tus permisos, el registro de cambios, las copias y las aplicaciones conectadas no se tocan.</li>
+	</ol>
+	<div class="warn"><b>No borres nunca el plugin para actualizarlo</b>Borrar Pressley ejecuta su desinstalación: elimina los permisos, el registro de cambios, todas las copias guardadas y todas las conexiones, y nada de eso se puede recuperar. Sube siempre el archivo nuevo sobre el antiguo con <strong>Reemplazar el actual con el subido</strong>.</div>
+</section>
+
+<!-- 3. Conexión --------------------------------------------------------- -->
+<section class="chapter" id="connect">
+	<div class="kicker">Capítulo 3</div>
+	<h2>Conectar tu asistente</h2>
+	<p class="lead">Abre <strong>Pressley → Conexión</strong>. Con Claude y ChatGPT basta una dirección y un clic: ningún código, ningún archivo, ninguna extensión, y funciona igual en la web, en la aplicación de escritorio y en el móvil.</p>
+
+	<h3>Paso 1 — Elegir el asistente</h3>
+	<p>Elige el asistente que usas y haz clic en <strong>Continuar</strong>. La elección solo adapta las instrucciones de la pantalla siguiente; Pressley funciona igual con todos.</p>
+	<figure>
+		<img src="screenshots/02-connect-choose.png" alt="Paso 1 del asistente de conexión: elegir el asistente">
+		<figcaption><b>Figura 2.</b> Claude, ChatGPT, Gemini, un modelo local (Ollama, LM Studio) o cualquier otro cliente MCP, como Cursor o Claude Code.</figcaption>
+	</figure>
+
+	<h3>Paso 2 — Copiar la dirección del conector</h3>
+	<p>Pressley muestra la <strong>dirección del conector</strong> de tu web con un botón <strong>Copiar</strong> y tres pasos numerados para el asistente que has elegido:</p>
+	<pre>https://tu-web.example/wp-json/pressley/v1/mcp</pre>
+	<figure>
+		<img src="screenshots/03-connect-address.png" alt="La pantalla de conexión con la dirección del conector y los tres pasos">
+		<figcaption><b>Figura 3.</b> La dirección, el botón Copiar, los tres pasos y, debajo, <b>Probar la conexión</b>.</figcaption>
+	</figure>
+
+	<h4>En Claude</h4>
+	<ol class="steps">
+		<li>Abre <strong>Ajustes → Conectores</strong>.</li>
+		<li>Elige <strong>Añadir conector personalizado</strong>, ponle el nombre Pressley y pega la dirección.</li>
+		<li>Haz clic en <strong>Conectar</strong>.</li>
+	</ol>
+
+	<h4>En ChatGPT</h4>
+	<ol class="steps">
+		<li>Abre <strong>Ajustes → Aplicaciones</strong> y activa el modo de desarrollador en los ajustes avanzados.</li>
+		<li>Crea una aplicación, ponle el nombre Pressley y pega la dirección.</li>
+		<li>Conéctala.</li>
+	</ol>
+
+	<h3>Paso 3 — Autorizar, una vez</h3>
+	<p>Se abre una página de WordPress en tu propia web que dice <strong>«Claude quiere conectarse a <em>tu web</em>»</strong>, con <strong>Autorizar</strong> y <strong>Cancelar</strong>. Si no tienes la sesión iniciada, WordPress te la pide primero con una cuenta de administrador. Haz clic en <strong>Autorizar</strong> y ya está conectado: eso es toda la conexión.</p>
+	<figure class="half">
+		<img src="screenshots/04-authorize.png" alt="La pantalla de autorización de WordPress: Claude quiere conectarse a Restaurant El Roure">
+		<figcaption><b>Figura 4.</b> La pantalla de autorización. Dice qué aplicación es, cuál es tu web, con qué cuenta has iniciado la sesión y a qué dirección volverás.</figcaption>
+	</figure>
+	<div class="note"><b>Lee la pantalla antes de hacer clic</b>Cualquier aplicación puede pedir conectarse con cualquier nombre, así que Pressley también muestra la dirección a la que volverás: <code>claude.ai</code> en el caso de Claude. Si el nombre o la dirección no son los que esperas, haz clic en <strong>Cancelar</strong>.</div>
+
+	<h3>Probar la conexión</h3>
+	<p>Haz clic en <strong>Probar la conexión</strong> en Pressley. Cuando el asistente haya llegado a la web, el recuadro se pone verde y te propone una primera petición para probar.</p>
+	<figure>
+		<img src="screenshots/05-connect-tested.png" alt="La prueba de conexión con resultado correcto">
+		<figcaption><b>Figura 5.</b> Conectado. Si se queda gris, termina los pasos dentro de tu asistente, pídele que «detecte mi web» y vuelve a probar.</figcaption>
+	</figure>
+
+	<h3>Aplicaciones conectadas, desconectar y revocar</h3>
+	<p>Al final de <strong>Pressley → Inicio</strong> y de <strong>Pressley → Permisos</strong> está la lista de todas las aplicaciones conectadas, con el último uso de cada una y un enlace <strong>Desconectar</strong> propio. Puedes conectar más de una aplicación —Claude en el móvil y ChatGPT en el ordenador, por ejemplo— y cortar cualquiera de ellas sin tocar las demás. <strong>Revocar el acceso</strong> las corta todas a la vez; el registro de cambios se conserva.</p>
+
+	<h3>Si el servidor se interpone</h3>
+	<p>La pantalla de conexión comprueba tu servidor desde tu propio navegador y te avisa cuando hay algo que impediría conectar una aplicación. Hay tres casos que conviene conocer:</p>
+	<table>
+		<tr><th class="c-wide">Qué dice el aviso</th><th>Qué hacer</th></tr>
+		<tr><td>Algo bloquea las direcciones que necesita el asistente: <code>/.well-known/</code> y <code>/wp-json/pressley/</code></td><td>Normalmente es el servidor o un plugin de seguridad. Pide a tu proveedor de alojamiento que permita las dos o la conexión fallará.</td></tr>
+		<tr><td>El servidor elimina la cabecera de inicio de sesión (<code>Authorization</code>) antes de llegar a WordPress</td><td>El asistente podría conectarse, pero no mantenerse conectado. Pide a tu proveedor de alojamiento que la deje pasar.</td></tr>
+		<tr><td>Ningún aviso, pero WordPress está instalado en un subdirectorio</td><td>Algunas aplicaciones solo buscan las direcciones de descubrimiento en la raíz del dominio, así que puede que no encuentren una web instalada bajo <code>/blog/</code> o similar. Usa una clave de acceso o pide al alojamiento que la ponga en un dominio propio.</td></tr>
+	</table>
+
+	<h3>La clave de acceso, para Claude Code, Cursor y modelos locales</h3>
+	<p>Las herramientas que funcionan en tu propio ordenador no usan la dirección del conector. Para ellas, haz clic en <strong>Usar una clave de acceso (Claude Code, Cursor, modelos locales)</strong> al final de la misma pantalla. Entonces el asistente de conexión gana un paso intermedio.</p>
+	<p>Elige hasta dónde puede llegar la clave:</p>
+	<ul>
+		<li><strong>Completo (recomendado)</strong>: todas las herramientas, incluidas las de diseño y las de tienda cuando las permitas.</li>
+		<li><strong>Ligero</strong>: solo contenido, medios y menús, diga lo que diga la pantalla de permisos.</li>
+	</ul>
+	<figure>
+		<img src="screenshots/15-connect-key-mode.png" alt="Crear una clave de acceso: elegir Completo o Ligero">
+		<figcaption><b>Figura 6.</b> <b>Crear la clave de acceso</b> crea la cuenta restringida del asistente y su clave (una contraseña de aplicación de WordPress).</figcaption>
+	</figure>
+	<p>El último paso muestra un <strong>código de conexión</strong>: una sola línea con la dirección de tu web y la clave. Funciona como una contraseña y se muestra <strong>una sola vez</strong>.</p>
+	<figure>
+		<img src="screenshots/16-connect-key.png" alt="El código de conexión, el archivo de configuración y el comando para Claude Code">
+		<figcaption><b>Figura 7.</b> El código de conexión (aquí difuminado), un archivo de configuración ya hecho y el comando de una línea para Claude Code.</figcaption>
+	</figure>
+	<p>Pega la configuración en los ajustes MCP de tu cliente o ejecuta el comando que Pressley muestra para Claude Code:</p>
+	<pre>claude mcp add pressley --env PRESSLEY_CONNECTION=pressley1.… -- npx -y pressley-mcp</pre>
+	<div class="tip"><b>Crear una clave nueva sustituye a la anterior</b>La clave anterior deja de funcionar inmediatamente. También es la forma más rápida de «cambiar la cerradura». Las aplicaciones conectadas con la dirección del conector no se ven afectadas.</div>
+</section>
+
+<!-- 4. Pedir cambios ---------------------------------------------------- -->
+<section class="chapter" id="asking">
+	<div class="kicker">Capítulo 4</div>
+	<h2>Pedir cambios</h2>
+	<p class="lead">Habla con tu asistente con normalidad. Dile la página si la sabes; si no, ya la encontrará él.</p>
+
+	<h3>Una conversación típica</h3>
+	<div class="chat">
+		<div class="msg user">El menú del día ahora cuesta 16 €. ¿Puedes actualizar la web?</div>
+		<div class="msg ai"><span class="tool">pressley · content-find «Menú del día»</span><br>He encontrado «Menú del día: 15 €» en la página <strong>Carta</strong>.<br><span class="tool">pressley · content-update</span><br>Listo: la página Carta ahora dice «Menú del día: 16 €». Pressley ha guardado una copia de la versión anterior, así que puedes deshacerlo desde <em>Pressley → Registro de cambios</em> si hace falta.</div>
+	</div>
+
+	<h3>Cosas que va bien pedir</h3>
+	<table>
+		<tr><th class="c-narrow">Área</th><th>Ejemplos</th></tr>
+		<tr><td>Contenido</td><td>«Añade los horarios de Navidad a la página de inicio.» · «Reescribe el párrafo de Sobre nosotros con un tono más cercano.» · «Crea una página en borrador para el menú de Nochevieja.» · «Vuelve a poner la página Contacto en el menú.»</td></tr>
+		<tr><td>Imágenes</td><td>«Usa la foto nueva de la terraza como imagen destacada de la entrada de verano.» · «Escribe el texto alternativo de las imágenes de la página de inicio.» · «Crea una foto de un comedor acogedor en Navidad para el banner.»</td></tr>
+		<tr><td>Diseño</td><td>«Haz que el pie de página diga “© 2027”.» · «Usa nuestro color dorado en los botones.» (Con el área Diseño activada; se prueba primero en una copia de pruebas.)</td></tr>
+		<tr><td>Tienda</td><td>«El vale regalo de 50 € se ha agotado.» · «Pon las botas de montaña a 89 € en oferta hasta el domingo.» (Con el área Tienda activada.)</td></tr>
+		<tr><td>Comprobar</td><td>«¿Qué ha cambiado en la web esta semana?» · «¿Hay actualizaciones de plugins pendientes?» · «Deshaz el último cambio de la página Carta.»</td></tr>
+	</table>
+
+	<h3>Cómo trabaja el asistente en tu web</h3>
+	<ul>
+		<li><strong>Mira antes de tocar.</strong> El asistente detecta primero cómo está hecha tu web y lee la página que está a punto de cambiar.</li>
+		<li><strong>Cambia exactamente lo que le has pedido.</strong> Para ediciones pequeñas sustituye fragmentos de texto concretos y deja el resto tal como estaba. Si el texto aparece en varios sitios, se le avisa y tiene que ser más preciso.</li>
+		<li><strong>Escribe un título para el registro de cambios</strong> en tu idioma, como «Precio del menú del día actualizado».</li>
+		<li><strong>Las páginas de Elementor</strong> se editan dentro de sus widgets de Elementor, y después los estilos de Elementor se refrescan automáticamente.</li>
+	</ul>
+
+	<h3>Cuando el asistente dice que no</h3>
+	<p>Si una petición va más allá de lo que has permitido, Pressley la rechaza y explica al asistente por qué, con palabras claras, para que pueda contártelo:</p>
+	<div class="chat">
+		<div class="msg user">Cambia el color del pie de página a verde oscuro.</div>
+		<div class="msg ai refused"><span class="tool">pressley · refused</span><br>Esto todavía no puedo hacerlo: el propietario de la web ha desactivado <strong>Diseño</strong> para el asistente. Puedes activarlo en <em>Pressley → Permisos</em> y lo volveré a intentar.</div>
+	</div>
+	<p>Otros rechazos habituales: la página está <strong>bloqueada</strong>; es un cambio estructural en la <strong>web publicada</strong> (Pressley pide probarlo antes en una copia de pruebas); hay <strong>código inseguro</strong>, como scripts o marcos incrustados; o hay <strong>demasiados cambios en poco tiempo</strong>, lo que detiene a un asistente atascado en un bucle. Cuando una petición se rechaza no se cambia nada y no se registra nada.</p>
+</section>
+
+<!-- 5. Registro de cambios ------------------------------------------------ -->
+<section class="chapter" id="log">
+	<div class="kicker">Capítulo 5</div>
+	<h2>El registro de cambios y deshacer</h2>
+	<p class="lead"><strong>Pressley → Registro de cambios</strong> enumera todo lo que ha cambiado, de lo más nuevo a lo más antiguo, lo haya pedido quien lo haya pedido y haya llegado como haya llegado.</p>
+
+	<figure>
+		<img src="screenshots/07-change-log.png" alt="El registro de cambios con el detalle de un cambio: antes y después">
+		<figcaption><b>Figura 8.</b> Cada línea muestra qué ha cambiado, dónde, por qué canal (Claude, ChatGPT, correo, WhatsApp, formulario…) y quién lo ha pedido. El panel de la derecha muestra el texto antes y después.</figcaption>
+	</figure>
+
+	<ul>
+		<li>Filtra por <strong>Todos</strong>, <strong>Hoy</strong> o <strong>Esta semana</strong>, o busca una palabra o una página.</li>
+		<li><strong>Ver la página</strong> abre la página pública para que compruebes el resultado.</li>
+		<li>La línea <strong>Copia</strong> dice cuánto tiempo se conserva la versión anterior (30 días por defecto).</li>
+	</ul>
+
+	<h3>Deshacer un cambio</h3>
+	<ol class="steps">
+		<li>Selecciona el cambio y haz clic en <strong>Deshacer este cambio</strong>.</li>
+		<li>Pressley te explica qué va a pasar. Si hay cambios posteriores en el mismo sitio, te dice si se mantienen o si también se deshacen.</li>
+		<li>Haz clic en <strong>Sí, deshacerlo</strong>. La web muestra la versión anterior inmediatamente.</li>
+	</ol>
+	<div class="cols">
+		<figure>
+			<img src="screenshots/08-undo-confirm.png" alt="Confirmación para deshacer un cambio">
+			<figcaption><b>Figura 9.</b> La confirmación. Las ediciones pequeñas de texto se deshacen solas, de modo que los cambios posteriores en la misma página se conservan.</figcaption>
+		</figure>
+		<figure>
+			<img src="screenshots/09-undone.png" alt="Un cambio después de deshacerlo">
+			<figcaption><b>Figura 10.</b> Deshecho. <b>Volver a aplicarlo</b> restaura el cambio si cambias de opinión.</figcaption>
+		</figure>
+	</div>
+	<div class="note"><b>Se deshace el cambio, no toda la página</b>Cuando el asistente ha sustituido un fragmento de texto concreto, al deshacerlo solo vuelve atrás ese fragmento. Cuando ha reescrito una página entera, al deshacerlo se restaura toda la versión anterior de esa página.</div>
+	<p>Tu asistente también puede deshacer cambios: <em>«Deshaz el cambio que acabas de hacer»</em> funciona, dentro de los mismos permisos.</p>
+</section>
+
+<section class="chapter" id="approval">
+	<div class="kicker">Capítulo 6</div>
+	<h2>Revisar los cambios antes de que se publiquen</h2>
+	<p class="lead">Con el modo de revisión activado, el asistente prepara los cambios pero nada llega a los visitantes hasta que tú lo apruebas.</p>
+
+	<p>Actívalo en <strong>Pressley → Permisos → Avanzado → Revisar los cambios antes de que se publiquen</strong>. A partir de entonces:</p>
+	<ol class="steps">
+		<li>El asistente hace el cambio como siempre. Pressley guarda la versión nueva aparte y vuelve a dejar la página como estaba, de modo que <strong>la web publicada no cambia</strong>.</li>
+		<li>El asistente te avisa de que el cambio está pendiente de tu aprobación. La pantalla de inicio muestra cuántos hay pendientes.</li>
+		<li>En el registro de cambios, el cambio aparece marcado como <strong>Pendiente de aprobación</strong>, con el texto antes y después.</li>
+		<li>Haz clic en <strong>Aprobar y publicar</strong> para publicarlo o en <strong>Rechazar</strong> para descartarlo. En ambos casos queda en el registro.</li>
+	</ol>
+	<figure>
+		<img src="screenshots/14-approval-waiting.png" alt="Un cambio pendiente de aprobación en el registro de cambios">
+		<figcaption><b>Figura 11.</b> Un cambio pendiente de aprobación. La web sigue mostrando la versión anterior hasta que lo apruebas.</figcaption>
+	</figure>
+
+	<h3>Las reglas que lo hacen seguro</h3>
+	<ul>
+		<li><strong>Una propuesta por página a la vez.</strong> Mientras hay un cambio pendiente en una página, el asistente no puede volver a cambiarla. Si no, aprobar el primero borraría el segundo.</li>
+		<li><strong>Al aprobar, se vuelve a comprobar todo.</strong> Si has bloqueado la página, has desactivado su área o has editado tú mismo la página mientras tanto, Pressley no aprueba nada por encima de tu trabajo y te explica por qué.</li>
+		<li><strong>Las páginas nuevas esperan como borrador.</strong> Una página creada por el asistente se queda en borrador hasta que la apruebas. Si la rechazas, se elimina.</li>
+		<li><strong>Nada de subidas mientras revisas.</strong> Los archivos subidos son públicos en cuanto existen, así que las subidas y las imágenes creadas se rechazan mientras el modo de revisión está activo.</li>
+		<li><strong>Las propuestas caducan.</strong> Un cambio que nadie aprueba dentro del periodo de conservación (30 días por defecto) caduca y se descarta.</li>
+		<li><strong>El asistente no puede aprobar sus propios cambios.</strong> Solo puede hacerlo un administrador de la web, desde el escritorio.</li>
+	</ul>
+	<div class="tip"><b>Cuándo conviene usarlo</b>El modo de revisión va bien las primeras semanas con un asistente nuevo, en épocas de mucho trabajo como los menús de Navidad y en webs donde varias personas piden cambios. Desactívalo cuando te sientas cómodo: entonces los cambios se publican enseguida y se pueden deshacer igualmente.</div>
+</section>
+
+<!-- 7. Permisos --------------------------------------------------------- -->
+<section class="chapter" id="permissions">
+	<div class="kicker">Capítulo 7</div>
+	<h2>Permisos</h2>
+	<p class="lead">Tú decides qué puede cambiar el asistente. Estos límites se aplican se conecte como se conecte —con la dirección del conector o con una clave de acceso— e incluso si alguien intentara usar esa clave fuera de Pressley.</p>
+
+	<figure>
+		<img src="screenshots/06-home.png" alt="El inicio de Pressley con el estado de la conexión y los interruptores de permisos">
+		<figcaption><b>Figura 12.</b> Inicio: estado de la conexión, modo, maquetador detectado, cambios de este mes, qué puede tocar el asistente y las aplicaciones conectadas con su enlace Desconectar.</figcaption>
+	</figure>
+
+	<h3>Áreas</h3>
+	<table>
+		<tr><th class="c-narrow">Área</th><th>Incluye</th><th class="c-narrow">Por defecto</th></tr>
+		<tr><td><strong>Contenido</strong></td><td>Textos, páginas, entradas, imágenes, datos de los medios y menús.</td><td><span class="pill">Activado</span></td></tr>
+		<tr><td><strong>Diseño</strong></td><td>Plantillas, cabecera y pie de página, colores y tipografías, opciones del tema, widgets y CSS adicional.</td><td><span class="pill off">Desactivado</span></td></tr>
+		<tr><td><strong>Tienda</strong></td><td>Productos, precios e inventario de WooCommerce. Los pedidos se pueden consultar pero nunca cambiar, y nunca incluyen datos de los clientes.</td><td><span class="pill off">Desactivado</span></td></tr>
+		<tr><td><strong>Sistema</strong></td><td>Vaciar la caché y otras tareas de mantenimiento.</td><td><span class="pill off">Desactivado</span></td></tr>
+	</table>
+
+	<h3>Páginas bloqueadas</h3>
+	<p>El asistente no puede modificar nunca las páginas de esta lista: normalmente el aviso legal, la política de privacidad o una página que un diseñador ha hecho a mano. Haz clic en <strong>Añadir una página</strong>, escribe parte del título y elígela. Haz clic en la × de una página para desbloquearla.</p>
+	<figure class="half">
+		<img src="screenshots/11-lock-a-page.png" alt="Bloquear una página">
+		<figcaption><b>Figura 13.</b> Bloqueando otra página. Los productos también se pueden bloquear.</figcaption>
+	</figure>
+
+	<h3>Avanzado</h3>
+	<figure>
+		<img src="screenshots/10-permissions.png" alt="La pantalla de permisos con las opciones avanzadas">
+		<figcaption><b>Figura 14.</b> La pantalla de permisos.</figcaption>
+	</figure>
+	<ul>
+		<li><strong>Revisar los cambios antes de que se publiquen.</strong> Activa el modo de revisión (capítulo 6).</li>
+		<li><strong>Permitir cambios estructurales en la web publicada.</strong> Desactivado por defecto: en la web publicada se rechazan las plantillas, los estilos globales y las opciones del tema, que deberían probarse primero en una copia de pruebas. Los cambios de contenido siempre se permiten.</li>
+		<li><strong>Esta web es</strong> la web publicada o una copia de pruebas. Pressley lo detecta a partir de la configuración de entorno de WordPress; tú puedes cambiarlo.</li>
+		<li><strong>Conservar las copias durante</strong>: 30 días por defecto, hasta un año. Pasado ese tiempo, un cambio ya no se puede deshacer.</li>
+		<li><strong>Cambios permitidos cada 10 minutos</strong>: 60 por defecto. Una red de seguridad por si un asistente se atasca repitiéndose.</li>
+	</ul>
+
+	<h3>Revocar el acceso</h3>
+	<p>Al final de Inicio y de Permisos, <strong>Revocar</strong> corta al asistente inmediatamente: todas las aplicaciones conectadas pierden el acceso y la clave de acceso se elimina. A partir de ese momento no se puede leer ni cambiar nada. El registro de cambios se conserva. Para volver a conectarlo, repite el asistente de conexión.</p>
+
+	<h3>En el móvil</h3>
+	<figure class="phone">
+		<img src="screenshots/13-home-phone.png" alt="El inicio de Pressley en el móvil">
+		<figcaption><b>Figura 15.</b> Todas las pantallas de Pressley funcionan en el móvil, así que puedes comprobar un cambio o revocar el acceso desde cualquier sitio.</figcaption>
+	</figure>
+</section>
+
+<!-- 8. Imágenes --------------------------------------------------------- -->
+<section class="chapter" id="images">
+	<div class="kicker">Capítulo 8</div>
+	<h2>Crear imágenes</h2>
+	<p class="lead">Pressley puede crear imágenes a partir de una descripción y guardarlas directamente en tu biblioteca de medios, desde <strong>Pressley → Imágenes</strong> o pidiéndoselo a tu asistente.</p>
+
+	<figure>
+		<img src="screenshots/12-images.png" alt="La pantalla de imágenes">
+		<figcaption><b>Figura 16.</b> Describe la imagen, elige su formato, añade el texto alternativo y haz clic en <b>Crear la imagen</b>.</figcaption>
+	</figure>
+
+	<h3>Configurar un servicio de imágenes</h3>
+	<p>Usas tu propia cuenta de un servicio de imágenes y le pagas directamente lo que creas. En <strong>Servicio de imágenes</strong>:</p>
+	<table>
+		<tr><th class="c-label">Servicio</th><th>Qué hay que poner</th></tr>
+		<tr><td><strong>Hugging Face</strong></td><td>Un token de acceso con el permiso «Inference Providers», de huggingface.co → Settings → Access Tokens. Modelo por defecto: <code>black-forest-labs/FLUX.1-schnell</code>; se puede poner cualquier otro modelo de texto a imagen («propietario/modelo»).</td></tr>
+		<tr><td><strong>OpenAI</strong></td><td>Una clave de API de platform.openai.com. Modelo por defecto: <code>gpt-image-1</code>.</td></tr>
+		<tr><td><strong>API compatible con OpenAI</strong></td><td>La dirección https de cualquier servicio que ofrezca la API de imágenes de OpenAI (muchos servidores de modelos, alojados o propios, lo hacen), con su clave y el nombre del modelo.</td></tr>
+	</table>
+	<ul>
+		<li>La clave se <strong>guarda cifrada</strong> y no se vuelve a mostrar nunca, ni a ti ni al asistente. Escribe una nueva para sustituirla o quítala.</li>
+		<li><strong>Imágenes permitidas al mes</strong> pone un límite a lo que podéis crear tú y el asistente (50 por defecto), para que el coste no te sorprenda nunca.</li>
+		<li>Al servicio solo se le envía la descripción de la imagen. No se comparte nada más de tu web.</li>
+		<li>Cada imagen creada aparece en el registro de cambios, y deshacerla la quita de la biblioteca de medios.</li>
+	</ul>
+	<div class="tip"><b>Para propietarios con perfil técnico</b>La clave también se puede poner en <code>wp-config.php</code> con <code>define( 'PRESSLEY_IMAGE_API_KEY', '…' );</code>, lo que la mantiene completamente fuera de la base de datos.</div>
+</section>
+
+<section class="chapter" id="plugins">
+	<div class="kicker">Capítulo 9</div>
+	<h2>Trabajar con tus plugins</h2>
+	<p class="lead">Pressley detecta los plugins principales de tu web y da al asistente herramientas hechas para ellos. Siguen las mismas reglas que todo lo demás: copia antes, entrada en el registro y opción de deshacer.</p>
+
+	<table>
+		<tr><th class="c-label">Plugin</th><th>Qué puede hacer el asistente</th><th class="c-narrow">Área</th></tr>
+		<tr><td><strong>Elementor</strong></td><td>Leer la estructura de una página, sustituir un fragmento de texto en todos sus widgets (un precio, un horario), cambiar las opciones de un elemento y refrescar después los estilos de Elementor. No puede añadir código a los widgets.</td><td>Contenido</td></tr>
+		<tr><td><strong>WooCommerce</strong></td><td>Listar y leer productos; cambiar nombres, precios, precios de oferta, inventario y descripciones, también de variaciones concretas. Los pedidos se pueden listar pero nunca cambiar, y nunca muestran datos de los clientes.</td><td>Tienda</td></tr>
+		<tr><td><strong>Yoast SEO</strong> o <strong>Rank Math</strong></td><td>Leer y actualizar el título SEO, la metadescripción, la frase clave, la dirección canónica y el «noindex» de una página, y revisar toda la web en busca de títulos y descripciones que falten o demasiado largos.</td><td>Contenido</td></tr>
+		<tr><td><strong>Advanced Custom Fields</strong></td><td>Leer los campos personalizados de una página y actualizar textos, números, opciones, fechas, enlaces, imágenes y texto enriquecido, validados según las reglas de cada campo. Los tipos de campo complejos (repetidores, contenido flexible) se listan pero no se cambian.</td><td>Contenido</td></tr>
+		<tr><td><strong>Polylang</strong> o <strong>WPML</strong></td><td>Listar los idiomas de la web, ver qué traducciones tiene una página y cuáles le faltan, crear una traducción en borrador enlazada al original y definir el idioma de una página.</td><td>Contenido</td></tr>
+	</table>
+
+	<h3>Un ejemplo</h3>
+	<div class="chat">
+		<div class="msg user">¿Qué páginas no tienen metadescripción?</div>
+		<div class="msg ai"><span class="tool">pressley · seo-audit</span><br>Hay tres páginas publicadas que no la tienen: <strong>Carta</strong>, <strong>Sobre nosotros</strong> y <strong>Contacto</strong>. ¿Quieres que las escriba? Las dejaría entre 120 y 158 caracteres.</div>
+		<div class="msg user">Sí, y traduce también la página Carta al catalán.</div>
+		<div class="msg ai"><span class="tool">pressley · seo-update ×3</span> <span class="tool">pressley · translation-create</span><br>Listo. Las tres descripciones ya están, y «Carta» está preparada como <strong>borrador</strong> en catalán enlazado al original. Échale un vistazo antes de publicarla.</div>
+	</div>
+
+	<h3>Herramientas de otros plugins</h3>
+	<p>Algunos plugins publican sus propias herramientas para asistentes. Pressley deja que el asistente use las que solo leen información y rechaza las que:</p>
+	<ul>
+		<li><strong>cambiarían algo para lo que Pressley tiene una herramienta más segura</strong>: al asistente se le dice qué herramienta de Pressley debe usar, para que antes se haga una copia;</li>
+		<li><strong>cambiarían pedidos, borrarían cosas o cambiarían la estructura o la configuración de la web</strong>;</li>
+		<li><strong>expondrían datos personales</strong>, como los datos de los clientes en los pedidos.</li>
+	</ul>
+	<p>Los administradores no se ven afectados: estos límites solo se aplican al asistente.</p>
+</section>
+
+<!-- 10. Portal ----------------------------------------------------------- -->
+<section class="chapter" id="portal">
+	<div class="kicker">Capítulo 10</div>
+	<h2>El portal de peticiones</h2>
+	<p class="lead">Los clientes del servicio de mantenimiento de Nexe pueden pedir cambios sin ningún asistente: por correo, por WhatsApp, con un formulario o por el portal de peticiones, y seguirlos todos desde un solo sitio.</p>
+
+	<figure>
+		<img src="screenshots/20-portal.png" alt="El portal de peticiones">
+		<figcaption><b>Figura 17.</b> «Tus peticiones»: escribe qué quieres cambiar (adjunta una foto o un documento si viene bien), mira las peticiones abiertas y las hechas, y qué parte del plan de este mes has consumido.</figcaption>
+	</figure>
+
+	<ul>
+		<li><strong>Para entrar</strong> no hace falta contraseña: escribe tu correo electrónico y abre el enlace que Pressley te envía.</li>
+		<li><strong>Las peticiones</strong> pasan de <em>Recibida</em> a <em>En curso</em> y a <em>Hecha</em>. Las peticiones enviadas por correo o WhatsApp también aparecen aquí.</li>
+		<li><strong>La tarjeta del plan</strong> muestra los cambios incluidos este mes y cuándo se renueva el plan. Los cambios que haces tú con tu asistente también cuentan.</li>
+		<li><strong>El informe mensual</strong> enumera todas las peticiones y todos los cambios, listo para imprimir o guardar en PDF.</li>
+		<li>El portal habla <strong>catalán, castellano, francés e inglés</strong>: elige el idioma al final de cualquier página.</li>
+	</ul>
+	<div class="cols">
+		<figure>
+			<img src="screenshots/21-portal-report.png" alt="Informe mensual">
+			<figcaption><b>Figura 18.</b> El informe mensual.</figcaption>
+		</figure>
+		<figure>
+			<img src="screenshots/24-portal-catalan.png" alt="El portal en catalán">
+			<figcaption><b>Figura 19.</b> La misma página en catalán.</figcaption>
+		</figure>
+	</div>
+	<figure class="phone">
+		<img src="screenshots/23-portal-phone.png" alt="El portal en el móvil">
+		<figcaption><b>Figura 20.</b> El portal en el móvil.</figcaption>
+	</figure>
+</section>
+
+<!-- 11. Seguridad --------------------------------------------------------- -->
+<section class="chapter" id="security">
+	<div class="kicker">Capítulo 11</div>
+	<h2>Cómo protege Pressley tu web</h2>
+	<p class="lead">Dejar que un programa cambie tu web pide algo más que buenas intenciones. Estas son las protecciones y de qué te protege cada una.</p>
+	<div class="warn"><b>Haz también copias de seguridad periódicas</b>Las copias de Pressley cubren los cambios hechos con Pressley. Mantén la copia de seguridad completa diaria que te ofrece tu proveedor de alojamiento o un plugin de copias: te protege de todo lo demás.</div>
+
+	<table>
+		<tr><th class="c-wide">Protección</th><th>Qué significa para ti</th></tr>
+		<tr><td><strong>Una cuenta separada y limitada</strong></td><td>El asistente no usa nunca tu cuenta. Tiene una propia, con menos permisos que un editor: no puede instalar plugins, cambiar temas, gestionar usuarios ni cambiar la configuración de la web, y no puede iniciar sesión en el escritorio.</td></tr>
+		<tr><td><strong>Lo autorizas tú mismo</strong></td><td>Una aplicación solo queda conectada después de que tú, con la sesión iniciada como administrador, hagas clic en <strong>Autorizar</strong> en una página de WordPress de tu propia web. La pantalla dice qué aplicación es y a qué dirección volverás, así que puedes distinguir una petición real de una sospechosa.</td></tr>
+		<tr><td><strong>Permisos aplicados dentro de WordPress</strong></td><td>Tus interruptores y las páginas bloqueadas los aplica el propio WordPress, no solo la buena conducta del asistente. Aunque alguien obtuviera el acceso, no podría hacer nada más de lo que has permitido.</td></tr>
+		<tr><td><strong>Solo a través de Pressley</strong></td><td>El acceso del asistente solo funciona con las herramientas de Pressley, así que no hay ninguna puerta trasera que se salte la copia y el registro.</td></tr>
+		<tr><td><strong>Una copia antes de cada escritura</strong></td><td>Si un cambio falla a medias, todo lo que ya se había modificado se devuelve a su estado anterior automáticamente. Si sale bien, todavía puedes deshacerlo durante 30 días.</td></tr>
+		<tr><td><strong>Nada de código inseguro</strong></td><td>El asistente no puede añadir scripts, marcos incrustados, gestores de eventos ni enlaces a scripts en tus páginas. El código que ya había antes —un mapa, un widget de reservas— se deja exactamente como estaba.</td></tr>
+		<tr><td><strong>Subidas seguras</strong></td><td>Solo imágenes y PDF, hasta 8 MB, comprobados por su contenido real y no por su nombre. Nada de archivos SVG, que pueden llevar código.</td></tr>
+		<tr><td><strong>Primero, la copia de pruebas</strong></td><td>Los cambios que afectan a toda la web (plantillas, estilos globales) se rechazan en la web publicada si no los has permitido.</td></tr>
+		<tr><td><strong>Modo de revisión</strong></td><td>Cuando lo quieres, nada de lo que prepara el asistente llega a los visitantes hasta que lo apruebas (capítulo 6).</td></tr>
+		<tr><td><strong>Herramientas de otros plugins</strong></td><td>Las herramientas de otros plugins que se saltarían la copia de Pressley, cambiarían pedidos, borrarían cosas o expondrían datos personales se rechazan para el asistente (capítulo 9).</td></tr>
+		<tr><td><strong>Un freno</strong></td><td>Un límite de cambios cada diez minutos evita que un asistente desorientado haga un estropicio.</td></tr>
+		<tr><td><strong>Nada que andar copiando</strong></td><td>Conectarse con la dirección del conector no deja ninguna contraseña en ningún sitio: la aplicación tiene un token de vida corta que Pressley puede anular. Cuando se usa una clave de acceso, su código de conexión se muestra una sola vez y no se guarda donde pueda volver a leerse. Las claves del servicio de imágenes se guardan cifradas y no se vuelven a mostrar. La suscripción de IA del cliente no pasa nunca por Nexe.</td></tr>
+		<tr><td><strong>Privacidad</strong></td><td>Los pedidos de la tienda se muestran sin nombres, direcciones ni datos de contacto de los clientes. Pressley no envía nada a Nexe ni a nadie más salvo que uses el servicio gestionado o un servicio de imágenes que hayas configurado tú.</td></tr>
+		<tr><td><strong>Revocación con un clic</strong></td><td>Desconectar corta una aplicación; Revocar las corta todas de golpe. El historial se mantiene.</td></tr>
+	</table>
+
+</section>
+
+<!-- 12. Preguntas frecuentes ----------------------------------------------- -->
+<section class="chapter" id="faq">
+	<div class="kicker">Capítulo 12</div>
+	<h2>Problemas y preguntas frecuentes</h2>
+
+	<h4>La pantalla de conexión dice que el conector no está disponible.</h4>
+	<p>El conector remoto necesita HTTPS y enlaces permanentes que no sean «Simple». Pide a tu proveedor de alojamiento que active el HTTPS (suele ser gratuito), pon <strong>Ajustes → Enlaces permanentes</strong> en cualquier otra opción y vuelve a cargar la pantalla de conexión.</p>
+
+	<h4>Pressley avisa de que algo bloquea <code>/.well-known/</code> o <code>/wp-json/pressley/</code>.</h4>
+	<p>Hay una regla del servidor o un plugin de seguridad por medio. Pide a tu proveedor de alojamiento que permita las dos direcciones. Hasta que lo haga, la aplicación no podrá encontrar tu web.</p>
+
+	<h4>Claude se conecta y después pierde la conexión.</h4>
+	<p>Normalmente el servidor elimina la cabecera <code>Authorization</code> antes de que WordPress la vea, y entonces cada petición parece no autenticada. Pide a tu proveedor de alojamiento que la deje pasar; en Apache es una sola línea en la configuración del servidor.</p>
+
+	<h4>Mi asistente dice que no encuentra la web en esa dirección.</h4>
+	<p>Comprueba que has pegado la dirección entera, terminada en <code>/wp-json/pressley/v1/mcp</code>, y que la web es accesible desde internet (una web que solo tienes en tu ordenador no lo es). Si WordPress está instalado en un subdirectorio, algunas aplicaciones no lo encontrarán: usa una clave de acceso.</p>
+
+	<h4>«Probar la conexión» se queda gris.</h4>
+	<p>El asistente todavía no ha llegado a la web. Termina los pasos dentro de tu asistente, pídele que «detecte mi web» y vuelve a probar.</p>
+
+	<h4>La pantalla de autorización me pide iniciar sesión.</h4>
+	<p>Es normal: WordPress tiene que saber quién autoriza. Inicia sesión con una cuenta de administrador de la web y la pantalla vuelve.</p>
+
+	<h4>El asistente de conexión dice que no puede crear claves de acceso seguras.</h4>
+	<p>WordPress solo permite contraseñas de aplicación en webs con HTTPS, y las claves de acceso son contraseñas de aplicación. Activa el HTTPS y vuelve a probar. Algunos plugins de seguridad también las desactivan; permítelas para el usuario <em>pressley-assistant</em>.</p>
+
+	<h4>He perdido el código de conexión.</h4>
+	<p>No se puede volver a mostrar, y es a propósito. Crea una clave de acceso nueva: la antigua deja de funcionar. Con Claude y ChatGPT no necesitas ningún código: usa la dirección del conector.</p>
+
+	<h4>El asistente dice que un área está desactivada.</h4>
+	<p>Es Pressley haciendo su trabajo. Activa el área en <strong>Pressley → Permisos</strong> si quieres permitirla y vuelve a pedírselo.</p>
+
+	<h4>El asistente dice que el texto aparece varias veces.</h4>
+	<p>Dile cuál es: «el precio del apartado del mediodía», o dale un trozo más largo de la frase.</p>
+
+	<h4>Una página de Elementor se ve igual después de un cambio.</h4>
+	<p>Pressley refresca los estilos de Elementor después de cada cambio, pero un plugin de caché o la caché de tu alojamiento puede seguir sirviendo la página antigua unos minutos. Pide al asistente que vacíe la caché (área Sistema) o vacíala desde tu plugin de caché.</p>
+
+	<h4>No puedo deshacer un cambio.</h4>
+	<p>O bien la copia ha caducado (es más antigua que el periodo de conservación) o bien el cambio no tenía nada que restaurar: por ejemplo, una nota añadida al registro o un vaciado de la caché.</p>
+
+	<h4>¿Pressley funciona con Divi, WPBakery o Bricks?</h4>
+	<p>El asistente puede listar esas páginas y gestionar su título, su estado y su texto plano, pero no puede editar su estructura visual.</p>
+
+	<h4>¿Qué pasa si desactivo o borro el plugin?</h4>
+	<p>Desactivarlo detiene todo y conserva tus datos. Borrar el plugin también elimina la cuenta del asistente (su contenido pasa a un administrador), el registro de cambios, las copias, las conexiones y la configuración de Pressley. Por eso nunca se borra Pressley para actualizarlo: mira el capítulo 2.</p>
+</section>
+
+<!-- A. Herramientas ------------------------------------------------------ -->
+<section class="chapter" id="tools">
+	<div class="kicker">Anexo A</div>
+	<h2>Las herramientas que puede usar tu asistente</h2>
+	<p class="lead">Cada herramienta es una «ability» de WordPress con el nombre <code>pressley/…</code>. Las herramientas que cambian algo hacen una copia antes y aparecen en el registro de cambios.</p>
+	<table>
+		<tr><th class="c-wide">Herramienta</th><th>Qué hace</th><th class="c-narrow">Área</th></tr>
+		<tr><td><code>site-detect</code> · <code>site-status</code></td><td>Cómo está hecha la web y qué está permitido; versiones, actualizaciones pendientes y salud.</td><td>—</td></tr>
+		<tr><td><code>content-list</code> · <code>content-get</code> · <code>content-find</code></td><td>Listar y leer páginas y entradas; encontrar dónde aparece un fragmento de texto, también dentro de los widgets de Elementor.</td><td>Contenido</td></tr>
+		<tr><td><code>content-create</code> · <code>content-update</code> · <code>content-trash</code></td><td>Crear (en borrador por defecto), editar con sustituciones exactas o todo el contenido, y enviar a la papelera.</td><td>Contenido</td></tr>
+		<tr><td><code>terms-list</code></td><td>Categorías, etiquetas y otras taxonomías.</td><td>Contenido</td></tr>
+		<tr><td><code>media-list</code> · <code>media-update</code> · <code>media-upload</code></td><td>Navegar por la biblioteca, editar títulos y texto alternativo, y subir imágenes y PDF.</td><td>Contenido</td></tr>
+		<tr><td><code>image-generate</code></td><td>Crear una imagen con tu servicio de imágenes y guardarla en la biblioteca.</td><td>Contenido</td></tr>
+		<tr><td><code>menus-list</code> · <code>menu-item-update</code> · <code>menu-item-add</code> · <code>menu-item-hide</code></td><td>Leer y editar los menús de navegación clásicos.</td><td>Contenido</td></tr>
+		<tr><td><code>blocks-get</code> · <code>blocks-update</code> · <code>blocks-insert</code> · <code>patterns-list</code></td><td>Trabajar bloque a bloque en el editor de bloques; insertar patrones.</td><td>Contenido</td></tr>
+		<tr><td><code>global-styles-get</code> · <code>global-styles-update</code></td><td>Colores, tipografías y estilos globales de los temas de bloques.</td><td>Diseño</td></tr>
+		<tr><td><code>theme-mods-get</code> · <code>theme-mods-update</code> · <code>widgets-list</code> · <code>widget-update</code> · <code>custom-css-get</code> · <code>custom-css-update</code></td><td>Temas clásicos: opciones del personalizador, widgets (a menudo el pie de página) y CSS adicional.</td><td>Diseño</td></tr>
+		<tr><td><code>elementor-get</code> · <code>elementor-replace-text</code> · <code>elementor-update-element</code> · <code>elementor-set-data</code> · <code>elementor-css-regenerate</code></td><td>Páginas de Elementor: leer la estructura, sustituir texto en los widgets, cambiar un elemento, rehacer una página y refrescar los estilos.</td><td>Contenido</td></tr>
+		<tr><td><code>products-list</code> · <code>product-get</code> · <code>product-update</code> · <code>orders-list</code></td><td>WooCommerce: productos, precios e inventario; pedidos recientes sin datos de los clientes.</td><td>Tienda</td></tr>
+		<tr><td><code>seo-get</code> · <code>seo-update</code> · <code>seo-audit</code></td><td>Yoast SEO o Rank Math: títulos, descripciones, frase clave, canónica y noindex; una revisión de toda la web.</td><td>Contenido</td></tr>
+		<tr><td><code>acf-fields-get</code> · <code>acf-fields-update</code></td><td>Advanced Custom Fields: leer y actualizar los campos de una página, validados por tipo.</td><td>Contenido</td></tr>
+		<tr><td><code>languages-list</code> · <code>translations-get</code> · <code>translation-create</code> · <code>language-set</code></td><td>Polylang o WPML: idiomas, traducciones de una página y una traducción nueva como borrador enlazado.</td><td>Contenido</td></tr>
+		<tr><td><code>changes-list</code> · <code>change-undo</code> · <code>change-redo</code> · <code>snapshot-create</code> · <code>changelog-write</code></td><td>El registro de cambios, desde el lado del asistente.</td><td>Contenido</td></tr>
+		<tr><td><code>cache-flush</code></td><td>Vaciar la caché de WordPress y la de los plugins de caché.</td><td>Sistema</td></tr>
+	</table>
+	<p>Las herramientas de Elementor, WooCommerce, SEO, campos personalizados y traducciones solo aparecen cuando el plugin correspondiente está activo. Las «abilities» publicadas por otros plugins siguen la política del capítulo 9: las de solo lectura se permiten, las arriesgadas se rechazan y las de un plugin desconocido cuentan como <strong>Sistema</strong>, el área más restringida.</p>
+</section>
+
+<!-- B. Equipo de Nexe ----------------------------------------------------- -->
+<section class="chapter" id="operators">
+	<div class="kicker">Anexo B</div>
+	<h2>Notas para el equipo de Nexe</h2>
+	<p class="lead">Cómo encajan las piezas del servicio gestionado.</p>
+	<table>
+		<tr><th class="c-label">Pieza</th><th>Función</th></tr>
+		<tr><td><strong>Plugin de WordPress</strong></td><td>En cada web de cliente: herramientas, permisos, copias, registro de cambios, pantallas del escritorio y el conector remoto de la propia web —el endpoint MCP con su servidor de autorización OAuth—, para que Claude y ChatGPT se conecten solo con la dirección del conector. GPL-2.0-or-later.</td></tr>
+		<tr><td><strong>Servidor MCP</strong> (<code>pressley-mcp</code>)</td><td>Para clientes que ejecutan herramientas en su propio ordenador y para webs sin el plugin. Funciona en local a partir de un código de conexión, o en el servidor de Nexe con un registro de webs de clientes, una caja fuerte cifrada de credenciales, tokens de acceso con alcance limitado y un registro de auditoría. Las webs sin el plugin se pueden atender en modo Ligero con una contraseña de aplicación. MIT.</td></tr>
+		<tr><td><strong>Portal de peticiones</strong></td><td>Peticiones de los clientes, consumo del plan e informes mensuales. Recibe peticiones de n8n y eventos de cambio del servidor MCP mediante API firmadas con HMAC.</td></tr>
+		<tr><td><strong>Flujo de n8n</strong></td><td>Lleva a la cola del portal las peticiones por correo, WhatsApp y formulario.</td></tr>
+	</table>
+	<h3>Atender una petición</h3>
+	<ol class="steps">
+		<li>Llega una petición a la cola del portal (de cualquier canal). Ábrela en <strong>Staff</strong> y ponla <em>En curso</em>.</li>
+		<li>Haz el cambio con el servidor MCP de la web de ese cliente. Pasa el canal y el nombre del cliente para que el registro de cambios diga, por ejemplo, «WhatsApp · Nexe».</li>
+		<li>Comprueba el resultado con <strong>Ver la página</strong> en el registro de cambios.</li>
+		<li>Marca la petición como <em>Hecha</em> con un resumen corto y los minutos dedicados. Cuenta para el plan del cliente y aparece en el informe mensual.</li>
+	</ol>
+	<figure>
+		<img src="screenshots/22-portal-staff.png" alt="Cola del equipo en el portal de peticiones">
+		<figcaption><b>Figura 21.</b> La cola del equipo con todas las webs de clientes.</figcaption>
+	</figure>
+	<div class="note"><b>Normas de la casa</b>Los cambios estructurales van primero a la copia de pruebas. No pegues nunca las credenciales de un cliente en un chat: las webs se registran una sola vez desde la línea de comandos y las herramientas solo ven nombres de webs. Cuando actualices el plugin en la web de un cliente, sube siempre el archivo sobre la versión antigua: borrarla elimina el registro de cambios. Mantén la copia de seguridad completa diaria independiente de Pressley.</div>
+
+	<p class="end">Pressley · El mayordomo de tu web · Un producto de Nexe · © 2026 Nexe</p>
+</section>
+
+</body>
+</html>

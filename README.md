@@ -15,7 +15,9 @@ Every change is copied first, written to a readable log, and can be undone with 
 [![MCP](https://img.shields.io/badge/MCP-remote%20connector%20%2B%20OAuth-c9a24a)](https://modelcontextprotocol.io/)
 [![Licence](https://img.shields.io/badge/plugin-GPL--2.0--or--later-5e574a)](LICENSE.md)
 
-📘 **[User Guide (PDF)](docs/guide/Pressley-User-Guide.pdf)** — 29 pages, screenshots of the real product
+📘 **[User Guide (PDF)](docs/guide/Pressley-User-Guide.pdf)** — 38 pages, screenshots of the real product
+
+Also in [català](docs/guide/Pressley-Guia-usuari-ca.pdf) · [español](docs/guide/Pressley-Guia-usuario-es.pdf) · [français](docs/guide/Pressley-Guide-utilisateur-fr.pdf)
 
 </div>
 
@@ -262,7 +264,7 @@ npm run e2e              # end-to-end tests against that WordPress (in another t
 npm test --prefix apps/portal
 npm run i18n             # extract strings and compile the translations
 npm run screenshots      # regenerate docs/guide/screenshots from the real product
-npm run guide            # rebuild the PDF guide
+npm run guide            # rebuild the four PDF guides (add -- ca for one language)
 npm run release          # build release/pressley-<version>.zip
 ```
 

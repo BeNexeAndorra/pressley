@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pressley — Guia d'usuari</title>
+<link rel="stylesheet" href="../../plugin/pressley/assets/fonts/fonts.css">
+<style>
+	:root {
+		--navy: #0e1a2b;
+		--ink: #1d2327;
+		--gold: #c9a24a;
+		--gold-light: #e3c47e;
+		--gold-ink: #7a5a17;
+		--tint: #f6f0e2;
+		--tint-border: #e6d6ae;
+		--field: #f8f4eb;
+		--cream: #fbf8f2;
+		--border: #e7e1d4;
+		--line: #efe9dc;
+		--muted: #5e574a;
+		--on-navy: #f1ece0;
+		--on-navy-muted: #c9c2b4;
+		--success: #00691c;
+		--success-bg: #edfaef;
+		--danger: #b32d2e;
+		--danger-bg: #fcf0f1;
+		--display: "Fraunces", Georgia, serif;
+		--body: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+		--mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+		/* One type scale, smallest to largest. */
+		--fs-micro: 8.2pt;   /* tool chips, pills */
+		--fs-caption: 8.6pt; /* captions, code, kicker */
+		--fs-fine: 9pt;      /* contents subtitles, colophon */
+		--fs-small: 9.4pt;   /* callouts, tables, transcripts */
+		--fs-body: 10.2pt;
+		--fs-h4: 11pt;
+		--fs-lead: 11.5pt;
+		--fs-h3: 13.5pt;
+		--fs-h2: 22pt;
+	}
+	@page { size: A4; margin: 20mm 18mm 22mm; }
+	@page cover { margin: 0; }
+	* { box-sizing: border-box; }
+	html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	body { margin: 0; font-family: var(--body); color: var(--ink); font-size: var(--fs-body); line-height: 1.55; background: #fff; }
+	h1, h2, h3, h4 { font-family: var(--display); color: var(--navy); font-weight: 600; line-height: 1.2; }
+	h2 { font-size: var(--fs-h2); margin: 0 0 4mm; padding-top: 2mm; break-after: avoid; }
+	h3 { font-size: var(--fs-h3); margin: 8mm 0 2mm; break-after: avoid; }
+	h4 { font-size: var(--fs-h4); margin: 5mm 0 1.5mm; break-after: avoid; }
+	p { margin: 0 0 3mm; }
+	ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+	li { margin-bottom: 1.2mm; }
+	a { color: var(--navy); text-decoration-color: var(--gold); }
+	strong { font-weight: 600; }
+	code, kbd { font-family: var(--mono); font-size: var(--fs-caption); background: var(--field); border: 1px solid var(--border); border-radius: 3px; padding: 0 1.2mm; }
+	pre { font-family: var(--mono); font-size: var(--fs-caption); line-height: 1.5; background: var(--navy); color: var(--on-navy); border-radius: 2mm; padding: 4mm 5mm; white-space: pre-wrap; word-break: break-all; break-inside: avoid; margin: 0 0 4mm; }
+	.lead { font-size: var(--fs-lead); color: var(--muted); margin-bottom: 6mm; }
+	.aside { font-size: var(--fs-caption); color: var(--muted); font-style: italic; margin: -3mm 0 5mm; }
+
+	/* Cover */
+	.cover { page: cover; height: 297mm; width: 210mm; background: var(--navy); color: var(--on-navy); position: relative; padding: 34mm 24mm; display: flex; flex-direction: column; break-after: page; overflow: hidden; }
+	.cover::after { content: ""; position: absolute; right: -40mm; bottom: -40mm; width: 150mm; height: 150mm; border-radius: 50%; border: 1px solid rgba(227,196,126,.22); }
+	.cover::before { content: ""; position: absolute; right: -10mm; bottom: -10mm; width: 90mm; height: 90mm; border-radius: 50%; border: 1px solid rgba(227,196,126,.18); }
+	.cover__brand { display: flex; align-items: center; gap: 5mm; }
+	.cover__brand span { font-family: var(--display); font-size: 26pt; color: #fff; }
+	.cover h1 { color: #fff; font-size: 40pt; margin: 46mm 0 6mm; max-width: 150mm; }
+	.cover__sub { font-size: 14pt; color: var(--gold-light); max-width: 140mm; }
+	.cover__meta { margin-top: auto; font-size: var(--fs-small); color: var(--on-navy-muted); display: grid; grid-template-columns: auto 1fr; gap: 1.5mm 8mm; position: relative; z-index: 1; }
+	.cover__meta b { color: #fff; font-weight: 600; }
+
+	/* Sections */
+	section.chapter { break-before: page; }
+	.kicker { font-size: var(--fs-caption); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); font-weight: 600; margin-bottom: 1mm; }
+
+	/* Contents */
+	.toc { list-style: none; padding: 0; margin: 6mm 0 0; counter-reset: toc; }
+	.toc li { display: flex; gap: 5mm; align-items: baseline; padding: 2.4mm 0; border-bottom: 1px solid var(--line); margin: 0; }
+	.toc li span.n { font-family: var(--display); color: var(--gold-ink); width: 8mm; font-size: 12pt; }
+	.toc li a { text-decoration: none; font-weight: 600; font-size: var(--fs-h4); }
+	.toc li small { display: block; color: var(--muted); font-size: var(--fs-fine); font-weight: 400; }
+
+	/* Figures */
+	figure { margin: 3mm 0 6mm; break-inside: avoid; }
+	figure img { display: block; width: 100%; border: 1px solid var(--border); border-radius: 2mm; box-shadow: 0 1mm 3mm rgba(14,26,43,.08); }
+	figure.half img { width: 62%; margin: 0 auto; }
+	figure.phone img { width: 38%; margin: 0 auto; }
+	figcaption { font-size: var(--fs-caption); color: var(--muted); margin-top: 2mm; }
+	figcaption b { color: var(--navy); }
+
+	/* Callouts */
+	.note, .warn, .tip { border-radius: 2mm; padding: 3.5mm 4.5mm; margin: 0 0 4mm; break-inside: avoid; font-size: var(--fs-small); }
+	.note { background: var(--field); border-left: 1.2mm solid var(--navy); }
+	.tip { background: var(--tint); border-left: 1.2mm solid var(--gold); }
+	.warn { background: var(--danger-bg); border-left: 1.2mm solid var(--danger); }
+	.note b:first-child, .tip b:first-child, .warn b:first-child { display: block; margin-bottom: .8mm; color: var(--navy); }
+
+	/* Steps */
+	ol.steps { list-style: none; padding: 0; counter-reset: step; }
+	ol.steps > li { position: relative; padding-left: 10mm; margin-bottom: 2.5mm; counter-increment: step; }
+	ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: .2mm; width: 6.2mm; height: 6.2mm; border-radius: 50%; background: var(--navy); color: #fff; font-size: var(--fs-caption); font-weight: 600; display: flex; align-items: center; justify-content: center; }
+
+	/* Tables */
+	table { width: 100%; border-collapse: collapse; margin: 0 0 5mm; font-size: var(--fs-small); break-inside: auto; }
+	th { text-align: left; font-weight: 600; color: var(--navy); background: var(--field); border-bottom: 1px solid var(--border); padding: 2mm 2.5mm; }
+	td { border-bottom: 1px solid var(--line); padding: 2mm 2.5mm; vertical-align: top; }
+	tr { break-inside: avoid; }
+	tr:first-child { break-after: avoid; } /* never leave a header row alone at the foot of a page */
+	td code { white-space: nowrap; }
+	th.c-narrow { width: 13%; }
+	th.c-label { width: 26%; }
+	th.c-wide { width: 32%; }
+
+	/* Chat transcript */
+	.chat { border: 1px solid var(--border); border-radius: 2mm; padding: 4mm; background: #fff; margin: 0 0 5mm; break-inside: avoid; }
+	.msg { padding: 2.5mm 3.5mm; border-radius: 2mm; margin-bottom: 2.5mm; max-width: 88%; font-size: var(--fs-small); }
+	.msg:last-child { margin-bottom: 0; }
+	.msg.user { background: var(--navy); color: #fff; margin-left: auto; }
+	.msg.ai { background: var(--field); }
+	.msg .tool { display: inline-block; font-family: var(--mono); font-size: var(--fs-micro); color: var(--gold-ink); background: var(--tint); border: 1px solid var(--tint-border); border-radius: 1.5mm; padding: .3mm 1.5mm; margin: .5mm 0 1.5mm; }
+	.msg.refused { background: var(--danger-bg); }
+
+	.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+	.card { border: 1px solid var(--border); border-radius: 2mm; padding: 4mm; break-inside: avoid; }
+	.card h4 { margin-top: 0; }
+	.pill { display: inline-block; font-size: var(--fs-micro); font-weight: 600; padding: .3mm 2mm; border-radius: 3mm; background: var(--success-bg); color: var(--success); }
+	.pill.off { background: var(--line); color: var(--muted); }
+	.end { margin-top: 12mm; text-align: center; color: var(--muted); font-size: var(--fs-fine); }
+</style>
+</head>
+<body>
+
+<!-- Portada ------------------------------------------------------------ -->
+<div class="cover">
+	<div class="cover__brand">
+		<svg width="56" height="56" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#ffffff" fill-opacity=".08"/><path d="M7 12 L16 16.5 L16 19.5 L7 24 Z" fill="#E3C47E"/><path d="M29 12 L20 16.5 L20 19.5 L29 24 Z" fill="#E3C47E"/><rect x="15.5" y="15" width="5" height="6" rx="1.5" fill="#C9A24A"/></svg>
+		<span>Pressley</span>
+	</div>
+	<h1>Guia d'usuari</h1>
+	<p class="cover__sub">Connecta un assistent d'IA al teu web de WordPress amb una adreça i un clic, i mantén l'última paraula sobre tots els canvis.</p>
+	<div class="cover__meta">
+		<span>Versió</span><b>Pressley 0.2.2 · desembre del 2026</b>
+		<span>Per a</span><b>Propietaris de webs, editors i l'equip de Nexe</b>
+		<span>Necessita</span><b>WordPress 6.9 o posterior · PHP 8.1 o posterior</b>
+		<span>Edita</span><b>Nexe · Andorra</b>
+	</div>
+</div>
+
+<!-- Contingut ---------------------------------------------------------- -->
+<section>
+	<div class="kicker">Contingut</div>
+	<h2>Què hi ha en aquesta guia</h2>
+	<ol class="toc">
+		<li><span class="n">1</span><a href="#intro">Pressley en cinc minuts<small>Què fa i les quatre promeses que hi ha al darrere</small></a></li>
+		<li><span class="n">2</span><a href="#install">Instal·lar i actualitzar l'extensió<small>Requisits, primera activació i com actualitzar sense perdre res</small></a></li>
+		<li><span class="n">3</span><a href="#connect">Connectar el teu assistent<small>Una adreça de connector, un clic a Autoritza i claus d'accés per a eines locals</small></a></li>
+		<li><span class="n">4</span><a href="#asking">Demanar canvis<small>Què pots demanar, com treballa l'assistent i què rebutjarà</small></a></li>
+		<li><span class="n">5</span><a href="#log">El registre de canvis i desfer<small>Veure tots els canvis i tornar enrere quan calgui</small></a></li>
+		<li><span class="n">6</span><a href="#approval">Revisar els canvis abans que es publiquin<small>Mode de revisió: res no es publica fins que ho dius tu</small></a></li>
+		<li><span class="n">7</span><a href="#permissions">Permisos<small>Àrees, pàgines bloquejades, proves abans de publicar i revocació</small></a></li>
+		<li><span class="n">8</span><a href="#images">Crear imatges<small>El teu propi servei d'imatges, directament a la biblioteca de mitjans</small></a></li>
+		<li><span class="n">9</span><a href="#plugins">Treballar amb les teves extensions<small>Elementor, WooCommerce, Yoast SEO, Rank Math, ACF, Polylang i WPML</small></a></li>
+		<li><span class="n">10</span><a href="#portal">El portal de peticions<small>Per als clients del servei de manteniment de Nexe</small></a></li>
+		<li><span class="n">11</span><a href="#security">Com protegeix Pressley el teu web<small>Les proteccions, explicades sense tecnicismes</small></a></li>
+		<li><span class="n">12</span><a href="#faq">Problemes i preguntes freqüents</a></li>
+		<li><span class="n">A</span><a href="#tools">Annex: les eines que pot fer servir el teu assistent</a></li>
+		<li><span class="n">B</span><a href="#operators">Annex: notes per a l'equip de Nexe</a></li>
+	</ol>
+</section>
+
+<!-- 1. Introducció ------------------------------------------------------ -->
+<section class="chapter" id="intro">
+	<div class="kicker">Capítol 1</div>
+	<h2>Pressley en cinc minuts</h2>
+	<p class="lead">Pressley és una extensió de WordPress que permet que un assistent d'IA actualitzi el teu web per tu —un preu, un horari, una foto nova, una pàgina— mentre tu mantens l'última paraula sobre tot.</p>
+
+	<p>Parles amb el teu assistent com parlaries amb un company de feina: <em>«Canvia el preu del menú del migdia a 16 € a la pàgina Carta.»</em> L'assistent troba el lloc exacte, fa el canvi i t'avisa que ja està fet. Pressley es posa entre l'assistent i el teu web i s'assegura que això passi amb seguretat.</p>
+
+	<p>Connectar-lo porta un minut: copies una adreça de Pressley, l'enganxes a Claude o a ChatGPT i fas clic a <strong>Autoritza</strong> una vegada a WordPress. No cal enganxar cap codi, ni editar cap fitxer, ni instal·lar res al teu ordinador.</p>
+
+	<h3>Quatre promeses</h3>
+	<div class="cols">
+		<div class="card"><h4>Una còpia abans de cada canvi</h4><p>Abans que l'assistent toqui res, Pressley guarda una còpia de com era. Les còpies es conserven 30 dies.</p></div>
+		<div class="card"><h4>Tots els canvis es poden desfer</h4><p>Cada canvi apareix al registre de canvis amb l'abans i el després. Un botó torna a posar la versió antiga.</p></div>
+		<div class="card"><h4>Tu decideixes què pot tocar</h4><p>Activa o desactiva àrees senceres —contingut, disseny, botiga, sistema— i bloqueja les pàgines que no ha de modificar mai.</p></div>
+		<div class="card"><h4>Cap contrasenya al xat</h4><p>L'assistent treballa amb un compte propi i restringit. La teva contrasenya no es comparteix mai, i pots desconnectar qualsevol aplicació amb un clic.</p></div>
+	</div>
+
+	<h3>Per a qui és</h3>
+	<ul>
+		<li><strong>Propietaris de webs</strong> que volen actualitzacions ràpides sense aprendre WordPress, amb l'assistent que ja fan servir.</li>
+		<li><strong>Clients del servei de manteniment de Nexe</strong>, que fan les peticions per correu, WhatsApp o el portal de peticions i l'equip de Nexe les resol amb les mateixes eines, de manera que surten al mateix registre de canvis.</li>
+		<li><strong>Agències i autònoms</strong> que porten diversos webs i volen que tots els canvis fets amb IA siguin traçables i reversibles.</li>
+	</ul>
+
+	<h3>Què necessites</h3>
+	<table>
+		<tr><th class="c-wide">Necessites</th><th>Per què</th></tr>
+		<tr><td>WordPress 6.9 o posterior i PHP 8.1 o posterior</td><td>Pressley es basa en l'Abilities API de WordPress, que va arribar a la versió 6.9.</td></tr>
+		<tr><td>HTTPS al teu web</td><td>Les aplicacions d'IA només es connecten a una adreça segura, i WordPress només crea claus d'accés en webs amb HTTPS.</td></tr>
+		<tr><td>Enllaços permanents amigables</td><td>Qualsevol opció que no sigui «Simple» a <strong>Configuració → Enllaços permanents</strong>. Amb enllaços simples, les adreces que busca l'aplicació no existeixen.</td></tr>
+		<tr><td>Un assistent d'IA compatible amb MCP</td><td>Claude o ChatGPT al web, a l'escriptori o al mòbil; o bé Claude Code, Cursor, Gemini i models locals a LM Studio o Ollama. MCP és l'estàndard obert que fan servir els assistents per treballar amb altres programes.</td></tr>
+		<tr><td>Un compte d'administrador</td><td>Per instal·lar l'extensió, autoritzar l'assistent i triar què pot fer.</td></tr>
+	</table>
+	<p>Pressley funciona amb l'editor de blocs, amb temes clàssics i amb Elementor, i afegeix eines de botiga quan WooCommerce està actiu.</p>
+</section>
+
+<!-- 2. Instal·lació ----------------------------------------------------- -->
+<section class="chapter" id="install">
+	<div class="kicker">Capítol 2</div>
+	<h2>Instal·lar i actualitzar l'extensió</h2>
+	<p class="lead">La instal·lació dura un minut i no canvia res al teu web fins que hi connectes un assistent.</p>
+
+	<ol class="steps">
+		<li>Al tauler de WordPress, ves a <strong>Extensions → Afegeix → Puja una extensió</strong> i tria el fitxer <code>pressley.zip</code>.</li>
+		<li>Fes clic a <strong>Instal·la ara</strong> i després a <strong>Activa</strong>.</li>
+		<li>Al menú de l'esquerra apareix una entrada nova, <strong>Pressley</strong>, amb cinc pantalles: Inici, Connexió, Registre de canvis, Permisos i Imatges.</li>
+	</ol>
+
+	<p>En activar-se, Pressley crea dues taules a la base de dades (el registre de canvis i les còpies), un rol reduït <em>Pressley Assistant</em> i una tasca diària de neteja que esborra les còpies més antigues que el període de conservació. Encara no crea cap usuari i no envia res enlloc.</p>
+
+	<figure>
+		<img src="screenshots/01-home-not-connected.png" alt="Pantalla d'inici de Pressley abans de connectar cap assistent">
+		<figcaption><b>Figura 1.</b> Pressley just després d'activar-lo. Només hi ha activada l'àrea Contingut i, en aquest exemple, ja hi ha dues pàgines legals bloquejades.</figcaption>
+	</figure>
+	<p class="aside">Les captures de pantalla d'aquesta guia són en anglès, sigui quin sigui l'idioma del teu web.</p>
+
+	<div class="note"><b>Valors segurs per defecte</b>De sèrie, l'assistent només pot canviar contingut (textos, pàgines, entrades, imatges i menús). Els canvis de disseny, de botiga i de sistema queden desactivats fins que els actives tu.</div>
+
+	<h3>Actualitzar a una versió nova</h3>
+	<ol class="steps">
+		<li>Ves a <strong>Extensions → Afegeix → Puja una extensió</strong> i tria el <code>pressley.zip</code> nou.</li>
+		<li>WordPress veu que Pressley ja està instal·lat i t'ofereix comparar les dues versions. Tria <strong>Substitueix l'actual per la pujada</strong>.</li>
+		<li>L'extensió continua activa. Els teus permisos, el registre de canvis, les còpies i les aplicacions connectades no es toquen.</li>
+	</ol>
+	<div class="warn"><b>No esborris mai l'extensió per actualitzar-la</b>Esborrar Pressley executa la seva desinstal·lació: elimina els permisos, el registre de canvis, totes les còpies guardades i totes les connexions, i res d'això no es pot recuperar. Puja sempre el fitxer nou sobre l'antic amb <strong>Substitueix l'actual per la pujada</strong>.</div>
+</section>
+
+<!-- 3. Connexió --------------------------------------------------------- -->
+<section class="chapter" id="connect">
+	<div class="kicker">Capítol 3</div>
+	<h2>Connectar el teu assistent</h2>
+	<p class="lead">Obre <strong>Pressley → Connexió</strong>. Amb Claude i ChatGPT només cal una adreça i un clic: cap codi, cap fitxer, cap extensió, i funciona igual al web, a l'aplicació d'escriptori i al mòbil.</p>
+
+	<h3>Pas 1 — Tria l'assistent</h3>
+	<p>Tria l'assistent que fas servir i fes clic a <strong>Continua</strong>. La tria només adapta les instruccions de la pantalla següent; Pressley funciona igual amb tots.</p>
+	<figure>
+		<img src="screenshots/02-connect-choose.png" alt="Pas 1 de l'assistent de connexió: triar l'assistent">
+		<figcaption><b>Figura 2.</b> Claude, ChatGPT, Gemini, un model local (Ollama, LM Studio) o qualsevol altre client MCP, com ara Cursor o Claude Code.</figcaption>
+	</figure>
+
+	<h3>Pas 2 — Copia l'adreça del connector</h3>
+	<p>Pressley mostra l'<strong>adreça del connector</strong> del teu web amb un botó <strong>Copia</strong> i tres passos numerats per a l'assistent que has triat:</p>
+	<pre>https://el-teu-web.example/wp-json/pressley/v1/mcp</pre>
+	<figure>
+		<img src="screenshots/03-connect-address.png" alt="La pantalla de connexió amb l'adreça del connector i els tres passos">
+		<figcaption><b>Figura 3.</b> L'adreça, el botó Copia, els tres passos i, a sota, <b>Prova la connexió</b>.</figcaption>
+	</figure>
+
+	<h4>A Claude</h4>
+	<ol class="steps">
+		<li>Obre <strong>Configuració → Connectors</strong>.</li>
+		<li>Tria <strong>Afegeix un connector personalitzat</strong>, posa-li el nom Pressley i enganxa-hi l'adreça.</li>
+		<li>Fes clic a <strong>Connecta</strong>.</li>
+	</ol>
+
+	<h4>A ChatGPT</h4>
+	<ol class="steps">
+		<li>Obre <strong>Configuració → Aplicacions</strong> i activa el mode de desenvolupador a la configuració avançada.</li>
+		<li>Crea una aplicació, posa-li el nom Pressley i enganxa-hi l'adreça.</li>
+		<li>Connecta-la.</li>
+	</ol>
+
+	<h3>Pas 3 — Autoritza, una vegada</h3>
+	<p>S'obre una pàgina de WordPress al teu propi web que diu <strong>«Claude vol connectar-se a <em>el teu web</em>»</strong>, amb <strong>Autoritza</strong> i <strong>Cancel·la</strong>. Si no hi tens la sessió iniciada, WordPress te la demana primer amb un compte d'administrador. Fes clic a <strong>Autoritza</strong> i ja està connectat: això és tota la connexió.</p>
+	<figure class="half">
+		<img src="screenshots/04-authorize.png" alt="La pantalla d'autorització de WordPress: Claude vol connectar-se a Restaurant El Roure">
+		<figcaption><b>Figura 4.</b> La pantalla d'autorització. Diu quina aplicació és, quin web és el teu, amb quin compte has iniciat la sessió i a quina adreça tornaràs.</figcaption>
+	</figure>
+	<div class="note"><b>Llegeix la pantalla abans de fer clic</b>Qualsevol aplicació pot demanar connectar-se amb qualsevol nom, així que Pressley també mostra l'adreça a la qual tornaràs: <code>claude.ai</code> en el cas de Claude. Si el nom o l'adreça no són els que esperes, fes clic a <strong>Cancel·la</strong>.</div>
+
+	<h3>Prova la connexió</h3>
+	<p>Fes clic a <strong>Prova la connexió</strong> a Pressley. Quan l'assistent hagi arribat al web, la caixa es posa verda i et proposa una primera petició per provar.</p>
+	<figure>
+		<img src="screenshots/05-connect-tested.png" alt="La prova de connexió amb resultat correcte">
+		<figcaption><b>Figura 5.</b> Connectat. Si es queda gris, acaba els passos dins del teu assistent, demana-li que «detecti el meu web» i torna-ho a provar.</figcaption>
+	</figure>
+
+	<h3>Aplicacions connectades, desconnectar i revocar</h3>
+	<p>A baix de tot de <strong>Pressley → Inici</strong> i de <strong>Pressley → Permisos</strong> hi ha la llista de totes les aplicacions connectades, amb l'últim ús de cadascuna i un enllaç <strong>Desconnecta</strong> propi. Pots connectar-hi més d'una aplicació —Claude al mòbil i ChatGPT a l'ordinador, per exemple— i tallar-ne qualsevol sense tocar les altres. <strong>Revocar l'accés</strong> les talla totes alhora; el registre de canvis es conserva.</p>
+
+	<h3>Si el servidor s'hi posa pel mig</h3>
+	<p>La pantalla de connexió comprova el teu servidor des del teu navegador i t'avisa quan hi ha alguna cosa que impediria connectar-hi una aplicació. Cal tenir presents tres casos:</p>
+	<table>
+		<tr><th class="c-wide">Què diu l'avís</th><th>Què has de fer</th></tr>
+		<tr><td>Alguna cosa bloqueja les adreces que necessita l'assistent: <code>/.well-known/</code> i <code>/wp-json/pressley/</code></td><td>Normalment és el servidor o una extensió de seguretat. Demana al teu proveïdor d'allotjament que les permeti totes dues o la connexió fallarà.</td></tr>
+		<tr><td>El servidor elimina la capçalera d'inici de sessió (<code>Authorization</code>) abans d'arribar a WordPress</td><td>L'assistent podria connectar-s'hi, però no mantenir-se connectat. Demana al teu proveïdor d'allotjament que la deixi passar.</td></tr>
+		<tr><td>Cap avís, però WordPress està instal·lat en un subdirectori</td><td>Algunes aplicacions només busquen les adreces de descoberta a l'arrel del domini, així que pot ser que no trobin un web instal·lat sota <code>/blog/</code> o similar. Fes servir una clau d'accés o demana a l'allotjament que el posi en un domini propi.</td></tr>
+	</table>
+
+	<h3>La clau d'accés, per a Claude Code, Cursor i models locals</h3>
+	<p>Les eines que funcionen al teu propi ordinador no fan servir l'adreça del connector. Per a aquestes, fes clic a <strong>Fes servir una clau d'accés (Claude Code, Cursor, models locals)</strong> a baix de la mateixa pantalla. Llavors l'assistent de connexió guanya un pas intermedi.</p>
+	<p>Tria fins on pot arribar la clau:</p>
+	<ul>
+		<li><strong>Complet (recomanat)</strong>: totes les eines, incloses les de disseny i les de botiga quan les permetis.</li>
+		<li><strong>Lleuger</strong>: només contingut, mitjans i menús, digui el que digui la pantalla de permisos.</li>
+	</ul>
+	<figure>
+		<img src="screenshots/15-connect-key-mode.png" alt="Crear una clau d'accés: triar Complet o Lleuger">
+		<figcaption><b>Figura 6.</b> <b>Crea la clau d'accés</b> crea el compte restringit de l'assistent i la seva clau (una contrasenya d'aplicació de WordPress).</figcaption>
+	</figure>
+	<p>L'últim pas mostra un <strong>codi de connexió</strong>: una sola línia amb l'adreça del teu web i la clau. Funciona com una contrasenya i només es mostra <strong>una vegada</strong>.</p>
+	<figure>
+		<img src="screenshots/16-connect-key.png" alt="El codi de connexió, el fitxer de configuració i l'ordre per a Claude Code">
+		<figcaption><b>Figura 7.</b> El codi de connexió (aquí difuminat), un fitxer de configuració ja fet i l'ordre d'una línia per a Claude Code.</figcaption>
+	</figure>
+	<p>Enganxa la configuració a les opcions MCP del teu client o executa l'ordre que Pressley mostra per a Claude Code:</p>
+	<pre>claude mcp add pressley --env PRESSLEY_CONNECTION=pressley1.… -- npx -y pressley-mcp</pre>
+	<div class="tip"><b>Crear una clau nova substitueix l'anterior</b>La clau anterior deixa de funcionar immediatament. També és la manera més ràpida de «canviar el pany». Les aplicacions connectades amb l'adreça del connector no es veuen afectades.</div>
+</section>
+
+<!-- 4. Demanar canvis --------------------------------------------------- -->
+<section class="chapter" id="asking">
+	<div class="kicker">Capítol 4</div>
+	<h2>Demanar canvis</h2>
+	<p class="lead">Parla amb el teu assistent amb normalitat. Digues-li la pàgina si la saps; si no, ja la trobarà ell.</p>
+
+	<h3>Una conversa típica</h3>
+	<div class="chat">
+		<div class="msg user">El menú del migdia ara val 16 €. Pots actualitzar el web?</div>
+		<div class="msg ai"><span class="tool">pressley · content-find «Menú del migdia»</span><br>He trobat «Menú del migdia: 15 €» a la pàgina <strong>Carta</strong>.<br><span class="tool">pressley · content-update</span><br>Fet: la pàgina Carta ara diu «Menú del migdia: 16 €». Pressley ha guardat una còpia de la versió anterior, així que ho pots desfer des de <em>Pressley → Registre de canvis</em> si cal.</div>
+	</div>
+
+	<h3>Coses que va bé demanar</h3>
+	<table>
+		<tr><th class="c-narrow">Àrea</th><th>Exemples</th></tr>
+		<tr><td>Contingut</td><td>«Afegeix els horaris de Nadal a la pàgina d'inici.» · «Reescriu el paràgraf de Sobre nosaltres amb un to més proper.» · «Crea una pàgina en esborrany per al menú de Cap d'Any.» · «Torna a posar la pàgina Contacte al menú.»</td></tr>
+		<tr><td>Imatges</td><td>«Fes servir la foto nova de la terrassa com a imatge destacada de l'entrada d'estiu.» · «Escriu el text alternatiu de les imatges de la pàgina d'inici.» · «Crea una foto d'un menjador acollidor per Nadal per al bàner.»</td></tr>
+		<tr><td>Disseny</td><td>«Fes que el peu de pàgina digui “© 2027”.» · «Fes servir el nostre color daurat als botons.» (Amb l'àrea Disseny activada; es prova primer en una còpia de proves.)</td></tr>
+		<tr><td>Botiga</td><td>«El val regal de 50 € s'ha exhaurit.» · «Posa les botes de muntanya a 89 € en oferta fins diumenge.» (Amb l'àrea Botiga activada.)</td></tr>
+		<tr><td>Comprovar</td><td>«Què ha canviat al web aquesta setmana?» · «Hi ha actualitzacions d'extensions pendents?» · «Desfés l'últim canvi de la pàgina Carta.»</td></tr>
+	</table>
+
+	<h3>Com treballa l'assistent al teu web</h3>
+	<ul>
+		<li><strong>Mira abans de tocar.</strong> L'assistent detecta primer com està fet el teu web i llegeix la pàgina que està a punt de canviar.</li>
+		<li><strong>Canvia exactament el que li has demanat.</strong> Per a edicions petites substitueix fragments de text concrets i deixa la resta tal com estava. Si el text apareix en diversos llocs, se li diu i ha de ser més precís.</li>
+		<li><strong>Escriu un títol per al registre de canvis</strong> en el teu idioma, com ara «Preu del menú del migdia actualitzat».</li>
+		<li><strong>Les pàgines d'Elementor</strong> s'editen dins dels seus ginys d'Elementor, i després els estils d'Elementor es refresquen automàticament.</li>
+	</ul>
+
+	<h3>Quan l'assistent diu que no</h3>
+	<p>Si una petició va més enllà del que has permès, Pressley la rebutja i explica a l'assistent per què, amb paraules clares, perquè te'n pugui informar:</p>
+	<div class="chat">
+		<div class="msg user">Canvia el color del peu de pàgina a verd fosc.</div>
+		<div class="msg ai refused"><span class="tool">pressley · refused</span><br>Això encara no ho puc fer: el propietari del web ha desactivat <strong>Disseny</strong> per a l'assistent. Ho pots activar a <em>Pressley → Permisos</em> i ho tornaré a provar.</div>
+	</div>
+	<p>Altres rebuigs habituals: la pàgina està <strong>bloquejada</strong>; és un canvi estructural al <strong>web en línia</strong> (Pressley demana provar-ho abans en una còpia de proves); hi ha <strong>codi insegur</strong>, com ara scripts o marcs incrustats; o hi ha <strong>massa canvis en poc temps</strong>, cosa que atura un assistent encallat en un bucle. Quan una petició es rebutja no es canvia res i no es registra res.</p>
+</section>
+
+<!-- 5. Registre de canvis ------------------------------------------------ -->
+<section class="chapter" id="log">
+	<div class="kicker">Capítol 5</div>
+	<h2>El registre de canvis i desfer</h2>
+	<p class="lead"><strong>Pressley → Registre de canvis</strong> llista tot el que ha canviat, del més nou al més antic, sigui qui sigui qui ho ha demanat i hi hagi arribat com hi hagi arribat.</p>
+
+	<figure>
+		<img src="screenshots/07-change-log.png" alt="El registre de canvis amb el detall d'un canvi: abans i després">
+		<figcaption><b>Figura 8.</b> Cada línia mostra què ha canviat, on, per quin canal (Claude, ChatGPT, correu, WhatsApp, formulari…) i qui ho ha demanat. El panell de la dreta mostra el text abans i després.</figcaption>
+	</figure>
+
+	<ul>
+		<li>Filtra per <strong>Tots</strong>, <strong>Avui</strong> o <strong>Aquesta setmana</strong>, o cerca una paraula o una pàgina.</li>
+		<li><strong>Veure la pàgina</strong> obre la pàgina pública perquè en comprovis el resultat.</li>
+		<li>La línia <strong>Còpia</strong> diu quant de temps es conserva la versió anterior (30 dies per defecte).</li>
+	</ul>
+
+	<h3>Desfer un canvi</h3>
+	<ol class="steps">
+		<li>Selecciona el canvi i fes clic a <strong>Desfer aquest canvi</strong>.</li>
+		<li>Pressley t'explica què passarà. Si hi ha canvis posteriors al mateix lloc, et diu si es mantenen o si també es desfaran.</li>
+		<li>Fes clic a <strong>Sí, desfés-lo</strong>. El web mostra la versió anterior immediatament.</li>
+	</ol>
+	<div class="cols">
+		<figure>
+			<img src="screenshots/08-undo-confirm.png" alt="Confirmació per desfer un canvi">
+			<figcaption><b>Figura 9.</b> La confirmació. Les edicions petites de text es desfan soles, de manera que els canvis posteriors a la mateixa pàgina es conserven.</figcaption>
+		</figure>
+		<figure>
+			<img src="screenshots/09-undone.png" alt="Un canvi després de desfer-lo">
+			<figcaption><b>Figura 10.</b> Desfet. <b>Torna'l a aplicar</b> restaura el canvi si canvies d'opinió.</figcaption>
+		</figure>
+	</div>
+	<div class="note"><b>Es desfà el canvi, no tota la pàgina</b>Quan l'assistent ha substituït un fragment de text concret, en desfer-ho només es torna enrere aquell fragment. Quan ha reescrit una pàgina sencera, en desfer-ho es restaura tota la versió anterior d'aquella pàgina.</div>
+	<p>El teu assistent també pot desfer canvis: <em>«Desfés el canvi que acabes de fer»</em> funciona, dins dels mateixos permisos.</p>
+</section>
+
+<section class="chapter" id="approval">
+	<div class="kicker">Capítol 6</div>
+	<h2>Revisar els canvis abans que es publiquin</h2>
+	<p class="lead">Amb el mode de revisió activat, l'assistent prepara els canvis però res no arriba als visitants fins que tu ho aproves.</p>
+
+	<p>Activa'l a <strong>Pressley → Permisos → Avançat → Revisa els canvis abans que es publiquin</strong>. A partir d'aleshores:</p>
+	<ol class="steps">
+		<li>L'assistent fa el canvi com sempre. Pressley guarda la versió nova a part i torna a deixar la pàgina com era, de manera que <strong>el web en línia no canvia</strong>.</li>
+		<li>L'assistent t'avisa que el canvi està pendent de la teva aprovació. La pantalla d'inici mostra quants n'hi ha pendents.</li>
+		<li>Al registre de canvis, el canvi surt marcat com a <strong>Pendent d'aprovació</strong>, amb el text abans i després.</li>
+		<li>Fes clic a <strong>Aprova i publica</strong> per publicar-lo o a <strong>Rebutja</strong> per descartar-lo. En tots dos casos queda al registre.</li>
+	</ol>
+	<figure>
+		<img src="screenshots/14-approval-waiting.png" alt="Un canvi pendent d'aprovació al registre de canvis">
+		<figcaption><b>Figura 11.</b> Un canvi pendent d'aprovació. El web continua mostrant la versió anterior fins que l'aproves.</figcaption>
+	</figure>
+
+	<h3>Les regles que ho fan segur</h3>
+	<ul>
+		<li><strong>Una proposta per pàgina alhora.</strong> Mentre hi ha un canvi pendent en una pàgina, l'assistent no la pot tornar a canviar. Si no, aprovar el primer esborraria el segon.</li>
+		<li><strong>En aprovar, es torna a comprovar tot.</strong> Si has bloquejat la pàgina, has desactivat la seva àrea o has editat tu mateix la pàgina mentrestant, Pressley no aprova res per sobre de la teva feina i t'explica per què.</li>
+		<li><strong>Les pàgines noves esperen com a esborrany.</strong> Una pàgina creada per l'assistent es queda en esborrany fins que l'aproves. Si la rebutges, s'elimina.</li>
+		<li><strong>Res de pujades mentre revises.</strong> Els fitxers pujats són públics tan bon punt existeixen, així que les pujades i les imatges creades es rebutgen mentre el mode de revisió està actiu.</li>
+		<li><strong>Les propostes caduquen.</strong> Un canvi que ningú no aprova dins del període de conservació (30 dies per defecte) caduca i es descarta.</li>
+		<li><strong>L'assistent no pot aprovar els seus propis canvis.</strong> Només ho pot fer un administrador del web, des del tauler.</li>
+	</ul>
+	<div class="tip"><b>Quan convé fer-lo servir</b>El mode de revisió va bé les primeres setmanes amb un assistent nou, en èpoques de molta feina com els menús de Nadal i en webs on diverses persones demanen canvis. Desactiva'l quan et sentis còmode: llavors els canvis es publiquen de seguida i igualment es poden desfer.</div>
+</section>
+
+<!-- 7. Permisos --------------------------------------------------------- -->
+<section class="chapter" id="permissions">
+	<div class="kicker">Capítol 7</div>
+	<h2>Permisos</h2>
+	<p class="lead">Tu decideixes què pot canviar l'assistent. Aquests límits s'apliquen es connecti com es connecti —amb l'adreça del connector o amb una clau d'accés— i fins i tot si algú provés de fer servir aquella clau fora de Pressley.</p>
+
+	<figure>
+		<img src="screenshots/06-home.png" alt="L'inici de Pressley amb l'estat de la connexió i els interruptors de permisos">
+		<figcaption><b>Figura 12.</b> Inici: estat de la connexió, mode, constructor detectat, canvis d'aquest mes, què pot tocar l'assistent i les aplicacions connectades amb el seu enllaç Desconnecta.</figcaption>
+	</figure>
+
+	<h3>Àrees</h3>
+	<table>
+		<tr><th class="c-narrow">Àrea</th><th>Inclou</th><th class="c-narrow">Per defecte</th></tr>
+		<tr><td><strong>Contingut</strong></td><td>Textos, pàgines, entrades, imatges, dades dels mitjans i menús.</td><td><span class="pill">Activat</span></td></tr>
+		<tr><td><strong>Disseny</strong></td><td>Plantilles, capçalera i peu de pàgina, colors i tipus de lletra, opcions del tema, ginys i CSS addicional.</td><td><span class="pill off">Desactivat</span></td></tr>
+		<tr><td><strong>Botiga</strong></td><td>Productes, preus i estoc de WooCommerce. Les comandes es poden consultar però no canviar mai, i mai no inclouen dades dels clients.</td><td><span class="pill off">Desactivat</span></td></tr>
+		<tr><td><strong>Sistema</strong></td><td>Buidar la memòria cau i altres tasques de manteniment.</td><td><span class="pill off">Desactivat</span></td></tr>
+	</table>
+
+	<h3>Pàgines bloquejades</h3>
+	<p>L'assistent no pot modificar mai les pàgines d'aquesta llista: normalment l'avís legal, la política de privacitat o una pàgina que un dissenyador ha fet a mà. Fes clic a <strong>Afegeix una pàgina</strong>, escriu part del títol i tria-la. Fes clic a la × d'una pàgina per desbloquejar-la.</p>
+	<figure class="half">
+		<img src="screenshots/11-lock-a-page.png" alt="Bloquejar una pàgina">
+		<figcaption><b>Figura 13.</b> Bloquejant una altra pàgina. Els productes també es poden bloquejar.</figcaption>
+	</figure>
+
+	<h3>Avançat</h3>
+	<figure>
+		<img src="screenshots/10-permissions.png" alt="La pantalla de permisos amb les opcions avançades">
+		<figcaption><b>Figura 14.</b> La pantalla de permisos.</figcaption>
+	</figure>
+	<ul>
+		<li><strong>Revisa els canvis abans que es publiquin.</strong> Activa el mode de revisió (capítol 6).</li>
+		<li><strong>Permet canvis estructurals al web en línia.</strong> Desactivat per defecte: al web en línia es rebutgen les plantilles, els estils globals i les opcions del tema, que s'haurien de provar primer en una còpia de proves. Els canvis de contingut sempre es permeten.</li>
+		<li><strong>Aquest web és</strong> el web en línia o una còpia de proves. Pressley ho detecta a partir de la configuració d'entorn de WordPress; tu ho pots canviar.</li>
+		<li><strong>Conserva les còpies durant</strong>: 30 dies per defecte, fins a un any. Passat aquest temps, un canvi ja no es pot desfer.</li>
+		<li><strong>Canvis permesos cada 10 minuts</strong>: 60 per defecte. Una xarxa de seguretat per si un assistent s'encalla repetint-se.</li>
+	</ul>
+
+	<h3>Revocar l'accés</h3>
+	<p>A baix de tot d'Inici i de Permisos, <strong>Revoca</strong> talla l'assistent immediatament: totes les aplicacions connectades perden l'accés i la clau d'accés s'elimina. A partir d'aquell moment no es pot llegir ni canviar res. El registre de canvis es conserva. Per tornar-lo a connectar, repeteix l'assistent de connexió.</p>
+
+	<h3>Al mòbil</h3>
+	<figure class="phone">
+		<img src="screenshots/13-home-phone.png" alt="L'inici de Pressley al mòbil">
+		<figcaption><b>Figura 15.</b> Totes les pantalles de Pressley funcionen al mòbil, així que pots comprovar un canvi o revocar l'accés des de qualsevol lloc.</figcaption>
+	</figure>
+</section>
+
+<!-- 8. Imatges ---------------------------------------------------------- -->
+<section class="chapter" id="images">
+	<div class="kicker">Capítol 8</div>
+	<h2>Crear imatges</h2>
+	<p class="lead">Pressley pot crear imatges a partir d'una descripció i guardar-les directament a la teva biblioteca de mitjans, des de <strong>Pressley → Imatges</strong> o demanant-ho al teu assistent.</p>
+
+	<figure>
+		<img src="screenshots/12-images.png" alt="La pantalla d'imatges">
+		<figcaption><b>Figura 16.</b> Descriu la imatge, tria'n el format, afegeix-hi el text alternatiu i fes clic a <b>Crea la imatge</b>.</figcaption>
+	</figure>
+
+	<h3>Configurar un servei d'imatges</h3>
+	<p>Fas servir el teu propi compte d'un servei d'imatges i li pagues directament el que crees. A <strong>Servei d'imatges</strong>:</p>
+	<table>
+		<tr><th class="c-label">Servei</th><th>Què hi has de posar</th></tr>
+		<tr><td><strong>Hugging Face</strong></td><td>Un testimoni d'accés amb el permís «Inference Providers», de huggingface.co → Settings → Access Tokens. Model per defecte: <code>black-forest-labs/FLUX.1-schnell</code>; s'hi pot posar qualsevol altre model de text a imatge («propietari/model»).</td></tr>
+		<tr><td><strong>OpenAI</strong></td><td>Una clau d'API de platform.openai.com. Model per defecte: <code>gpt-image-1</code>.</td></tr>
+		<tr><td><strong>API compatible amb OpenAI</strong></td><td>L'adreça https de qualsevol servei que ofereixi l'API d'imatges d'OpenAI (molts servidors de models, allotjats o propis, ho fan), amb la seva clau i el nom del model.</td></tr>
+	</table>
+	<ul>
+		<li>La clau es <strong>guarda xifrada</strong> i no es torna a mostrar mai, ni a tu ni a l'assistent. Escriu-ne una de nova per substituir-la o treu-la.</li>
+		<li><strong>Imatges permeses al mes</strong> posa un límit al que podeu crear tu i l'assistent (50 per defecte), perquè el cost no et sorprengui mai.</li>
+		<li>Al servei només se li envia la descripció de la imatge. No es comparteix res més del teu web.</li>
+		<li>Cada imatge creada apareix al registre de canvis, i desfer-la la treu de la biblioteca de mitjans.</li>
+	</ul>
+	<div class="tip"><b>Per a propietaris amb perfil tècnic</b>La clau també es pot posar a <code>wp-config.php</code> amb <code>define( 'PRESSLEY_IMAGE_API_KEY', '…' );</code>, cosa que la manté completament fora de la base de dades.</div>
+</section>
+
+<section class="chapter" id="plugins">
+	<div class="kicker">Capítol 9</div>
+	<h2>Treballar amb les teves extensions</h2>
+	<p class="lead">Pressley detecta les extensions principals del teu web i dona a l'assistent eines fetes per a elles. Segueixen les mateixes regles que tota la resta: còpia abans, entrada al registre i opció de desfer.</p>
+
+	<table>
+		<tr><th class="c-label">Extensió</th><th>Què hi pot fer l'assistent</th><th class="c-narrow">Àrea</th></tr>
+		<tr><td><strong>Elementor</strong></td><td>Llegir l'estructura d'una pàgina, substituir un fragment de text en tots els seus ginys (un preu, un horari), canviar les opcions d'un element i refrescar després els estils d'Elementor. No pot afegir codi als ginys.</td><td>Contingut</td></tr>
+		<tr><td><strong>WooCommerce</strong></td><td>Llistar i llegir productes; canviar noms, preus, preus d'oferta, estoc i descripcions, també de variacions concretes. Les comandes es poden llistar però no canviar mai, i mai no mostren dades dels clients.</td><td>Botiga</td></tr>
+		<tr><td><strong>Yoast SEO</strong> o <strong>Rank Math</strong></td><td>Llegir i actualitzar el títol SEO, la metadescripció, la frase clau, l'adreça canònica i el «noindex» d'una pàgina, i revisar tot el web per trobar títols i descripcions que falten o massa llargs.</td><td>Contingut</td></tr>
+		<tr><td><strong>Advanced Custom Fields</strong></td><td>Llegir els camps personalitzats d'una pàgina i actualitzar textos, números, opcions, dates, enllaços, imatges i text enriquit, validats segons les regles de cada camp. Els tipus de camp complexos (repetidors, contingut flexible) es llisten però no es canvien.</td><td>Contingut</td></tr>
+		<tr><td><strong>Polylang</strong> o <strong>WPML</strong></td><td>Llistar els idiomes del web, veure quines traduccions té una pàgina i quines li falten, crear una traducció en esborrany enllaçada a l'original i definir l'idioma d'una pàgina.</td><td>Contingut</td></tr>
+	</table>
+
+	<h3>Un exemple</h3>
+	<div class="chat">
+		<div class="msg user">Quines pàgines no tenen metadescripció?</div>
+		<div class="msg ai"><span class="tool">pressley · seo-audit</span><br>Hi ha tres pàgines publicades que no en tenen: <strong>Carta</strong>, <strong>Sobre nosaltres</strong> i <strong>Contacte</strong>. Vols que les escrigui? Les deixaria entre 120 i 158 caràcters.</div>
+		<div class="msg user">Sí, i tradueix també la pàgina Carta al castellà.</div>
+		<div class="msg ai"><span class="tool">pressley · seo-update ×3</span> <span class="tool">pressley · translation-create</span><br>Fet. Les tres descripcions ja hi són, i «Carta» està a punt com a <strong>esborrany</strong> en castellà enllaçat a l'original. Fes-hi una ullada abans de publicar-la.</div>
+	</div>
+
+	<h3>Eines d'altres extensions</h3>
+	<p>Algunes extensions publiquen les seves pròpies eines per a assistents. Pressley deixa que l'assistent faci servir les que només llegeixen informació i rebutja les que:</p>
+	<ul>
+		<li><strong>canviarien alguna cosa per a la qual Pressley té una eina més segura</strong>: a l'assistent se li diu quina eina de Pressley ha de fer servir, perquè primer se'n faci una còpia;</li>
+		<li><strong>canviarien comandes, esborrarien coses o canviarien l'estructura o la configuració del web</strong>;</li>
+		<li><strong>exposarien dades personals</strong>, com ara les dades dels clients a les comandes.</li>
+	</ul>
+	<p>Els administradors no en queden afectats: aquests límits només s'apliquen a l'assistent.</p>
+</section>
+
+<!-- 10. Portal ----------------------------------------------------------- -->
+<section class="chapter" id="portal">
+	<div class="kicker">Capítol 10</div>
+	<h2>El portal de peticions</h2>
+	<p class="lead">Els clients del servei de manteniment de Nexe poden demanar canvis sense cap assistent: per correu, per WhatsApp, amb un formulari o pel portal de peticions, i seguir-los tots des d'un sol lloc.</p>
+
+	<figure>
+		<img src="screenshots/20-portal.png" alt="El portal de peticions">
+		<figcaption><b>Figura 17.</b> «Les teves peticions»: escriu què vols canviar (adjunta-hi una foto o un document si va bé), mira les peticions obertes i les fetes, i quina part del pla d'aquest mes has consumit.</figcaption>
+	</figure>
+
+	<ul>
+		<li><strong>Per entrar</strong> no cal contrasenya: escriu la teva adreça electrònica i obre l'enllaç que Pressley t'envia.</li>
+		<li><strong>Les peticions</strong> passen de <em>Rebuda</em> a <em>En curs</em> i a <em>Feta</em>. Les peticions enviades per correu o WhatsApp també hi surten.</li>
+		<li><strong>La targeta del pla</strong> mostra els canvis inclosos aquest mes i quan es renova el pla. Els canvis que fas tu amb el teu assistent també hi compten.</li>
+		<li><strong>L'informe mensual</strong> llista totes les peticions i tots els canvis, a punt per imprimir o guardar en PDF.</li>
+		<li>El portal parla <strong>català, castellà, francès i anglès</strong>: tria l'idioma a baix de qualsevol pàgina.</li>
+	</ul>
+	<div class="cols">
+		<figure>
+			<img src="screenshots/21-portal-report.png" alt="Informe mensual">
+			<figcaption><b>Figura 18.</b> L'informe mensual.</figcaption>
+		</figure>
+		<figure>
+			<img src="screenshots/24-portal-catalan.png" alt="El portal en català">
+			<figcaption><b>Figura 19.</b> La mateixa pàgina en català.</figcaption>
+		</figure>
+	</div>
+	<figure class="phone">
+		<img src="screenshots/23-portal-phone.png" alt="El portal al mòbil">
+		<figcaption><b>Figura 20.</b> El portal al mòbil.</figcaption>
+	</figure>
+</section>
+
+<!-- 11. Seguretat --------------------------------------------------------- -->
+<section class="chapter" id="security">
+	<div class="kicker">Capítol 11</div>
+	<h2>Com protegeix Pressley el teu web</h2>
+	<p class="lead">Deixar que un programa canviï el teu web demana més que bones intencions. Aquestes són les proteccions i de què et protegeix cadascuna.</p>
+	<div class="warn"><b>Fes també còpies de seguretat periòdiques</b>Les còpies de Pressley cobreixen els canvis fets amb Pressley. Mantén la còpia de seguretat completa diària que t'ofereix el teu proveïdor d'allotjament o una extensió de còpies: et protegeix de tota la resta.</div>
+
+	<table>
+		<tr><th class="c-wide">Protecció</th><th>Què vol dir per a tu</th></tr>
+		<tr><td><strong>Un compte separat i limitat</strong></td><td>L'assistent no fa servir mai el teu compte. En té un de propi, amb menys permisos que un editor: no pot instal·lar extensions, canviar temes, gestionar usuaris ni canviar la configuració del web, i no pot iniciar sessió al tauler.</td></tr>
+		<tr><td><strong>L'autoritzes tu mateix</strong></td><td>Una aplicació només queda connectada després que tu, amb la sessió iniciada com a administrador, facis clic a <strong>Autoritza</strong> en una pàgina de WordPress del teu propi web. La pantalla diu quina aplicació és i a quina adreça tornaràs, així que pots distingir una petició real d'una de sospitosa.</td></tr>
+		<tr><td><strong>Permisos aplicats dins de WordPress</strong></td><td>Els teus interruptors i les pàgines bloquejades els aplica el mateix WordPress, no només la bona conducta de l'assistent. Encara que algú obtingués l'accés, no podria fer res més del que has permès.</td></tr>
+		<tr><td><strong>Només a través de Pressley</strong></td><td>L'accés de l'assistent només funciona amb les eines de Pressley, així que no hi ha cap porta del darrere que se salti la còpia i el registre.</td></tr>
+		<tr><td><strong>Una còpia abans de cada escriptura</strong></td><td>Si un canvi falla a mitges, tot el que ja s'havia modificat es torna a deixar com era automàticament. Si va bé, encara el pots desfer durant 30 dies.</td></tr>
+		<tr><td><strong>Res de codi insegur</strong></td><td>L'assistent no pot afegir scripts, marcs incrustats, gestors d'esdeveniments ni enllaços a scripts a les teves pàgines. El codi que hi havia abans —un mapa, un giny de reserves— es deixa exactament com estava.</td></tr>
+		<tr><td><strong>Pujades segures</strong></td><td>Només imatges i PDF, fins a 8 MB, comprovats pel contingut real i no pel nom. Res de fitxers SVG, que poden portar codi.</td></tr>
+		<tr><td><strong>Primer, la còpia de proves</strong></td><td>Els canvis que afecten tot el web (plantilles, estils globals) es rebutgen al web en línia si no els has permès.</td></tr>
+		<tr><td><strong>Mode de revisió</strong></td><td>Quan el vols, res del que prepara l'assistent arriba als visitants fins que ho aproves (capítol 6).</td></tr>
+		<tr><td><strong>Eines d'altres extensions</strong></td><td>Les eines d'altres extensions que se saltarien la còpia de Pressley, canviarien comandes, esborrarien coses o exposarien dades personals es rebutgen per a l'assistent (capítol 9).</td></tr>
+		<tr><td><strong>Un fre</strong></td><td>Un límit de canvis cada deu minuts evita que un assistent desorientat faci un desastre.</td></tr>
+		<tr><td><strong>Res per anar copiant</strong></td><td>Connectar-se amb l'adreça del connector no deixa cap contrasenya enlloc: l'aplicació té un testimoni de vida curta que Pressley pot anul·lar. Quan es fa servir una clau d'accés, el seu codi de connexió es mostra una sola vegada i no es guarda enlloc on es pugui tornar a llegir. Les claus del servei d'imatges es guarden xifrades i no es tornen a mostrar. La subscripció d'IA del client no passa mai per Nexe.</td></tr>
+		<tr><td><strong>Privadesa</strong></td><td>Les comandes de la botiga es mostren sense noms, adreces ni dades de contacte dels clients. Pressley no envia res a Nexe ni a ningú més si no fas servir el servei gestionat o un servei d'imatges que hagis configurat tu.</td></tr>
+		<tr><td><strong>Revocació amb un clic</strong></td><td>Desconnecta talla una aplicació; Revoca les talla totes de cop. L'historial es manté.</td></tr>
+	</table>
+
+</section>
+
+<!-- 12. Preguntes freqüents ----------------------------------------------- -->
+<section class="chapter" id="faq">
+	<div class="kicker">Capítol 12</div>
+	<h2>Problemes i preguntes freqüents</h2>
+
+	<h4>La pantalla de connexió diu que el connector no està disponible.</h4>
+	<p>El connector remot necessita HTTPS i enllaços permanents que no siguin «Simple». Demana al teu proveïdor d'allotjament que activi l'HTTPS (sol ser gratuït), posa <strong>Configuració → Enllaços permanents</strong> en qualsevol altra opció i torna a carregar la pantalla de connexió.</p>
+
+	<h4>Pressley avisa que hi ha alguna cosa que bloqueja <code>/.well-known/</code> o <code>/wp-json/pressley/</code>.</h4>
+	<p>Hi ha una regla del servidor o una extensió de seguretat pel mig. Demana al teu proveïdor d'allotjament que permeti les dues adreces. Fins que no ho faci, l'aplicació no podrà trobar el teu web.</p>
+
+	<h4>Claude es connecta i després perd la connexió.</h4>
+	<p>Normalment el servidor elimina la capçalera <code>Authorization</code> abans que WordPress la vegi, i llavors cada petició sembla que no estigui autenticada. Demana al teu proveïdor d'allotjament que la deixi passar; a Apache és una sola línia a la configuració del servidor.</p>
+
+	<h4>El meu assistent diu que no troba el web en aquesta adreça.</h4>
+	<p>Comprova que has enganxat l'adreça sencera, acabada en <code>/wp-json/pressley/v1/mcp</code>, i que el web és accessible des d'internet (un web que només tens al teu ordinador no ho és). Si WordPress està instal·lat en un subdirectori, algunes aplicacions no el trobaran: fes servir una clau d'accés.</p>
+
+	<h4>«Prova la connexió» es queda gris.</h4>
+	<p>L'assistent encara no ha arribat al web. Acaba els passos dins del teu assistent, demana-li que «detecti el meu web» i torna-ho a provar.</p>
+
+	<h4>La pantalla d'autorització em demana iniciar la sessió.</h4>
+	<p>És normal: WordPress ha de saber qui autoritza. Inicia la sessió amb un compte d'administrador del web i la pantalla torna.</p>
+
+	<h4>L'assistent de connexió diu que no pot crear claus d'accés segures.</h4>
+	<p>WordPress només permet contrasenyes d'aplicació en webs amb HTTPS, i les claus d'accés són contrasenyes d'aplicació. Activa l'HTTPS i torna-ho a provar. Algunes extensions de seguretat també les desactiven; permet-les per a l'usuari <em>pressley-assistant</em>.</p>
+
+	<h4>He perdut el codi de connexió.</h4>
+	<p>No es pot tornar a mostrar, i és volgut. Crea una clau d'accés nova: l'antiga deixa de funcionar. Amb Claude i ChatGPT no et cal cap codi: fes servir l'adreça del connector.</p>
+
+	<h4>L'assistent diu que una àrea està desactivada.</h4>
+	<p>És Pressley fent la seva feina. Activa l'àrea a <strong>Pressley → Permisos</strong> si la vols permetre i torna-ho a demanar.</p>
+
+	<h4>L'assistent diu que el text apareix diverses vegades.</h4>
+	<p>Digues-li quin és: «el preu de l'apartat del migdia», o dona-li un tros més llarg de la frase.</p>
+
+	<h4>Una pàgina d'Elementor es veu igual després d'un canvi.</h4>
+	<p>Pressley refresca els estils d'Elementor després de cada canvi, però una extensió de memòria cau o la memòria cau del teu allotjament pot continuar servint la pàgina antiga uns minuts. Demana a l'assistent que buidi la memòria cau (àrea Sistema) o buida-la des de la teva extensió de memòria cau.</p>
+
+	<h4>No puc desfer un canvi.</h4>
+	<p>O bé la còpia ha caducat (és més antiga que el període de conservació) o bé el canvi no tenia res per restaurar: per exemple, una nota afegida al registre o un buidatge de la memòria cau.</p>
+
+	<h4>Pressley funciona amb Divi, WPBakery o Bricks?</h4>
+	<p>L'assistent pot llistar aquestes pàgines i gestionar-ne el títol, l'estat i el text pla, però no pot editar-ne l'estructura visual.</p>
+
+	<h4>Què passa si desactivo o esborro l'extensió?</h4>
+	<p>Desactivar-la atura tot i conserva les teves dades. Esborrar l'extensió també elimina el compte de l'assistent (el seu contingut passa a un administrador), el registre de canvis, les còpies, les connexions i la configuració de Pressley. Per això no s'esborra mai Pressley per actualitzar-lo: mira el capítol 2.</p>
+</section>
+
+<!-- A. Eines ------------------------------------------------------------ -->
+<section class="chapter" id="tools">
+	<div class="kicker">Annex A</div>
+	<h2>Les eines que pot fer servir el teu assistent</h2>
+	<p class="lead">Cada eina és una «ability» de WordPress amb el nom <code>pressley/…</code>. Les eines que canvien alguna cosa en fan una còpia abans i surten al registre de canvis.</p>
+	<table>
+		<tr><th class="c-wide">Eina</th><th>Què fa</th><th class="c-narrow">Àrea</th></tr>
+		<tr><td><code>site-detect</code> · <code>site-status</code></td><td>Com està fet el web i què hi està permès; versions, actualitzacions pendents i salut.</td><td>—</td></tr>
+		<tr><td><code>content-list</code> · <code>content-get</code> · <code>content-find</code></td><td>Llistar i llegir pàgines i entrades; trobar on apareix un fragment de text, també dins dels ginys d'Elementor.</td><td>Contingut</td></tr>
+		<tr><td><code>content-create</code> · <code>content-update</code> · <code>content-trash</code></td><td>Crear (en esborrany per defecte), editar amb substitucions exactes o tot el contingut, i enviar a la paperera.</td><td>Contingut</td></tr>
+		<tr><td><code>terms-list</code></td><td>Categories, etiquetes i altres taxonomies.</td><td>Contingut</td></tr>
+		<tr><td><code>media-list</code> · <code>media-update</code> · <code>media-upload</code></td><td>Navegar per la biblioteca, editar títols i text alternatiu, i pujar imatges i PDF.</td><td>Contingut</td></tr>
+		<tr><td><code>image-generate</code></td><td>Crear una imatge amb el teu servei d'imatges i guardar-la a la biblioteca.</td><td>Contingut</td></tr>
+		<tr><td><code>menus-list</code> · <code>menu-item-update</code> · <code>menu-item-add</code> · <code>menu-item-hide</code></td><td>Llegir i editar els menús de navegació clàssics.</td><td>Contingut</td></tr>
+		<tr><td><code>blocks-get</code> · <code>blocks-update</code> · <code>blocks-insert</code> · <code>patterns-list</code></td><td>Treballar bloc a bloc a l'editor de blocs; inserir-hi patrons.</td><td>Contingut</td></tr>
+		<tr><td><code>global-styles-get</code> · <code>global-styles-update</code></td><td>Colors, tipus de lletra i estils globals dels temes de blocs.</td><td>Disseny</td></tr>
+		<tr><td><code>theme-mods-get</code> · <code>theme-mods-update</code> · <code>widgets-list</code> · <code>widget-update</code> · <code>custom-css-get</code> · <code>custom-css-update</code></td><td>Temes clàssics: opcions del personalitzador, ginys (sovint el peu de pàgina) i CSS addicional.</td><td>Disseny</td></tr>
+		<tr><td><code>elementor-get</code> · <code>elementor-replace-text</code> · <code>elementor-update-element</code> · <code>elementor-set-data</code> · <code>elementor-css-regenerate</code></td><td>Pàgines d'Elementor: llegir l'estructura, substituir text als ginys, canviar un element, refer una pàgina i refrescar els estils.</td><td>Contingut</td></tr>
+		<tr><td><code>products-list</code> · <code>product-get</code> · <code>product-update</code> · <code>orders-list</code></td><td>WooCommerce: productes, preus i estoc; comandes recents sense dades dels clients.</td><td>Botiga</td></tr>
+		<tr><td><code>seo-get</code> · <code>seo-update</code> · <code>seo-audit</code></td><td>Yoast SEO o Rank Math: títols, descripcions, frase clau, canònica i noindex; una revisió de tot el web.</td><td>Contingut</td></tr>
+		<tr><td><code>acf-fields-get</code> · <code>acf-fields-update</code></td><td>Advanced Custom Fields: llegir i actualitzar els camps d'una pàgina, validats per tipus.</td><td>Contingut</td></tr>
+		<tr><td><code>languages-list</code> · <code>translations-get</code> · <code>translation-create</code> · <code>language-set</code></td><td>Polylang o WPML: idiomes, traduccions d'una pàgina i una traducció nova com a esborrany enllaçat.</td><td>Contingut</td></tr>
+		<tr><td><code>changes-list</code> · <code>change-undo</code> · <code>change-redo</code> · <code>snapshot-create</code> · <code>changelog-write</code></td><td>El registre de canvis, des del costat de l'assistent.</td><td>Contingut</td></tr>
+		<tr><td><code>cache-flush</code></td><td>Buidar la memòria cau de WordPress i de les extensions de memòria cau.</td><td>Sistema</td></tr>
+	</table>
+	<p>Les eines d'Elementor, WooCommerce, SEO, camps personalitzats i traduccions només apareixen quan l'extensió corresponent està activa. Les «abilities» publicades per altres extensions segueixen la política del capítol 9: les de només lectura es permeten, les arriscades es rebutgen i les d'una extensió desconeguda compten com a <strong>Sistema</strong>, l'àrea més restringida.</p>
+</section>
+
+<!-- B. Equip de Nexe ----------------------------------------------------- -->
+<section class="chapter" id="operators">
+	<div class="kicker">Annex B</div>
+	<h2>Notes per a l'equip de Nexe</h2>
+	<p class="lead">Com encaixen les peces del servei gestionat.</p>
+	<table>
+		<tr><th class="c-label">Peça</th><th>Funció</th></tr>
+		<tr><td><strong>Extensió de WordPress</strong></td><td>A cada web de client: eines, permisos, còpies, registre de canvis, pantalles del tauler i el connector remot del mateix web —l'endpoint MCP amb el seu servidor d'autorització OAuth—, perquè Claude i ChatGPT s'hi connectin només amb l'adreça del connector. GPL-2.0-or-later.</td></tr>
+		<tr><td><strong>Servidor MCP</strong> (<code>pressley-mcp</code>)</td><td>Per a clients que executen eines al seu propi ordinador i per a webs sense l'extensió. Funciona en local a partir d'un codi de connexió, o al servidor de Nexe amb un registre de webs de clients, una caixa forta xifrada de credencials, testimonis d'accés amb abast limitat i un registre d'auditoria. Els webs sense l'extensió es poden atendre en mode Lleuger amb una contrasenya d'aplicació. MIT.</td></tr>
+		<tr><td><strong>Portal de peticions</strong></td><td>Peticions dels clients, consum del pla i informes mensuals. Rep peticions d'n8n i esdeveniments de canvi del servidor MCP mitjançant API signades amb HMAC.</td></tr>
+		<tr><td><strong>Flux d'n8n</strong></td><td>Porta a la cua del portal les peticions per correu, WhatsApp i formulari.</td></tr>
+	</table>
+	<h3>Atendre una petició</h3>
+	<ol class="steps">
+		<li>Arriba una petició a la cua del portal (de qualsevol canal). Obre-la a <strong>Staff</strong> i posa-la <em>En curs</em>.</li>
+		<li>Fes el canvi amb el servidor MCP del web d'aquell client. Passa-hi el canal i el nom del client perquè el registre de canvis digui, per exemple, «WhatsApp · Nexe».</li>
+		<li>Comprova el resultat amb <strong>Veure la pàgina</strong> al registre de canvis.</li>
+		<li>Marca la petició com a <em>Feta</em> amb un resum curt i els minuts dedicats. Compta per al pla del client i surt a l'informe mensual.</li>
+	</ol>
+	<figure>
+		<img src="screenshots/22-portal-staff.png" alt="Cua de l'equip al portal de peticions">
+		<figcaption><b>Figura 21.</b> La cua de l'equip amb tots els webs de clients.</figcaption>
+	</figure>
+	<div class="note"><b>Normes de la casa</b>Els canvis estructurals van primer a la còpia de proves. No enganxis mai les credencials d'un client en un xat: els webs es registren una sola vegada des de la línia d'ordres i les eines només veuen noms de webs. Quan actualitzis l'extensió en un web de client, puja sempre el fitxer sobre la versió antiga: esborrar-la elimina el registre de canvis. Mantén la còpia de seguretat completa diària independent de Pressley.</div>
+
+	<p class="end">Pressley · El majordom del teu web · Un producte de Nexe · © 2026 Nexe</p>
+</section>
+
+</body>
+</html>
