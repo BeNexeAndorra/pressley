@@ -130,7 +130,7 @@ export default function Home( { status, setStatus } ) {
 
 			<PermissionsCard status={ status } setStatus={ setStatus } />
 
-			{ active && <RevokeCard setStatus={ setStatus } /> }
+			{ active && <RevokeCard status={ status } setStatus={ setStatus } /> }
 		</>
 	);
 }

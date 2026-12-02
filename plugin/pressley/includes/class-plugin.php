@@ -48,6 +48,8 @@ final class Plugin {
 		add_action( Installer::CRON_HOOK, array( Changes::class, 'daily' ), 5 );
 		add_action( Installer::CRON_HOOK, array( Snapshots::class, 'prune' ), 10 );
 		add_action( 'rest_api_init', array( new Rest\Admin_Controller(), 'register_routes' ) );
+		OAuth::register();
+		Mcp_Server::register();
 
 		if ( is_admin() ) {
 			( new Admin\Admin() )->register();

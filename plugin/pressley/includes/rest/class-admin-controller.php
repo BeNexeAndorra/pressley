@@ -11,6 +11,7 @@ use Pressley\Assistant_User;
 use Pressley\Changes;
 use Pressley\Guard;
 use Pressley\Images;
+use Pressley\OAuth;
 use Pressley\Request_Context;
 use Pressley\Settings;
 use Pressley\Site_Detector;
@@ -45,6 +46,7 @@ final class Admin_Controller {
 			array( '/connect', WP_REST_Server::CREATABLE, 'connect' ),
 			array( '/connect/test', WP_REST_Server::CREATABLE, 'test' ),
 			array( '/revoke', WP_REST_Server::CREATABLE, 'revoke' ),
+			array( '/connectors/(?P<id>[A-Za-z0-9_-]+)/revoke', WP_REST_Server::CREATABLE, 'revoke_connector' ),
 			array( '/pages', WP_REST_Server::READABLE, 'pages' ),
 			array( '/images', WP_REST_Server::READABLE, 'images' ),
 			array( '/images', WP_REST_Server::CREATABLE, 'save_images' ),
@@ -100,6 +102,7 @@ final class Admin_Controller {
 				'created'     => self::iso( $connection['created_gmt'] ),
 				'last_seen'   => self::iso( $connection['last_seen_gmt'] ),
 				'last_client' => $connection['last_client'],
+				'apps'        => OAuth::connections(),
 			),
 			'site'         => array(
 				'name'           => $site['name'],
@@ -125,6 +128,7 @@ final class Admin_Controller {
 			'links'        => array(
 				'extension' => self::extension_url(),
 				'hosted'    => self::hosted_url(),
+				'discovery' => OAuth::available() && ! defined( 'PRESSLEY_HOSTED_URL' ) ? OAuth::discovery_url() : '',
 				'adapter'   => $site['mcp_adapter'] ? rest_url( 'mcp/mcp-adapter-default-server' ) : '',
 			),
 			'images'       => Images::public_state(),
@@ -317,6 +321,20 @@ final class Admin_Controller {
 	}
 
 	/**
+	 * Disconnects one app connected through the connector. The assistant
+	 * stays connected through the others.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return array<string,mixed>|WP_Error
+	 */
+	public function revoke_connector( WP_REST_Request $request ) {
+		if ( ! OAuth::revoke_grant( (string) $request['id'] ) ) {
+			return new WP_Error( 'pressley_not_found', __( 'That app is no longer connected.', 'pressley' ), array( 'status' => 404 ) );
+		}
+		return $this->status();
+	}
+
+	/**
 	 * Page search for the "locked pages" picker.
 	 *
 	 * @param WP_REST_Request $request Request.
@@ -418,14 +436,19 @@ final class Admin_Controller {
 	}
 
 	/**
-	 * Address of the hosted connector, for clients of the managed service.
+	 * Connector address: this site's own MCP endpoint, unless the managed
+	 * service sets another one. Empty when the site cannot offer it (no HTTPS).
 	 */
 	private static function hosted_url(): string {
-		$url = defined( 'PRESSLEY_HOSTED_URL' ) ? (string) constant( 'PRESSLEY_HOSTED_URL' ) : '';
+		if ( defined( 'PRESSLEY_HOSTED_URL' ) ) {
+			$url = (string) constant( 'PRESSLEY_HOSTED_URL' );
+		} else {
+			$url = OAuth::available() ? OAuth::resource() : '';
+		}
 		/**
 		 * Filters the address of the hosted MCP connector for this site.
 		 *
-		 * @param string $url URL, or '' when the site is not on the managed service.
+		 * @param string $url URL, or '' when the site cannot offer a connector.
 		 */
 		return esc_url_raw( (string) apply_filters( 'pressley_hosted_url', $url ) );
 	}

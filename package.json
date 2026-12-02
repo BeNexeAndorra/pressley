@@ -13,7 +13,7 @@
 		"build": "npm run build --prefix packages/mcp-server && npm run build --prefix plugin/pressley",
 		"test": "npm test --prefix packages/mcp-server && npm test --prefix apps/portal",
 		"playground": "node tools/playground/start.mjs",
-		"e2e": "node --test --test-concurrency=1 tools/e2e/plugin.test.mjs tools/e2e/approval.test.mjs",
+		"e2e": "node --test --test-concurrency=1 tools/e2e/plugin.test.mjs tools/e2e/approval.test.mjs tools/e2e/connector.test.mjs",
 		"screenshots": "node tools/screenshots/capture.mjs",
 		"guide": "node tools/guide/build-pdf.mjs",
 		"i18n": "node tools/i18n/build.mjs",

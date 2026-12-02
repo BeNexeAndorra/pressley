@@ -154,7 +154,7 @@ export default function Permissions( { status, setStatus } ) {
 				</div>
 			</Card>
 
-			{ connection.status === 'active' && <RevokeCard setStatus={ setStatus } /> }
+			{ connection.status === 'active' && <RevokeCard status={ status } setStatus={ setStatus } /> }
 		</>
 	);
 }

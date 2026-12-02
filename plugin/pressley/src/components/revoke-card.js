@@ -3,14 +3,57 @@
  */
 import { Modal } from '@wordpress/components';
 import { useState } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 import { api } from '../api';
-import { Danger, Secondary } from './ui';
+import { timeAgo } from '../utils';
+import { Danger, Plain, Secondary } from './ui';
 
-export default function RevokeCard( { setStatus } ) {
+/** Apps connected through the connector address, each with "Disconnect". */
+function ConnectedApps( { apps, setStatus } ) {
+	const [ busy, setBusy ] = useState( '' );
+	if ( ! apps.length ) {
+		return null;
+	}
+	const disconnect = ( id ) => {
+		setBusy( id );
+		api.revokeConnector( id )
+			.then( setStatus )
+			.finally( () => setBusy( '' ) );
+	};
+	return (
+		<ul className="pressley-apps" aria-label={ __( 'Connected apps', 'pressley' ) }>
+			{ apps.map( ( app ) => (
+				<li key={ app.id }>
+					<span>
+						<span className="pressley-strong">{ app.name }</span>{ ' ' }
+						<span className="pressley-muted">
+							{ app.last_used
+								? sprintf(
+										/* translators: %s: relative time, e.g. "3 minutes ago". */
+										__( 'last used %s', 'pressley' ),
+										timeAgo( app.last_used )
+								  )
+								: sprintf(
+										/* translators: %s: relative time, e.g. "3 minutes ago". */
+										__( 'connected %s', 'pressley' ),
+										timeAgo( app.created )
+								  ) }
+						</span>
+					</span>
+					<Plain isBusy={ busy === app.id } disabled={ !! busy } onClick={ () => disconnect( app.id ) }>
+						{ __( 'Disconnect', 'pressley' ) }
+					</Plain>
+				</li>
+			) ) }
+		</ul>
+	);
+}
+
+export default function RevokeCard( { status, setStatus } ) {
 	const [ open, setOpen ] = useState( false );
 	const [ busy, setBusy ] = useState( false );
+	const apps = status?.connection?.apps || [];
 
 	const revoke = () => {
 		setBusy( true );
@@ -23,14 +66,17 @@ export default function RevokeCard( { setStatus } ) {
 	};
 
 	return (
-		<section className="pressley-card pressley-card--row" aria-label={ __( 'Access', 'pressley' ) }>
-			<div>
-				<span className="pressley-strong">{ __( 'Revoke access', 'pressley' ) }</span>
-				<p className="pressley-muted">
-					{ __( 'The assistant stops seeing the site at once. The change log is kept.', 'pressley' ) }
-				</p>
+		<section className="pressley-card" aria-label={ __( 'Access', 'pressley' ) }>
+			<div className="pressley-row">
+				<div>
+					<span className="pressley-strong">{ __( 'Revoke access', 'pressley' ) }</span>
+					<p className="pressley-muted">
+						{ __( 'The assistant stops seeing the site at once. The change log is kept.', 'pressley' ) }
+					</p>
+				</div>
+				<Danger onClick={ () => setOpen( true ) }>{ __( 'Revoke', 'pressley' ) }</Danger>
 			</div>
-			<Danger onClick={ () => setOpen( true ) }>{ __( 'Revoke', 'pressley' ) }</Danger>
+			<ConnectedApps apps={ apps } setStatus={ setStatus } />
 			{ open && (
 				<Modal
 					title={ __( 'Revoke the assistant’s access?', 'pressley' ) }
@@ -39,7 +85,7 @@ export default function RevokeCard( { setStatus } ) {
 				>
 					<p>
 						{ __(
-							'Its access key is deleted now. To connect it again, create a new access key in Connection.',
+							'Its access key is deleted and every connected app is cut off now. To connect it again, go to Connection.',
 							'pressley'
 						) }
 					</p>

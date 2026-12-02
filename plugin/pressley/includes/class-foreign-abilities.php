@@ -89,6 +89,88 @@ final class Foreign_Abilities {
 	public static function register(): void {
 		add_filter( 'wp_pre_execute_ability', array( __CLASS__, 'pre_execute' ), 5, 4 );
 		add_filter( 'wp_ability_permission_result', array( __CLASS__, 'permission' ), 5, 4 );
+		// WordPress 6.9 has neither filter (they arrive with 7.0), so the
+		// Abilities REST API is also checked before it dispatches.
+		add_filter( 'rest_pre_dispatch', array( __CLASS__, 'rest_gate' ), 11, 3 );
+	}
+
+	/**
+	 * The filters that carry the policy on WordPress 7.0+.
+	 *
+	 * @return array<int,array{0:string,1:callable,2:int}>
+	 */
+	private static function hooks(): array {
+		return array(
+			array( 'wp_pre_execute_ability', array( __CLASS__, 'pre_execute' ), 5 ),
+			array( 'wp_ability_permission_result', array( __CLASS__, 'permission' ), 5 ),
+			array( 'wp_pre_execute_ability', array( Recorder::class, 'gate_foreign_ability' ), 10 ),
+		);
+	}
+
+	/**
+	 * Applies the whole policy to another plugin's ability right now: this
+	 * class's rules, then the Permissions areas, the rate limit and approval
+	 * mode. On success the filters are unhooked so the same call is not judged
+	 * (and counted) twice on WordPress 7.0+; call rehook() after executing.
+	 *
+	 * @param \WP_Ability $ability Ability about to run.
+	 * @param mixed       $input   Its input.
+	 * @return WP_Error|null Refusal, or null when it may run.
+	 */
+	public static function enforce( $ability, $input ): ?WP_Error {
+		$name    = (string) $ability->get_name();
+		$refusal = self::refusal( $name, $ability );
+		if ( ! $refusal ) {
+			$gate    = Recorder::gate_foreign_ability( null, $name, $input, $ability );
+			$refusal = is_wp_error( $gate ) ? $gate : null;
+		}
+		if ( $refusal ) {
+			return $refusal;
+		}
+		foreach ( self::hooks() as $hook ) {
+			remove_filter( $hook[0], $hook[1], $hook[2] );
+		}
+		return null;
+	}
+
+	/**
+	 * Puts the filters back after enforce().
+	 */
+	public static function rehook(): void {
+		foreach ( self::hooks() as $hook ) {
+			if ( false === has_filter( $hook[0], $hook[1] ) ) {
+				add_filter( $hook[0], $hook[1], $hook[2], 4 );
+			}
+		}
+	}
+
+	/**
+	 * Judges a run of another plugin's ability over the Abilities REST API
+	 * before it is dispatched.
+	 *
+	 * @param mixed            $result  Response to replace the requested one, or null.
+	 * @param \WP_REST_Server  $server  Server instance.
+	 * @param \WP_REST_Request $request Request.
+	 * @return mixed
+	 */
+	public static function rest_gate( $result, $server, $request ) {
+		unset( $server );
+		if ( null !== $result || ! Assistant_User::is_current() || ! function_exists( 'wp_get_ability' ) ) {
+			return $result;
+		}
+		if ( ! preg_match( '#^/wp-abilities/v1/(?:abilities/)?(.+)/run/?$#', (string) $request->get_route(), $match ) ) {
+			return $result;
+		}
+		$name = $match[1];
+		if ( str_starts_with( $name, 'pressley/' ) || str_starts_with( $name, 'mcp-adapter/' ) ) {
+			return $result;
+		}
+		$ability = wp_get_ability( $name );
+		if ( ! $ability ) {
+			return $result;
+		}
+		$refusal = self::enforce( $ability, $request->get_param( 'input' ) );
+		return $refusal ? $refusal : $result;
 	}
 
 	/**

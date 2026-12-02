@@ -241,13 +241,44 @@ final class Assistant_User {
 	}
 
 	/**
-	 * Cuts the assistant off at once. The change log is kept.
+	 * Turns the assistant on for an app connected through the remote
+	 * connector (OAuth). No Application Password is created: the app gets
+	 * its own tokens. Connections that already work are left as they are.
+	 *
+	 * @param string $assistant Which assistant connected (claude, chatgpt…).
+	 * @return true|WP_Error
+	 */
+	public static function activate_for_connector( string $assistant ) {
+		$user_id = self::ensure_user();
+		if ( is_wp_error( $user_id ) ) {
+			return $user_id;
+		}
+		if ( self::is_active() ) {
+			return true;
+		}
+		self::save_connection(
+			array(
+				'status'        => 'active',
+				'assistant'     => sanitize_key( $assistant ),
+				'mode'          => 'full',
+				'created_gmt'   => gmdate( 'Y-m-d H:i:s' ),
+				'last_seen_gmt' => '',
+				'last_client'   => '',
+			)
+		);
+		return true;
+	}
+
+	/**
+	 * Cuts the assistant off at once: its access key and every app connected
+	 * through the connector. The change log is kept.
 	 */
 	public static function revoke(): void {
 		$user_id = self::id();
 		if ( $user_id ) {
 			WP_Application_Passwords::delete_all_application_passwords( $user_id );
 		}
+		OAuth::revoke_all();
 		self::save_connection( array( 'status' => 'revoked' ) );
 	}
 
@@ -272,6 +303,7 @@ final class Assistant_User {
 		}
 		remove_role( self::ROLE );
 		delete_option( self::CONNECTION_OPTION );
+		OAuth::uninstall();
 		self::$user_id    = null;
 		self::$connection = null;
 	}
@@ -286,6 +318,9 @@ final class Assistant_User {
 			return;
 		}
 		$connection = self::connection();
+		if ( 'active' !== $connection['status'] ) {
+			return;
+		}
 		$last       = $connection['last_seen_gmt'] ? strtotime( $connection['last_seen_gmt'] . ' UTC' ) : 0;
 		$client     = Request_Context::client();
 		if ( time() - $last < MINUTE_IN_SECONDS && $client === $connection['last_client'] ) {
@@ -295,7 +330,8 @@ final class Assistant_User {
 			array(
 				'last_seen_gmt' => gmdate( 'Y-m-d H:i:s' ),
 				'last_client'   => $client,
-			)
+			),
+			true
 		);
 	}
 
@@ -492,9 +528,18 @@ final class Assistant_User {
 	/**
 	 * Merges values into the stored connection state.
 	 *
-	 * @param array<string,string> $changes Values to change.
+	 * Reads the stored state again first, so a request that started before
+	 * "Revoke" cannot write the old state back.
+	 *
+	 * @param array<string,string> $changes     Values to change.
+	 * @param bool                 $only_active Do nothing unless the stored status is "active".
 	 */
-	private static function save_connection( array $changes ): void {
+	private static function save_connection( array $changes, bool $only_active = false ): void {
+		wp_cache_delete( self::CONNECTION_OPTION, 'options' );
+		self::$connection = null;
+		if ( $only_active && 'active' !== self::connection()['status'] ) {
+			return;
+		}
 		$next = array_merge( self::connection(), $changes );
 		update_option( self::CONNECTION_OPTION, $next, false );
 		self::$connection = $next;

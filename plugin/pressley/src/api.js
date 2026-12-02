@@ -24,6 +24,7 @@ export const api = {
 	connect: ( assistant, mode ) => post( '/connect', { assistant, mode } ),
 	testConnection: () => post( '/connect/test' ),
 	revoke: () => post( '/revoke' ),
+	revokeConnector: ( id ) => post( `/connectors/${ encodeURIComponent( id ) }/revoke` ),
 	pages: ( search ) => get( '/pages', { search } ),
 	saveImages: ( settings ) => post( '/images', settings ),
 	generateImage: ( input ) => post( '/images/generate', input ),

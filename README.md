@@ -9,7 +9,7 @@ screenshots of the real product. Its source is [docs/guide/guide.html](docs/guid
 
 | Part | Path | What it is | Licence |
 |------|------|------------|---------|
-| WordPress plugin | [plugin/pressley](plugin/pressley) | Tools as WordPress abilities, permissions, copies before every write, change log with Undo, dashboard screens, AI image generation | GPL-2.0-or-later |
+| WordPress plugin | [plugin/pressley](plugin/pressley) | Tools as WordPress abilities, permissions, copies before every write, change log with Undo, dashboard screens, AI image generation, and a built-in remote connector (MCP endpoint with OAuth) so Claude or ChatGPT connect with just the site's connector address | GPL-2.0-or-later |
 | MCP server | [packages/mcp-server](packages/mcp-server) | One server for many sites (stdio and HTTP), encrypted vault, scoped tokens, light mode without the plugin | MIT |
 | Request portal | [apps/portal](apps/portal) | Client requests, plan usage, monthly report, staff queue, signed intake and events APIs | Proprietary |
 | Desktop extension | [extension](extension) | One-click install for Claude Desktop (`.mcpb`) | MIT |
@@ -39,6 +39,17 @@ npm run guide            # rebuild the PDF guide
 
 The Playground site is rebuilt from [tools/playground/blueprint.json](tools/playground/blueprint.json)
 on every start: a small restaurant website with demo pages.
+
+## Connecting an assistant
+
+The plugin is its own connector: **Pressley → Connection** shows the address
+`https://<site>/wp-json/pressley/v1/mcp`. The owner pastes it into Claude
+(Settings → Connectors → Add custom connector) or ChatGPT, WordPress opens with
+an "Authorize" screen, and that is all: no code, file or extension. It works on
+the web, desktop and mobile apps. Access keys (Application Passwords) remain for
+Claude Code, Cursor and local models through the [MCP server](packages/mcp-server).
+The site needs HTTPS and pretty permalinks; the Connection screen warns when the
+server blocks `/.well-known/` or strips the `Authorization` header.
 
 ## Security in one paragraph
 

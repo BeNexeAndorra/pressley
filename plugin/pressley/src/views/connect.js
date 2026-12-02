@@ -6,7 +6,7 @@
  * show it again.
  */
 import { Notice } from '@wordpress/components';
-import { createInterpolateElement, useState } from '@wordpress/element';
+import { createInterpolateElement, useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 
 import { api, errorMessage } from '../api';
@@ -28,13 +28,11 @@ function Choice( { selected, onSelect, name, hint } ) {
 	);
 }
 
-/** "1 Choose the assistant · 2 Create an access key · 3 Connect". */
-function Steps( { current } ) {
-	const labels = [
-		__( 'Choose the assistant', 'pressley' ),
-		__( 'Create an access key', 'pressley' ),
-		__( 'Connect', 'pressley' ),
-	];
+/** "1 Choose the assistant · 2 Connect", or with "Create an access key" in between. */
+function Steps( { current, withKey } ) {
+	const labels = withKey
+		? [ __( 'Choose the assistant', 'pressley' ), __( 'Create an access key', 'pressley' ), __( 'Connect', 'pressley' ) ]
+		: [ __( 'Choose the assistant', 'pressley' ), __( 'Connect', 'pressley' ) ];
 	return (
 		<ol className="pressley-steps">
 			{ labels.map( ( label, index ) => {
@@ -71,6 +69,123 @@ function download( filename, text ) {
 	URL.revokeObjectURL( url );
 }
 
+/** "Test the connection" with its result. */
+function ConnectionTest( { busy, test, runTest, name } ) {
+	return (
+		<div className={ `pressley-test${ test && test.connected ? ' is-ok' : '' }` }>
+			<Secondary onClick={ runTest } isBusy={ busy } disabled={ busy }>
+				{ __( 'Test the connection', 'pressley' ) }
+			</Secondary>
+			<span role="status">
+				{ ! test && __( 'Check that the assistant can see the site before you start.', 'pressley' ) }
+				{ test && test.connected && (
+					<strong className="pressley-ok">
+						{ __( 'Connected. Try asking it: “Change the lunch menu price to 16 €”.', 'pressley' ) }
+					</strong>
+				) }
+				{ test &&
+					! test.connected &&
+					sprintf(
+						/* translators: %s: assistant name. */
+						__(
+							'%s has not reached the site yet. Finish the step above, ask it to “detect my site”, then test again.',
+							'pressley'
+						),
+						name
+					) }
+			</span>
+		</div>
+	);
+}
+
+/**
+ * Checks, from this browser, the two things hosting setups most often break:
+ * the discovery address and the sign-in header.
+ *
+ * @param {{hosted: string, discovery: string}} links Addresses from the status.
+ * @return {Promise<string>} '' when all is well or nothing can be concluded, else 'blocked' or 'header'.
+ */
+async function checkConnector( links ) {
+	try {
+		const found = await window.fetch( links.discovery, { credentials: 'omit', cache: 'no-store' } );
+		const metadata = found.ok ? await found.json().catch( () => null ) : null;
+		if ( ! metadata || ! metadata.issuer ) {
+			return 'blocked';
+		}
+		const probe = await window.fetch( links.hosted, {
+			method: 'POST',
+			credentials: 'omit',
+			cache: 'no-store',
+			headers: {
+				Authorization: 'Bearer prs_at.selfcheck00.' + 'a'.repeat( 24 ),
+				'Content-Type': 'application/json',
+			},
+			body: '{}',
+		} );
+		if ( probe.status !== 401 ) {
+			return 'blocked';
+		}
+		// The endpoint names the error only when a token reached it.
+		return ( probe.headers.get( 'WWW-Authenticate' ) || '' ).includes( 'invalid_token' ) ? '' : 'header';
+	} catch ( error ) {
+		return '';
+	}
+}
+
+/** Warning shown when the site's server would stop an app from connecting. */
+function ConnectorCheck( { links } ) {
+	const [ problem, setProblem ] = useState( '' );
+	useEffect( () => {
+		let alive = true;
+		if ( links.discovery ) {
+			checkConnector( links ).then( ( result ) => alive && setProblem( result ) );
+		}
+		return () => {
+			alive = false;
+		};
+	}, [ links ] );
+	if ( ! problem ) {
+		return null;
+	}
+	return (
+		<Notice status="warning" isDismissible={ false }>
+			{ problem === 'header'
+				? __(
+						'This site’s server removes the sign-in header (Authorization) before it reaches WordPress, so the assistant will not be able to stay connected. Ask your hosting provider to pass it on.',
+						'pressley'
+				  )
+				: __(
+						'Something on this site (the server or a security plugin) blocks the addresses the assistant needs: /.well-known/ and /wp-json/pressley/. Ask your hosting provider to allow them, or the connection will fail.',
+						'pressley'
+				  ) }
+		</Notice>
+	);
+}
+
+/** Assistants that take a connector address (OAuth): no key to paste. */
+const CONNECTOR_ASSISTANTS = [ 'claude', 'chatgpt' ];
+
+/**
+ * Where to paste the connector address, step by step.
+ *
+ * @param {string} assistant Assistant ID.
+ * @return {string[]} Steps.
+ */
+function connectorSteps( assistant ) {
+	if ( assistant === 'chatgpt' ) {
+		return [
+			__( 'In ChatGPT, open Settings → Apps and turn on developer mode in the advanced settings.', 'pressley' ),
+			__( 'Create an app, name it Pressley and paste the address.', 'pressley' ),
+			__( 'Connect it. A WordPress window opens: check that it is your site and click Authorize.', 'pressley' ),
+		];
+	}
+	return [
+		__( 'In Claude, open Settings → Connectors.', 'pressley' ),
+		__( 'Choose “Add custom connector”, name it Pressley and paste the address.', 'pressley' ),
+		__( 'Click Connect. A WordPress window opens: check that it is your site and click Authorize.', 'pressley' ),
+	];
+}
+
 export default function Connect( { status, setStatus } ) {
 	const [ step, setStep ] = useState( 1 );
 	const [ assistant, setAssistant ] = useState( status.connection.assistant || 'claude' );
@@ -79,9 +194,13 @@ export default function Connect( { status, setStatus } ) {
 	const [ busy, setBusy ] = useState( false );
 	const [ error, setError ] = useState( '' );
 	const [ test, setTest ] = useState( null );
+	const [ withKey, setWithKey ] = useState( false );
 
 	const { site, connection, links, requirements } = status;
 	const name = assistantName( assistant );
+	const connector = !! links.hosted && CONNECTOR_ASSISTANTS.includes( assistant );
+	const keyFlow = withKey || ! connector;
+	const lastStep = keyFlow ? 3 : 2;
 	const detected = [ site.builder_label, site.woocommerce ? 'WooCommerce' : '' ].filter( Boolean );
 
 	const generate = () => {
@@ -112,11 +231,11 @@ export default function Connect( { status, setStatus } ) {
 			<PageHeader
 				title={ __( 'Connect your AI assistant', 'pressley' ) }
 				lead={ __(
-					'Pressley connects your assistant to the site in three steps. Every change is logged and can be undone.',
+					'Pressley connects your assistant to the site in a few steps. Every change is logged and can be undone.',
 					'pressley'
 				) }
 			/>
-			<Steps current={ step } />
+			<Steps current={ step } withKey={ keyFlow } />
 
 			<Card className="pressley-wizard">
 				{ error && (
@@ -147,7 +266,49 @@ export default function Connect( { status, setStatus } ) {
 					</>
 				) }
 
-				{ step === 2 && (
+				{ step === 2 && ! keyFlow && (
+					<>
+						<div className="pressley-card__head">
+							<h3 className="pressley-card__title">
+								{ sprintf(
+									/* translators: %s: assistant name, e.g. "Claude". */
+									__( 'Connect it to %s', 'pressley' ),
+									name
+								) }
+							</h3>
+							<p className="pressley-muted">
+								{ sprintf(
+									/* translators: %s: assistant name, e.g. "Claude". */
+									__(
+										'Copy this address and add it to %s as a connector. It works on the web, the desktop app and mobile, and there is no code to paste.',
+										'pressley'
+									),
+									name
+								) }
+							</p>
+						</div>
+						<CopyField
+							id="pressley-connector"
+							label={ __( 'Connector address', 'pressley' ) }
+							value={ links.hosted }
+							monospace
+						/>
+						<ConnectorCheck links={ links } />
+						<ol className="pressley-howto">
+							{ connectorSteps( assistant ).map( ( text ) => (
+								<li key={ text }>{ text }</li>
+							) ) }
+						</ol>
+						<ConnectionTest busy={ busy } test={ test } runTest={ runTest } name={ name } />
+						<p className="pressley-muted">
+							<Plain onClick={ () => setWithKey( true ) }>
+								{ __( 'Use an access key instead (Claude Code, Cursor, local models)', 'pressley' ) }
+							</Plain>
+						</p>
+					</>
+				) }
+
+				{ step === 2 && keyFlow && (
 					<>
 						<div className="pressley-card__head">
 							<h3 className="pressley-card__title">{ __( 'Create an access key', 'pressley' ) }</h3>
@@ -238,24 +399,9 @@ export default function Connect( { status, setStatus } ) {
 								<div>
 									<span className="pressley-way__title">{ __( 'On your computer', 'pressley' ) }</span>
 									<p className="pressley-muted">
-										{ assistant === 'claude'
-											? __( 'Install the extension with a double click, then paste the code when it asks.', 'pressley' )
-											: __( 'Add this configuration to your assistant. The access is already inside it.', 'pressley' ) }
+										{ __( 'Add this configuration to your assistant. The access is already inside it.', 'pressley' ) }
 									</p>
 								</div>
-								{ assistant === 'claude' && links.extension && (
-									<Primary href={ links.extension } download>
-										{ __( 'Download the extension', 'pressley' ) }
-									</Primary>
-								) }
-								{ assistant === 'claude' && ! links.extension && (
-									<p className="pressley-muted">
-										{ __(
-											'The extension file is not included in this copy of the plugin. Ask Nexe for it, or use the configuration file below.',
-											'pressley'
-										) }
-									</p>
-								) }
 								<CopyField
 									id="pressley-code"
 									label={ __( 'Connection code', 'pressley' ) }
@@ -267,7 +413,7 @@ export default function Connect( { status, setStatus } ) {
 										{ __( 'Download the configuration file', 'pressley' ) }
 									</Secondary>
 								</div>
-								{ assistant === 'other' && (
+								{ ( assistant === 'other' || assistant === 'claude' ) && (
 									<CopyField
 										id="pressley-claude-code"
 										label={ __( 'Command for Claude Code', 'pressley' ) }
@@ -282,7 +428,7 @@ export default function Connect( { status, setStatus } ) {
 									<span className="pressley-way__title">{ __( 'In the browser or on mobile', 'pressley' ) }</span>
 									<p className="pressley-muted">
 										{ links.hosted
-											? __( 'Add this address as a connector.', 'pressley' )
+											? __( 'Simpler: add this address as a connector. It needs no code.', 'pressley' )
 											: __(
 													'Needs a connector address, which comes with the managed service. Ask Nexe to enable it for this site.',
 													'pressley'
@@ -291,7 +437,7 @@ export default function Connect( { status, setStatus } ) {
 								</div>
 								{ links.hosted && (
 									<CopyField
-										id="pressley-connector"
+										id="pressley-connector-key"
 										label={ __( 'Connector address', 'pressley' ) }
 										hideLabel
 										value={ links.hosted }
@@ -300,45 +446,25 @@ export default function Connect( { status, setStatus } ) {
 							</div>
 						</div>
 
-						<div className={ `pressley-test${ test && test.connected ? ' is-ok' : '' }` }>
-							<Secondary onClick={ runTest } isBusy={ busy } disabled={ busy }>
-								{ __( 'Test the connection', 'pressley' ) }
-							</Secondary>
-							<span role="status">
-								{ ! test && __( 'Check that the assistant can see the site before you start.', 'pressley' ) }
-								{ test && test.connected && (
-									<strong className="pressley-ok">
-										{ __( 'Connected. Try asking it: “Change the lunch menu price to 16 €”.', 'pressley' ) }
-									</strong>
-								) }
-								{ test &&
-									! test.connected &&
-									sprintf(
-										/* translators: %s: assistant name. */
-										__(
-											'%s has not reached the site yet. Finish the step above, ask it to “detect my site”, then test again.',
-											'pressley'
-										),
-										name
-									) }
-							</span>
-						</div>
+						<ConnectionTest busy={ busy } test={ test } runTest={ runTest } name={ name } />
 					</>
 				) }
 
 				<div className="pressley-wizard__footer">
 					{ step === 2 ? (
-						<Plain onClick={ () => setStep( 1 ) }>{ __( 'Back', 'pressley' ) }</Plain>
+						<Plain onClick={ () => ( withKey && connector ? setWithKey( false ) : setStep( 1 ) ) }>
+							{ __( 'Back', 'pressley' ) }
+						</Plain>
 					) : (
 						<span />
 					) }
 					{ step === 1 && <Primary onClick={ () => setStep( 2 ) }>{ __( 'Continue', 'pressley' ) }</Primary> }
-					{ step === 2 && (
+					{ step === 2 && keyFlow && (
 						<Primary onClick={ generate } isBusy={ busy } disabled={ busy || ! requirements.app_passwords }>
 							{ __( 'Create the access key', 'pressley' ) }
 						</Primary>
 					) }
-					{ step === 3 && <Primary href={ urls.changes }>{ __( 'Done — see the change log', 'pressley' ) }</Primary> }
+					{ step === lastStep && <Primary href={ urls.changes }>{ __( 'Done — see the change log', 'pressley' ) }</Primary> }
 				</div>
 			</Card>
 		</>
