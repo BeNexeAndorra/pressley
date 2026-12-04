@@ -1,0 +1,368 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Pressley Pro\n"
+"Report-Msgid-Bugs-To: https://github.com/BeNexeAndorra/pressley\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: pressley-pro\n"
+"Language: es_ES\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: includes/admin/class-admin.php:50
+msgid "Dossier and reports"
+msgstr "Expediente e informes"
+
+#: includes/admin/class-admin.php:59 includes/dossier/class-export.php:249
+msgid "You are not allowed to do this."
+msgstr "No tienes permiso para hacer esto."
+
+#: includes/admin/class-admin.php:95
+msgid "Settings saved."
+msgstr "Se han guardado los ajustes."
+
+#: includes/admin/class-admin.php:100
+msgid "Monthly client report"
+msgstr "Informe mensual para el cliente"
+
+#: includes/admin/class-admin.php:101
+msgid ""
+"What changed on this site in a month, who asked for it and whether a person "
+"approved it, in the client’s language. Print it or save it as PDF from the "
+"page that opens."
+msgstr ""
+"Qué ha cambiado en esta web durante un mes, quién lo pidió y si una persona "
+"lo aprobó, en el idioma del cliente. Imprímelo o guárdalo en PDF desde la "
+"página que se abre."
+
+#: includes/admin/class-admin.php:106
+msgid "Month"
+msgstr "Mes"
+
+#: includes/admin/class-admin.php:108
+msgid "Language"
+msgstr "Idioma"
+
+#: includes/admin/class-admin.php:110
+msgid "Open the report"
+msgstr "Abrir el informe"
+
+#: includes/admin/class-admin.php:113 includes/admin/class-admin.php:129
+msgid "Available with an active Pressley Pro licence."
+msgstr "Disponible con una licencia activa de Pressley Pro."
+
+#: includes/admin/class-admin.php:116
+msgid "Export the dossier"
+msgstr "Exportar el expediente"
+
+#: includes/admin/class-admin.php:117
+msgid ""
+"A spreadsheet with one line per change: date, item, who asked and through "
+"which app, whether the assistant created or modified it, who approved or "
+"rejected it and with which role, and whether an assistant changed it again "
+"after it was approved."
+msgstr ""
+"Una hoja de cálculo con una línea por cambio: fecha, elemento, quién lo "
+"pidió y con qué aplicación, si el asistente lo creó o lo modificó, quién lo "
+"aprobó o rechazó y con qué rol, y si un asistente lo volvió a cambiar "
+"después de aprobarse."
+
+#: includes/admin/class-admin.php:122
+msgid "From"
+msgstr "Desde"
+
+#: includes/admin/class-admin.php:124
+msgid "To"
+msgstr "Hasta"
+
+#: includes/admin/class-admin.php:126
+msgid "Download CSV"
+msgstr "Descargar CSV"
+
+#: includes/admin/class-admin.php:132
+msgid "Settings"
+msgstr "Ajustes"
+
+#: includes/admin/class-admin.php:138
+msgid "Approved items"
+msgstr "Elementos aprobados"
+
+#: includes/admin/class-admin.php:142
+msgid ""
+"Once a person approves a change to a page or product, the assistant’s next "
+"change to it waits for approval too"
+msgstr ""
+"Cuando una persona aprueba un cambio en una página o un producto, el "
+"siguiente cambio del asistente en ella también espera aprobación"
+
+#: includes/admin/class-admin.php:147
+msgid "Items protected now: %d."
+msgstr "Elementos protegidos ahora: %d."
+
+#: includes/admin/class-admin.php:153
+msgid "Client name on reports"
+msgstr "Nombre del cliente en los informes"
+
+#: includes/admin/class-admin.php:157
+msgid "Report language"
+msgstr "Idioma del informe"
+
+#: includes/admin/class-admin.php:161
+msgid "Agency name"
+msgstr "Nombre de la agencia"
+
+#: includes/admin/class-admin.php:165
+msgid ""
+"Your agency’s name and logo on reports are part of the Studio and Agency "
+"plans."
+msgstr ""
+"El nombre y el logotipo de tu agencia en los informes forman parte de los "
+"planes Studio y Agency."
+
+#: includes/admin/class-admin.php:170
+msgid "Agency website"
+msgstr "Web de la agencia"
+
+#: includes/admin/class-admin.php:174
+msgid "Agency logo address"
+msgstr "Dirección del logotipo de la agencia"
+
+#: includes/admin/class-admin.php:177
+msgid "Copy the address of the logo from Media → Library."
+msgstr "Copia la dirección del logotipo desde Medios → Biblioteca."
+
+#: includes/admin/class-admin.php:181
+msgid "Save settings"
+msgstr "Guardar ajustes"
+
+#: includes/admin/class-admin.php:202
+msgid "Licence"
+msgstr "Licencia"
+
+#: includes/admin/class-admin.php:207
+msgid "Active: %s plan."
+msgstr "Activa: plan %s."
+
+#: includes/admin/class-admin.php:210
+msgid "Trial of the %s plan."
+msgstr "Prueba del plan %s."
+
+#: includes/admin/class-admin.php:214
+msgid ""
+"Expired. Pro features have stopped, and what they recorded stays readable "
+"and can be exported for 30 days. Pressley’s own safety features are not "
+"affected."
+msgstr ""
+"Caducada. Las funciones Pro se han detenido; lo que registraron se puede "
+"consultar y exportar durante 30 días. Las protecciones propias de Pressley "
+"no se ven afectadas."
+
+#: includes/admin/class-admin.php:215
+msgid ""
+"Expired. What the Pro features recorded stays in the change log. Pressley’s "
+"own safety features are not affected."
+msgstr ""
+"Caducada. Lo que registraron las funciones Pro se queda en el registro de "
+"cambios. Las protecciones propias de Pressley no se ven afectadas."
+
+#: includes/admin/class-admin.php:218
+msgid ""
+"No licence on this site. Pressley works as usual; the Pro features below "
+"are off."
+msgstr ""
+"Esta web no tiene licencia. Pressley funciona como siempre; las funciones "
+"Pro de abajo están desactivadas."
+
+#: includes/admin/class-admin.php:223
+msgid "Manage licence"
+msgstr "Gestionar la licencia"
+
+#: includes/admin/class-admin.php:246
+msgid "Site language"
+msgstr "Idioma de la web"
+
+#: includes/class-plugin.php:29
+msgid ""
+"Pressley Pro needs the free Pressley plugin. Install and activate it from "
+"Plugins → Add New."
+msgstr ""
+"Pressley Pro necesita el plugin gratuito Pressley. Instálalo y actívalo "
+"desde Plugins → Añadir nuevo."
+
+#: includes/class-plugin.php:33
+msgid ""
+"Pressley Pro needs Pressley 0.3 or newer, and this site has %s. Update "
+"Pressley; until then the Pro features stay off and nothing else changes."
+msgstr ""
+"Pressley Pro necesita Pressley 0.3 o posterior, y esta web tiene la %s. "
+"Actualiza Pressley; mientras tanto las funciones Pro quedan desactivadas y "
+"no cambia nada más."
+
+#: includes/dossier/class-export.php:253
+msgid "This needs an active Pressley Pro licence."
+msgstr "Esto necesita una licencia activa de Pressley Pro."
+
+#: includes/dossier/class-report.php:36
+msgid "January"
+msgstr "enero"
+
+#: includes/dossier/class-report.php:37
+msgid "February"
+msgstr "febrero"
+
+#: includes/dossier/class-report.php:38
+msgid "March"
+msgstr "marzo"
+
+#: includes/dossier/class-report.php:39
+msgid "April"
+msgstr "abril"
+
+#: includes/dossier/class-report.php:40
+msgid "May"
+msgstr "mayo"
+
+#: includes/dossier/class-report.php:41
+msgid "June"
+msgstr "junio"
+
+#: includes/dossier/class-report.php:42
+msgid "July"
+msgstr "julio"
+
+#: includes/dossier/class-report.php:43
+msgid "August"
+msgstr "agosto"
+
+#: includes/dossier/class-report.php:44
+msgid "September"
+msgstr "septiembre"
+
+#: includes/dossier/class-report.php:45
+msgid "October"
+msgstr "octubre"
+
+#: includes/dossier/class-report.php:46
+msgid "November"
+msgstr "noviembre"
+
+#: includes/dossier/class-report.php:47
+msgid "December"
+msgstr "diciembre"
+
+#: includes/dossier/class-report.php:68
+msgid "Changes to %1$s — %2$s"
+msgstr "Cambios en %1$s — %2$s"
+
+#: includes/dossier/class-report.php:108
+msgid "Print or save as PDF"
+msgstr "Imprimir o guardar en PDF"
+
+#: includes/dossier/class-report.php:109
+msgid "Back"
+msgstr "Volver"
+
+#: includes/dossier/class-report.php:121
+msgid "Prepared by %s"
+msgstr "Preparado por %s"
+
+#: includes/dossier/class-report.php:133
+msgid "Changes made"
+msgstr "Cambios hechos"
+
+#: includes/dossier/class-report.php:134
+msgid "Approved by a person"
+msgstr "Aprobados por una persona"
+
+#: includes/dossier/class-report.php:135
+msgid "Proposals rejected"
+msgstr "Propuestas rechazadas"
+
+#: includes/dossier/class-report.php:136
+msgid "Changes undone"
+msgstr "Cambios deshechos"
+
+#: includes/dossier/class-report.php:143
+msgid ""
+"Items an assistant changed again after a person approved them: %s. They are "
+"marked below; the earlier approval no longer covers their current text."
+msgstr ""
+"Elementos que un asistente volvió a cambiar después de que una persona los "
+"aprobara: %s. Están marcados abajo; la aprobación anterior ya no cubre su "
+"texto actual."
+
+#: includes/dossier/class-report.php:149
+msgid "No changes were made this month."
+msgstr "Este mes no se ha hecho ningún cambio."
+
+#: includes/dossier/class-report.php:154
+msgid "Date"
+msgstr "Fecha"
+
+#: includes/dossier/class-report.php:155
+msgid "Change"
+msgstr "Cambio"
+
+#: includes/dossier/class-report.php:156
+msgid "Asked by"
+msgstr "Pedido por"
+
+#: includes/dossier/class-report.php:157
+msgid "Review"
+msgstr "Revisión"
+
+#: includes/dossier/class-report.php:169
+msgid ""
+"Every change was copied before it was made and can be undone from the "
+"site’s change log."
+msgstr ""
+"Antes de cada cambio se hizo una copia, y se puede deshacer desde el "
+"registro de cambios de la web."
+
+#: includes/dossier/class-report.php:172
+msgid "Report produced on %s."
+msgstr "Informe generado el %s."
+
+#: includes/dossier/class-report.php:244
+msgid "Undone afterwards."
+msgstr "Deshecho después."
+
+#: includes/dossier/class-report.php:247
+msgid "Still waiting for approval; not live."
+msgstr "Aún espera aprobación; no está publicado."
+
+#: includes/dossier/class-report.php:250
+msgid "Proposal expired without a decision; never went live."
+msgstr "La propuesta caducó sin decisión; nunca se publicó."
+
+#: includes/dossier/class-report.php:253
+msgid "Changed by an assistant after a person had approved it."
+msgstr "Cambiado por un asistente después de que una persona lo aprobara."
+
+#: includes/dossier/class-report.php:255
+msgid ""
+"Proposed by an assistant after a person had approved the item, so it was "
+"held for approval."
+msgstr ""
+"Propuesto por un asistente después de que una persona aprobara el elemento; "
+"por eso esperó aprobación."
+
+#: includes/dossier/class-report.php:262
+msgid "via %s"
+msgstr "con %s"
+
+#: includes/dossier/class-report.php:268
+msgid "Approved"
+msgstr "Aprobado"
+
+#: includes/dossier/class-report.php:270
+msgid "Rejected"
+msgstr "Rechazado"
+
+#: includes/dossier/class-report.php:272
+msgid "Waiting"
+msgstr "En espera"
+
+#: includes/dossier/class-report.php:274
+msgid "No review"
+msgstr "Sin revisión"

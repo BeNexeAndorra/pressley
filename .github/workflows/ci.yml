@@ -32,7 +32,7 @@ jobs:
           status=0
           while IFS= read -r -d '' file; do
             php -l "$file" > /dev/null || status=1
-          done < <(find plugin/pressley -name '*.php' -not -path '*/node_modules/*' -print0)
+          done < <(find plugin/pressley plugin/pressley-pro -name '*.php' -not -path '*/node_modules/*' -print0)
           exit $status
 
   portal:
@@ -75,6 +75,66 @@ jobs:
           exit 1
       - name: End-to-end tests
         run: npm run e2e
+      - name: WordPress log on failure
+        if: failure()
+        run: cat playground.log || true
+
+  plugin-check:
+    name: Plugin Check (WordPress.org rules) on the free zip
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Build the dashboard
+        working-directory: plugin/pressley
+        run: |
+          npm ci
+          npm run build
+      - name: Build the folder that goes to WordPress.org
+        run: node tools/release/build-zip.mjs --keep-folder
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: release/pressley
+          categories: plugin_repo
+
+  pro-e2e:
+    name: Pro add-on end-to-end (WordPress Playground)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install root tools
+        run: npm ci
+      - name: Translations are complete
+        run: |
+          node tools/i18n/build.mjs --check
+          node tools/i18n/build-pro.mjs --check
+      - name: Build the dashboard
+        working-directory: plugin/pressley
+        run: |
+          npm ci
+          npm run build
+      - name: Start WordPress with Pressley Pro
+        run: |
+          node tools/playground/start.mjs --port 9430 --blueprint tools/playground/blueprint-pro.json --with-pro > playground.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://127.0.0.1:9430/wp-json/ && exit 0
+            sleep 5
+          done
+          cat playground.log
+          exit 1
+      - name: End-to-end tests
+        run: PRESSLEY_E2E_URL=http://127.0.0.1:9430 npm run e2e:pro
+      - name: Both release zips build
+        run: |
+          npm run release
+          npm run release:pro
       - name: WordPress log on failure
         if: failure()
         run: cat playground.log || true

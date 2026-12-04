@@ -376,7 +376,7 @@ final class Changes {
 			$preview['reason'] = self::closed_reason( (string) $row['status'] );
 			return $preview;
 		}
-		$expires            = strtotime( $row['created_gmt'] . ' UTC' ) + (int) Settings::get( 'retention_days' ) * DAY_IN_SECONDS;
+		$expires            = strtotime( $row['created_gmt'] . ' UTC' ) + Settings::retention_days() * DAY_IN_SECONDS;
 		$preview['expires'] = gmdate( 'c', $expires );
 		$check              = Guard::authorize_approval( $row );
 		if ( ! is_wp_error( $check ) ) {
@@ -935,7 +935,7 @@ final class Changes {
 			$applied[] = $snapshot;
 		}
 		// From now on its copies are kept like those of any applied change.
-		self::set_snapshot_expiry( $id, gmdate( 'Y-m-d H:i:s', time() + (int) Settings::get( 'retention_days' ) * DAY_IN_SECONDS ) );
+		self::set_snapshot_expiry( $id, gmdate( 'Y-m-d H:i:s', time() + Settings::retention_days() * DAY_IN_SECONDS ) );
 
 		$meta             = $row['meta'];
 		$meta['approval'] = array_merge(
@@ -1008,7 +1008,7 @@ final class Changes {
 		}
 		self::$expired_checked = true;
 		$tables                = Installer::tables();
-		$cutoff                = gmdate( 'Y-m-d H:i:s', time() - (int) Settings::get( 'retention_days' ) * DAY_IN_SECONDS );
+		$cutoff                = gmdate( 'Y-m-d H:i:s', time() - Settings::retention_days() * DAY_IN_SECONDS );
 		$total                 = 0;
 		// In batches, so a backlog is cleared at once without one huge query.
 		for ( $batch = 0; $batch < 20; $batch++ ) {
@@ -1379,7 +1379,7 @@ final class Changes {
 		}
 		if ( $detailed ) {
 			$out['undo']           = self::undo_preview( $row );
-			$out['retention_days'] = (int) Settings::get( 'retention_days' );
+			$out['retention_days'] = Settings::retention_days();
 			if ( 'pending' === $row['status'] ) {
 				$out['approve'] = self::approval_preview( $row );
 				$out['review']  = self::review( $row );

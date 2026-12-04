@@ -54,5 +54,11 @@ final class Plugin {
 		if ( is_admin() ) {
 			( new Admin\Admin() )->register();
 		}
+
+		/**
+		 * Fires once Pressley has registered everything. Add-ons hook in here
+		 * after checking PRESSLEY_API_VERSION.
+		 */
+		do_action( 'pressley_booted' );
 	}
 }

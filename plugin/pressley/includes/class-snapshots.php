@@ -109,7 +109,7 @@ final class Snapshots {
 		if ( false === $json ) {
 			return new WP_Error( 'pressley_snapshot_failed', __( 'A copy could not be saved, so nothing was changed.', 'pressley' ), array( 'status' => 500 ) );
 		}
-		$days = (int) Settings::get( 'retention_days' );
+		$days = Settings::retention_days();
 		$ok   = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- custom table.
 			Installer::tables()['snapshots'],
 			array(

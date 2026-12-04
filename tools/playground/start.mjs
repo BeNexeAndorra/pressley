@@ -4,7 +4,10 @@
  * SQLite) with the Pressley plugin mounted from this repository. No PHP,
  * Docker or database needed.
  *
- *   node tools/playground/start.mjs [--port 9400] [--wp latest] [--blueprint file.json]
+ *   node tools/playground/start.mjs [--port 9400] [--wp latest] [--blueprint file.json] [--with-pro]
+ *
+ * --with-pro also mounts plugin/pressley-pro (use it with blueprint-pro.json,
+ * which activates the add-on with a Studio licence from wp-config.php).
  *
  * The site is rebuilt from the blueprint on every start, so it is always in a
  * known state.
@@ -39,6 +42,9 @@ const args = [
 	here,
 	'/pressley-tools',
 ];
+if ( process.argv.includes( '--with-pro' ) ) {
+	args.push( '--mount-dir', path.join( root, 'plugin', 'pressley-pro' ), '/wordpress/wp-content/plugins/pressley-pro' );
+}
 
 const child = spawn( process.execPath, args, { cwd: root, stdio: 'inherit' } );
 child.on( 'exit', ( code ) => process.exit( code ?? 0 ) );

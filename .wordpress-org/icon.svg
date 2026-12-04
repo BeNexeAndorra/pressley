@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Pressley">
+	<rect width="36" height="36" rx="9" fill="#0E1A2B"/>
+	<path d="M7 12 L16 16.5 L16 19.5 L7 24 Z" fill="#E3C47E"/>
+	<path d="M29 12 L20 16.5 L20 19.5 L29 24 Z" fill="#E3C47E"/>
+	<rect x="15.5" y="15" width="5" height="6" rx="1.5" fill="#C9A24A"/>
+</svg>

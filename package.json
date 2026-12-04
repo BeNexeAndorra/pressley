@@ -1,8 +1,8 @@
 {
 	"name": "pressley",
 	"private": true,
-	"version": "0.1.0",
-	"description": "Pressley — WordPress maintenance with AI: MCP server, WordPress plugin and request portal.",
+	"version": "0.3.0",
+	"description": "Pressley — WordPress maintenance with AI: MCP server, WordPress plugin, Pro add-on and request portal.",
 	"license": "SEE LICENSE IN LICENSE.md",
 	"type": "module",
 	"engines": {
@@ -20,7 +20,12 @@
 		"lint:php": "node node_modules/@wp-playground/cli/wp-playground.js php --php=8.1 --wordpress-install-mode=do-not-attempt-installing --skip-sqlite-setup --mount-dir plugin/pressley /plugin --mount-dir tools/lint /lint -- /lint/lint.php",
 		"playground:integrations": "node tools/playground/start.mjs --port 9420 --blueprint tools/playground/blueprint-integrations.json",
 		"e2e:integrations": "node --test --test-concurrency=1 tools/e2e/seo.test.mjs tools/e2e/acf.test.mjs tools/e2e/multilingual.test.mjs tools/e2e/builders.test.mjs",
-		"release": "node tools/release/build-zip.mjs"
+		"release": "node tools/release/build-zip.mjs",
+		"release:pro": "node tools/release/build-pro-zip.mjs",
+		"i18n:pro": "node tools/i18n/build-pro.mjs",
+		"playground:pro": "node tools/playground/start.mjs --port 9430 --blueprint tools/playground/blueprint-pro.json --with-pro",
+		"e2e:pro": "node --test --test-concurrency=1 tools/e2e/pro.test.mjs",
+		"wporg:assets": "node tools/wporg/make-assets.mjs"
 	},
 	"devDependencies": {
 		"@wp-playground/cli": "3.1.66",

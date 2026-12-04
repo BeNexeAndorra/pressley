@@ -4,7 +4,7 @@ Tags: ai, mcp, claude, chatgpt, undo
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.2.2
+Stable tag: 0.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,9 +64,12 @@ refused by name.
   and no daily limit on how often the assistant may work.
 * No locked safety. Permissions, copies, the change log, Undo, approval mode, locked
   pages and revoking access are the product, not the upsell.
-* No account with us, nothing phoning home, no key to buy. The only subscription you
-  pay for is your own assistant's, to Anthropic or OpenAI.
+* No account with us, nothing phoning home, nothing to unlock. The only subscription
+  you pay for is your own assistant's, to Anthropic or OpenAI.
 * Image generation uses your own provider and your own monthly cap.
+
+Everything above stays in this plugin, free, in every future version. Nothing that
+makes the assistant safe to use will ever move behind a price.
 
 = Languages =
 
@@ -111,6 +114,21 @@ Yes, when those plugins are active. Elementor pages can be read and edited throu
 Elementor's own data, and WooCommerce products can be updated; orders can be listed
 without customer details.
 
+= Is there a paid version? =
+
+There is an optional add-on for agencies, Pressley Pro, sold separately. It does not
+unlock anything in this plugin: it adds a record of who approved each change and with
+which role, exports, monthly reports for clients, and longer retention. This plugin
+works completely without it, and no feature of this plugin will ever be removed or
+limited to push you towards it.
+
+= How do I report a security issue? =
+
+Privately, please, not in the support forum. Pressley takes part in Patchstack's
+vulnerability disclosure programme: report it at
+https://patchstack.com/database/vdp/pressley and it is acknowledged within five
+working days. Researchers are credited, and a CVE is assigned when one applies.
+
 = The connection fails. What now? =
 
 The Connection screen checks, from your browser, the two things that usually break:
@@ -130,6 +148,11 @@ connector.
 
 == Changelog ==
 
+= 0.3.0 =
+* Added: extension points for add-ons — the PRESSLEY_API_VERSION constant, the pressley_booted action, and the pressley_requires_approval and pressley_retention_days filters. Add-ons may only make Pressley stricter or keep copies longer, never the opposite.
+* Changed: the Claude Desktop extension (.mcpb) is no longer bundled in the plugin. The connector address replaces it; Claude Desktop can still use the access key.
+* Changed: tested with WordPress 7.1.
+
 = 0.2.2 =
 * Added: the plugin is now its own connector — an MCP endpoint and a full OAuth 2.1 server, so Claude and ChatGPT connect with one address and one click, with no code, file or extension.
 * Added: connected apps are listed, each with its own Disconnect.
@@ -144,6 +167,9 @@ connector.
 * First release.
 
 == Upgrade Notice ==
+
+= 0.3.0 =
+Prepares Pressley for add-ons; nothing changes in how it works. Upload the new zip and choose "Replace current with uploaded" — do not delete the plugin to update it.
 
 = 0.2.2 =
 Connect Claude or ChatGPT with one address and one click. Upload the new zip and choose "Replace current with uploaded" — do not delete the plugin to update it.

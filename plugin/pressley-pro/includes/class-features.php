@@ -1,0 +1,75 @@
+<?php
+/**
+ * Which features each plan unlocks.
+ *
+ * @package Pressley\Pro
+ */
+
+namespace Pressley\Pro;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Feature registry. Only Pro features are listed: nothing in the free plugin
+ * is ever registered here, so no licence state can switch a safety feature off.
+ */
+final class Features {
+
+	/**
+	 * Feature => lowest plan that includes it.
+	 */
+	private const MINIMUM = array(
+		'dossier'        => 'solo',   // Who approved what, with which role, and AI edits after approval.
+		'approval_lock'  => 'solo',   // An approved item needs approval again before the assistant changes it.
+		'long_retention' => 'solo',   // Copies kept 90 days.
+		'export'         => 'solo',   // CSV export of the dossier.
+		'client_report'  => 'solo',   // Monthly report in the client's language.
+		'agency_brand'   => 'studio', // The agency's name and logo on the report.
+	);
+
+	/**
+	 * Days copies are kept with long_retention.
+	 */
+	public const RETENTION_DAYS = 90;
+
+	/**
+	 * Whether a feature adds behaviour now (licence active or in trial, plan high enough).
+	 *
+	 * @param string $feature Feature key.
+	 */
+	public static function enabled( string $feature ): bool {
+		if ( ! isset( self::MINIMUM[ $feature ] ) ) {
+			return false;
+		}
+		$enabled = License::rank( License::tier() ) >= License::rank( self::MINIMUM[ $feature ] ) && '' !== License::tier();
+		/**
+		 * Filters whether a Pro feature is enabled.
+		 *
+		 * @param bool   $enabled Whether it is.
+		 * @param string $feature Feature key.
+		 */
+		return (bool) apply_filters( 'pressley_pro_feature_enabled', $enabled, $feature );
+	}
+
+	/**
+	 * Whether what a feature recorded can still be read and exported: while it
+	 * is enabled, and for License::GRACE_DAYS after the licence expired.
+	 *
+	 * @param string $feature Feature key.
+	 */
+	public static function readable( string $feature ): bool {
+		if ( self::enabled( $feature ) ) {
+			return true;
+		}
+		return isset( self::MINIMUM[ $feature ] ) && License::in_grace() && License::rank( License::plan() ) >= License::rank( self::MINIMUM[ $feature ] );
+	}
+
+	/**
+	 * Lowest plan that includes a feature.
+	 *
+	 * @param string $feature Feature key.
+	 */
+	public static function minimum( string $feature ): string {
+		return self::MINIMUM[ $feature ] ?? '';
+	}
+}

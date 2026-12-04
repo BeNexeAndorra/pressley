@@ -93,6 +93,20 @@ final class Settings {
 	}
 
 	/**
+	 * How long copies and waiting proposals are kept, in days.
+	 */
+	public static function retention_days(): int {
+		/**
+		 * Filters how many days copies of changes are kept. The owner's setting
+		 * is the starting point; add-ons may only lengthen it.
+		 *
+		 * @param int $days Days from the Permissions screen.
+		 */
+		$days = (int) apply_filters( 'pressley_retention_days', (int) self::get( 'retention_days' ) );
+		return max( (int) self::get( 'retention_days' ), min( 3650, $days ) );
+	}
+
+	/**
 	 * Forgets the per-request cache (used by tests and after uninstall).
 	 */
 	public static function flush(): void {

@@ -1,0 +1,57 @@
+name: Deploy to WordPress.org
+
+# Runs when a tag such as v0.3.0 is pushed. It publishes release/pressley (the
+# folder built by tools/release/build-zip.mjs, which also checks the versions
+# and the headers) to the plugin's SVN repository and tags it there, and
+# updates the directory assets from .wordpress-org/.
+#
+# Needs the repository secrets SVN_USERNAME and SVN_PASSWORD (the WordPress.org
+# account that owns the plugin; the password is the SVN password from the
+# account's profile, not the login password). Until the plugin is approved on
+# WordPress.org this workflow has nothing to deploy to and fails harmlessly.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Build the dashboard
+        working-directory: plugin/pressley
+        run: |
+          npm ci
+          npm run build
+      - name: Build the release folder and zip
+        run: node tools/release/build-zip.mjs --keep-folder
+      - name: The tag matches the plugin version
+        run: |
+          version=$(sed -n 's/^ \* Version: *//p' plugin/pressley/pressley.php)
+          test "v${version}" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} but plugin version ${version}"; exit 1; }
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: release/pressley
+          categories: plugin_repo
+      - name: Deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: pressley
+          BUILD_DIR: release/pressley
+          ASSETS_DIR: .wordpress-org
+      - name: Keep the zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: pressley-${{ github.ref_name }}
+          path: release/pressley-*.zip

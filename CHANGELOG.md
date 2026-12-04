@@ -1,7 +1,36 @@
 # Changelog
 
 Notable changes to the Pressley WordPress plugin. The plugin is free and
-GPL-2.0-or-later; there is no paid build of anything in this repository.
+GPL-2.0-or-later. Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
+in the free plugin is ever moved into it or limited because of it.
+
+## 0.3.0 — 4 December 2026
+
+Ready for WordPress.org, and ready for add-ons.
+
+### Added
+
+- **Extension points for add-ons.** `PRESSLEY_API_VERSION` (an integer that moves only
+  when something add-ons rely on changes), the `pressley_booted` action, and two
+  filters that can only make Pressley stricter: `pressley_requires_approval` (hold a
+  write for approval; it cannot switch the owner's approval mode off) and
+  `pressley_retention_days` (keep copies longer; never shorter than the owner's
+  setting).
+- **WordPress.org material.** Directory icon, banners and screenshots in
+  `.wordpress-org/` (`npm run wporg:assets` re-renders them), a security policy with a
+  private reporting channel, Plugin Check in CI on the exact folder that is published,
+  and a deploy workflow that publishes a `v*` tag to the plugin's SVN.
+- **Pressley Pro 0.3.0**, the first version of the add-on: the dossier (who approved
+  each change and with which role, AI edits after approval), the approval lock,
+  90-day retention, CSV export and a monthly client report in four languages.
+
+### Changed
+
+- The Claude Desktop extension (`.mcpb`) is no longer bundled in the plugin: the
+  directory does not accept archives and bundled `node_modules`, and the connector
+  address replaced it. Claude Desktop can still connect with the access key.
+- The readme says what will always stay free, and answers "is there a paid version?".
+- Tested with WordPress 7.1.
 
 ## 0.2.2 — 2 December 2026
 

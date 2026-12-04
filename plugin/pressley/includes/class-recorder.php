@@ -132,7 +132,16 @@ final class Recorder {
 
 		$summary = isset( $input['summary'] ) ? sanitize_text_field( (string) $input['summary'] ) : '';
 		unset( $input['summary'] );
-		$approval = Guard::requires_approval();
+		/**
+		 * Filters whether this write must wait for the owner's approval. Add-ons
+		 * may only turn approval on for the assistant; the owner's setting
+		 * cannot be switched off here.
+		 *
+		 * @param bool                $approval Whether approval mode applies.
+		 * @param array<string,mixed> $tool     Tool definition.
+		 * @param array<string,mixed> $input    Validated input.
+		 */
+		$approval = Guard::requires_approval() || ( Assistant_User::is_current() && (bool) apply_filters( 'pressley_requires_approval', false, $tool, $input ) );
 		$policy   = self::approval_policy( $tool );
 		if ( $approval ) {
 			$refused = self::approval_refusal( $tool, $policy );
