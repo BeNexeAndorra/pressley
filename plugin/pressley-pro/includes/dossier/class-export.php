@@ -113,7 +113,7 @@ final class Export {
 	 * @return string[]
 	 */
 	private static function csv_header(): array {
-		return array( 'change_id', 'date', 'status', 'summary', 'item_type', 'item_id', 'item_title', 'area', 'tool', 'actor', 'client', 'model', 'channel', 'requested_by', 'kind', 'review', 'reviewer', 'reviewer_role', 'reviewed_at', 'after_approval_of', 'edited_by_ai_after_approval', 'undone_at', 'before', 'after' );
+		return array( 'change_id', 'date', 'status', 'summary', 'item_type', 'item_id', 'item_title', 'area', 'tool', 'actor', 'client', 'model', 'channel', 'requested_by', 'kind', 'review', 'reviewer', 'reviewer_role', 'reviewed_at', 'first_reviewer', 'after_approval_of', 'edited_by_ai_after_approval', 'undone_at', 'before', 'after' );
 	}
 
 	/**
@@ -146,6 +146,7 @@ final class Export {
 			(string) ( $reviewer['name'] ?? '' ),
 			(string) ( $reviewer['role'] ?? '' ),
 			! empty( $approval['decided_gmt'] ) ? self::local_time( (string) $approval['decided_gmt'], 'c' ) : '',
+			(string) ( $dossier['first_reviewer']['name'] ?? '' ),
 			! empty( $dossier['after_approval_of'] ) ? (string) $dossier['after_approval_of'] : '',
 			implode( ' ', array_map( 'strval', (array) ( $dossier['reedited_by'] ?? array() ) ) ),
 			! empty( $row['undone_gmt'] ) ? self::local_time( (string) $row['undone_gmt'], 'c' ) : '',

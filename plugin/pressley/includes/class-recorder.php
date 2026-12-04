@@ -126,6 +126,22 @@ final class Recorder {
 		if ( is_wp_error( $allowed ) ) {
 			return $allowed;
 		}
+		if ( Assistant_User::is_current() ) {
+			/**
+			 * Lets add-ons refuse a tool call by the assistant (a read-only
+			 * connection, an expired access, a daily budget). Returning
+			 * anything but a WP_Error lets it through: this filter can only
+			 * refuse, never allow what Pressley refused.
+			 *
+			 * @param null|WP_Error       $refusal Refusal, or null.
+			 * @param array<string,mixed> $tool    Tool definition.
+			 * @param array<string,mixed> $input   Validated input.
+			 */
+			$refusal = apply_filters( 'pressley_authorize_tool', null, $tool, $input );
+			if ( is_wp_error( $refusal ) ) {
+				return $refusal;
+			}
+		}
 		if ( ! $write ) {
 			return $callback( $input, null );
 		}
@@ -191,6 +207,11 @@ final class Recorder {
 
 		if ( is_wp_error( $result ) ) {
 			self::roll_back( $id );
+			Changes::delete( $id );
+			return $result;
+		}
+		if ( ! empty( $change->description()['nothing_changed'] ) && ! $change->has_snapshots() ) {
+			// A dry run, or the item was already as asked: nothing to log.
 			Changes::delete( $id );
 			return $result;
 		}

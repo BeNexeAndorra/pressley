@@ -7,50 +7,74 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: pressley-pro\n"
 
-#: includes/admin/class-admin.php:50
+#: includes/admin/class-admin.php:50 includes/admin/class-admin.php:105
 msgid "Dossier and reports"
 msgstr ""
 
-#: includes/admin/class-admin.php:59 includes/dossier/class-export.php:249
+#: includes/admin/class-admin.php:59 includes/dossier/class-export.php:250 includes/hub/class-panel.php:112 includes/operations/class-restore-points.php:140
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/admin/class-admin.php:95
+#: includes/admin/class-admin.php:106
+msgid "Policy"
+msgstr ""
+
+#: includes/admin/class-admin.php:107
+msgid "Other plugins"
+msgstr ""
+
+#: includes/admin/class-admin.php:108
+msgid "Menu and hours"
+msgstr ""
+
+#: includes/admin/class-admin.php:109 includes/admin/class-tabs.php:471
+msgid "Site check"
+msgstr ""
+
+#: includes/admin/class-admin.php:110
+msgid "Restore points"
+msgstr ""
+
+#: includes/admin/class-admin.php:111
+msgid "Hub"
+msgstr ""
+
+#: includes/admin/class-admin.php:119
 msgid "Settings saved."
 msgstr ""
 
-#: includes/admin/class-admin.php:100
+#: includes/admin/class-admin.php:147
 msgid "Monthly client report"
 msgstr ""
 
-#: includes/admin/class-admin.php:101
+#: includes/admin/class-admin.php:148
 msgid ""
 "What changed on this site in a month, who asked for it and whether a person "
 "approved it, in the client’s language. Print it or save it as PDF from the "
 "page that opens."
 msgstr ""
 
-#: includes/admin/class-admin.php:106
+#: includes/admin/class-admin.php:153
 msgid "Month"
 msgstr ""
 
-#: includes/admin/class-admin.php:108
+#: includes/admin/class-admin.php:155
 msgid "Language"
 msgstr ""
 
-#: includes/admin/class-admin.php:110
+#: includes/admin/class-admin.php:157
 msgid "Open the report"
 msgstr ""
 
-#: includes/admin/class-admin.php:113 includes/admin/class-admin.php:129
+#: includes/admin/class-admin.php:160 includes/admin/class-admin.php:176 includes/admin/class-tabs.php:155
 msgid "Available with an active Pressley Pro licence."
 msgstr ""
 
-#: includes/admin/class-admin.php:116
+#: includes/admin/class-admin.php:163
 msgid "Export the dossier"
 msgstr ""
 
-#: includes/admin/class-admin.php:117
+#: includes/admin/class-admin.php:164
 msgid ""
 "A spreadsheet with one line per change: date, item, who asked and through "
 "which app, whether the assistant created or modified it, who approved or "
@@ -58,107 +82,531 @@ msgid ""
 "after it was approved."
 msgstr ""
 
-#: includes/admin/class-admin.php:122
+#: includes/admin/class-admin.php:169 includes/admin/class-tabs.php:233
 msgid "From"
 msgstr ""
 
-#: includes/admin/class-admin.php:124
+#: includes/admin/class-admin.php:171 includes/admin/class-tabs.php:234
 msgid "To"
 msgstr ""
 
-#: includes/admin/class-admin.php:126
+#: includes/admin/class-admin.php:173
 msgid "Download CSV"
 msgstr ""
 
-#: includes/admin/class-admin.php:132
+#: includes/admin/class-admin.php:179
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:138
+#: includes/admin/class-admin.php:186
 msgid "Approved items"
 msgstr ""
 
-#: includes/admin/class-admin.php:142
+#: includes/admin/class-admin.php:190
 msgid ""
 "Once a person approves a change to a page or product, the assistant’s next "
 "change to it waits for approval too"
 msgstr ""
 
-#: includes/admin/class-admin.php:147
+#: includes/admin/class-admin.php:195
 msgid "Items protected now: %d."
 msgstr ""
 
-#: includes/admin/class-admin.php:153
+#: includes/admin/class-admin.php:201
 msgid "Client name on reports"
 msgstr ""
 
-#: includes/admin/class-admin.php:157
+#: includes/admin/class-admin.php:205
 msgid "Report language"
 msgstr ""
 
-#: includes/admin/class-admin.php:161
+#: includes/admin/class-admin.php:209
 msgid "Agency name"
 msgstr ""
 
-#: includes/admin/class-admin.php:165
+#: includes/admin/class-admin.php:213
 msgid ""
 "Your agency’s name and logo on reports are part of the Studio and Agency "
 "plans."
 msgstr ""
 
-#: includes/admin/class-admin.php:170
+#: includes/admin/class-admin.php:218
 msgid "Agency website"
 msgstr ""
 
-#: includes/admin/class-admin.php:174
+#: includes/admin/class-admin.php:222
 msgid "Agency logo address"
 msgstr ""
 
-#: includes/admin/class-admin.php:177
+#: includes/admin/class-admin.php:225
 msgid "Copy the address of the logo from Media → Library."
 msgstr ""
 
-#: includes/admin/class-admin.php:181
+#: includes/admin/class-admin.php:229
 msgid "Save settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:202
+#: includes/admin/class-admin.php:249
 msgid "Licence"
 msgstr ""
 
-#: includes/admin/class-admin.php:207
+#: includes/admin/class-admin.php:254
 msgid "Active: %s plan."
 msgstr ""
 
-#: includes/admin/class-admin.php:210
+#: includes/admin/class-admin.php:257
 msgid "Trial of the %s plan."
 msgstr ""
 
-#: includes/admin/class-admin.php:214
+#: includes/admin/class-admin.php:261
 msgid ""
 "Expired. Pro features have stopped, and what they recorded stays readable "
 "and can be exported for 30 days. Pressley’s own safety features are not "
 "affected."
 msgstr ""
 
-#: includes/admin/class-admin.php:215
+#: includes/admin/class-admin.php:262
 msgid ""
 "Expired. What the Pro features recorded stays in the change log. Pressley’s "
 "own safety features are not affected."
 msgstr ""
 
-#: includes/admin/class-admin.php:218
+#: includes/admin/class-admin.php:265
 msgid ""
 "No licence on this site. Pressley works as usual; the Pro features below "
 "are off."
 msgstr ""
 
-#: includes/admin/class-admin.php:223
+#: includes/admin/class-admin.php:270
 msgid "Manage licence"
 msgstr ""
 
-#: includes/admin/class-admin.php:246
+#: includes/admin/class-admin.php:293
 msgid "Site language"
+msgstr ""
+
+#: includes/admin/class-tabs.php:156
+msgid "Part of the Agency plans."
+msgstr ""
+
+#: includes/admin/class-tabs.php:156
+msgid "Part of the Studio and Agency plans."
+msgstr ""
+
+#: includes/admin/class-tabs.php:167
+msgid "Each connection"
+msgstr ""
+
+#: includes/admin/class-tabs.php:168
+msgid ""
+"Give each app only the access its task needs: read-only, every change for "
+"review, or the usual permissions; for a limited time; with a daily limit."
+msgstr ""
+
+#: includes/admin/class-tabs.php:172
+msgid "No assistant is connected yet."
+msgstr ""
+
+#: includes/admin/class-tabs.php:177
+msgid "Connection"
+msgstr ""
+
+#: includes/admin/class-tabs.php:178
+msgid "Access"
+msgstr ""
+
+#: includes/admin/class-tabs.php:179
+msgid "Ends"
+msgstr ""
+
+#: includes/admin/class-tabs.php:180
+msgid "Changes a day"
+msgstr ""
+
+#: includes/admin/class-tabs.php:181
+msgid "Today"
+msgstr ""
+
+#: includes/admin/class-tabs.php:193
+msgid "Usual permissions"
+msgstr ""
+
+#: includes/admin/class-tabs.php:194
+msgid "Every change waits for approval"
+msgstr ""
+
+#: includes/admin/class-tabs.php:195
+msgid "Read only"
+msgstr ""
+
+#: includes/admin/class-tabs.php:201
+msgid "Ended"
+msgstr ""
+
+#: includes/admin/class-tabs.php:203
+msgid "Never"
+msgstr ""
+
+#: includes/admin/class-tabs.php:208
+msgid "Keep"
+msgstr ""
+
+#: includes/admin/class-tabs.php:209
+msgid "Ends in 24 hours"
+msgstr ""
+
+#: includes/admin/class-tabs.php:210
+msgid "Ends in 7 days"
+msgstr ""
+
+#: includes/admin/class-tabs.php:211
+msgid "Ends in 30 days"
+msgstr ""
+
+#: includes/admin/class-tabs.php:212
+msgid "Never ends"
+msgstr ""
+
+#: includes/admin/class-tabs.php:215
+msgid "0 = no limit"
+msgstr ""
+
+#: includes/admin/class-tabs.php:221
+msgid "Save connections"
+msgstr ""
+
+#: includes/admin/class-tabs.php:226
+msgid "Rules for every connection"
+msgstr ""
+
+#: includes/admin/class-tabs.php:230
+msgid "Quiet hours"
+msgstr ""
+
+#: includes/admin/class-tabs.php:235
+msgid ""
+"Changes the assistant makes in these hours wait for approval instead of "
+"going live. Leave empty for none."
+msgstr ""
+
+#: includes/admin/class-tabs.php:240
+msgid "Hidden instructions"
+msgstr ""
+
+#: includes/admin/class-tabs.php:243
+msgid ""
+"After the assistant reads text written by visitors (comments, reviews, form "
+"entries, messages), its changes wait for approval for 30 minutes"
+msgstr ""
+
+#: includes/admin/class-tabs.php:244
+msgid ""
+"Text from visitors can hide instructions aimed at the assistant. This way "
+"nothing it changes after reading such text goes live without you."
+msgstr ""
+
+#: includes/admin/class-tabs.php:249
+msgid "Two people"
+msgstr ""
+
+#: includes/admin/class-tabs.php:252
+msgid "The front page"
+msgstr ""
+
+#: includes/admin/class-tabs.php:253
+msgid "and these pages or products (IDs, separated by commas):"
+msgstr ""
+
+#: includes/admin/class-tabs.php:254
+msgid ""
+"A change to these pages goes live only after two different people approve "
+"it. Use it for prices, legal pages and the front page."
+msgstr ""
+
+#: includes/admin/class-tabs.php:259
+msgid "Approve by e-mail"
+msgstr ""
+
+#: includes/admin/class-tabs.php:264
+msgid ""
+"When a change waits for approval, this person receives a link to see "
+"exactly what would change and approve or reject it, without a WordPress "
+"account. The link works for 72 hours. Decisions are made on your behalf and "
+"recorded with this address."
+msgstr ""
+
+#: includes/admin/class-tabs.php:270
+msgid "Save rules"
+msgstr ""
+
+#: includes/admin/class-tabs.php:280
+msgid ""
+"Other plugins (WooCommerce, Elementor, SEO and form plugins…) can offer "
+"their own abilities to the assistant. Pressley already refuses those that "
+"return personal data or delete things. Here you decide about the rest. "
+"Abilities that appear after a plugin update stay blocked until you save "
+"this list again."
+msgstr ""
+
+#: includes/admin/class-tabs.php:287
+msgid "No other plugin offers abilities on this site."
+msgstr ""
+
+#: includes/admin/class-tabs.php:291
+msgid "Refused by Pressley: personal data"
+msgstr ""
+
+#: includes/admin/class-tabs.php:292
+msgid "Refused by Pressley: use Pressley’s own tool"
+msgstr ""
+
+#: includes/admin/class-tabs.php:293
+msgid "Refused by Pressley"
+msgstr ""
+
+#: includes/admin/class-tabs.php:294
+msgid "Reads only"
+msgstr ""
+
+#: includes/admin/class-tabs.php:295
+msgid "Changes things: follows your Permissions"
+msgstr ""
+
+#: includes/admin/class-tabs.php:300
+msgid "Block"
+msgstr ""
+
+#: includes/admin/class-tabs.php:300
+msgid "Ability"
+msgstr ""
+
+#: includes/admin/class-tabs.php:300
+msgid "Pressley’s rule"
+msgstr ""
+
+#: includes/admin/class-tabs.php:308
+msgid "New: blocked until you save"
+msgstr ""
+
+#: includes/admin/class-tabs.php:317
+msgid "Save the list"
+msgstr ""
+
+#: includes/admin/class-tabs.php:326
+msgid "Menu or price list"
+msgstr ""
+
+#: includes/admin/class-tabs.php:328
+msgid ""
+"Send the assistant a photo or PDF of the menu and ask it to update the "
+"page. It keeps the menu as data and tells you exactly what changed (“Paella "
+"16 € → 18 €, 2 dishes removed”). Show it on a page with the shortcode:"
+msgstr ""
+
+#: includes/admin/class-tabs.php:330
+msgid "Opening hours"
+msgstr ""
+
+#: includes/admin/class-tabs.php:332
+msgid ""
+"Ask the assistant to change the hours or add a holiday closing: it updates "
+"every place they appear at once, and the notice disappears by itself after "
+"the last day. Shortcodes:"
+msgstr ""
+
+#: includes/admin/class-tabs.php:335
+msgid "Product prices from a spreadsheet"
+msgstr ""
+
+#: includes/admin/class-tabs.php:337
+msgid ""
+"Give the assistant the spreadsheet: it first shows what would change (“42 "
+"prices, 3 products not found”) and applies it only when you agree. The "
+"whole import is one line in the change log and one Undo."
+msgstr ""
+
+#: includes/admin/class-tabs.php:347
+msgid ""
+"After every plugin, theme or WordPress update, and once a day, the key "
+"pages are loaded as a visitor would see them. If one answers with an error, "
+"shows a PHP error or loses most of its text, you get an e-mail and a notice "
+"here."
+msgstr ""
+
+#: includes/admin/class-tabs.php:355
+msgid "Page"
+msgstr ""
+
+#: includes/admin/class-tabs.php:355
+msgid "Last check"
+msgstr ""
+
+#: includes/admin/class-tabs.php:355
+msgid "Result"
+msgstr ""
+
+#: includes/admin/class-tabs.php:365
+msgid "Not checked yet"
+msgstr ""
+
+#: includes/admin/class-tabs.php:369
+msgid ""
+"Cannot be checked: this server cannot load its own pages. Ask the hosting "
+"provider to allow it (a “loopback request”)."
+msgstr ""
+
+#: includes/admin/class-tabs.php:371 includes/admin/class-tabs.php:489
+msgid "Looks fine"
+msgstr ""
+
+#: includes/admin/class-tabs.php:382
+msgid "Check now"
+msgstr ""
+
+#: includes/admin/class-tabs.php:387
+msgid "The pages are right as they are now"
+msgstr ""
+
+#: includes/admin/class-tabs.php:389
+msgid "More pages to check"
+msgstr ""
+
+#: includes/admin/class-tabs.php:392
+msgid ""
+"One address of this site per line. The front page, locked pages and pages "
+"that need two approvals are always checked."
+msgstr ""
+
+#: includes/admin/class-tabs.php:393
+msgid "Save pages"
+msgstr ""
+
+#: includes/admin/class-tabs.php:403
+msgid ""
+"Mark a moment before a big round of changes (“before the summer menu”). If "
+"it goes wrong, go back: every change made after it is undone, newest first, "
+"with Pressley’s own Undo."
+msgstr ""
+
+#: includes/admin/class-tabs.php:411
+msgid "Changes undone: %d."
+msgstr ""
+
+#: includes/admin/class-tabs.php:422
+msgid "Before the summer menu"
+msgstr ""
+
+#: includes/admin/class-tabs.php:423
+msgid "Create a restore point"
+msgstr ""
+
+#: includes/admin/class-tabs.php:426
+msgid "Point"
+msgstr ""
+
+#: includes/admin/class-tabs.php:426
+msgid "Created"
+msgstr ""
+
+#: includes/admin/class-tabs.php:426
+msgid "Changes since"
+msgstr ""
+
+#: includes/admin/class-tabs.php:440
+msgid "Go back to this point"
+msgstr ""
+
+#: includes/admin/class-tabs.php:456
+msgid ""
+"For agencies: see every client site’s waiting changes, this month’s figures "
+"and the site check in one screen, and approve or reject from here. Install "
+"Pressley Pro on the agency’s own site and on each client site, create a hub "
+"key on each client site, and add the sites below."
+msgstr ""
+
+#: includes/admin/class-tabs.php:469
+msgid "Client sites"
+msgstr ""
+
+#: includes/admin/class-tabs.php:471
+msgid "Site"
+msgstr ""
+
+#: includes/admin/class-tabs.php:471 includes/dossier/class-report.php:272
+msgid "Waiting"
+msgstr ""
+
+#: includes/admin/class-tabs.php:471
+msgid "This month"
+msgstr ""
+
+#: includes/admin/class-tabs.php:496
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/class-tabs.php:504
+msgid "Waiting for approval on client sites"
+msgstr ""
+
+#: includes/admin/class-tabs.php:506
+msgid "Nothing is waiting."
+msgstr ""
+
+#: includes/admin/class-tabs.php:520
+msgid "Approve"
+msgstr ""
+
+#: includes/admin/class-tabs.php:521 includes/operations/class-approval-links.php:160
+msgid "Reject"
+msgstr ""
+
+#: includes/admin/class-tabs.php:530
+msgid "Policy template"
+msgstr ""
+
+#: includes/admin/class-tabs.php:532
+msgid ""
+"Copy this site’s rules (approval lock, quiet hours, hidden-instruction "
+"protection, two people for the front page) to every client site."
+msgstr ""
+
+#: includes/admin/class-tabs.php:536
+msgid "Apply to every site"
+msgstr ""
+
+#: includes/admin/class-tabs.php:541
+msgid "Add client sites"
+msgstr ""
+
+#: includes/admin/class-tabs.php:546
+msgid ""
+"One site per line: name | address | hub key. You can paste a whole list at "
+"once, for example exported from another site manager and completed with the "
+"keys."
+msgstr ""
+
+#: includes/admin/class-tabs.php:547
+msgid "Add sites"
+msgstr ""
+
+#: includes/admin/class-tabs.php:550
+msgid "This site’s hub key"
+msgstr ""
+
+#: includes/admin/class-tabs.php:551
+msgid "A hub can reach this site. Creating a new key replaces the old one."
+msgstr ""
+
+#: includes/admin/class-tabs.php:551
+msgid "No hub can reach this site."
+msgstr ""
+
+#: includes/admin/class-tabs.php:555
+msgid "Create a hub key"
+msgstr ""
+
+#: includes/admin/class-tabs.php:557
+msgid "Remove the key"
 msgstr ""
 
 #: includes/class-plugin.php:29
@@ -169,11 +617,15 @@ msgstr ""
 
 #: includes/class-plugin.php:33
 msgid ""
-"Pressley Pro needs Pressley 0.3 or newer, and this site has %s. Update "
+"Pressley Pro needs Pressley 0.4 or newer, and this site has %s. Update "
 "Pressley; until then the Pro features stay off and nothing else changes."
 msgstr ""
 
-#: includes/dossier/class-export.php:253
+#: includes/dossier/class-dossier.php:271
+msgid "e-mail link"
+msgstr ""
+
+#: includes/dossier/class-export.php:254 includes/hub/class-panel.php:116 includes/operations/class-restore-points.php:144
 msgid "This needs an active Pressley Pro licence."
 msgstr ""
 
@@ -327,10 +779,196 @@ msgstr ""
 msgid "Rejected"
 msgstr ""
 
-#: includes/dossier/class-report.php:272
-msgid "Waiting"
-msgstr ""
-
 #: includes/dossier/class-report.php:274
 msgid "No review"
+msgstr ""
+
+#: includes/hub/class-panel.php:81
+msgid "Unknown site."
+msgstr ""
+
+#: includes/hub/class-panel.php:131
+msgid "Approved on the client site."
+msgstr ""
+
+#: includes/hub/class-panel.php:131
+msgid "Rejected on the client site."
+msgstr ""
+
+#: includes/hub/class-panel.php:142
+msgid "Policy applied to every site."
+msgstr ""
+
+#: includes/hub/class-panel.php:146
+msgid "Hub key removed. No hub can reach this site now."
+msgstr ""
+
+#: includes/hub/class-panel.php:149
+msgid "Hub key for this site (shown only now): %s"
+msgstr ""
+
+#: includes/hub/class-panel.php:190
+msgid "Sites added or updated: %d."
+msgstr ""
+
+#: includes/hub/class-panel.php:193
+msgid "Not understood (each line needs an https address and a hub key): %s"
+msgstr ""
+
+#: includes/jobs/class-hours.php:154
+msgid "Monday"
+msgstr ""
+
+#: includes/jobs/class-hours.php:155
+msgid "Tuesday"
+msgstr ""
+
+#: includes/jobs/class-hours.php:156
+msgid "Wednesday"
+msgstr ""
+
+#: includes/jobs/class-hours.php:157
+msgid "Thursday"
+msgstr ""
+
+#: includes/jobs/class-hours.php:158
+msgid "Friday"
+msgstr ""
+
+#: includes/jobs/class-hours.php:159
+msgid "Saturday"
+msgstr ""
+
+#: includes/jobs/class-hours.php:160
+msgid "Sunday"
+msgstr ""
+
+#: includes/jobs/class-hours.php:172 includes/jobs/class-hours.php:196 includes/jobs/class-hours.php:214
+msgid "Closed"
+msgstr ""
+
+#: includes/jobs/class-hours.php:228
+msgid "Open now · until %s"
+msgstr ""
+
+#: includes/jobs/class-hours.php:231
+msgid "Closed now"
+msgstr ""
+
+#: includes/operations/class-approval-links.php:79
+msgid "The assistant proposed a change on %1$s: %2$s"
+msgstr ""
+
+#: includes/operations/class-approval-links.php:82
+msgid ""
+"Nothing is published until you approve it. See exactly what would change "
+"and decide here:"
+msgstr ""
+
+#: includes/operations/class-approval-links.php:84
+msgid "The link works for %d hours."
+msgstr ""
+
+#: includes/operations/class-approval-links.php:88
+msgid "[%s] A change is waiting for your approval"
+msgstr ""
+
+#: includes/operations/class-approval-links.php:106
+msgid "This link is not valid or has expired."
+msgstr ""
+
+#: includes/operations/class-approval-links.php:110
+msgid "This change has already been decided, or it no longer exists."
+msgstr ""
+
+#: includes/operations/class-approval-links.php:122
+msgid "Approved. The change is live."
+msgstr ""
+
+#: includes/operations/class-approval-links.php:122
+msgid "Rejected. Nothing was published."
+msgstr ""
+
+#: includes/operations/class-approval-links.php:151
+msgid "New link: %s"
+msgstr ""
+
+#: includes/operations/class-approval-links.php:160
+msgid "Approve and publish"
+msgstr ""
+
+#: includes/policy/class-connections.php:84
+msgid "Access key (Claude Code, Cursor, local models)"
+msgstr ""
+
+#: includes/policy/class-policy.php:68
+msgid ""
+"The site owner gave this connection access until %s, and that time has "
+"passed. Nothing was done. Ask the site owner to extend it in Pressley → Pro "
+"→ Policy."
+msgstr ""
+
+#: includes/policy/class-policy.php:80
+msgid ""
+"The site owner made this connection read-only: it can look at the site but "
+"not change it. Nothing was changed. Tell the person what you would change "
+"instead."
+msgstr ""
+
+#: includes/policy/class-policy.php:89
+msgid ""
+"This connection may make %d changes a day and has used them all. Nothing "
+"was changed. It can continue tomorrow, or the site owner can raise the "
+"limit in Pressley → Pro → Policy."
+msgstr ""
+
+#: includes/policy/class-policy.php:147
+msgid ""
+"Your approval is recorded. This page needs a second person to approve the "
+"change before it goes live; until then the site keeps showing the earlier "
+"version."
+msgstr ""
+
+#: includes/policy/class-policy.php:154
+msgid ""
+"You already approved this change. A different person must give the second "
+"approval."
+msgstr ""
+
+#: includes/reliability/class-watch.php:115
+msgid "[%s] A page looks broken after an update"
+msgstr ""
+
+#: includes/reliability/class-watch.php:116
+msgid "Pressley Pro checked the key pages of the site and found a problem:"
+msgstr ""
+
+#: includes/reliability/class-watch.php:116
+msgid ""
+"Open Pressley → Pro → Site check to see the details. Changes made by the "
+"assistant can be undone from the change log."
+msgstr ""
+
+#: includes/reliability/class-watch.php:182
+msgid "The page did not answer."
+msgstr ""
+
+#: includes/reliability/class-watch.php:186
+msgid "The page answers with error %d."
+msgstr ""
+
+#: includes/reliability/class-watch.php:189
+msgid "The page shows a PHP error."
+msgstr ""
+
+#: includes/reliability/class-watch.php:192
+msgid "The page lost more than half of its text."
+msgstr ""
+
+#: includes/reliability/class-watch.php:217
+msgid "Pressley Pro: %d key pages look broken since the last update."
+msgstr ""
+
+#: includes/reliability/class-watch.php:220
+msgid "See the site check"
 msgstr ""

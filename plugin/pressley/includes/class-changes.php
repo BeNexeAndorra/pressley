@@ -910,6 +910,17 @@ final class Changes {
 		if ( is_wp_error( $allowed ) ) {
 			return $allowed;
 		}
+		/**
+		 * Lets add-ons stop an approval (for example, until a second person
+		 * approves). Only a WP_Error has an effect.
+		 *
+		 * @param true|WP_Error       $allowed Whether the approval goes ahead.
+		 * @param array<string,mixed> $row     The change.
+		 */
+		$allowed = apply_filters( 'pressley_before_approve', true, $row );
+		if ( is_wp_error( $allowed ) ) {
+			return $allowed;
+		}
 		$drift = self::check_drift( $row );
 		if ( is_wp_error( $drift ) ) {
 			return $drift;

@@ -58,6 +58,17 @@ final class Request_Context {
 	}
 
 	/**
+	 * Which connection made the call: "oauth:<grant ID>" for an app connected
+	 * with the connector address, "key" for the access key, "" otherwise.
+	 */
+	public static function connection(): string {
+		if ( isset( self::$forced['connection'] ) ) {
+			return (string) self::$forced['connection'];
+		}
+		return Assistant_User::is_current() ? 'key' : '';
+	}
+
+	/**
 	 * Reference of the request in the portal queue, when there is one.
 	 */
 	public static function request_ref(): string {

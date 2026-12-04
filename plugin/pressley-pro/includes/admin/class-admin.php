@@ -21,8 +21,8 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Admin {
 
-	public const SLUG         = 'pressley-pro';
-	private const SAVE_ACTION = 'pressley_pro_save_settings';
+	public const SLUG        = 'pressley-pro';
+	public const SAVE_ACTION = 'pressley_pro_save_settings';
 
 	/**
 	 * Registers the menu and the settings handler.
@@ -59,6 +59,20 @@ final class Admin {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'pressley-pro' ), 403 );
 		}
 		check_admin_referer( self::SAVE_ACTION );
+		$section = isset( $_POST['section'] ) ? sanitize_key( wp_unslash( $_POST['section'] ) ) : 'dossier'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
+		if ( 'dossier' !== $section ) {
+			Tabs::save( $section );
+			wp_safe_redirect(
+				add_query_arg(
+					array(
+						'updated' => '1',
+						'tab'     => Tabs::tab_of( $section ),
+					),
+					admin_url( 'admin.php?page=' . self::SLUG )
+				)
+			);
+			exit;
+		}
 		$field   = static function ( string $key ): string {
 			return isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
 		};
@@ -87,7 +101,17 @@ final class Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		$settings = Settings::all();
+		$tabs = array(
+			'dossier' => __( 'Dossier and reports', 'pressley-pro' ),
+			'policy'  => __( 'Policy', 'pressley-pro' ),
+			'bridge'  => __( 'Other plugins', 'pressley-pro' ),
+			'jobs'    => __( 'Menu and hours', 'pressley-pro' ),
+			'watch'   => __( 'Site check', 'pressley-pro' ),
+			'points'  => __( 'Restore points', 'pressley-pro' ),
+			'hub'     => __( 'Hub', 'pressley-pro' ),
+		);
+		$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'dossier'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- navigation only.
+		$tab  = isset( $tabs[ $tab ] ) ? $tab : 'dossier';
 		?>
 		<div class="wrap">
 			<h1>Pressley Pro</h1>
@@ -96,6 +120,29 @@ final class Admin {
 			<?php endif; ?>
 
 			<?php self::license_box(); ?>
+
+			<nav class="nav-tab-wrapper" style="margin-bottom:16px">
+				<?php foreach ( $tabs as $key => $label ) : ?>
+					<a class="nav-tab <?php echo $key === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&tab=' . $key ) ); ?>"><?php echo esc_html( $label ); ?></a>
+				<?php endforeach; ?>
+			</nav>
+			<?php
+			if ( 'dossier' === $tab ) {
+				self::tab_dossier();
+			} else {
+				Tabs::render( $tab );
+			}
+			?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * The dossier tab: report, export and report settings.
+	 */
+	private static function tab_dossier(): void {
+		$settings = Settings::all();
+		?>
 
 			<h2><?php esc_html_e( 'Monthly client report', 'pressley-pro' ); ?></h2>
 			<p><?php esc_html_e( 'What changed on this site in a month, who asked for it and whether a person approved it, in the client’s language. Print it or save it as PDF from the page that opens.', 'pressley-pro' ); ?></p>
@@ -132,6 +179,7 @@ final class Admin {
 			<h2><?php esc_html_e( 'Settings', 'pressley-pro' ); ?></h2>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="<?php echo esc_attr( self::SAVE_ACTION ); ?>">
+				<input type="hidden" name="section" value="dossier">
 				<?php wp_nonce_field( self::SAVE_ACTION ); ?>
 				<table class="form-table" role="presentation">
 					<tr>
@@ -180,7 +228,6 @@ final class Admin {
 				</table>
 				<?php submit_button( __( 'Save settings', 'pressley-pro' ) ); ?>
 			</form>
-		</div>
 		<?php
 	}
 

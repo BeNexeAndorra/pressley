@@ -76,7 +76,23 @@ final class Registry {
 				$groups[] = new $class();
 			}
 		}
-		return $groups;
+		/**
+		 * Filters the tool groups. Add-ons add groups that extend
+		 * Pressley\Abilities\Tools; their tools become `pressley/<name>`
+		 * abilities and run through the same permissions, copies, approval
+		 * mode and change log as Pressley's own.
+		 *
+		 * @param Tools[] $groups Tool groups.
+		 */
+		$filtered = (array) apply_filters( 'pressley_tool_groups', $groups );
+		return array_values(
+			array_filter(
+				$filtered,
+				static function ( $group ): bool {
+					return $group instanceof Tools;
+				}
+			)
+		);
 	}
 
 	/**

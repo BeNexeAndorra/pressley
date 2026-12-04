@@ -19,12 +19,31 @@ final class Features {
 	 * Feature => lowest plan that includes it.
 	 */
 	private const MINIMUM = array(
-		'dossier'        => 'solo',   // Who approved what, with which role, and AI edits after approval.
-		'approval_lock'  => 'solo',   // An approved item needs approval again before the assistant changes it.
-		'long_retention' => 'solo',   // Copies kept 90 days.
-		'export'         => 'solo',   // CSV export of the dossier.
-		'client_report'  => 'solo',   // Monthly report in the client's language.
-		'agency_brand'   => 'studio', // The agency's name and logo on the report.
+		'dossier'             => 'solo',   // Who approved what, with which role, and AI edits after approval.
+		'approval_lock'       => 'solo',   // An approved item needs approval again before the assistant changes it.
+		'long_retention'      => 'solo',   // Copies kept 90 days.
+		'export'              => 'solo',   // CSV export of the dossier.
+		'client_report'       => 'solo',   // Monthly report in the client's language.
+		'agency_brand'        => 'studio', // The agency's name and logo on the report.
+		// Pillar 2: policy.
+		'connection_profiles' => 'solo',   // Read-only / review / full, per connection.
+		'expiring_access'     => 'solo',   // A connection that stops working after 24 hours or 7 days.
+		'change_budget'       => 'solo',   // At most N changes a day per connection.
+		'quiet_hours'         => 'solo',   // Changes made in quiet hours wait for approval.
+		'injection_shield'    => 'solo',   // After reading visitors' text, changes wait for approval.
+		'two_person'          => 'studio', // Two different people approve changes to key pages.
+		'bridge'              => 'studio', // The owner's own rules for other plugins' abilities.
+		// Pillar 3: operations.
+		'restore_points'      => 'studio', // Named points and undoing everything after one.
+		'approval_links'      => 'studio', // Approve from an e-mail link, outside the dashboard.
+		'hub'                 => 'studio', // One dashboard for many sites.
+		'policy_templates'    => 'agency', // Copy this site's policy to every connected site.
+		// Pillar 4: reliability.
+		'site_watch'          => 'solo',   // Key pages checked after every update.
+		// Pillar 5: jobs a business recognises.
+		'menu'                => 'solo',   // Menu or price list as data, updated with a diff.
+		'hours'               => 'solo',   // Opening hours as the single source of truth.
+		'price_import'        => 'studio', // Product prices from a spreadsheet, with a dry run.
 	);
 
 	/**

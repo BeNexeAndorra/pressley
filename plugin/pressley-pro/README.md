@@ -4,8 +4,8 @@ Paid add-on for the free Pressley plugin. GPL-2.0-or-later, like everything that
 inside WordPress. Sold and updated outside WordPress.org (Freemius); it never replaces
 the free plugin and it is never registered on the directory.
 
-The plan behind it is `docs/market/2026-12-pro-plan.md` (pillar 1, *the dossier*, is
-what this version builds).
+The plan behind it is `docs/market/2026-12-pro-plan.md` (all five pillars are built: dossier, policy
+and bridge, operations and hub, site check, and the business jobs).
 
 ## How it attaches to the free plugin
 
@@ -16,6 +16,12 @@ what this version builds).
 | `pressley_change_applied`, `_proposed`, `_approved`, `_rejected`, `_undone` actions | Write the dossier entry into the change's `meta['dossier']`. |
 | `pressley_requires_approval` filter | Hold the assistant's change to an item a person already approved. The filter can only switch approval **on**. |
 | `pressley_retention_days` filter | Keep copies 90 days. The filter can only **lengthen** retention. |
+| `pressley_authorize_tool` filter | Refuse calls from a read-only, ended or over-budget connection. Can only refuse. |
+| `pressley_before_approve` filter | Wait for a second, different person on key pages. Can only stop an approval. |
+| `pressley_tool_groups` filter | Add the menu, hours and price-import tools as `pressley/*` abilities, with copies, approval and Undo. |
+| `pressley_foreign_ability_ran` action | Mark a connection that read visitors' text (hidden-instruction protection). |
+| `pressley_foreign_ability_policy` filter | Add the owner's blocks and unreviewed abilities to Pressley's list. Only adds. |
+| `Request_Context::connection()` | Tell connections apart (`oauth:<grant>` or `key`). |
 
 Pressley's safety features live in the free plugin and are never registered in Pro's
 feature registry, so no licence state can switch them off.

@@ -4,7 +4,7 @@ Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: pressley
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,12 +40,41 @@ it waits for approval too.
   print or save as PDF. Studio and Agency plans add the agency's name and logo.
 * Copies of changes kept 90 days.
 
+= Policy =
+
+* Each connection: read-only, every change for review, or the usual access; an end
+  date (24 hours, 7 or 30 days); a daily limit of changes.
+* Quiet hours: changes made then wait for approval.
+* Hidden instructions: after the assistant reads visitors' text (comments, reviews,
+  form entries), its changes wait for approval for 30 minutes.
+* Two people must approve changes to the front page and the pages you choose.
+* Other plugins' abilities: block any of them; new ones after an update stay blocked
+  until you review them.
+
+= Operations =
+
+* Restore points: go back to "before the summer menu" in one click.
+* Approval by e-mail link, for clients without a WordPress account.
+* A hub for agencies: every client site's waiting changes, figures and site check in
+  one screen; approve or reject from there; copy one site's rules to all (Agency).
+* Site check after every update: e-mail and notice when a key page breaks.
+
+= Jobs a business recognises =
+
+* The menu or price list from a photo or PDF, with a readable diff: [pressley_menu].
+* Opening hours in one place, with holiday closings that expire by themselves and
+  data for search engines: [pressley_hours], [pressley_open_now], [pressley_hours_notice].
+* Product prices from a spreadsheet, with a dry run first and one Undo for all.
+
 = When a licence expires =
 
 Pro stops adding new behaviour. What it recorded stays in Pressley's change log, and
 can be exported for 30 more days. Pressley's own protections are not affected.
 
 == Changelog ==
+
+= 0.4.0 =
+* Policy per connection, quiet hours, protection against hidden instructions, two approvers for key pages, rules for other plugins' abilities, restore points, approval by e-mail link, the agency hub with policy templates, the site check, the menu, opening hours and the price import.
 
 = 0.3.0 =
 * First version: the dossier, the approval lock, 90-day retention, CSV export and the monthly client report in four languages.

@@ -106,6 +106,10 @@ final class Dossier {
 		$entry             = array_merge( self::entry( $row ), self::of( $row ) );
 		$entry['review']   = 'approved';
 		$entry['reviewer'] = self::reviewer( get_current_user_id() );
+		if ( ! empty( $row['meta']['pro_first_approval'] ) ) {
+			$first                   = (array) $row['meta']['pro_first_approval'];
+			$entry['first_reviewer'] = self::reviewer( (int) ( $first['user'] ?? 0 ) );
+		}
 		self::save( $row, $entry );
 
 		$key = self::item_key( $row );
@@ -260,6 +264,13 @@ final class Dossier {
 	 * @return array{id:int,name:string,role:string}
 	 */
 	private static function reviewer( int $user_id ): array {
+		if ( '' !== \Pressley\Pro\Operations\Approval_Links::$deciding ) {
+			return array(
+				'id'   => $user_id,
+				'name' => \Pressley\Pro\Operations\Approval_Links::$deciding,
+				'role' => __( 'e-mail link', 'pressley-pro' ),
+			);
+		}
 		$user = get_userdata( $user_id );
 		if ( ! $user instanceof WP_User ) {
 			return array(

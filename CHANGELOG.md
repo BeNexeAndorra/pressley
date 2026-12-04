@@ -4,6 +4,40 @@ Notable changes to the Pressley WordPress plugin. The plugin is free and
 GPL-2.0-or-later. Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
 in the free plugin is ever moved into it or limited because of it.
 
+## 0.4.0 — 4 December 2026
+
+### Free plugin
+
+- **More extension points**, all of which can only make Pressley stricter:
+  `pressley_tool_groups` (add-on tools run through the same permissions, copies,
+  approval mode and change log), `pressley_authorize_tool` (refuse a call),
+  `pressley_before_approve` (stop an approval), the `pressley_foreign_ability_ran`
+  action, and `Request_Context::connection()` (which app made the call).
+  `PRESSLEY_API_VERSION` is now 2.
+- A tool that ends up changing nothing (a dry run, or an item already as asked) no
+  longer leaves an empty entry in the change log.
+
+### Pressley Pro 0.4.0
+
+- **Policy:** per connection, read-only / every change for review / usual access, an
+  end date (24 hours, 7 or 30 days) and a daily limit of changes; quiet hours; changes
+  held for approval for 30 minutes after the assistant reads visitors' text; two
+  different people to approve changes to key pages.
+- **Other plugins (bridge):** block any other plugin's ability, and keep abilities
+  that appear after a plugin update blocked until the owner reviews them.
+- **Operations:** named restore points with "go back to this point" (Undo of every
+  later change, newest first); approval by e-mail link for clients without a WordPress
+  account; a hub for agencies with every client site's waiting changes, figures and
+  site check in one screen, approve/reject from there, and policy templates copied to
+  every site (Agency).
+- **Site check:** key pages loaded after every update and daily; e-mail and notice when
+  one errors, shows a PHP error or loses most of its text.
+- **Business jobs:** the menu or price list as data from a photo or PDF, with a
+  readable diff (`[pressley_menu]`); opening hours as the single source of truth, with
+  exceptions that expire and structured data (`[pressley_hours]`,
+  `[pressley_open_now]`, `[pressley_hours_notice]`); product prices from a spreadsheet
+  with a dry run and one Undo for the whole import.
+
 ## 0.3.0 — 4 December 2026
 
 Ready for WordPress.org, and ready for add-ons.

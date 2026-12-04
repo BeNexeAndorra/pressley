@@ -251,11 +251,14 @@ The plugin is **free and GPL-2.0-or-later**. Not free-with-an-asterisk:
   own assistant subscription is the only thing you pay for, to Anthropic or OpenAI.
 - **Your own keys.** Image generation uses your provider and your monthly cap.
 
-**Pressley Pro** is a separate, paid add-on for agencies (`plugin/pressley-pro`). It
-adds a record of who approved each AI change and with which role, flags an assistant
-editing an item after it was approved (and can hold that edit for approval), keeps
-copies 90 days, exports the record to CSV and writes a monthly client report in
-English, Catalan, Spanish or French. It attaches through hooks the free plugin offers
+**Pressley Pro** is a separate, paid add-on for agencies (`plugin/pressley-pro`): the
+record of who approved each AI change and with which role, monthly client reports in
+four languages, rules per connection (read-only, review, end date, daily limit, quiet
+hours, two approvers for key pages, protection against instructions hidden in
+visitors' text), the owner's rules for other plugins' abilities, restore points,
+approval by e-mail link, a hub for many client sites, a site check after every update,
+and three jobs a business recognises: the menu from a photo, opening hours in one
+place, and prices from a spreadsheet. It attaches through hooks the free plugin offers
 to any add-on, and it can only make Pressley stricter. Nothing in the free plugin moves
 into it, ever.
 

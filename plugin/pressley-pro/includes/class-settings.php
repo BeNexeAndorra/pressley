@@ -22,18 +22,32 @@ final class Settings {
 	public const REPORT_LOCALES = array( 'en_US', 'ca', 'es_ES', 'fr_FR' );
 
 	/**
+	 * Settings a hub may copy from one site to another (policy templates).
+	 * Site-specific ones (pages, people, addresses) are left out.
+	 */
+	public const POLICY_KEYS = array( 'approval_lock', 'injection_shield', 'quiet_from', 'quiet_to', 'two_person_front' );
+
+	/**
 	 * Defaults.
 	 *
 	 * @return array<string,mixed>
 	 */
 	public static function defaults(): array {
 		return array(
-			'agency_name'   => '',
-			'agency_url'    => '',
-			'agency_logo'   => '',
-			'client_name'   => '',
-			'report_locale' => '',
-			'approval_lock' => true,
+			'agency_name'      => '',
+			'agency_url'       => '',
+			'agency_logo'      => '',
+			'client_name'      => '',
+			'report_locale'    => '',
+			'approval_lock'    => true,
+			'injection_shield' => true,
+			'quiet_from'       => '',
+			'quiet_to'         => '',
+			'two_person_front' => false,
+			'two_person_ids'   => array(),
+			'approval_email'   => '',
+			'approval_user'    => 0,
+			'watch_urls'       => '',
 		);
 	}
 
@@ -89,12 +103,30 @@ final class Settings {
 		$defaults = self::defaults();
 		$locale   = isset( $raw['report_locale'] ) ? (string) $raw['report_locale'] : '';
 		return array(
-			'agency_name'   => mb_substr( sanitize_text_field( (string) ( $raw['agency_name'] ?? '' ) ), 0, 80 ),
-			'agency_url'    => esc_url_raw( (string) ( $raw['agency_url'] ?? '' ), array( 'https', 'http' ) ),
-			'agency_logo'   => esc_url_raw( (string) ( $raw['agency_logo'] ?? '' ), array( 'https', 'http' ) ),
-			'client_name'   => mb_substr( sanitize_text_field( (string) ( $raw['client_name'] ?? '' ) ), 0, 80 ),
-			'report_locale' => in_array( $locale, self::REPORT_LOCALES, true ) ? $locale : '',
-			'approval_lock' => array_key_exists( 'approval_lock', $raw ) ? (bool) $raw['approval_lock'] : $defaults['approval_lock'],
+			'agency_name'      => mb_substr( sanitize_text_field( (string) ( $raw['agency_name'] ?? '' ) ), 0, 80 ),
+			'agency_url'       => esc_url_raw( (string) ( $raw['agency_url'] ?? '' ), array( 'https', 'http' ) ),
+			'agency_logo'      => esc_url_raw( (string) ( $raw['agency_logo'] ?? '' ), array( 'https', 'http' ) ),
+			'client_name'      => mb_substr( sanitize_text_field( (string) ( $raw['client_name'] ?? '' ) ), 0, 80 ),
+			'report_locale'    => in_array( $locale, self::REPORT_LOCALES, true ) ? $locale : '',
+			'approval_lock'    => array_key_exists( 'approval_lock', $raw ) ? (bool) $raw['approval_lock'] : $defaults['approval_lock'],
+			'injection_shield' => array_key_exists( 'injection_shield', $raw ) ? (bool) $raw['injection_shield'] : $defaults['injection_shield'],
+			'quiet_from'       => self::time( $raw['quiet_from'] ?? '' ),
+			'quiet_to'         => self::time( $raw['quiet_to'] ?? '' ),
+			'two_person_front' => ! empty( $raw['two_person_front'] ),
+			'two_person_ids'   => array_values( array_unique( array_filter( array_map( 'absint', is_array( $raw['two_person_ids'] ?? null ) ? $raw['two_person_ids'] : wp_parse_id_list( (string) ( $raw['two_person_ids'] ?? '' ) ) ) ) ) ),
+			'approval_email'   => sanitize_email( (string) ( $raw['approval_email'] ?? '' ) ),
+			'approval_user'    => absint( $raw['approval_user'] ?? 0 ),
+			'watch_urls'       => implode( "\n", array_slice( array_filter( array_map( 'esc_url_raw', preg_split( '/\s+/', (string) ( $raw['watch_urls'] ?? '' ) ) ) ), 0, 15 ) ),
 		);
+	}
+
+	/**
+	 * "HH:MM" or "".
+	 *
+	 * @param mixed $value Value.
+	 */
+	private static function time( $value ): string {
+		$value = (string) $value;
+		return preg_match( '/^([01]\d|2[0-3]):[0-5]\d$/', $value ) ? $value : '';
 	}
 }

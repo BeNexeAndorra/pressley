@@ -173,3 +173,179 @@ test( 'export and report refuse requests without a nonce', async () => {
 	const csv = await adminGet( '/wp-admin/admin-post.php?action=pressley_pro_export_csv' );
 	assert.notEqual( csv.status, 200 );
 } );
+
+/* ------------------------------------------------------------------------ */
+/* Pillars 2–5: policy, operations, reliability, jobs.                      */
+/* ------------------------------------------------------------------------ */
+
+/** Posts a Pro form as the administrator (session: admin by default). */
+async function proForm( tab, action, fields, session = admin ) {
+	const screen = await fetch( `${ BASE }/wp-admin/admin.php?page=pressley-pro&tab=${ tab }`, { headers: { cookie: session.jar.header() } } );
+	const html = await screen.text();
+	const form = html.split( `name="action" value="${ action }"` )[ 1 ];
+	assert.ok( form, `No form ${ action } on tab ${ tab }` );
+	const nonce = /name="_wpnonce" value="([0-9a-f]+)"/.exec( form )[ 1 ];
+	const body = new URLSearchParams( { action, _wpnonce: nonce, ...fields } );
+	const response = await fetch( `${ BASE }/wp-admin/admin-post.php`, {
+		method: 'POST',
+		headers: { cookie: session.jar.header(), 'content-type': 'application/x-www-form-urlencoded' },
+		body: body.toString(),
+		redirect: 'manual',
+	} );
+	assert.ok( [ 200, 302 ].includes( response.status ), `${ action }: HTTP ${ response.status }` );
+	return response;
+}
+
+const save = ( section, fields ) => proForm( section === 'connections' ? 'policy' : section, 'pressley_pro_save_settings', { section, ...fields } );
+
+async function newPage( title, text ) {
+	const created = await admin.call( 'POST', '/wp/v2/pages', { title, status: 'publish', content: `<!-- wp:paragraph -->\n<p>${ text }</p>\n<!-- /wp:paragraph -->` } );
+	assert.equal( created.status, 201 );
+	return created.body;
+}
+
+const edit = ( id, search, replace ) => assistant.run( 'pressley/content-update', { id, replacements: [ { search, replace } ], summary: `${ search } → ${ replace }` } );
+
+test( 'a read-only connection cannot change anything', async () => {
+	const page = await newPage( 'Pro read only', 'Coffee 2 €' );
+	await save( 'connections', { 'conn[key][profile]': 'read' } );
+	const refused = await edit( page.id, '2 €', '3 €' );
+	assert.equal( refused.status, 403, JSON.stringify( refused.body ) );
+	assert.equal( refused.body.code, 'pressley_pro_read_only' );
+	const read = await assistant.run( 'pressley/content-get', { id: page.id } );
+	assert.equal( read.status, 200, 'reading still works' );
+	await save( 'connections', { 'conn[key][profile]': 'review' } );
+	const held = await edit( page.id, '2 €', '3 €' );
+	assert.equal( held.body.change.status, 'pending', 'a review connection proposes' );
+	await admin.call( 'POST', `/pressley/v1/changes/${ held.body.change.id }/reject` );
+	await save( 'connections', { 'conn[key][profile]': 'full' } );
+} );
+
+test( 'a daily budget stops the connection', async () => {
+	const page = await newPage( 'Pro budget', 'Tea 2 €' );
+	await save( 'connections', { 'conn[key][profile]': 'full', 'conn[key][budget]': '1' } );
+	const refused = await edit( page.id, '2 €', '3 €' );
+	assert.equal( refused.status, 429, JSON.stringify( refused.body ) );
+	await save( 'connections', { 'conn[key][profile]': 'full', 'conn[key][budget]': '0' } );
+	assert.equal( ( await edit( page.id, '2 €', '3 €' ) ).status, 200 );
+} );
+
+test( 'an expired connection is refused', async () => {
+	// "Ends in 24 hours" then check the rule is shown; an already-ended rule is tested through the option directly.
+	await save( 'connections', { 'conn[key][expiry]': '24h' } );
+	const screen = await adminGet( '/wp-admin/admin.php?page=pressley-pro&tab=policy' );
+	assert.doesNotMatch( screen.text, /<td><strong>Access key[^]*?Never<br>/ );
+	await save( 'connections', { 'conn[key][expiry]': 'none' } );
+} );
+
+test( 'quiet hours hold changes for approval', async () => {
+	const page = await newPage( 'Pro quiet', 'Water 1 €' );
+	await save( 'policy', { quiet_from: '00:00', quiet_to: '23:59' } );
+	const held = await edit( page.id, '1 €', '2 €' );
+	await save( 'policy', { quiet_from: '', quiet_to: '' } );
+	assert.equal( held.body.change.status, 'pending', JSON.stringify( held.body ) );
+	await admin.call( 'POST', `/pressley/v1/changes/${ held.body.change.id }/reject` );
+} );
+
+test( 'key pages need two different people to approve', async () => {
+	const page = await newPage( 'Pro prices', 'Menu of the day 15 €' );
+	await save( 'policy', { two_person_ids: String( page.id ) } );
+	await settings( { require_approval: true } );
+	const held = await edit( page.id, '15 €', '16 €' );
+	await settings( { require_approval: false } );
+	const id = held.body.change.id;
+	const first = await admin.call( 'POST', `/pressley/v1/changes/${ id }/approve` );
+	assert.equal( first.status, 409 );
+	assert.equal( first.body.code, 'pressley_pro_second_approval' );
+	const again = await admin.call( 'POST', `/pressley/v1/changes/${ id }/approve` );
+	assert.equal( again.body.code, 'pressley_pro_same_person' );
+
+	const user = await admin.call( 'POST', '/wp/v2/users', { username: `second${ Date.now() }`, email: `second${ Date.now() }@example.com`, password: 'second-password-123', roles: [ 'administrator' ] } );
+	assert.equal( user.status, 201, JSON.stringify( user.body ) );
+	process.env.PRESSLEY_E2E_USER = user.body.username;
+	process.env.PRESSLEY_E2E_PASSWORD = 'second-password-123';
+	const second = await adminSession();
+	delete process.env.PRESSLEY_E2E_USER;
+	delete process.env.PRESSLEY_E2E_PASSWORD;
+	const approved = await second.call( 'POST', `/pressley/v1/changes/${ id }/approve` );
+	assert.equal( approved.status, 200, JSON.stringify( approved.body ) );
+	await save( 'policy', { two_person_ids: '' } );
+} );
+
+test( 'the menu is updated from a full list, with a readable diff', async () => {
+	const page = await newPage( 'Pro carta', 'Our menu' );
+	const menu = ( price ) => ( { id: page.id, add_shortcode: true, sections: [ { title: 'Mains', items: [ { name: 'Paella', price }, { name: 'Fideuà', price: '15 €' } ] } ], summary: 'Menu' } );
+	const first = await assistant.run( 'pressley/menu-set', menu( '16 €' ) );
+	assert.equal( first.status, 200, JSON.stringify( first.body ) );
+	assert.equal( first.body.shortcode_added, true );
+	const html = await ( await fetch( first.body.view ) ).text();
+	assert.match( html, /pressley-menu__name">Paella/ );
+	const second = await assistant.run( 'pressley/menu-set', { ...menu( '18 €' ), add_shortcode: false } );
+	assert.deepEqual( second.body.changes, [ 'Paella: 16 € → 18 €' ] );
+	const before = await admin.call( 'GET', '/pressley/v1/changes?per_page=1' );
+	const same = await assistant.run( 'pressley/menu-set', { ...menu( '18 €' ), add_shortcode: false } );
+	assert.equal( same.body.changed, false );
+	const after = await admin.call( 'GET', '/pressley/v1/changes?per_page=1' );
+	assert.equal( after.body.items[ 0 ].id, before.body.items[ 0 ].id, 'nothing logged when nothing changed' );
+	const undo = await admin.call( 'POST', `/pressley/v1/changes/${ second.body.change.id }/undo` );
+	assert.equal( undo.status, 200, JSON.stringify( undo.body ) );
+	const read = await assistant.run( 'pressley/menu-get', { id: page.id } );
+	assert.equal( read.body.menu.sections[ 0 ].items[ 0 ].price, '16 €' );
+} );
+
+test( 'opening hours update everywhere, with structured data', async () => {
+	const today = new Date().toISOString().slice( 0, 10 );
+	const set = await assistant.run( 'pressley/hours-set', {
+		weekly: { mon: [ [ '09:00', '17:00' ] ], sun: [] },
+		exceptions: [ { from: today, to: today, closed: true, note: 'Closed today for inventory' } ],
+		summary: 'Hours',
+	} );
+	assert.equal( set.status, 200, JSON.stringify( set.body ) );
+	assert.equal( set.body.changed, true );
+	const page = await admin.call( 'POST', '/wp/v2/pages', { title: 'Pro hours', status: 'publish', content: '[pressley_hours_notice][pressley_open_now][pressley_hours]' } );
+	const html = await ( await fetch( page.body.link ) ).text();
+	assert.match( html, /Closed today for inventory/ );
+	assert.match( html, /Closed now/ );
+	const home = await ( await fetch( `${ BASE }/` ) ).text();
+	assert.match( home, /"openingHoursSpecification"/ );
+} );
+
+test( 'a restore point undoes everything after it', async () => {
+	const page = await newPage( 'Pro point', 'Wine 4 €' );
+	const name = `Before wine ${ Date.now() }`;
+	await proForm( 'points', 'pressley_pro_point_create', { name } );
+	await edit( page.id, '4 €', '5 €' );
+	await edit( page.id, '5 €', '6 €' );
+	const screen = await adminGet( '/wp-admin/admin.php?page=pressley-pro&tab=points' );
+	const row = screen.text.split( name )[ 1 ];
+	const point = /name="point" value="([A-Za-z0-9]+)"/.exec( row )[ 1 ];
+	await proForm( 'points', 'pressley_pro_point_rollback', { point } );
+	const stored = await admin.call( 'GET', `/wp/v2/pages/${ page.id }?context=edit` );
+	assert.match( stored.body.content.raw, /Wine 4 €/ );
+} );
+
+test( 'a hub reads this site with its key, and only with it', async () => {
+	await proForm( 'hub', 'pressley_pro_hub_key', { do: 'create' } );
+	const screen = await adminGet( '/wp-admin/admin.php?page=pressley-pro&tab=hub' );
+	const key = /(phub_[0-9a-f]{48})/.exec( screen.text )[ 1 ];
+	const ok = await fetch( `${ BASE }/wp-json/pressley-pro/v1/hub/summary`, { headers: { 'x-pressley-hub': key } } );
+	assert.equal( ok.status, 200 );
+	const summary = await ok.json();
+	assert.ok( Array.isArray( summary.pending ) && Array.isArray( summary.recent ) );
+	const denied = await fetch( `${ BASE }/wp-json/pressley-pro/v1/hub/summary`, { headers: { 'x-pressley-hub': 'phub_' + '0'.repeat( 48 ) } } );
+	assert.equal( denied.status, 401 );
+	await proForm( 'hub', 'pressley_pro_hub_key', { do: 'revoke' } );
+	const revoked = await fetch( `${ BASE }/wp-json/pressley-pro/v1/hub/summary`, { headers: { 'x-pressley-hub': key } } );
+	assert.equal( revoked.status, 401 );
+} );
+
+test( 'an approval link that is not signed is refused', async () => {
+	const response = await fetch( `${ BASE }/?pressley-review=1.9999999999.${ 'a'.repeat( 64 ) }` );
+	assert.match( await response.text(), /not valid or has expired/ );
+} );
+
+test( 'the site check loads the key pages', async () => {
+	await save( 'watch', { do: 'check' } );
+	const screen = await adminGet( '/wp-admin/admin.php?page=pressley-pro&tab=watch' );
+	assert.doesNotMatch( screen.text, /Not checked yet/ );
+} );

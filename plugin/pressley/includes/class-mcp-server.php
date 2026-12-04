@@ -103,8 +103,9 @@ final class Mcp_Server {
 		wp_set_current_user( Assistant_User::id() );
 		Request_Context::force(
 			array(
-				'client'  => (string) $grant['client_name'],
-				'channel' => 'assistant',
+				'client'     => (string) $grant['client_name'],
+				'channel'    => 'assistant',
+				'connection' => 'oauth:' . (string) $grant['id'],
 			)
 		);
 		Assistant_User::touch( wp_get_current_user() );
@@ -275,6 +276,14 @@ final class Mcp_Server {
 		$object = is_array( $schema ) && 'object' === ( $schema['type'] ?? '' ) && ! array_key_exists( 'default', $schema );
 		$result = $ability->execute( $input || $object ? $input : null );
 		Foreign_Abilities::rehook();
+		/**
+		 * Fires after the assistant ran another plugin's ability through the
+		 * connector. Its output may contain text written by visitors.
+		 *
+		 * @param string $name   Ability name.
+		 * @param mixed  $result Result or WP_Error.
+		 */
+		do_action( 'pressley_foreign_ability_ran', $name, $result );
 		return is_wp_error( $result ) ? self::error_result( $result ) : self::text_result( $result );
 	}
 
