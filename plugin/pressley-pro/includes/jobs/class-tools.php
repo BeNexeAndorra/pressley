@@ -189,7 +189,284 @@ final class Tools extends Base {
 				'callback'    => array( $this, 'import_prices' ),
 			);
 		}
+		if ( Features::enabled( 'bulk' ) ) {
+			$tools[] = array(
+				'name'        => 'content-bulk-replace',
+				'label'       => 'Find and replace across the site',
+				'description' => 'Replaces an exact piece of text everywhere it appears in pages, posts and products: the content, Elementor layouts and the excerpt (for example a new phone number, a renamed product, an old address). Always call it first with dry_run true and show the person which pages change and how many times; run it with dry_run false only after they agree. The whole replacement is one change in the log and one Undo. Matching is exact and case-sensitive; at most 200 items per call.',
+				'area'        => 'content',
+				'write'       => true,
+				'input'       => array(
+					'search'     => array_merge(
+						self::string( 'Exact text to find (at least 3 characters).' ),
+						array(
+							'minLength' => 3,
+							'maxLength' => 500,
+						)
+					),
+					'replace'    => array_merge( self::string( 'Text to put in its place. May be "" to remove it.' ), array( 'maxLength' => 500 ) ),
+					'post_types' => array(
+						'type'  => 'array',
+						'items' => array( 'type' => 'string' ),
+					),
+					'dry_run'    => self::boolean( 'true: only report what would change. Default true.' ),
+				),
+				'required'    => array( 'search', 'replace' ),
+				'callback'    => array( $this, 'bulk_replace' ),
+			);
+			if ( class_exists( \Pressley\Abilities\Seo_Tools::class ) ) {
+				$tools[] = array(
+					'name'        => 'seo-bulk-update',
+					'label'       => 'Update SEO titles and descriptions in bulk',
+					'description' => 'Sets the SEO title and/or meta description of many pages at once in the active SEO plugin (Yoast SEO or Rank Math), for example after pressley/seo-audit. Call it first with dry_run true and show the person the list; then with dry_run false. The same rules as pressley/seo-update apply to each row (plain text, title up to about 60 characters, description 120–158). One change in the log and one Undo for the whole batch. At most 100 rows.',
+					'area'        => 'content',
+					'write'       => true,
+					'input'       => array(
+						'rows'    => array(
+							'type'     => 'array',
+							'minItems' => 1,
+							'maxItems' => 100,
+							'items'    => array(
+								'type'                 => 'object',
+								'properties'           => array(
+									'id'          => self::integer( 'Page, post or product ID.' ),
+									'title'       => self::string( 'New SEO title. Omit to keep it.' ),
+									'description' => self::string( 'New meta description. Omit to keep it.' ),
+								),
+								'required'             => array( 'id' ),
+								'additionalProperties' => false,
+							),
+						),
+						'dry_run' => self::boolean( 'true: only report what would change. Default true.' ),
+					),
+					'required'    => array( 'rows' ),
+					'callback'    => array( $this, 'seo_bulk' ),
+				);
+			}
+		}
 		return $tools;
+	}
+
+	/**
+	 * Find and replace across the site.
+	 *
+	 * @param array<string,mixed> $input  Input.
+	 * @param Change|null         $change Change being recorded.
+	 * @return array<string,mixed>|WP_Error
+	 */
+	public function bulk_replace( array $input, ?Change $change ) {
+		global $wpdb;
+		$search  = (string) $input['search'];
+		$replace = (string) $input['replace'];
+		$dry     = ! array_key_exists( 'dry_run', $input ) || ! empty( $input['dry_run'] );
+		if ( mb_strlen( $search ) < 3 ) {
+			return new WP_Error( 'pressley_pro_short', 'Search for at least 3 characters.', array( 'status' => 400 ) );
+		}
+		$types = array_values( array_intersect( array_map( 'strval', (array) ( $input['post_types'] ?? array( 'page', 'post', 'product' ) ) ), get_post_types( array( 'public' => true ) ) ) );
+		if ( ! $types ) {
+			$types = array( 'page', 'post' );
+		}
+		$like = '%' . $wpdb->esc_like( $search ) . '%';
+		$in   = implode( ',', array_fill( 0, count( $types ), '%s' ) );
+		$json = '%' . $wpdb->esc_like( trim( (string) wp_json_encode( $search ), '"' ) ) . '%';
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- placeholders built from a fixed list.
+		$ids = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT DISTINCT p.ID FROM {$wpdb->posts} p LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_elementor_data'
+				WHERE p.post_type IN ({$in}) AND p.post_status IN ('publish','draft','pending','private','future')
+				AND ( p.post_content LIKE %s OR p.post_excerpt LIKE %s OR p.post_title LIKE %s OR m.meta_value LIKE %s ) LIMIT 201",
+				array_merge( $types, array( $like, $like, $like, $json ) )
+			)
+		);
+		// phpcs:enable
+		$plan    = array();
+		$skipped = array();
+		foreach ( array_map( 'intval', (array) $ids ) as $id ) {
+			$post = get_post( $id );
+			if ( ! $post ) {
+				continue;
+			}
+			$allowed = Guard::authorize_post( $id );
+			if ( is_wp_error( $allowed ) ) {
+				$skipped[] = sprintf( '%s: %s', get_the_title( $post ), $allowed->get_error_message() );
+				continue;
+			}
+			$elementor = (string) get_post_meta( $id, '_elementor_data', true );
+			$count     = substr_count( $post->post_content, $search ) + substr_count( $post->post_excerpt, $search ) + substr_count( $post->post_title, $search ) + self::json_count( $elementor, $search );
+			if ( $count ) {
+				$plan[ $id ] = array(
+					'title' => get_the_title( $post ),
+					'count' => $count,
+				);
+			}
+		}
+		$report = array(
+			'items'   => count( $plan ),
+			'matches' => array_sum( wp_list_pluck( $plan, 'count' ) ),
+			'pages'   => array_values(
+				array_map(
+					static function ( array $item, int $id ): string {
+						return sprintf( '#%d %s (%d×)', $id, $item['title'], $item['count'] );
+					},
+					$plan,
+					array_keys( $plan )
+				)
+			),
+			'skipped' => $skipped,
+			'more'    => count( (array) $ids ) > 200,
+		);
+		if ( $dry || ! $plan ) {
+			if ( $change ) {
+				$change->describe( array( 'nothing_changed' => true ) );
+			}
+			return $report + array(
+				'dry_run' => $dry,
+				'note'    => $dry ? 'Nothing was changed. Show this to the person; if they agree, call again with dry_run false.' : 'Nothing to change.',
+			);
+		}
+		foreach ( array_keys( array_slice( $plan, 0, 200, true ) ) as $id ) {
+			$protected = $change ? $change->protect( 'post', $id ) : true;
+			if ( is_wp_error( $protected ) ) {
+				return $protected;
+			}
+			$post    = get_post( $id );
+			$updated = wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $id,
+						'post_title'   => str_replace( $search, $replace, $post->post_title ),
+						'post_content' => str_replace( $search, $replace, $post->post_content ),
+						'post_excerpt' => str_replace( $search, $replace, $post->post_excerpt ),
+					)
+				),
+				true
+			);
+			if ( is_wp_error( $updated ) ) {
+				return $updated;
+			}
+			$elementor = (string) get_post_meta( $id, '_elementor_data', true );
+			if ( self::json_count( $elementor, $search ) ) {
+				$data = json_decode( $elementor, true );
+				if ( is_array( $data ) ) {
+					array_walk_recursive(
+						$data,
+						static function ( &$value ) use ( $search, $replace ): void {
+							if ( is_string( $value ) ) {
+								$value = str_replace( $search, $replace, $value );
+							}
+						}
+					);
+					update_post_meta( $id, '_elementor_data', wp_slash( (string) wp_json_encode( $data ) ) );
+					delete_post_meta( $id, '_elementor_css' );
+					delete_post_meta( $id, '_elementor_element_cache' );
+				}
+			}
+		}
+		if ( $change ) {
+			$change->describe(
+				array(
+					'summary' => sprintf( 'Replaced "%s" with "%s" in %d items', mb_substr( $search, 0, 40 ), mb_substr( $replace, 0, 40 ), count( $plan ) ),
+					'before'  => $search,
+					'after'   => $replace . "\n\n" . implode( "\n", $report['pages'] ),
+				)
+			);
+		}
+		return $report + array( 'dry_run' => false );
+	}
+
+	/**
+	 * How many times a text appears in the strings of an Elementor JSON document.
+	 *
+	 * @param string $json   Elementor data.
+	 * @param string $search Text.
+	 */
+	private static function json_count( string $json, string $search ): int {
+		if ( '' === $json ) {
+			return 0;
+		}
+		$data = json_decode( $json, true );
+		if ( ! is_array( $data ) ) {
+			return 0;
+		}
+		$count = 0;
+		array_walk_recursive(
+			$data,
+			static function ( $value ) use ( $search, &$count ): void {
+				if ( is_string( $value ) ) {
+					$count += substr_count( $value, $search );
+				}
+			}
+		);
+		return $count;
+	}
+
+	/**
+	 * SEO titles and descriptions in bulk.
+	 *
+	 * @param array<string,mixed> $input  Input.
+	 * @param Change|null         $change Change being recorded.
+	 * @return array<string,mixed>|WP_Error
+	 */
+	public function seo_bulk( array $input, ?Change $change ) {
+		$seo   = new \Pressley\Abilities\Seo_Tools();
+		$dry   = ! array_key_exists( 'dry_run', $input ) || ! empty( $input['dry_run'] );
+		$lines = array();
+		$fail  = array();
+		foreach ( (array) $input['rows'] as $row ) {
+			$id      = (int) $row['id'];
+			$current = $seo->get_seo( array( 'id' => $id ) );
+			if ( is_wp_error( $current ) ) {
+				$fail[] = sprintf( '#%d: %s', $id, $current->get_error_message() );
+				continue;
+			}
+			foreach ( array( 'title', 'description' ) as $field ) {
+				if ( array_key_exists( $field, $row ) ) {
+					$lines[] = sprintf( '#%d %s — %s: "%s" → "%s"', $id, (string) ( $current['post_title'] ?? get_the_title( $id ) ), $field, (string) ( $current['seo'][ $field ] ?? '' ), (string) $row[ $field ] );
+				}
+			}
+		}
+		if ( $dry ) {
+			if ( $change ) {
+				$change->describe( array( 'nothing_changed' => true ) );
+			}
+			return array(
+				'dry_run' => true,
+				'changes' => $lines,
+				'errors'  => $fail,
+				'note'    => 'Nothing was changed. Show this to the person; if they agree, call again with dry_run false.',
+			);
+		}
+		if ( $fail ) {
+			return new WP_Error( 'pressley_pro_seo_rows', 'Some rows cannot be applied, so nothing was changed: ' . implode( '; ', $fail ), array( 'status' => 400 ) );
+		}
+		$fields = array();
+		foreach ( (array) $input['rows'] as $row ) {
+			$result = $seo->update_seo( array_intersect_key( $row, array_flip( array( 'id', 'title', 'description' ) ) ), $change );
+			if ( $change ) {
+				$fields = array_merge( $fields, (array) ( $change->description()['fields'] ?? array() ) );
+			}
+			if ( is_wp_error( $result ) ) {
+				/* translators: not shown to people; returned to the assistant. */
+				return new WP_Error( $result->get_error_code(), sprintf( 'Row #%d: %s Nothing was changed.', (int) $row['id'], $result->get_error_message() ), array( 'status' => 400 ) );
+			}
+		}
+		if ( $change ) {
+			$change->describe(
+				array(
+					'object_type'  => '',
+					'object_id'    => '',
+					'object_title' => '',
+					'summary'      => sprintf( 'SEO updated for %d pages', count( (array) $input['rows'] ) ),
+					'fields'       => array_values( array_unique( $fields ) ),
+					'before'       => '',
+					'after'        => implode( "\n", $lines ),
+				)
+			);
+		}
+		return array(
+			'dry_run' => false,
+			'changes' => $lines,
+		);
 	}
 
 	/**

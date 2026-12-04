@@ -143,7 +143,19 @@ final class Recorder {
 			}
 		}
 		if ( ! $write ) {
-			return $callback( $input, null );
+			$result = $callback( $input, null );
+			if ( Assistant_User::is_current() && ! is_wp_error( $result ) ) {
+				/**
+				 * Filters what a read tool hands to the assistant. Meant for
+				 * add-ons that mask personal data (e-mail addresses, phone
+				 * numbers) before it leaves the site.
+				 *
+				 * @param mixed               $result Tool result.
+				 * @param array<string,mixed> $tool   Tool definition.
+				 */
+				$result = apply_filters( 'pressley_tool_result', $result, $tool );
+			}
+			return $result;
 		}
 
 		$summary = isset( $input['summary'] ) ? sanitize_text_field( (string) $input['summary'] ) : '';

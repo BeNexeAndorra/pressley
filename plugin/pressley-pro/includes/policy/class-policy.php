@@ -71,8 +71,32 @@ final class Policy {
 				array( 'status' => 403 )
 			);
 		}
+		if ( Features::enabled( 'connection_scopes' ) ) {
+			$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+			if ( ! Connections::ip_allowed( $ip, $rule['ips'] ) ) {
+				return new WP_Error(
+					'pressley_pro_ip',
+					__( 'This connection may only be used from the addresses the site owner listed, and this call came from another one. Nothing was done.', 'pressley-pro' ),
+					array( 'status' => 403 )
+				);
+			}
+			if ( $rule['areas'] && ! in_array( (string) ( $tool['area'] ?? '' ), $rule['areas'], true ) ) {
+				return new WP_Error(
+					'pressley_pro_area',
+					__( 'The site owner limited this connection to other parts of the site; this tool is outside them. Nothing was done.', 'pressley-pro' ),
+					array( 'status' => 403 )
+				);
+			}
+		}
 		if ( empty( $tool['write'] ) ) {
 			return $refusal;
+		}
+		if ( Features::enabled( 'connection_profiles' ) && 'drafts' === $rule['profile'] && self::touches_published( is_array( $input ) ? $input : array(), (string) ( $tool['name'] ?? '' ) ) ) {
+			return new WP_Error(
+				'pressley_pro_drafts_only',
+				__( 'The site owner lets this connection work only on drafts. This would change something already published, so nothing was done. Create a draft copy instead, or ask the site owner.', 'pressley-pro' ),
+				array( 'status' => 403 )
+			);
 		}
 		if ( Features::enabled( 'connection_profiles' ) && 'read' === $rule['profile'] ) {
 			return new WP_Error(
@@ -156,6 +180,28 @@ final class Policy {
 			);
 		}
 		return $allowed;
+	}
+
+	/**
+	 * Whether a write would touch or produce published content.
+	 *
+	 * @param array<string,mixed> $input Tool input.
+	 * @param string              $name  Tool name.
+	 */
+	private static function touches_published( array $input, string $name ): bool {
+		if ( isset( $input['status'] ) && in_array( (string) $input['status'], array( 'publish', 'future' ), true ) ) {
+			return true;
+		}
+		if ( str_contains( $name, 'create' ) || str_contains( $name, 'upload' ) || str_contains( $name, 'translation' ) ) {
+			return false; // New items start as drafts unless a status says otherwise.
+		}
+		foreach ( array( 'id', 'post_id', 'page_id', 'product_id' ) as $key ) {
+			if ( ! empty( $input[ $key ] ) && in_array( get_post_status( absint( $input[ $key ] ) ), array( 'publish', 'future', 'private' ), true ) ) {
+				return true;
+			}
+		}
+		// Tools that do not name a post (menus, settings, styles) affect the live site.
+		return ! array_intersect( array_keys( $input ), array( 'id', 'post_id', 'page_id', 'product_id', 'status' ) );
 	}
 
 	/**

@@ -54,9 +54,10 @@ final class Report {
 	 *
 	 * @param array<int,array<string,mixed>> $rows  Changes of the month, oldest first.
 	 * @param int                            $start  Start of the month (Unix timestamp).
-	 * @param string                         $locale Language of the report.
+	 * @param string                         $locale  Language of the report.
+	 * @param bool                           $browser Whether it is shown in the browser (headers, Print and Back buttons) or e-mailed.
 	 */
-	public static function render( array $rows, int $start, string $locale = 'en_US' ): void {
+	public static function render( array $rows, int $start, string $locale = 'en_US', bool $browser = true ): void {
 		$settings          = Settings::all();
 		$brand             = Features::readable( 'agency_brand' );
 		$client            = '' !== $settings['client_name'] ? $settings['client_name'] : get_bloginfo( 'name' );
@@ -67,8 +68,10 @@ final class Report {
 		/* translators: 1: client or site name, 2: month and year, e.g. "November 2026". */
 		$title = sprintf( __( 'Changes to %1$s — %2$s', 'pressley-pro' ), $client, $month );
 
-		header( 'Content-Type: text/html; charset=utf-8' );
-		nocache_headers();
+		if ( $browser ) {
+			header( 'Content-Type: text/html; charset=utf-8' );
+			nocache_headers();
+		}
 		?>
 <!DOCTYPE html>
 <html lang="<?php echo esc_attr( strtok( $locale, '_' ) ); ?>">
@@ -104,10 +107,12 @@ final class Report {
 </head>
 <body>
 <main>
+		<?php if ( $browser ) : ?>
 	<div class="tools">
 		<button type="button" onclick="window.print()"><?php esc_html_e( 'Print or save as PDF', 'pressley-pro' ); ?></button>
 		<a href="<?php echo esc_url( admin_url( 'admin.php?page=pressley-pro' ) ); ?>"><?php esc_html_e( 'Back', 'pressley-pro' ); ?></a>
 	</div>
+	<?php endif; ?>
 
 	<h1><?php echo esc_html( $title ); ?></h1>
 	<p class="by">

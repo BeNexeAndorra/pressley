@@ -84,6 +84,20 @@ final class Admin {
 		if ( Features::enabled( 'approval_lock' ) ) {
 			$changes['approval_lock'] = '1' === $field( 'approval_lock' );
 		}
+		if ( Features::enabled( 'report_email' ) ) {
+			$changes['report_email'] = $field( 'report_email' );
+		}
+		if ( Features::enabled( 'export_redaction' ) ) {
+			$changes['export_redact'] = '1' === $field( 'export_redact' );
+		}
+		if ( Features::enabled( 'legal_hold' ) ) {
+			$changes['legal_hold'] = '1' === $field( 'legal_hold' );
+		}
+		if ( Features::enabled( 'white_label' ) ) {
+			$changes['brand_name']     = $field( 'brand_name' );
+			$changes['brand_hide_pro'] = '1' === $field( 'brand_hide_pro' );
+			$changes['brand_owner']    = get_current_user_id();
+		}
 		if ( Features::readable( 'agency_brand' ) ) {
 			$changes['agency_name'] = $field( 'agency_name' );
 			$changes['agency_url']  = $field( 'agency_url' );
@@ -99,6 +113,9 @@ final class Admin {
 	 */
 	public static function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		if ( Features::enabled( 'white_label' ) && Settings::get( 'brand_hide_pro' ) && ! \Pressley\Pro\Branding\White_Label::is_owner() ) {
 			return;
 		}
 		$tabs = array(
@@ -176,6 +193,33 @@ final class Admin {
 				<p><em><?php esc_html_e( 'Available with an active Pressley Pro licence.', 'pressley-pro' ); ?></em></p>
 			<?php endif; ?>
 
+			<h2><?php esc_html_e( 'Signed export', 'pressley-pro' ); ?></h2>
+			<p><?php esc_html_e( 'The same record as a file in which every line is chained to the one before and the whole is signed by this site: if anyone edits, removes or reorders a line, the check below says so. For an auditor, a client or a dispute.', 'pressley-pro' ); ?></p>
+			<?php if ( Features::readable( 'signed_export' ) ) : ?>
+				<?php
+				$verified = get_transient( 'pressley_pro_verify_' . get_current_user_id() );
+				if ( is_array( $verified ) && isset( $_GET['verified'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+					printf( '<div class="notice %s"><p>%s</p></div>', ! empty( $verified['valid'] ) ? 'notice-success' : 'notice-error', esc_html( (string) $verified['message'] ) );
+					delete_transient( 'pressley_pro_verify_' . get_current_user_id() );
+				}
+				?>
+				<form method="get" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="<?php echo esc_attr( Export::SIGNED_ACTION ); ?>">
+					<?php wp_nonce_field( Export::SIGNED_ACTION, '_wpnonce', false ); ?>
+					<label><?php esc_html_e( 'From', 'pressley-pro' ); ?> <input type="date" name="from" value="<?php echo esc_attr( wp_date( 'Y-m-01' ) ); ?>"></label>
+					<label><?php esc_html_e( 'To', 'pressley-pro' ); ?> <input type="date" name="to" value="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>"></label>
+					<?php submit_button( __( 'Download signed file', 'pressley-pro' ), 'secondary', '', false ); ?>
+				</form>
+				<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:8px">
+					<input type="hidden" name="action" value="<?php echo esc_attr( Export::VERIFY_ACTION ); ?>">
+					<?php wp_nonce_field( Export::VERIFY_ACTION ); ?>
+					<label><?php esc_html_e( 'Check a signed file:', 'pressley-pro' ); ?> <input type="file" name="export" accept=".json,application/json"></label>
+					<?php submit_button( __( 'Check', 'pressley-pro' ), 'secondary', '', false ); ?>
+				</form>
+			<?php else : ?>
+				<p><em><?php esc_html_e( 'Part of the Studio and Agency plans.', 'pressley-pro' ); ?></em></p>
+			<?php endif; ?>
+
 			<h2><?php esc_html_e( 'Settings', 'pressley-pro' ); ?></h2>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="<?php echo esc_attr( self::SAVE_ACTION ); ?>">
@@ -195,6 +239,28 @@ final class Admin {
 								echo esc_html( sprintf( __( 'Items protected now: %d.', 'pressley-pro' ), count( Dossier::approved_items() ) ) );
 								?>
 							</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="pressley-pro-report-email"><?php esc_html_e( 'Send the report to', 'pressley-pro' ); ?></label></th>
+						<td>
+							<input id="pressley-pro-report-email" class="regular-text" type="email" name="report_email" value="<?php echo esc_attr( $settings['report_email'] ); ?>" placeholder="client@example.com" <?php disabled( ! Features::enabled( 'report_email' ) ); ?>>
+							<p class="description"><?php esc_html_e( 'At the start of each month, last month’s report is e-mailed to this address. Leave empty to send nothing.', 'pressley-pro' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Exports', 'pressley-pro' ); ?></th>
+						<td>
+							<label><input type="checkbox" name="export_redact" value="1" <?php checked( $settings['export_redact'] ); ?> <?php disabled( ! Features::enabled( 'export_redaction' ) ); ?>> <?php esc_html_e( 'Remove e-mail addresses and phone numbers from exports', 'pressley-pro' ); ?></label><br>
+							<label><input type="checkbox" name="legal_hold" value="1" <?php checked( $settings['legal_hold'] ); ?> <?php disabled( ! Features::enabled( 'legal_hold' ) ); ?>> <?php esc_html_e( 'Legal hold: keep every copy until this is switched off', 'pressley-pro' ); ?></label>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="pressley-pro-brand"><?php esc_html_e( 'Your agency’s name in the menu', 'pressley-pro' ); ?></label></th>
+						<td>
+							<input id="pressley-pro-brand" class="regular-text" type="text" name="brand_name" value="<?php echo esc_attr( $settings['brand_name'] ); ?>" placeholder="Pressley" <?php disabled( ! Features::enabled( 'white_label' ) ); ?>>
+							<p><label><input type="checkbox" name="brand_hide_pro" value="1" <?php checked( $settings['brand_hide_pro'] ); ?> <?php disabled( ! Features::enabled( 'white_label' ) ); ?>> <?php esc_html_e( 'Hide Pressley Pro from the other administrators of this site', 'pressley-pro' ); ?></label></p>
+							<p class="description"><?php esc_html_e( 'The change log, permissions and connection stay visible to every administrator: the site’s owner always sees what the assistant does.', 'pressley-pro' ); ?></p>
 						</td>
 					</tr>
 					<tr>

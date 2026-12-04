@@ -196,7 +196,7 @@ async function proForm( tab, action, fields, session = admin ) {
 	return response;
 }
 
-const save = ( section, fields ) => proForm( section === 'connections' ? 'policy' : section, 'pressley_pro_save_settings', { section, ...fields } );
+const save = ( section, fields ) => proForm( { connections: 'policy', dossier: 'dossier' }[ section ] ?? section, 'pressley_pro_save_settings', { section, ...fields } );
 
 async function newPage( title, text ) {
 	const created = await admin.call( 'POST', '/wp/v2/pages', { title, status: 'publish', content: `<!-- wp:paragraph -->\n<p>${ text }</p>\n<!-- /wp:paragraph -->` } );
@@ -348,4 +348,97 @@ test( 'the site check loads the key pages', async () => {
 	await save( 'watch', { do: 'check' } );
 	const screen = await adminGet( '/wp-admin/admin.php?page=pressley-pro&tab=watch' );
 	assert.doesNotMatch( screen.text, /Not checked yet/ );
+} );
+
+/* ------------------------------------------------------------------------ */
+/* 0.5: scopes, drafts only, bulk, schedule, signed export, white label.    */
+/* ------------------------------------------------------------------------ */
+
+test( 'a drafts-only connection cannot touch published pages but can draft', async () => {
+	const page = await newPage( 'Pro drafts', 'Juice 3 €' );
+	await save( 'connections', { 'conn[key][profile]': 'drafts' } );
+	const refused = await edit( page.id, '3 €', '4 €' );
+	const draft = await assistant.run( 'pressley/content-create', { post_type: 'page', title: 'Pro draft only', content: '<p>Draft</p>', summary: 'Draft' } );
+	await save( 'connections', { 'conn[key][profile]': 'full' } );
+	assert.equal( refused.body.code, 'pressley_pro_drafts_only', JSON.stringify( refused.body ) );
+	assert.equal( draft.status, 200, JSON.stringify( draft.body ) );
+} );
+
+test( 'a connection limited to the shop cannot edit content', async () => {
+	const page = await newPage( 'Pro scope', 'Bread 1 €' );
+	await save( 'connections', { 'conn[key][profile]': 'full', 'conn[key][areas][]': 'store' } );
+	const refused = await edit( page.id, '1 €', '2 €' );
+	await save( 'connections', { 'conn[key][profile]': 'full' } );
+	assert.equal( refused.body.code, 'pressley_pro_area', JSON.stringify( refused.body ) );
+	assert.equal( ( await edit( page.id, '1 €', '2 €' ) ).status, 200, 'no areas ticked = all' );
+} );
+
+test( 'find and replace across the site: dry run, apply, one undo', async () => {
+	const marker = `Tel ${ Date.now() % 100000 }`;
+	const a = await newPage( 'Pro replace A', `${ marker } — call us` );
+	const b = await newPage( 'Pro replace B', `Footer: ${ marker }` );
+	const dry = await assistant.run( 'pressley/content-bulk-replace', { search: marker, replace: 'Tel 999', summary: 'Phone' } );
+	assert.equal( dry.status, 200, JSON.stringify( dry.body ) );
+	assert.equal( dry.body.dry_run, true );
+	assert.equal( dry.body.items, 2 );
+	const applied = await assistant.run( 'pressley/content-bulk-replace', { search: marker, replace: 'Tel 999', dry_run: false, summary: 'Phone' } );
+	assert.equal( applied.body.items, 2 );
+	for ( const page of [ a, b ] ) {
+		const stored = await admin.call( 'GET', `/wp/v2/pages/${ page.id }?context=edit` );
+		assert.match( stored.body.content.raw, /Tel 999/ );
+	}
+	const undo = await admin.call( 'POST', `/pressley/v1/changes/${ applied.body.change.id }/undo` );
+	assert.equal( undo.status, 200, JSON.stringify( undo.body ) );
+	for ( const page of [ a, b ] ) {
+		const stored = await admin.call( 'GET', `/wp/v2/pages/${ page.id }?context=edit` );
+		assert.match( stored.body.content.raw, new RegExp( marker ) );
+	}
+} );
+
+test( 'a change approved for a time goes live at that time', async () => {
+	const page = await newPage( 'Pro scheduled', 'Lunch 12 €' );
+	await settings( { require_approval: true } );
+	const held = await edit( page.id, '12 €', '13 €' );
+	await settings( { require_approval: false } );
+	const id = held.body.change.id;
+	await proForm( 'points', 'pressley_pro_schedule', { change: String( id ), at: '2020-01-01T09:00' } );
+	await fetch( `${ BASE }/wp-cron.php?doing_wp_cron=${ Date.now() }` );
+	let status = '';
+	for ( let i = 0; i < 10 && status !== 'applied'; i++ ) {
+		await new Promise( ( resolve ) => setTimeout( resolve, 1500 ) );
+		await fetch( `${ BASE }/wp-cron.php?doing_wp_cron=${ Date.now() }` );
+		status = ( await admin.call( 'GET', `/pressley/v1/changes/${ id }` ) ).body.status;
+	}
+	assert.equal( status, 'applied' );
+} );
+
+test( 'a signed export verifies, and a tampered one does not', async () => {
+	const nonce = await proNonce( 'pressley_pro_export_signed' );
+	const today = new Date().toISOString().slice( 0, 10 );
+	const file = await adminGet( `/wp-admin/admin-post.php?action=pressley_pro_export_signed&_wpnonce=${ nonce }&from=2000-01-01&to=${ today }` );
+	assert.equal( file.status, 200 );
+	const doc = JSON.parse( file.text );
+	assert.ok( doc.entries.length > 3 && doc.signature );
+
+	const check = async ( json ) => {
+		const screen = await adminGet( '/wp-admin/admin.php?page=pressley-pro' );
+		const form = screen.text.split( 'value="pressley_pro_verify"' )[ 1 ];
+		const verifyNonce = /name="_wpnonce" value="([0-9a-f]+)"/.exec( form )[ 1 ];
+		const body = new FormData();
+		body.set( 'action', 'pressley_pro_verify' );
+		body.set( '_wpnonce', verifyNonce );
+		body.set( 'export', new Blob( [ json ], { type: 'application/json' } ), 'export.json' );
+		await fetch( `${ BASE }/wp-admin/admin-post.php`, { method: 'POST', headers: { cookie: admin.jar.header() }, body, redirect: 'manual' } );
+		return ( await adminGet( '/wp-admin/admin.php?page=pressley-pro&verified=1' ) ).text;
+	};
+	assert.match( await check( file.text ), /Intact, and signed by this site\./ );
+	doc.entries[ 1 ].summary = 'Something else';
+	assert.match( await check( JSON.stringify( doc ) ), /Entry 2 was changed, removed or moved/ );
+} );
+
+test( 'the agency name replaces Pressley in the menu', async () => {
+	await save( 'dossier', { brand_name: 'Nexe Care', client_name: '', report_locale: '' } );
+	const screen = await adminGet( '/wp-admin/index.php' );
+	assert.match( screen.text, /Nexe Care/ );
+	await save( 'dossier', { brand_name: '' } );
 } );

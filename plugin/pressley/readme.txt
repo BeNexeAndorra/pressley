@@ -4,7 +4,7 @@ Tags: ai, mcp, claude, chatgpt, undo
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,9 @@ connector.
 
 == Changelog ==
 
+= 0.5.0 =
+* Added: the pressley_tool_result filter, so an add-on can mask personal data in what the assistant reads.
+
 = 0.4.0 =
 * Added: more extension points for add-ons — the pressley_tool_groups, pressley_authorize_tool and pressley_before_approve filters, the pressley_foreign_ability_ran action, and the connection a call came from. Like the others, they can only make Pressley stricter.
 * Changed: a tool that ends up changing nothing (a dry run, or an item already as asked) no longer leaves an empty line in the change log.
@@ -171,6 +174,9 @@ connector.
 * First release.
 
 == Upgrade Notice ==
+
+= 0.5.0 =
+One more extension point for add-ons; nothing changes in how Pressley works.
 
 = 0.4.0 =
 Prepares Pressley for add-ons; nothing changes in how it works. Upload the new zip and choose "Replace current with uploaded" — do not delete the plugin to update it.

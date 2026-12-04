@@ -85,6 +85,9 @@ final class Tabs {
 				$changes['two_person_front'] = '1' === $text( 'two_person_front' );
 				$changes['two_person_ids']   = $text( 'two_person_ids' );
 			}
+			if ( Features::enabled( 'data_masking' ) ) {
+				$changes['mask_personal'] = '1' === $text( 'mask_personal' );
+			}
 			if ( Features::enabled( 'approval_links' ) ) {
 				$changes['approval_email'] = $text( 'approval_email' );
 				$changes['approval_user']  = '' !== $changes['approval_email'] ? get_current_user_id() : 0;
@@ -98,6 +101,10 @@ final class Tabs {
 				$row  = (array) ( $posted[ $id ] ?? array() );
 				if ( isset( $row['profile'] ) ) {
 					$rule['profile'] = sanitize_key( (string) $row['profile'] );
+				}
+				if ( Features::enabled( 'connection_scopes' ) ) {
+					$rule['areas'] = array_map( 'sanitize_key', (array) ( $row['areas'] ?? array() ) );
+					$rule['ips']   = sanitize_text_field( (string) ( $row['ips'] ?? '' ) );
 				}
 				if ( Features::enabled( 'change_budget' ) && isset( $row['budget'] ) ) {
 					$rule['budget'] = absint( $row['budget'] );
@@ -177,6 +184,7 @@ final class Tabs {
 						<th><?php esc_html_e( 'Connection', 'pressley-pro' ); ?></th>
 						<th><?php esc_html_e( 'Access', 'pressley-pro' ); ?></th>
 						<th><?php esc_html_e( 'Ends', 'pressley-pro' ); ?></th>
+						<th><?php esc_html_e( 'Parts of the site', 'pressley-pro' ); ?></th>
 						<th><?php esc_html_e( 'Changes a day', 'pressley-pro' ); ?></th>
 						<th><?php esc_html_e( 'Today', 'pressley-pro' ); ?></th>
 					</tr></thead>
@@ -192,6 +200,7 @@ final class Tabs {
 								<select name="<?php echo esc_attr( $name . '[profile]' ); ?>">
 									<option value="full" <?php selected( $rule['profile'], 'full' ); ?>><?php esc_html_e( 'Usual permissions', 'pressley-pro' ); ?></option>
 									<option value="review" <?php selected( $rule['profile'], 'review' ); ?>><?php esc_html_e( 'Every change waits for approval', 'pressley-pro' ); ?></option>
+									<option value="drafts" <?php selected( $rule['profile'], 'drafts' ); ?>><?php esc_html_e( 'Drafts only', 'pressley-pro' ); ?></option>
 									<option value="read" <?php selected( $rule['profile'], 'read' ); ?>><?php esc_html_e( 'Read only', 'pressley-pro' ); ?></option>
 								</select>
 							</td>
@@ -211,6 +220,29 @@ final class Tabs {
 									<option value="30d"><?php esc_html_e( 'Ends in 30 days', 'pressley-pro' ); ?></option>
 									<option value="none"><?php esc_html_e( 'Never ends', 'pressley-pro' ); ?></option>
 								</select>
+							</td>
+							<td>
+								<?php
+								$area_labels = array(
+									'content' => __( 'Content', 'pressley-pro' ),
+									'design'  => __( 'Design', 'pressley-pro' ),
+									'store'   => __( 'Shop', 'pressley-pro' ),
+									'system'  => __( 'System', 'pressley-pro' ),
+								);
+								foreach ( $area_labels as $area => $area_label ) {
+									printf(
+										'<label style="display:block"><input type="checkbox" name="%s" value="%s" %s %s> %s</label>',
+										esc_attr( $name . '[areas][]' ),
+										esc_attr( $area ),
+										checked( in_array( $area, $rule['areas'], true ), true, false ),
+										disabled( ! Features::enabled( 'connection_scopes' ), true, false ),
+										esc_html( $area_label )
+									);
+								}
+								?>
+								<span class="description"><?php esc_html_e( 'None ticked = all you allow in Permissions', 'pressley-pro' ); ?></span>
+								<br><input type="text" class="regular-text" style="max-width:220px;margin-top:6px" name="<?php echo esc_attr( $name . '[ips]' ); ?>" value="<?php echo esc_attr( implode( ', ', $rule['ips'] ) ); ?>" placeholder="<?php esc_attr_e( 'Any address', 'pressley-pro' ); ?>" <?php disabled( ! Features::enabled( 'connection_scopes' ) ); ?>>
+								<br><span class="description"><?php esc_html_e( 'Only from these addresses (e.g. 203.0.113.7, 198.51.100.0/24)', 'pressley-pro' ); ?></span>
 							</td>
 							<td><input type="number" min="0" max="10000" class="small-text" name="<?php echo esc_attr( $name . '[budget]' ); ?>" value="<?php echo esc_attr( (string) $rule['budget'] ); ?>" <?php disabled( ! Features::enabled( 'change_budget' ) ); ?>> <span class="description"><?php esc_html_e( '0 = no limit', 'pressley-pro' ); ?></span></td>
 							<td><?php echo esc_html( (string) Policy::count_today( $connection['id'] ) ); ?></td>
@@ -242,6 +274,15 @@ final class Tabs {
 					<?php if ( ! self::locked( 'injection_shield' ) ) : ?>
 						<label><input type="checkbox" name="injection_shield" value="1" <?php checked( $settings['injection_shield'] ); ?>> <?php esc_html_e( 'After the assistant reads text written by visitors (comments, reviews, form entries, messages), its changes wait for approval for 30 minutes', 'pressley-pro' ); ?></label>
 						<p class="description"><?php esc_html_e( 'Text from visitors can hide instructions aimed at the assistant. This way nothing it changes after reading such text goes live without you.', 'pressley-pro' ); ?></p>
+					<?php endif; ?>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Personal data', 'pressley-pro' ); ?></th>
+				<td>
+					<?php if ( ! self::locked( 'data_masking' ) ) : ?>
+						<label><input type="checkbox" name="mask_personal" value="1" <?php checked( $settings['mask_personal'] ); ?>> <?php esc_html_e( 'Mask e-mail addresses, phone numbers, IBANs and card numbers in what other plugins (orders, forms, comments) hand to the assistant', 'pressley-pro' ); ?></label>
+						<p class="description"><?php esc_html_e( 'An assistant hosted by Anthropic or OpenAI keeps what it reads. With this on, your customers’ contact details never leave the site through it. The site’s own pages are not masked.', 'pressley-pro' ); ?></p>
 					<?php endif; ?>
 				</td>
 			</tr>
@@ -416,6 +457,8 @@ final class Tabs {
 			delete_transient( 'pressley_pro_rollback_' . get_current_user_id() );
 		}
 		?>
+		<?php self::scheduled(); ?>
+		<h2><?php esc_html_e( 'Restore points', 'pressley-pro' ); ?></h2>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="<?php echo esc_attr( Restore_Points::CREATE_ACTION ); ?>">
 			<?php wp_nonce_field( Restore_Points::CREATE_ACTION ); ?>
@@ -439,6 +482,55 @@ final class Tabs {
 								<?php wp_nonce_field( Restore_Points::ROLLBACK ); ?>
 								<?php submit_button( __( 'Go back to this point', 'pressley-pro' ), 'secondary small', 'submit', false ); ?>
 							</form>
+						<?php endif; ?>
+					</td>
+				</tr>
+			<?php endforeach; ?>
+			</tbody>
+		</table>
+		<?php
+	}
+
+	/**
+	 * Waiting changes that can be approved for a date and time.
+	 */
+	private static function scheduled(): void {
+		?>
+		<h2><?php esc_html_e( 'Approve for a date', 'pressley-pro' ); ?></h2>
+		<p><?php esc_html_e( 'Approve a waiting change now so that it goes live at a set time (“the new prices from 1 January”). Until then the site keeps the current version.', 'pressley-pro' ); ?></p>
+		<?php
+		if ( self::locked( 'scheduled_approval' ) ) {
+			return;
+		}
+		$pending   = \Pressley\Changes::query(
+			array(
+				'status'   => 'pending',
+				'per_page' => 50,
+			)
+		);
+		$scheduled = \Pressley\Pro\Operations\Schedule::all();
+		if ( ! $pending['items'] ) {
+			echo '<p>' . esc_html__( 'Nothing is waiting for approval.', 'pressley-pro' ) . '</p>';
+			return;
+		}
+		?>
+		<table class="widefat striped" style="max-width:980px">
+			<tbody>
+			<?php foreach ( $pending['items'] as $row ) : ?>
+				<?php $at = (int) ( $scheduled[ (int) $row['id'] ]['at'] ?? 0 ); ?>
+				<tr>
+					<td><strong><?php echo esc_html( (string) $row['summary'] ); ?></strong><br><?php echo esc_html( (string) $row['object_title'] ); ?></td>
+					<td>
+						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+							<input type="hidden" name="action" value="<?php echo esc_attr( \Pressley\Pro\Operations\Schedule::ACTION ); ?>">
+							<input type="hidden" name="change" value="<?php echo esc_attr( (string) $row['id'] ); ?>">
+							<?php wp_nonce_field( \Pressley\Pro\Operations\Schedule::ACTION ); ?>
+							<input type="datetime-local" name="at" value="<?php echo esc_attr( $at ? wp_date( 'Y-m-d\TH:i', $at ) : '' ); ?>">
+							<?php submit_button( $at ? __( 'Change the time', 'pressley-pro' ) : __( 'Approve for this time', 'pressley-pro' ), 'secondary small', 'submit', false ); ?>
+						</form>
+						<?php if ( $at ) : ?>
+							<?php /* translators: %s: date and time. */ ?>
+							<span class="description"><?php echo esc_html( sprintf( __( 'Goes live on %s. Clear the time and save to cancel.', 'pressley-pro' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $at ) ) ); ?></span>
 						<?php endif; ?>
 					</td>
 				</tr>

@@ -9,47 +9,47 @@ msgstr ""
 "Language: ca\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: includes/admin/class-admin.php:50 includes/admin/class-admin.php:105
+#: includes/admin/class-admin.php:50 includes/admin/class-admin.php:122
 msgid "Dossier and reports"
 msgstr "Expedient i informes"
 
-#: includes/admin/class-admin.php:59 includes/dossier/class-export.php:250 includes/hub/class-panel.php:112 includes/operations/class-restore-points.php:140
+#: includes/admin/class-admin.php:59 includes/dossier/class-export.php:396 includes/hub/class-panel.php:112 includes/operations/class-restore-points.php:140 includes/operations/class-schedule.php:131
 msgid "You are not allowed to do this."
 msgstr "No tens permís per fer això."
 
-#: includes/admin/class-admin.php:106
+#: includes/admin/class-admin.php:123
 msgid "Policy"
 msgstr "Política"
 
-#: includes/admin/class-admin.php:107
+#: includes/admin/class-admin.php:124
 msgid "Other plugins"
 msgstr "Altres extensions"
 
-#: includes/admin/class-admin.php:108
+#: includes/admin/class-admin.php:125
 msgid "Menu and hours"
 msgstr "Carta i horaris"
 
-#: includes/admin/class-admin.php:109 includes/admin/class-tabs.php:471
+#: includes/admin/class-admin.php:126 includes/admin/class-tabs.php:563
 msgid "Site check"
 msgstr "Revisió del web"
 
-#: includes/admin/class-admin.php:110
+#: includes/admin/class-admin.php:127 includes/admin/class-tabs.php:461
 msgid "Restore points"
 msgstr "Punts de restauració"
 
-#: includes/admin/class-admin.php:111
+#: includes/admin/class-admin.php:128
 msgid "Hub"
 msgstr "Centre"
 
-#: includes/admin/class-admin.php:119
+#: includes/admin/class-admin.php:136
 msgid "Settings saved."
 msgstr "S'han desat els ajustos."
 
-#: includes/admin/class-admin.php:147
+#: includes/admin/class-admin.php:164
 msgid "Monthly client report"
 msgstr "Informe mensual per al client"
 
-#: includes/admin/class-admin.php:148
+#: includes/admin/class-admin.php:165
 msgid ""
 "What changed on this site in a month, who asked for it and whether a person "
 "approved it, in the client’s language. Print it or save it as PDF from the "
@@ -59,27 +59,27 @@ msgstr ""
 "persona ho ha aprovat, en la llengua del client. Imprimeix-lo o desa'l en "
 "PDF des de la pàgina que s'obre."
 
-#: includes/admin/class-admin.php:153
+#: includes/admin/class-admin.php:170
 msgid "Month"
 msgstr "Mes"
 
-#: includes/admin/class-admin.php:155
+#: includes/admin/class-admin.php:172
 msgid "Language"
 msgstr "Llengua"
 
-#: includes/admin/class-admin.php:157
+#: includes/admin/class-admin.php:174
 msgid "Open the report"
 msgstr "Obre l'informe"
 
-#: includes/admin/class-admin.php:160 includes/admin/class-admin.php:176 includes/admin/class-tabs.php:155
+#: includes/admin/class-admin.php:177 includes/admin/class-admin.php:193 includes/admin/class-tabs.php:162
 msgid "Available with an active Pressley Pro licence."
 msgstr "Disponible amb una llicència activa de Pressley Pro."
 
-#: includes/admin/class-admin.php:163
+#: includes/admin/class-admin.php:180
 msgid "Export the dossier"
 msgstr "Exporta l'expedient"
 
-#: includes/admin/class-admin.php:164
+#: includes/admin/class-admin.php:181
 msgid ""
 "A spreadsheet with one line per change: date, item, who asked and through "
 "which app, whether the assistant created or modified it, who approved or "
@@ -91,27 +91,58 @@ msgstr ""
 "aprovar o rebutjar i amb quin rol, i si un assistent el va tornar a canviar "
 "després de ser aprovat."
 
-#: includes/admin/class-admin.php:169 includes/admin/class-tabs.php:233
+#: includes/admin/class-admin.php:186 includes/admin/class-admin.php:209 includes/admin/class-tabs.php:265
 msgid "From"
 msgstr "Des de"
 
-#: includes/admin/class-admin.php:171 includes/admin/class-tabs.php:234
+#: includes/admin/class-admin.php:188 includes/admin/class-admin.php:210 includes/admin/class-tabs.php:266
 msgid "To"
 msgstr "Fins a"
 
-#: includes/admin/class-admin.php:173
+#: includes/admin/class-admin.php:190
 msgid "Download CSV"
 msgstr "Descarrega el CSV"
 
-#: includes/admin/class-admin.php:179
+#: includes/admin/class-admin.php:196
+msgid "Signed export"
+msgstr "Exportació signada"
+
+#: includes/admin/class-admin.php:197
+msgid ""
+"The same record as a file in which every line is chained to the one before "
+"and the whole is signed by this site: if anyone edits, removes or reorders "
+"a line, the check below says so. For an auditor, a client or a dispute."
+msgstr ""
+"El mateix registre en un fitxer on cada línia queda encadenada a l'anterior "
+"i el conjunt el signa aquest web: si algú edita, treu o canvia l'ordre "
+"d'una línia, la comprovació d'aquí sota ho detecta. Per a un auditor, un "
+"client o una disputa."
+
+#: includes/admin/class-admin.php:211
+msgid "Download signed file"
+msgstr "Descarrega el fitxer signat"
+
+#: includes/admin/class-admin.php:216
+msgid "Check a signed file:"
+msgstr "Comprova un fitxer signat:"
+
+#: includes/admin/class-admin.php:217
+msgid "Check"
+msgstr "Comprova"
+
+#: includes/admin/class-admin.php:220 includes/admin/class-tabs.php:163
+msgid "Part of the Studio and Agency plans."
+msgstr "Inclòs als plans Studio i Agency."
+
+#: includes/admin/class-admin.php:223
 msgid "Settings"
 msgstr "Ajustos"
 
-#: includes/admin/class-admin.php:186
+#: includes/admin/class-admin.php:230
 msgid "Approved items"
 msgstr "Elements aprovats"
 
-#: includes/admin/class-admin.php:190
+#: includes/admin/class-admin.php:234
 msgid ""
 "Once a person approves a change to a page or product, the assistant’s next "
 "change to it waits for approval too"
@@ -119,23 +150,64 @@ msgstr ""
 "Quan una persona aprova un canvi en una pàgina o un producte, el següent "
 "canvi que hi faci l'assistent també espera aprovació"
 
-#: includes/admin/class-admin.php:195
+#: includes/admin/class-admin.php:239
 msgid "Items protected now: %d."
 msgstr "Elements protegits ara: %d."
 
-#: includes/admin/class-admin.php:201
+#: includes/admin/class-admin.php:245
+msgid "Send the report to"
+msgstr "Envia l'informe a"
+
+#: includes/admin/class-admin.php:248
+msgid ""
+"At the start of each month, last month’s report is e-mailed to this "
+"address. Leave empty to send nothing."
+msgstr ""
+"A principi de cada mes s'envia l'informe del mes anterior a aquesta adreça. "
+"Deixa-ho buit per no enviar res."
+
+#: includes/admin/class-admin.php:252
+msgid "Exports"
+msgstr "Exportacions"
+
+#: includes/admin/class-admin.php:254
+msgid "Remove e-mail addresses and phone numbers from exports"
+msgstr "Treu les adreces de correu i els telèfons de les exportacions"
+
+#: includes/admin/class-admin.php:255
+msgid "Legal hold: keep every copy until this is switched off"
+msgstr "Conservació legal: guarda totes les còpies fins que es desactivi"
+
+#: includes/admin/class-admin.php:259
+msgid "Your agency’s name in the menu"
+msgstr "Nom de la teva agència al menú"
+
+#: includes/admin/class-admin.php:262
+msgid "Hide Pressley Pro from the other administrators of this site"
+msgstr "Amaga Pressley Pro als altres administradors d'aquest web"
+
+#: includes/admin/class-admin.php:263
+msgid ""
+"The change log, permissions and connection stay visible to every "
+"administrator: the site’s owner always sees what the assistant does."
+msgstr ""
+"El registre de canvis, els permisos i la connexió continuen visibles per a "
+"tots els administradors: el propietari del web sempre veu què fa "
+"l'assistent."
+
+#: includes/admin/class-admin.php:267
 msgid "Client name on reports"
 msgstr "Nom del client als informes"
 
-#: includes/admin/class-admin.php:205
+#: includes/admin/class-admin.php:271
 msgid "Report language"
 msgstr "Llengua de l'informe"
 
-#: includes/admin/class-admin.php:209
+#: includes/admin/class-admin.php:275
 msgid "Agency name"
 msgstr "Nom de l'agència"
 
-#: includes/admin/class-admin.php:213
+#: includes/admin/class-admin.php:279
 msgid ""
 "Your agency’s name and logo on reports are part of the Studio and Agency "
 "plans."
@@ -143,35 +215,35 @@ msgstr ""
 "El nom i el logotip de la teva agència als informes formen part dels plans "
 "Studio i Agency."
 
-#: includes/admin/class-admin.php:218
+#: includes/admin/class-admin.php:284
 msgid "Agency website"
 msgstr "Web de l'agència"
 
-#: includes/admin/class-admin.php:222
+#: includes/admin/class-admin.php:288
 msgid "Agency logo address"
 msgstr "Adreça del logotip de l'agència"
 
-#: includes/admin/class-admin.php:225
+#: includes/admin/class-admin.php:291
 msgid "Copy the address of the logo from Media → Library."
 msgstr "Copia l'adreça del logotip des de Mèdia → Biblioteca."
 
-#: includes/admin/class-admin.php:229
+#: includes/admin/class-admin.php:295
 msgid "Save settings"
 msgstr "Desa els ajustos"
 
-#: includes/admin/class-admin.php:249
+#: includes/admin/class-admin.php:315
 msgid "Licence"
 msgstr "Llicència"
 
-#: includes/admin/class-admin.php:254
+#: includes/admin/class-admin.php:320
 msgid "Active: %s plan."
 msgstr "Activa: pla %s."
 
-#: includes/admin/class-admin.php:257
+#: includes/admin/class-admin.php:323
 msgid "Trial of the %s plan."
 msgstr "Prova del pla %s."
 
-#: includes/admin/class-admin.php:261
+#: includes/admin/class-admin.php:327
 msgid ""
 "Expired. Pro features have stopped, and what they recorded stays readable "
 "and can be exported for 30 days. Pressley’s own safety features are not "
@@ -181,7 +253,7 @@ msgstr ""
 "consultar i exportar durant 30 dies. Les proteccions pròpies de Pressley no "
 "es veuen afectades."
 
-#: includes/admin/class-admin.php:262
+#: includes/admin/class-admin.php:328
 msgid ""
 "Expired. What the Pro features recorded stays in the change log. Pressley’s "
 "own safety features are not affected."
@@ -189,7 +261,7 @@ msgstr ""
 "Caducada. El que van enregistrar les funcions Pro es queda al registre de "
 "canvis. Les proteccions pròpies de Pressley no es veuen afectades."
 
-#: includes/admin/class-admin.php:265
+#: includes/admin/class-admin.php:331
 msgid ""
 "No licence on this site. Pressley works as usual; the Pro features below "
 "are off."
@@ -197,27 +269,23 @@ msgstr ""
 "Aquest web no té llicència. Pressley funciona com sempre; les funcions Pro "
 "d'aquí sota estan desactivades."
 
-#: includes/admin/class-admin.php:270
+#: includes/admin/class-admin.php:336
 msgid "Manage licence"
 msgstr "Gestiona la llicència"
 
-#: includes/admin/class-admin.php:293
+#: includes/admin/class-admin.php:359
 msgid "Site language"
 msgstr "Llengua del web"
 
-#: includes/admin/class-tabs.php:156
+#: includes/admin/class-tabs.php:163
 msgid "Part of the Agency plans."
 msgstr "Inclòs als plans Agency."
 
-#: includes/admin/class-tabs.php:156
-msgid "Part of the Studio and Agency plans."
-msgstr "Inclòs als plans Studio i Agency."
-
-#: includes/admin/class-tabs.php:167
+#: includes/admin/class-tabs.php:174
 msgid "Each connection"
 msgstr "Cada connexió"
 
-#: includes/admin/class-tabs.php:168
+#: includes/admin/class-tabs.php:175
 msgid ""
 "Give each app only the access its task needs: read-only, every change for "
 "review, or the usual permissions; for a limited time; with a daily limit."
@@ -226,87 +294,123 @@ msgstr ""
 "lectura, cada canvi a revisió o els permisos habituals; durant un temps "
 "limitat; amb un límit diari."
 
-#: includes/admin/class-tabs.php:172
+#: includes/admin/class-tabs.php:179
 msgid "No assistant is connected yet."
 msgstr "Encara no hi ha cap assistent connectat."
 
-#: includes/admin/class-tabs.php:177
+#: includes/admin/class-tabs.php:184
 msgid "Connection"
 msgstr "Connexió"
 
-#: includes/admin/class-tabs.php:178
+#: includes/admin/class-tabs.php:185
 msgid "Access"
 msgstr "Accés"
 
-#: includes/admin/class-tabs.php:179
+#: includes/admin/class-tabs.php:186
 msgid "Ends"
 msgstr "Acaba"
 
-#: includes/admin/class-tabs.php:180
+#: includes/admin/class-tabs.php:187
+msgid "Parts of the site"
+msgstr "Parts del web"
+
+#: includes/admin/class-tabs.php:188
 msgid "Changes a day"
 msgstr "Canvis al dia"
 
-#: includes/admin/class-tabs.php:181
+#: includes/admin/class-tabs.php:189
 msgid "Today"
 msgstr "Avui"
 
-#: includes/admin/class-tabs.php:193
+#: includes/admin/class-tabs.php:201
 msgid "Usual permissions"
 msgstr "Permisos habituals"
 
-#: includes/admin/class-tabs.php:194
+#: includes/admin/class-tabs.php:202
 msgid "Every change waits for approval"
 msgstr "Cada canvi espera aprovació"
 
-#: includes/admin/class-tabs.php:195
+#: includes/admin/class-tabs.php:203
+msgid "Drafts only"
+msgstr "Només esborranys"
+
+#: includes/admin/class-tabs.php:204
 msgid "Read only"
 msgstr "Només lectura"
 
-#: includes/admin/class-tabs.php:201
+#: includes/admin/class-tabs.php:210
 msgid "Ended"
 msgstr "Acabat"
 
-#: includes/admin/class-tabs.php:203
+#: includes/admin/class-tabs.php:212
 msgid "Never"
 msgstr "Mai"
 
-#: includes/admin/class-tabs.php:208
+#: includes/admin/class-tabs.php:217
 msgid "Keep"
 msgstr "Mantén"
 
-#: includes/admin/class-tabs.php:209
+#: includes/admin/class-tabs.php:218
 msgid "Ends in 24 hours"
 msgstr "Acaba d'aquí a 24 hores"
 
-#: includes/admin/class-tabs.php:210
+#: includes/admin/class-tabs.php:219
 msgid "Ends in 7 days"
 msgstr "Acaba d'aquí a 7 dies"
 
-#: includes/admin/class-tabs.php:211
+#: includes/admin/class-tabs.php:220
 msgid "Ends in 30 days"
 msgstr "Acaba d'aquí a 30 dies"
 
-#: includes/admin/class-tabs.php:212
+#: includes/admin/class-tabs.php:221
 msgid "Never ends"
 msgstr "No acaba mai"
 
-#: includes/admin/class-tabs.php:215
+#: includes/admin/class-tabs.php:227
+msgid "Content"
+msgstr "Contingut"
+
+#: includes/admin/class-tabs.php:228
+msgid "Design"
+msgstr "Disseny"
+
+#: includes/admin/class-tabs.php:229
+msgid "Shop"
+msgstr "Botiga"
+
+#: includes/admin/class-tabs.php:230
+msgid "System"
+msgstr "Sistema"
+
+#: includes/admin/class-tabs.php:243
+msgid "None ticked = all you allow in Permissions"
+msgstr "Cap marcada = tot el que permets a Permisos"
+
+#: includes/admin/class-tabs.php:244
+msgid "Any address"
+msgstr "Qualsevol adreça"
+
+#: includes/admin/class-tabs.php:245
+msgid "Only from these addresses (e.g. 203.0.113.7, 198.51.100.0/24)"
+msgstr "Només des d'aquestes adreces (p. ex. 203.0.113.7, 198.51.100.0/24)"
+
+#: includes/admin/class-tabs.php:247
 msgid "0 = no limit"
 msgstr "0 = sense límit"
 
-#: includes/admin/class-tabs.php:221
+#: includes/admin/class-tabs.php:253
 msgid "Save connections"
 msgstr "Desa les connexions"
 
-#: includes/admin/class-tabs.php:226
+#: includes/admin/class-tabs.php:258
 msgid "Rules for every connection"
 msgstr "Regles per a totes les connexions"
 
-#: includes/admin/class-tabs.php:230
+#: includes/admin/class-tabs.php:262
 msgid "Quiet hours"
 msgstr "Hores de silenci"
 
-#: includes/admin/class-tabs.php:235
+#: includes/admin/class-tabs.php:267
 msgid ""
 "Changes the assistant makes in these hours wait for approval instead of "
 "going live. Leave empty for none."
@@ -314,11 +418,11 @@ msgstr ""
 "Els canvis que l'assistent faci en aquestes hores esperen aprovació en lloc "
 "de publicar-se. Deixa-ho buit si no en vols."
 
-#: includes/admin/class-tabs.php:240
+#: includes/admin/class-tabs.php:272
 msgid "Hidden instructions"
 msgstr "Instruccions amagades"
 
-#: includes/admin/class-tabs.php:243
+#: includes/admin/class-tabs.php:275
 msgid ""
 "After the assistant reads text written by visitors (comments, reviews, form "
 "entries, messages), its changes wait for approval for 30 minutes"
@@ -327,7 +431,7 @@ msgstr ""
 "ressenyes, formularis, missatges), els seus canvis esperen aprovació durant "
 "30 minuts"
 
-#: includes/admin/class-tabs.php:244
+#: includes/admin/class-tabs.php:276
 msgid ""
 "Text from visitors can hide instructions aimed at the assistant. This way "
 "nothing it changes after reading such text goes live without you."
@@ -335,19 +439,41 @@ msgstr ""
 "El text dels visitants pot amagar instruccions adreçades a l'assistent. "
 "Així, res del que canviï després de llegir-lo es publica sense tu."
 
-#: includes/admin/class-tabs.php:249
+#: includes/admin/class-tabs.php:281
+msgid "Personal data"
+msgstr "Dades personals"
+
+#: includes/admin/class-tabs.php:284
+msgid ""
+"Mask e-mail addresses, phone numbers, IBANs and card numbers in what other "
+"plugins (orders, forms, comments) hand to the assistant"
+msgstr ""
+"Amaga adreces de correu, telèfons, IBAN i números de targeta en el que "
+"altres extensions (comandes, formularis, comentaris) passen a l'assistent"
+
+#: includes/admin/class-tabs.php:285
+msgid ""
+"An assistant hosted by Anthropic or OpenAI keeps what it reads. With this "
+"on, your customers’ contact details never leave the site through it. The "
+"site’s own pages are not masked."
+msgstr ""
+"Un assistent allotjat per Anthropic o OpenAI es queda el que llegeix. Amb "
+"això activat, les dades de contacte dels teus clients no surten mai del web "
+"a través d'ell. Les pàgines del web no s'amaguen."
+
+#: includes/admin/class-tabs.php:290
 msgid "Two people"
 msgstr "Dues persones"
 
-#: includes/admin/class-tabs.php:252
+#: includes/admin/class-tabs.php:293
 msgid "The front page"
 msgstr "La pàgina d'inici"
 
-#: includes/admin/class-tabs.php:253
+#: includes/admin/class-tabs.php:294
 msgid "and these pages or products (IDs, separated by commas):"
 msgstr "i aquestes pàgines o productes (IDs, separats per comes):"
 
-#: includes/admin/class-tabs.php:254
+#: includes/admin/class-tabs.php:295
 msgid ""
 "A change to these pages goes live only after two different people approve "
 "it. Use it for prices, legal pages and the front page."
@@ -355,11 +481,11 @@ msgstr ""
 "Un canvi en aquestes pàgines només es publica quan l'aproven dues persones "
 "diferents. Fes-ho servir per a preus, pàgines legals i la pàgina d'inici."
 
-#: includes/admin/class-tabs.php:259
+#: includes/admin/class-tabs.php:300
 msgid "Approve by e-mail"
 msgstr "Aprova per correu"
 
-#: includes/admin/class-tabs.php:264
+#: includes/admin/class-tabs.php:305
 msgid ""
 "When a change waits for approval, this person receives a link to see "
 "exactly what would change and approve or reject it, without a WordPress "
@@ -371,11 +497,11 @@ msgstr ""
 "WordPress. L'enllaç funciona 72 hores. Les decisions es prenen en nom teu i "
 "queden registrades amb aquesta adreça."
 
-#: includes/admin/class-tabs.php:270
+#: includes/admin/class-tabs.php:311
 msgid "Save rules"
 msgstr "Desa les regles"
 
-#: includes/admin/class-tabs.php:280
+#: includes/admin/class-tabs.php:321
 msgid ""
 "Other plugins (WooCommerce, Elementor, SEO and form plugins…) can offer "
 "their own abilities to the assistant. Pressley already refuses those that "
@@ -389,55 +515,55 @@ msgstr ""
 "Les habilitats que apareguin després d'actualitzar una extensió queden "
 "bloquejades fins que tornis a desar aquesta llista."
 
-#: includes/admin/class-tabs.php:287
+#: includes/admin/class-tabs.php:328
 msgid "No other plugin offers abilities on this site."
 msgstr "Cap altra extensió no ofereix habilitats en aquest web."
 
-#: includes/admin/class-tabs.php:291
+#: includes/admin/class-tabs.php:332
 msgid "Refused by Pressley: personal data"
 msgstr "Refusada per Pressley: dades personals"
 
-#: includes/admin/class-tabs.php:292
+#: includes/admin/class-tabs.php:333
 msgid "Refused by Pressley: use Pressley’s own tool"
 msgstr "Refusada per Pressley: fes servir l'eina de Pressley"
 
-#: includes/admin/class-tabs.php:293
+#: includes/admin/class-tabs.php:334
 msgid "Refused by Pressley"
 msgstr "Refusada per Pressley"
 
-#: includes/admin/class-tabs.php:294
+#: includes/admin/class-tabs.php:335
 msgid "Reads only"
 msgstr "Només llegeix"
 
-#: includes/admin/class-tabs.php:295
+#: includes/admin/class-tabs.php:336
 msgid "Changes things: follows your Permissions"
 msgstr "Canvia coses: segueix els teus Permisos"
 
-#: includes/admin/class-tabs.php:300
+#: includes/admin/class-tabs.php:341
 msgid "Block"
 msgstr "Bloqueja"
 
-#: includes/admin/class-tabs.php:300
+#: includes/admin/class-tabs.php:341
 msgid "Ability"
 msgstr "Habilitat"
 
-#: includes/admin/class-tabs.php:300
+#: includes/admin/class-tabs.php:341
 msgid "Pressley’s rule"
 msgstr "Regla de Pressley"
 
-#: includes/admin/class-tabs.php:308
+#: includes/admin/class-tabs.php:349
 msgid "New: blocked until you save"
 msgstr "Nova: bloquejada fins que desis"
 
-#: includes/admin/class-tabs.php:317
+#: includes/admin/class-tabs.php:358
 msgid "Save the list"
 msgstr "Desa la llista"
 
-#: includes/admin/class-tabs.php:326
+#: includes/admin/class-tabs.php:367
 msgid "Menu or price list"
 msgstr "Carta o llista de preus"
 
-#: includes/admin/class-tabs.php:328
+#: includes/admin/class-tabs.php:369
 msgid ""
 "Send the assistant a photo or PDF of the menu and ask it to update the "
 "page. It keeps the menu as data and tells you exactly what changed (“Paella "
@@ -448,11 +574,11 @@ msgstr ""
 "ha canviat («Paella 16 € → 18 €, 2 plats fora»). Mostra-la en una pàgina "
 "amb el codi curt:"
 
-#: includes/admin/class-tabs.php:330
+#: includes/admin/class-tabs.php:371
 msgid "Opening hours"
 msgstr "Horaris"
 
-#: includes/admin/class-tabs.php:332
+#: includes/admin/class-tabs.php:373
 msgid ""
 "Ask the assistant to change the hours or add a holiday closing: it updates "
 "every place they appear at once, and the notice disappears by itself after "
@@ -462,11 +588,11 @@ msgstr ""
 "vacances: ho actualitza alhora a tots els llocs on surt, i l'avís "
 "desapareix sol després de l'últim dia. Codis curts:"
 
-#: includes/admin/class-tabs.php:335
+#: includes/admin/class-tabs.php:376
 msgid "Product prices from a spreadsheet"
 msgstr "Preus de productes des d'un full de càlcul"
 
-#: includes/admin/class-tabs.php:337
+#: includes/admin/class-tabs.php:378
 msgid ""
 "Give the assistant the spreadsheet: it first shows what would change (“42 "
 "prices, 3 products not found”) and applies it only when you agree. The "
@@ -476,7 +602,7 @@ msgstr ""
 "preus, 3 productes no trobats») i només ho aplica quan hi estàs d'acord. "
 "Tota la importació és una línia al registre de canvis i un sol Desfés."
 
-#: includes/admin/class-tabs.php:347
+#: includes/admin/class-tabs.php:388
 msgid ""
 "After every plugin, theme or WordPress update, and once a day, the key "
 "pages are loaded as a visitor would see them. If one answers with an error, "
@@ -488,23 +614,23 @@ msgstr ""
 "respon amb un error, mostra un error de PHP o perd la major part del text, "
 "reps un correu i un avís aquí."
 
-#: includes/admin/class-tabs.php:355
+#: includes/admin/class-tabs.php:396
 msgid "Page"
 msgstr "Pàgina"
 
-#: includes/admin/class-tabs.php:355
+#: includes/admin/class-tabs.php:396
 msgid "Last check"
 msgstr "Última revisió"
 
-#: includes/admin/class-tabs.php:355
+#: includes/admin/class-tabs.php:396
 msgid "Result"
 msgstr "Resultat"
 
-#: includes/admin/class-tabs.php:365
+#: includes/admin/class-tabs.php:406
 msgid "Not checked yet"
 msgstr "Encara no revisat"
 
-#: includes/admin/class-tabs.php:369
+#: includes/admin/class-tabs.php:410
 msgid ""
 "Cannot be checked: this server cannot load its own pages. Ask the hosting "
 "provider to allow it (a “loopback request”)."
@@ -513,23 +639,23 @@ msgstr ""
 "pàgines. Demana al proveïdor d'allotjament que ho permeti (una «petició "
 "loopback»)."
 
-#: includes/admin/class-tabs.php:371 includes/admin/class-tabs.php:489
+#: includes/admin/class-tabs.php:412 includes/admin/class-tabs.php:581
 msgid "Looks fine"
 msgstr "Sembla correcte"
 
-#: includes/admin/class-tabs.php:382
+#: includes/admin/class-tabs.php:423
 msgid "Check now"
 msgstr "Revisa ara"
 
-#: includes/admin/class-tabs.php:387
+#: includes/admin/class-tabs.php:428
 msgid "The pages are right as they are now"
 msgstr "Les pàgines estan bé tal com són ara"
 
-#: includes/admin/class-tabs.php:389
+#: includes/admin/class-tabs.php:430
 msgid "More pages to check"
 msgstr "Més pàgines per revisar"
 
-#: includes/admin/class-tabs.php:392
+#: includes/admin/class-tabs.php:433
 msgid ""
 "One address of this site per line. The front page, locked pages and pages "
 "that need two approvals are always checked."
@@ -537,11 +663,11 @@ msgstr ""
 "Una adreça d'aquest web per línia. La pàgina d'inici, les pàgines "
 "bloquejades i les que necessiten dues aprovacions es revisen sempre."
 
-#: includes/admin/class-tabs.php:393
+#: includes/admin/class-tabs.php:434
 msgid "Save pages"
 msgstr "Desa les pàgines"
 
-#: includes/admin/class-tabs.php:403
+#: includes/admin/class-tabs.php:444
 msgid ""
 "Mark a moment before a big round of changes (“before the summer menu”). If "
 "it goes wrong, go back: every change made after it is undone, newest first, "
@@ -551,35 +677,64 @@ msgstr ""
 "d'estiu»). Si surt malament, torna-hi: es desfan tots els canvis fets "
 "després, del més recent al més antic, amb el Desfés de Pressley."
 
-#: includes/admin/class-tabs.php:411
+#: includes/admin/class-tabs.php:452
 msgid "Changes undone: %d."
 msgstr "Canvis desfets: %d."
 
-#: includes/admin/class-tabs.php:422
+#: includes/admin/class-tabs.php:465
 msgid "Before the summer menu"
 msgstr "Abans de la carta d'estiu"
 
-#: includes/admin/class-tabs.php:423
+#: includes/admin/class-tabs.php:466
 msgid "Create a restore point"
 msgstr "Crea un punt de restauració"
 
-#: includes/admin/class-tabs.php:426
+#: includes/admin/class-tabs.php:469
 msgid "Point"
 msgstr "Punt"
 
-#: includes/admin/class-tabs.php:426
+#: includes/admin/class-tabs.php:469
 msgid "Created"
 msgstr "Creat"
 
-#: includes/admin/class-tabs.php:426
+#: includes/admin/class-tabs.php:469
 msgid "Changes since"
 msgstr "Canvis des de llavors"
 
-#: includes/admin/class-tabs.php:440
+#: includes/admin/class-tabs.php:483
 msgid "Go back to this point"
 msgstr "Torna a aquest punt"
 
-#: includes/admin/class-tabs.php:456
+#: includes/admin/class-tabs.php:499
+msgid "Approve for a date"
+msgstr "Aprova per a una data"
+
+#: includes/admin/class-tabs.php:500
+msgid ""
+"Approve a waiting change now so that it goes live at a set time (“the new "
+"prices from 1 January”). Until then the site keeps the current version."
+msgstr ""
+"Aprova ara un canvi pendent perquè es publiqui a una hora concreta («els "
+"preus nous a partir de l'1 de gener»). Fins llavors el web manté la versió "
+"actual."
+
+#: includes/admin/class-tabs.php:513
+msgid "Nothing is waiting for approval."
+msgstr "No hi ha res pendent d'aprovació."
+
+#: includes/admin/class-tabs.php:529
+msgid "Change the time"
+msgstr "Canvia l'hora"
+
+#: includes/admin/class-tabs.php:529
+msgid "Approve for this time"
+msgstr "Aprova per a aquesta hora"
+
+#: includes/admin/class-tabs.php:533
+msgid "Goes live on %s. Clear the time and save to cancel."
+msgstr "Es publica el %s. Esborra l'hora i desa per cancel·lar-ho."
+
+#: includes/admin/class-tabs.php:548
 msgid ""
 "For agencies: see every client site’s waiting changes, this month’s figures "
 "and the site check in one screen, and approve or reject from here. Install "
@@ -591,47 +746,47 @@ msgstr ""
 "d'aquí. Instal·la Pressley Pro al web de l'agència i a cada web de client, "
 "crea una clau de centre a cada web de client i afegeix els webs aquí sota."
 
-#: includes/admin/class-tabs.php:469
+#: includes/admin/class-tabs.php:561
 msgid "Client sites"
 msgstr "Webs de clients"
 
-#: includes/admin/class-tabs.php:471
+#: includes/admin/class-tabs.php:563
 msgid "Site"
 msgstr "Web"
 
-#: includes/admin/class-tabs.php:471 includes/dossier/class-report.php:272
+#: includes/admin/class-tabs.php:563 includes/dossier/class-report.php:277
 msgid "Waiting"
 msgstr "En espera"
 
-#: includes/admin/class-tabs.php:471
+#: includes/admin/class-tabs.php:563
 msgid "This month"
 msgstr "Aquest mes"
 
-#: includes/admin/class-tabs.php:496
+#: includes/admin/class-tabs.php:588
 msgid "Remove"
 msgstr "Treu"
 
-#: includes/admin/class-tabs.php:504
+#: includes/admin/class-tabs.php:596
 msgid "Waiting for approval on client sites"
 msgstr "Pendents d'aprovació als webs de clients"
 
-#: includes/admin/class-tabs.php:506
+#: includes/admin/class-tabs.php:598
 msgid "Nothing is waiting."
 msgstr "No hi ha res pendent."
 
-#: includes/admin/class-tabs.php:520
+#: includes/admin/class-tabs.php:612
 msgid "Approve"
 msgstr "Aprova"
 
-#: includes/admin/class-tabs.php:521 includes/operations/class-approval-links.php:160
+#: includes/admin/class-tabs.php:613 includes/operations/class-approval-links.php:160
 msgid "Reject"
 msgstr "Rebutja"
 
-#: includes/admin/class-tabs.php:530
+#: includes/admin/class-tabs.php:622
 msgid "Policy template"
 msgstr "Plantilla de política"
 
-#: includes/admin/class-tabs.php:532
+#: includes/admin/class-tabs.php:624
 msgid ""
 "Copy this site’s rules (approval lock, quiet hours, hidden-instruction "
 "protection, two people for the front page) to every client site."
@@ -640,15 +795,15 @@ msgstr ""
 "silenci, protecció contra instruccions amagades, dues persones per a la "
 "pàgina d'inici) a tots els webs de clients."
 
-#: includes/admin/class-tabs.php:536
+#: includes/admin/class-tabs.php:628
 msgid "Apply to every site"
 msgstr "Aplica a tots els webs"
 
-#: includes/admin/class-tabs.php:541
+#: includes/admin/class-tabs.php:633
 msgid "Add client sites"
 msgstr "Afegeix webs de clients"
 
-#: includes/admin/class-tabs.php:546
+#: includes/admin/class-tabs.php:638
 msgid ""
 "One site per line: name | address | hub key. You can paste a whole list at "
 "once, for example exported from another site manager and completed with the "
@@ -658,29 +813,29 @@ msgstr ""
 "sencera d'un cop, per exemple exportada d'un altre gestor de webs i "
 "completada amb les claus."
 
-#: includes/admin/class-tabs.php:547
+#: includes/admin/class-tabs.php:639
 msgid "Add sites"
 msgstr "Afegeix els webs"
 
-#: includes/admin/class-tabs.php:550
+#: includes/admin/class-tabs.php:642
 msgid "This site’s hub key"
 msgstr "Clau de centre d'aquest web"
 
-#: includes/admin/class-tabs.php:551
+#: includes/admin/class-tabs.php:643
 msgid "A hub can reach this site. Creating a new key replaces the old one."
 msgstr ""
 "Un centre pot accedir a aquest web. Crear una clau nova substitueix "
 "l'anterior."
 
-#: includes/admin/class-tabs.php:551
+#: includes/admin/class-tabs.php:643
 msgid "No hub can reach this site."
 msgstr "Cap centre no pot accedir a aquest web."
 
-#: includes/admin/class-tabs.php:555
+#: includes/admin/class-tabs.php:647
 msgid "Create a hub key"
 msgstr "Crea una clau de centre"
 
-#: includes/admin/class-tabs.php:557
+#: includes/admin/class-tabs.php:649
 msgid "Remove the key"
 msgstr "Elimina la clau"
 
@@ -694,18 +849,38 @@ msgstr ""
 
 #: includes/class-plugin.php:33
 msgid ""
-"Pressley Pro needs Pressley 0.4 or newer, and this site has %s. Update "
+"Pressley Pro needs Pressley 0.5 or newer, and this site has %s. Update "
 "Pressley; until then the Pro features stay off and nothing else changes."
 msgstr ""
-"Pressley Pro necessita Pressley 0.4 o posterior, i aquest web té la %s. "
+"Pressley Pro necessita Pressley 0.5 o posterior, i aquest web té la %s. "
 "Actualitza Pressley; mentrestant les funcions Pro queden desactivades i no "
 "canvia res més."
 
-#: includes/dossier/class-dossier.php:271
+#: includes/dossier/class-dossier.php:274
 msgid "e-mail link"
 msgstr "enllaç per correu"
 
-#: includes/dossier/class-export.php:254 includes/hub/class-panel.php:116 includes/operations/class-restore-points.php:144
+#: includes/dossier/class-export.php:179 includes/dossier/class-export.php:212
+msgid "This is not a signed Pressley export."
+msgstr "Això no és una exportació signada de Pressley."
+
+#: includes/dossier/class-export.php:187
+msgid "Entry %d was changed, removed or moved after the export was made."
+msgstr "La línia %d s'ha modificat, tret o mogut després de fer l'exportació."
+
+#: includes/dossier/class-export.php:194
+msgid "The signature does not match: the file was changed after it was signed."
+msgstr "La signatura no coincideix: el fitxer s'ha modificat després de signar-lo."
+
+#: includes/dossier/class-export.php:201
+msgid "Intact, and signed by this site."
+msgstr "Intacte i signat per aquest web."
+
+#: includes/dossier/class-export.php:201
+msgid "Intact, but signed by another site or an earlier key."
+msgstr "Intacte, però signat per un altre web o amb una clau anterior."
+
+#: includes/dossier/class-export.php:400 includes/hub/class-panel.php:116 includes/operations/class-restore-points.php:144 includes/operations/class-schedule.php:135
 msgid "This needs an active Pressley Pro licence."
 msgstr "Això necessita una llicència activa de Pressley Pro."
 
@@ -757,39 +932,39 @@ msgstr "novembre"
 msgid "December"
 msgstr "desembre"
 
-#: includes/dossier/class-report.php:68
+#: includes/dossier/class-report.php:69
 msgid "Changes to %1$s — %2$s"
 msgstr "Canvis a %1$s — %2$s"
 
-#: includes/dossier/class-report.php:108
+#: includes/dossier/class-report.php:112
 msgid "Print or save as PDF"
 msgstr "Imprimeix o desa en PDF"
 
-#: includes/dossier/class-report.php:109
+#: includes/dossier/class-report.php:113
 msgid "Back"
 msgstr "Torna"
 
-#: includes/dossier/class-report.php:121
+#: includes/dossier/class-report.php:126
 msgid "Prepared by %s"
 msgstr "Preparat per %s"
 
-#: includes/dossier/class-report.php:133
+#: includes/dossier/class-report.php:138
 msgid "Changes made"
 msgstr "Canvis fets"
 
-#: includes/dossier/class-report.php:134
+#: includes/dossier/class-report.php:139
 msgid "Approved by a person"
 msgstr "Aprovats per una persona"
 
-#: includes/dossier/class-report.php:135
+#: includes/dossier/class-report.php:140
 msgid "Proposals rejected"
 msgstr "Propostes rebutjades"
 
-#: includes/dossier/class-report.php:136
+#: includes/dossier/class-report.php:141
 msgid "Changes undone"
 msgstr "Canvis desfets"
 
-#: includes/dossier/class-report.php:143
+#: includes/dossier/class-report.php:148
 msgid ""
 "Items an assistant changed again after a person approved them: %s. They are "
 "marked below; the earlier approval no longer covers their current text."
@@ -798,27 +973,27 @@ msgstr ""
 "aprovés: %s. Estan marcats aquí sota; l'aprovació anterior ja no cobreix el "
 "text actual."
 
-#: includes/dossier/class-report.php:149
+#: includes/dossier/class-report.php:154
 msgid "No changes were made this month."
 msgstr "Aquest mes no s'ha fet cap canvi."
 
-#: includes/dossier/class-report.php:154
+#: includes/dossier/class-report.php:159
 msgid "Date"
 msgstr "Data"
 
-#: includes/dossier/class-report.php:155
+#: includes/dossier/class-report.php:160
 msgid "Change"
 msgstr "Canvi"
 
-#: includes/dossier/class-report.php:156
+#: includes/dossier/class-report.php:161
 msgid "Asked by"
 msgstr "Demanat per"
 
-#: includes/dossier/class-report.php:157
+#: includes/dossier/class-report.php:162
 msgid "Review"
 msgstr "Revisió"
 
-#: includes/dossier/class-report.php:169
+#: includes/dossier/class-report.php:174
 msgid ""
 "Every change was copied before it was made and can be undone from the "
 "site’s change log."
@@ -826,27 +1001,27 @@ msgstr ""
 "Abans de cada canvi se'n va fer una còpia, i es pot desfer des del registre "
 "de canvis del web."
 
-#: includes/dossier/class-report.php:172
+#: includes/dossier/class-report.php:177
 msgid "Report produced on %s."
 msgstr "Informe generat el %s."
 
-#: includes/dossier/class-report.php:244
+#: includes/dossier/class-report.php:249
 msgid "Undone afterwards."
 msgstr "Desfet després."
 
-#: includes/dossier/class-report.php:247
+#: includes/dossier/class-report.php:252
 msgid "Still waiting for approval; not live."
 msgstr "Encara espera aprovació; no és públic."
 
-#: includes/dossier/class-report.php:250
+#: includes/dossier/class-report.php:255
 msgid "Proposal expired without a decision; never went live."
 msgstr "La proposta va caducar sense decisió; no es va publicar mai."
 
-#: includes/dossier/class-report.php:253
+#: includes/dossier/class-report.php:258
 msgid "Changed by an assistant after a person had approved it."
 msgstr "Canviat per un assistent després que una persona l'hagués aprovat."
 
-#: includes/dossier/class-report.php:255
+#: includes/dossier/class-report.php:260
 msgid ""
 "Proposed by an assistant after a person had approved the item, so it was "
 "held for approval."
@@ -854,19 +1029,19 @@ msgstr ""
 "Proposat per un assistent després que una persona hagués aprovat l'element; "
 "per això va esperar aprovació."
 
-#: includes/dossier/class-report.php:262
+#: includes/dossier/class-report.php:267
 msgid "via %s"
 msgstr "amb %s"
 
-#: includes/dossier/class-report.php:268
+#: includes/dossier/class-report.php:273
 msgid "Approved"
 msgstr "Aprovat"
 
-#: includes/dossier/class-report.php:270
+#: includes/dossier/class-report.php:275
 msgid "Rejected"
 msgstr "Rebutjat"
 
-#: includes/dossier/class-report.php:274
+#: includes/dossier/class-report.php:279
 msgid "No review"
 msgstr "Sense revisió"
 
@@ -988,7 +1163,11 @@ msgstr "Enllaç nou: %s"
 msgid "Approve and publish"
 msgstr "Aprova i publica"
 
-#: includes/policy/class-connections.php:84
+#: includes/operations/class-schedule.php:116
+msgid "[%s] A scheduled change could not go live"
+msgstr "[%s] Un canvi programat no s'ha pogut publicar"
+
+#: includes/policy/class-connections.php:88
 msgid "Access key (Claude Code, Cursor, local models)"
 msgstr "Clau d'accés (Claude Code, Cursor, models locals)"
 
@@ -1002,7 +1181,34 @@ msgstr ""
 "passat. No s'ha fet res. Demana al propietari que l'allargui a Pressley → "
 "Pro → Política."
 
-#: includes/policy/class-policy.php:80
+#: includes/policy/class-policy.php:79
+msgid ""
+"This connection may only be used from the addresses the site owner listed, "
+"and this call came from another one. Nothing was done."
+msgstr ""
+"Aquesta connexió només es pot fer servir des de les adreces que el "
+"propietari del web ha indicat, i aquesta crida ve d'una altra. No s'ha fet "
+"res."
+
+#: includes/policy/class-policy.php:86
+msgid ""
+"The site owner limited this connection to other parts of the site; this "
+"tool is outside them. Nothing was done."
+msgstr ""
+"El propietari del web ha limitat aquesta connexió a altres parts del web; "
+"aquesta eina en queda fora. No s'ha fet res."
+
+#: includes/policy/class-policy.php:97
+msgid ""
+"The site owner lets this connection work only on drafts. This would change "
+"something already published, so nothing was done. Create a draft copy "
+"instead, or ask the site owner."
+msgstr ""
+"El propietari del web només deixa treballar aquesta connexió amb "
+"esborranys. Això canviaria una cosa ja publicada, així que no s'ha fet res. "
+"Crea'n una còpia en esborrany o pregunta al propietari."
+
+#: includes/policy/class-policy.php:104
 msgid ""
 "The site owner made this connection read-only: it can look at the site but "
 "not change it. Nothing was changed. Tell the person what you would change "
@@ -1012,7 +1218,7 @@ msgstr ""
 "el web però no canviar-lo. No s'ha canviat res. Explica a la persona què "
 "canviaries."
 
-#: includes/policy/class-policy.php:89
+#: includes/policy/class-policy.php:113
 msgid ""
 "This connection may make %d changes a day and has used them all. Nothing "
 "was changed. It can continue tomorrow, or the site owner can raise the "
@@ -1022,7 +1228,7 @@ msgstr ""
 "canviat res. Pot continuar demà, o el propietari pot augmentar el límit a "
 "Pressley → Pro → Política."
 
-#: includes/policy/class-policy.php:147
+#: includes/policy/class-policy.php:171
 msgid ""
 "Your approval is recorded. This page needs a second person to approve the "
 "change before it goes live; until then the site keeps showing the earlier "
@@ -1032,7 +1238,7 @@ msgstr ""
 "segona persona aprovi el canvi abans de publicar-lo; mentrestant el web "
 "continua mostrant la versió anterior."
 
-#: includes/policy/class-policy.php:154
+#: includes/policy/class-policy.php:178
 msgid ""
 "You already approved this change. A different person must give the second "
 "approval."

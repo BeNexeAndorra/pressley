@@ -48,6 +48,13 @@ final class Settings {
 			'approval_email'   => '',
 			'approval_user'    => 0,
 			'watch_urls'       => '',
+			'mask_personal'    => true,
+			'report_email'     => '',
+			'brand_name'       => '',
+			'brand_owner'      => 0,
+			'brand_hide_pro'   => false,
+			'legal_hold'       => false,
+			'export_redact'    => false,
 		);
 	}
 
@@ -116,6 +123,13 @@ final class Settings {
 			'two_person_ids'   => array_values( array_unique( array_filter( array_map( 'absint', is_array( $raw['two_person_ids'] ?? null ) ? $raw['two_person_ids'] : wp_parse_id_list( (string) ( $raw['two_person_ids'] ?? '' ) ) ) ) ) ),
 			'approval_email'   => sanitize_email( (string) ( $raw['approval_email'] ?? '' ) ),
 			'approval_user'    => absint( $raw['approval_user'] ?? 0 ),
+			'mask_personal'    => array_key_exists( 'mask_personal', $raw ) ? (bool) $raw['mask_personal'] : $defaults['mask_personal'],
+			'report_email'     => sanitize_email( (string) ( $raw['report_email'] ?? '' ) ),
+			'brand_name'       => mb_substr( sanitize_text_field( (string) ( $raw['brand_name'] ?? '' ) ), 0, 40 ),
+			'brand_owner'      => absint( $raw['brand_owner'] ?? 0 ),
+			'brand_hide_pro'   => ! empty( $raw['brand_hide_pro'] ),
+			'legal_hold'       => ! empty( $raw['legal_hold'] ),
+			'export_redact'    => ! empty( $raw['export_redact'] ),
 			'watch_urls'       => implode( "\n", array_slice( array_filter( array_map( 'esc_url_raw', preg_split( '/\s+/', (string) ( $raw['watch_urls'] ?? '' ) ) ) ), 0, 15 ) ),
 		);
 	}

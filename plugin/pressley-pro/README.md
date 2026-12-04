@@ -21,6 +21,7 @@ and bridge, operations and hub, site check, and the business jobs).
 | `pressley_tool_groups` filter | Add the menu, hours and price-import tools as `pressley/*` abilities, with copies, approval and Undo. |
 | `pressley_foreign_ability_ran` action | Mark a connection that read visitors' text (hidden-instruction protection). |
 | `pressley_foreign_ability_policy` filter | Add the owner's blocks and unreviewed abilities to Pressley's list. Only adds. |
+| `pressley_tool_result` filter | Mask personal data in what other plugins' abilities return to the assistant. |
 | `Request_Context::connection()` | Tell connections apart (`oauth:<grant>` or `key`). |
 
 Pressley's safety features live in the free plugin and are never registered in Pro's

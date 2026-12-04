@@ -255,8 +255,11 @@ The plugin is **free and GPL-2.0-or-later**. Not free-with-an-asterisk:
 record of who approved each AI change and with which role, monthly client reports in
 four languages, rules per connection (read-only, review, end date, daily limit, quiet
 hours, two approvers for key pages, protection against instructions hidden in
-visitors' text), the owner's rules for other plugins' abilities, restore points,
-approval by e-mail link, a hub for many client sites, a site check after every update,
+visitors' text, areas and caller addresses, drafts only), personal data masked
+before it reaches the assistant, the owner's rules for other plugins' abilities,
+restore points, approval for a date or by e-mail link, bulk find and replace and SEO
+with a dry run and one Undo, signed exports, white label, a hub for many client
+sites, a site check after every update,
 and three jobs a business recognises: the menu from a photo, opening hours in one
 place, and prices from a spreadsheet. It attaches through hooks the free plugin offers
 to any add-on, and it can only make Pressley stricter. Nothing in the free plugin moves

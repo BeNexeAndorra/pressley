@@ -284,6 +284,10 @@ final class Mcp_Server {
 		 * @param mixed  $result Result or WP_Error.
 		 */
 		do_action( 'pressley_foreign_ability_ran', $name, $result );
+		if ( ! is_wp_error( $result ) ) {
+			/** This filter is documented in includes/class-recorder.php */
+			$result = apply_filters( 'pressley_tool_result', $result, array( 'name' => $name ) );
+		}
 		return is_wp_error( $result ) ? self::error_result( $result ) : self::text_result( $result );
 	}
 

@@ -4,6 +4,34 @@ Notable changes to the Pressley WordPress plugin. The plugin is free and
 GPL-2.0-or-later. Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
 in the free plugin is ever moved into it or limited because of it.
 
+## 0.5.0 — 4 December 2026
+
+### Free plugin
+
+- The `pressley_tool_result` filter (API version 3), so an add-on can mask personal
+  data in what the assistant reads.
+
+### Pressley Pro 0.5.0
+
+Closes the gaps with the paid tiers of Royal MCP Pro, miniOrange, WPVibe Agency and
+MainWP:
+
+- **Connection scopes:** each connection limited to parts of the site (content,
+  design, shop, system) and to the caller addresses the owner lists; a new
+  **drafts only** access level.
+- **Personal data masking:** e-mail addresses, phone numbers, IBANs and card numbers
+  are masked in what other plugins (orders, forms, comments) hand to the assistant.
+- **Bulk operations with a dry run and one Undo:** find and replace across the
+  site's content, excerpts, titles and Elementor layouts; SEO titles and descriptions
+  in bulk (Yoast SEO, Rank Math).
+- **Approve for a date:** a waiting change goes live at a set time.
+- **Monthly report e-mailed to the client** automatically.
+- **Signed export:** every line chained to the one before and the whole signed with
+  the site's Ed25519 key, with a check in the dashboard; redaction of e-mails and
+  phones in exports; legal hold.
+- **White label:** the agency's name in the menu, and Pressley Pro hidden from the
+  client's administrators (the change log, permissions and connection stay visible).
+
 ## 0.4.0 — 4 December 2026
 
 ### Free plugin

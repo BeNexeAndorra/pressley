@@ -65,6 +65,9 @@ final class Dossier {
 	 * @param int $days Days.
 	 */
 	public static function retention( $days ): int {
+		if ( Features::enabled( 'legal_hold' ) && Settings::get( 'legal_hold' ) ) {
+			return 3650; // Legal hold: nothing is pruned until it is lifted.
+		}
 		return Features::enabled( 'long_retention' ) ? max( (int) $days, Features::RETENTION_DAYS ) : (int) $days;
 	}
 

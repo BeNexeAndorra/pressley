@@ -3,7 +3,7 @@
  * Plugin Name:       Pressley Pro
  * Plugin URI:        https://ne-xe.com/pressley
  * Description:       Adds to Pressley the record agencies answer for: who approved each AI change, with which role, and whether an assistant touched it again afterwards, plus exports and monthly client reports.
- * Version:           0.4.0
+ * Version:           0.5.0
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Requires Plugins:  pressley
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PRESSLEY_PRO_VERSION', '0.4.0' );
+define( 'PRESSLEY_PRO_VERSION', '0.5.0' );
 define( 'PRESSLEY_PRO_FILE', __FILE__ );
 define( 'PRESSLEY_PRO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PRESSLEY_PRO_URL', plugin_dir_url( __FILE__ ) );
@@ -29,7 +29,7 @@ define( 'PRESSLEY_PRO_URL', plugin_dir_url( __FILE__ ) );
  * Lowest PRESSLEY_API_VERSION of the free plugin this add-on works with. The
  * comparison is on this integer, never on the version string.
  */
-define( 'PRESSLEY_PRO_REQUIRED_API', 2 );
+define( 'PRESSLEY_PRO_REQUIRED_API', 3 );
 
 require_once PRESSLEY_PRO_DIR . 'includes/class-autoloader.php';
 Pressley\Pro\Autoloader::register();

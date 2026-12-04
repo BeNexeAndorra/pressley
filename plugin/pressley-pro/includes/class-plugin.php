@@ -30,7 +30,7 @@ final class Plugin {
 		}
 		if ( ! defined( 'PRESSLEY_API_VERSION' ) || (int) PRESSLEY_API_VERSION < PRESSLEY_PRO_REQUIRED_API ) {
 			/* translators: %s: version of the free plugin that is installed. */
-			return sprintf( __( 'Pressley Pro needs Pressley 0.4 or newer, and this site has %s. Update Pressley; until then the Pro features stay off and nothing else changes.', 'pressley-pro' ), (string) PRESSLEY_VERSION );
+			return sprintf( __( 'Pressley Pro needs Pressley 0.5 or newer, and this site has %s. Update Pressley; until then the Pro features stay off and nothing else changes.', 'pressley-pro' ), (string) PRESSLEY_VERSION );
 		}
 		return '';
 	}
@@ -54,6 +54,10 @@ final class Plugin {
 		Reliability\Watch::register();
 		Operations\Approval_Links::register();
 		Hub\Child::register();
+		Privacy\Masking::register();
+		Operations\Schedule::register();
+		Dossier\Mailer::register();
+		Branding\White_Label::register();
 		if ( is_admin() ) {
 			Admin\Admin::register();
 			Dossier\Export::register();

@@ -26,7 +26,16 @@ final class Features {
 		'client_report'       => 'solo',   // Monthly report in the client's language.
 		'agency_brand'        => 'studio', // The agency's name and logo on the report.
 		// Pillar 2: policy.
-		'connection_profiles' => 'solo',   // Read-only / review / full, per connection.
+		'connection_profiles' => 'solo',   // Read-only / review / drafts only / full, per connection.
+		'connection_scopes'   => 'solo',   // Areas and caller addresses, per connection.
+		'data_masking'        => 'solo',   // Personal data masked in what other plugins hand to the assistant.
+		'scheduled_approval'  => 'solo',   // Approve now, go live at a date and time.
+		'report_email'        => 'solo',   // The monthly report e-mailed to the client.
+		'export_redaction'    => 'solo',   // E-mail addresses and phone numbers removed from exports.
+		'bulk'                => 'studio', // Site-wide find and replace, SEO in bulk: dry run and one Undo.
+		'white_label'         => 'studio', // The agency's name instead of Pressley; Pro hidden from the client.
+		'signed_export'       => 'studio', // Exports signed so tampering shows.
+		'legal_hold'          => 'studio', // Keep every copy until the hold is lifted.
 		'expiring_access'     => 'solo',   // A connection that stops working after 24 hours or 7 days.
 		'change_budget'       => 'solo',   // At most N changes a day per connection.
 		'quiet_hours'         => 'solo',   // Changes made in quiet hours wait for approval.

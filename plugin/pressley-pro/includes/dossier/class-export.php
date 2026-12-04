@@ -22,6 +22,9 @@ final class Export {
 
 	public const CSV_ACTION    = 'pressley_pro_export_csv';
 	public const REPORT_ACTION = 'pressley_pro_report';
+	public const SIGNED_ACTION = 'pressley_pro_export_signed';
+	public const VERIFY_ACTION = 'pressley_pro_verify';
+	public const KEY_OPTION    = 'pressley_pro_signing_key';
 
 	/**
 	 * Statuses that belong in the record.
@@ -34,6 +37,8 @@ final class Export {
 	public static function register(): void {
 		add_action( 'admin_post_' . self::CSV_ACTION, array( __CLASS__, 'download_csv' ) );
 		add_action( 'admin_post_' . self::REPORT_ACTION, array( __CLASS__, 'render_report' ) );
+		add_action( 'admin_post_' . self::SIGNED_ACTION, array( __CLASS__, 'download_signed' ) );
+		add_action( 'admin_post_' . self::VERIFY_ACTION, array( __CLASS__, 'verify_upload' ) );
 	}
 
 	/**
@@ -100,11 +105,152 @@ final class Export {
 		}
 		fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- streaming a download. BOM so spreadsheet apps read UTF-8.
 		fputcsv( $out, self::csv_header(), ',', '"', '\\' );
+		$redact = Features::enabled( 'export_redaction' ) && Settings::get( 'export_redact' );
 		foreach ( self::rows( $start, $end ) as $row ) {
-			fputcsv( $out, array_map( array( __CLASS__, 'cell' ), self::csv_line( $row ) ), ',', '"', '\\' );
+			$line = self::csv_line( $row );
+			if ( $redact ) {
+				$line = array_map( array( \Pressley\Pro\Privacy\Masking::class, 'mask' ), $line );
+			}
+			fputcsv( $out, array_map( array( __CLASS__, 'cell' ), $line ), ',', '"', '\\' );
 		}
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streaming a download.
 		exit;
+	}
+
+	/**
+	 * Streams a signed JSON export: every entry carries the hash of the one
+	 * before it, and the last hash is signed with this site's Ed25519 key. Any
+	 * edit, deletion or reordering breaks the chain or the signature.
+	 */
+	public static function download_signed(): void {
+		self::check_request( self::SIGNED_ACTION, 'signed_export' );
+		$from  = self::date_param( 'from', wp_date( 'Y-m-01' ) );
+		$to    = self::date_param( 'to', wp_date( 'Y-m-d' ) );
+		$zone  = wp_timezone();
+		$start = ( new \DateTimeImmutable( $from . ' 00:00:00', $zone ) )->getTimestamp();
+		$end   = ( new \DateTimeImmutable( $to . ' 00:00:00', $zone ) )->modify( '+1 day' )->getTimestamp();
+		$head  = self::csv_header();
+		$prev  = '';
+		$items = array();
+		foreach ( self::rows( $start, $end ) as $row ) {
+			$entry         = array_combine( $head, self::csv_line( $row ) );
+			$entry['prev'] = $prev;
+			$prev          = hash( 'sha256', $prev . wp_json_encode( $entry, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );
+			$entry['hash'] = $prev;
+			$items[]       = $entry;
+		}
+		$keys                   = self::keys();
+		$document               = array(
+			'format'    => 'pressley-dossier-1',
+			'site'      => home_url( '/' ),
+			'from'      => $from,
+			'to'        => $to,
+			'generated' => gmdate( 'c' ),
+			'entries'   => $items,
+			'last_hash' => $prev,
+			'algorithm' => 'Ed25519 over "site|from|to|generated|last_hash"',
+		);
+		$document['public_key'] = base64_encode( $keys['public'] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- key encoding.
+		$document['signature']  = base64_encode( sodium_crypto_sign_detached( self::signed_message( $document ), $keys['secret'] ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- signature encoding.
+
+		nocache_headers();
+		header( 'Content-Type: application/json; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="pressley-dossier-' . $from . '-' . $to . '.signed.json"' );
+		echo wp_json_encode( $document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON download.
+		exit;
+	}
+
+	/**
+	 * Checks a signed export: chain, signature, and whether this site signed it.
+	 *
+	 * @param array<string,mixed> $document Decoded export.
+	 * @return array{valid:bool,ours:bool,entries:int,message:string}
+	 */
+	public static function verify( array $document ): array {
+		$fail = static function ( string $message ): array {
+			return array(
+				'valid'   => false,
+				'ours'    => false,
+				'entries' => 0,
+				'message' => $message,
+			);
+		};
+		if ( 'pressley-dossier-1' !== ( $document['format'] ?? '' ) || ! is_array( $document['entries'] ?? null ) ) {
+			return $fail( __( 'This is not a signed Pressley export.', 'pressley-pro' ) );
+		}
+		$prev = '';
+		foreach ( $document['entries'] as $index => $entry ) {
+			$hash = (string) ( $entry['hash'] ?? '' );
+			unset( $entry['hash'] );
+			if ( ( $entry['prev'] ?? null ) !== $prev || hash( 'sha256', $prev . wp_json_encode( $entry, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ) !== $hash ) {
+				/* translators: %d: line number. */
+				return $fail( sprintf( __( 'Entry %d was changed, removed or moved after the export was made.', 'pressley-pro' ), (int) $index + 1 ) );
+			}
+			$prev = $hash;
+		}
+		$public    = base64_decode( (string) ( $document['public_key'] ?? '' ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- key encoding.
+		$signature = base64_decode( (string) ( $document['signature'] ?? '' ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- signature encoding.
+		if ( ( $document['last_hash'] ?? '' ) !== $prev || ! $public || ! $signature || SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES !== strlen( $public ) || SODIUM_CRYPTO_SIGN_BYTES !== strlen( $signature ) || ! sodium_crypto_sign_verify_detached( $signature, self::signed_message( $document ), $public ) ) {
+			return $fail( __( 'The signature does not match: the file was changed after it was signed.', 'pressley-pro' ) );
+		}
+		$ours = hash_equals( self::keys()['public'], $public );
+		return array(
+			'valid'   => true,
+			'ours'    => $ours,
+			'entries' => count( $document['entries'] ),
+			'message' => $ours ? __( 'Intact, and signed by this site.', 'pressley-pro' ) : __( 'Intact, but signed by another site or an earlier key.', 'pressley-pro' ),
+		);
+	}
+
+	/**
+	 * Admin form: upload an export to check it.
+	 */
+	public static function verify_upload(): void {
+		self::check_request( self::VERIFY_ACTION, 'signed_export' );
+		$file   = isset( $_FILES['export']['tmp_name'] ) ? sanitize_text_field( (string) $_FILES['export']['tmp_name'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked in check_request().
+		$data   = ( '' !== $file && is_uploaded_file( $file ) ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reading an uploaded file.
+		$result = is_array( $data ) ? self::verify( $data ) : array( 'message' => __( 'This is not a signed Pressley export.', 'pressley-pro' ) );
+		set_transient( 'pressley_pro_verify_' . get_current_user_id(), $result, 5 * MINUTE_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'admin.php?page=pressley-pro&verified=1' ) );
+		exit;
+	}
+
+	/**
+	 * This site's signing keys, created on first use.
+	 *
+	 * @return array{public:string,secret:string}
+	 */
+	public static function keys(): array {
+		$stored = get_option( self::KEY_OPTION );
+		if ( is_array( $stored ) && ! empty( $stored['public'] ) && ! empty( $stored['secret'] ) ) {
+			return array(
+				'public' => (string) base64_decode( $stored['public'] ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- key storage.
+				'secret' => (string) base64_decode( $stored['secret'] ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- key storage.
+			);
+		}
+		$pair = sodium_crypto_sign_keypair();
+		$keys = array(
+			'public' => sodium_crypto_sign_publickey( $pair ),
+			'secret' => sodium_crypto_sign_secretkey( $pair ),
+		);
+		update_option(
+			self::KEY_OPTION,
+			array(
+				'public' => base64_encode( $keys['public'] ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- key storage.
+				'secret' => base64_encode( $keys['secret'] ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- key storage.
+			),
+			false
+		);
+		return $keys;
+	}
+
+	/**
+	 * What the signature covers.
+	 *
+	 * @param array<string,mixed> $document Export.
+	 */
+	private static function signed_message( array $document ): string {
+		return implode( '|', array( (string) $document['site'], (string) $document['from'], (string) $document['to'], (string) $document['generated'], (string) $document['last_hash'] ) );
 	}
 
 	/**

@@ -3,7 +3,7 @@
  * Plugin Name:       Pressley
  * Plugin URI:        https://github.com/BeNexeAndorra/pressley
  * Description:       The butler for your website. Connect an AI assistant to WordPress safely: you decide what it may touch, every change is logged and can be undone.
- * Version:           0.4.0
+ * Version:           0.5.0
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Nexe
@@ -17,13 +17,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PRESSLEY_VERSION', '0.4.0' );
+define( 'PRESSLEY_VERSION', '0.5.0' );
 
 /*
  * Contract with add-ons (Pressley Pro). It moves only when a hook, filter or
  * public method that add-ons rely on changes, not on every release.
  */
-define( 'PRESSLEY_API_VERSION', 2 );
+define( 'PRESSLEY_API_VERSION', 3 );
 define( 'PRESSLEY_DB_VERSION', '1' );
 define( 'PRESSLEY_FILE', __FILE__ );
 define( 'PRESSLEY_DIR', plugin_dir_path( __FILE__ ) );
