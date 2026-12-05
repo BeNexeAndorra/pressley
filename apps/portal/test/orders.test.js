@@ -69,7 +69,7 @@ test('an order gives a reference, instructions and two emails', async () => {
 	const location = String(response.headers.get('location'));
 	assert.match(location, /^\/buy\/order\/[A-Za-z0-9_-]{32}$/);
 	const page = await (await client.get(location)).text();
-	const reference = /<p class="license-key">(PRS-[A-Z0-9]{6})<\/p>/.exec(page)?.[1];
+	const reference = /<p class="buy-ref" id="order-ref">(PRS-[A-Z0-9]{6})<\/p>/.exec(page)?.[1];
 	assert.ok(reference);
 	assert.match(page, /AD71 0003 1101 1037 9211 0102/);
 	assert.match(page, /Nexe Disseny Digital/);

@@ -350,7 +350,7 @@ test('the stylesheet and the bundled assets follow the brand and the CSP', () =>
 	const css = readFileSync(join(ROOT, 'public', 'app.css'), 'utf8');
 	assert.doesNotMatch(css, /@import|https?:\/\//, 'the stylesheet loads nothing from elsewhere');
 	const fonts = [...css.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]);
-	assert.equal(fonts.length, 8);
+	assert.equal(fonts.length, 16);
 	for (const font of fonts) assert.ok(existsSync(join(ROOT, 'public', font)), font);
 	assert.ok(readFileSync(join(ROOT, 'public', 'fonts', 'OFL.txt'), 'utf8').includes('SIL OPEN FONT LICENSE Version 1.1'));
 
@@ -363,4 +363,5 @@ test('the stylesheet and the bundled assets follow the brand and the CSP', () =>
 	const js = readFileSync(join(ROOT, 'public', 'app.js'), 'utf8');
 	assert.ok(js.split('\n').filter((line) => line.trim() && !line.trim().startsWith('//')).length <= 15, 'app.js stays a few lines');
 	assert.doesNotMatch(js, /innerHTML|eval\(|document\.write/);
+	assert.doesNotMatch(readFileSync(join(ROOT, 'public', 'buy.js'), 'utf8'), /innerHTML|eval\(|document\.write/);
 });

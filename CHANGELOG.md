@@ -17,6 +17,7 @@ in the free plugin is ever moved into it or limited because of it.
   owner gets a notice with a link to the order. "Payment received" in Staff → Orders
   issues the licence and emails the key.
 - `scripts/deploy.sh` updates the portal on the server from GitHub and restarts it.
+- Redesigned order form and order page in the ne-xe.com style: plan cards with what each includes, founder licences, payment method cards, a live order summary, copy buttons for IBAN, amount and reference.
 
 ## 0.5.1 — 5 December 2026
 

@@ -19,3 +19,4 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 	const field = document.getElementById(button.dataset.copy);
 	button.addEventListener('click', () => field?.select() ?? navigator.clipboard?.writeText(field?.value ?? ''));
 }
+

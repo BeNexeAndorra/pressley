@@ -34,7 +34,7 @@ test('every translation is filled in and keeps the placeholders of the source', 
 
 test('translations are real translations, not copies of the English text', () => {
 	// Words that are legitimately the same in several languages.
-	const shared = /^(plan\.name\.|duration\.|channel\.(portal|email|whatsapp|assistant)|contact\.email|plan\.usage_time|role\.client|nav\.sites|staff\.sites\.title|staff\.filter\.site|staff\.request\.site|report\.site|report\.plan|staff\.request\.plan|staff\.site\.plan|staff\.request\.channel|staff\.filter\.channel|nav\.licenses|license\.status\.active|staff\.licenses\.count\.|staff\.license\.versions|nav\.releases|staff\.releases\.version|order\.method\.paypal|order\.pay\.iban|staff\.orders\.pending_count\.)/;
+	const shared = /^(plan\.name\.|duration\.|channel\.(portal|email|whatsapp|assistant)|contact\.email|plan\.usage_time|role\.client|nav\.sites|staff\.sites\.title|staff\.filter\.site|staff\.request\.site|report\.site|report\.plan|staff\.request\.plan|staff\.site\.plan|staff\.request\.channel|staff\.filter\.channel|nav\.licenses|license\.status\.active|staff\.licenses\.count\.|staff\.license\.versions|nav\.releases|staff\.releases\.version|order\.method\.paypal|buy\.summary_(plan|sites|term)|order\.pay\.iban|staff\.orders\.pending_count\.)/;
 	for (const locale of ['ca', 'es', 'fr']) {
 		const same = Object.keys(DICTIONARIES.en).filter((key) => !shared.test(key) && DICTIONARIES[locale][key] === DICTIONARIES.en[key]);
 		assert.deepEqual(same, [], `${locale} strings identical to English`);

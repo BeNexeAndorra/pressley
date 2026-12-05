@@ -14,6 +14,9 @@ const outDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'fo
 const FONTS = [
 	{ pkg: '@fontsource/fraunces', family: 'fraunces', weights: [600] },
 	{ pkg: '@fontsource/inter', family: 'inter', weights: [400, 600, 700] },
+	// The ne-xe.com typefaces, for the public order pages.
+	{ pkg: '@fontsource/familjen-grotesk', family: 'familjen-grotesk', weights: [500, 600] },
+	{ pkg: '@fontsource/instrument-sans', family: 'instrument-sans', weights: [400, 600] },
 ];
 const SUBSETS = ['latin', 'latin-ext'];
 

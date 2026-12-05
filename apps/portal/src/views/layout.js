@@ -36,7 +36,7 @@ export function csrfField(v) {
  * @param {import('../html.js').SafeHtml} page.main
  * @param {'client' | 'staff' | 'public'} [page.area]
  * @param {string} [page.current]  key of the active staff nav item
- * @param {'narrow' | 'text' | ''} [page.width]
+ * @param {'narrow' | 'text' | 'shop' | ''} [page.width]  shop: full-bleed public order pages in the ne-xe.com style
  * @param {import('../store.js').Site | null} [page.site]   the site being viewed
  * @param {import('../store.js').Site[]} [page.sites]       sites the user can switch between
  * @param {import('../html.js').SafeHtml} [page.inlineStyles]  only for the downloadable report: a
@@ -52,7 +52,7 @@ export function layout(v, { title, main, area = 'public', current = '', width = 
 		: html`<link rel="stylesheet" href="${v.asset('tokens.css')}">
 <link rel="stylesheet" href="${v.asset('app.css')}">
 <link rel="icon" href="${v.asset('logo.svg')}" type="image/svg+xml">
-<script src="${v.asset('app.js')}" defer></script>`;
+<script src="${v.asset('app.js')}" defer></script>${width === 'shop' ? html`\n<script src="${v.asset('buy.js')}" defer></script>` : ''}`;
 
 	return html`<!doctype html>
 <html lang="${v.locale}">
@@ -63,7 +63,7 @@ export function layout(v, { title, main, area = 'public', current = '', width = 
 <title>${title} · Pressley</title>
 ${head}
 </head>
-<body>
+<body${width === 'shop' ? safe(' class="shop"') : ''}>
 ${
 	inlineStyles
 		? html`<header class="site-header">
