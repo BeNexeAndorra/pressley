@@ -1,12 +1,12 @@
 <?php
 /**
  * Plugin Name:       Pressley
- * Plugin URI:        https://github.com/BeNexeAndorra/pressley
  * Description:       The butler for your website. Connect an AI assistant to WordPress safely: you decide what it may touch, every change is logged and can be undone.
  * Version:           0.5.0
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Nexe
+ * Author URI:        https://nexe.ad
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       pressley

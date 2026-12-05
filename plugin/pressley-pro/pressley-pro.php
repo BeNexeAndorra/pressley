@@ -1,14 +1,13 @@
 <?php
 /**
  * Plugin Name:       Pressley Pro
- * Plugin URI:        https://ne-xe.com/pressley
  * Description:       Adds to Pressley the record agencies answer for: who approved each AI change, with which role, and whether an assistant touched it again afterwards, plus exports and monthly client reports.
  * Version:           0.5.0
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Requires Plugins:  pressley
  * Author:            Nexe
- * Author URI:        https://ne-xe.com
+ * Author URI:        https://nexe.ad
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       pressley-pro

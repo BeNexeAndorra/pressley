@@ -1,5 +1,5 @@
 === Pressley Pro ===
-Contributors: nexeandorra
+Contributors: rasklat
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
