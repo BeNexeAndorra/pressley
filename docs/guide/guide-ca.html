@@ -140,7 +140,7 @@
 	<h1>Guia d'usuari</h1>
 	<p class="cover__sub">Connecta un assistent d'IA al teu web de WordPress amb una adreça i un clic, i mantén l'última paraula sobre tots els canvis.</p>
 	<div class="cover__meta">
-		<span>Versió</span><b>Pressley 0.2.2 · desembre del 2026</b>
+		<span>Versió</span><b>Pressley 0.5.0 · Pressley Pro 0.5.0 · desembre del 2026</b>
 		<span>Per a</span><b>Propietaris de webs, editors i l'equip de Nexe</b>
 		<span>Necessita</span><b>WordPress 6.9 o posterior · PHP 8.1 o posterior</b>
 		<span>Edita</span><b>Nexe · Andorra</b>
@@ -163,7 +163,8 @@
 		<li><span class="n">9</span><a href="#plugins">Treballar amb les teves extensions<small>Elementor, WooCommerce, Yoast SEO, Rank Math, ACF, Polylang i WPML</small></a></li>
 		<li><span class="n">10</span><a href="#portal">El portal de peticions<small>Per als clients del servei de manteniment de Nexe</small></a></li>
 		<li><span class="n">11</span><a href="#security">Com protegeix Pressley el teu web<small>Les proteccions, explicades sense tecnicismes</small></a></li>
-		<li><span class="n">12</span><a href="#faq">Problemes i preguntes freqüents</a></li>
+		<li><span class="n">12</span><a href="#pro">Pressley Pro<small>L'expedient, els informes per al client, una política per connexió, carta i horaris, i el centre per a agències</small></a></li>
+		<li><span class="n">13</span><a href="#faq">Problemes i preguntes freqüents</a></li>
 		<li><span class="n">A</span><a href="#tools">Annex: les eines que pot fer servir el teu assistent</a></li>
 		<li><span class="n">B</span><a href="#operators">Annex: notes per a l'equip de Nexe</a></li>
 	</ol>
@@ -227,6 +228,8 @@
 	<p class="aside">Les captures de pantalla d'aquesta guia són en anglès, sigui quin sigui l'idioma del teu web.</p>
 
 	<div class="note"><b>Valors segurs per defecte</b>De sèrie, l'assistent només pot canviar contingut (textos, pàgines, entrades, imatges i menús). Els canvis de disseny, de botiga i de sistema queden desactivats fins que els actives tu.</div>
+
+	<div class="tip"><b>Pressley Pro</b>El complement de pagament s'instal·la igual, després de Pressley. Mira el capítol 12.</div>
 
 	<h3>Actualitzar a una versió nova</h3>
 	<ol class="steps">
@@ -596,9 +599,115 @@
 
 </section>
 
+<!-- 12. Pro ------------------------------------------------------------- -->
+<section class="chapter" id="pro">
+	<div class="kicker">Capítol 12</div>
+	<h2>Pressley Pro</h2>
+	<p class="lead">Pressley Pro és un complement de pagament per a qui ha de donar comptes del web a algú altre: un client, un responsable, un auditor. Afegeix un expedient que pots lliurar, un control més fi de cada connexió i feines ja preparades per a cartes, horaris i preus.</p>
+
+	<p>Pro no substitueix mai l'extensió gratuïta ni desbloqueja res que Pressley refusi: només pot afegir controls. Tot el que expliquen els capítols anteriors continua funcionant exactament igual.</p>
+
+	<table>
+		<tr><th class="c-label">Pla</th><th>Què hi afegeix</th></tr>
+		<tr><td><strong>Solo</strong> · un web</td><td>L'expedient i l'exportació CSV, l'informe mensual per al client (també per correu), còpies guardades 90 dies, una política per a cada connexió (només lectura, revisió, només esborranys, límits, data de final, parts del web, adreces), hores de silenci, protecció contra instruccions amagades, emmascarament de dades personals, aprovar per a una data, la revisió del web, la carta i els horaris.</td></tr>
+		<tr><td><strong>Studio</strong> · diversos webs</td><td>Tot el del Solo, més el nom i el logo de la teva agència als informes, marca blanca, exportacions signades i retenció legal, dues persones per aprovar les pàgines clau, regles per a altres extensions, punts de restauració, aprovació per enllaç de correu, cerca i substitució a tot el web, SEO en bloc, preus de productes des d'un full de càlcul i el centre.</td></tr>
+		<tr><td><strong>Agency</strong></td><td>Tot el de l'Studio per a més webs, més copiar la política d'un web a tots els webs del centre.</td></tr>
+	</table>
+
+	<h3>Instal·lar Pro</h3>
+	<ol class="steps">
+		<li>Comprova que <strong>Pressley</strong> (l'extensió gratuïta) està instal·lada, activa i al dia. Pro la necessita i sense ella no s'activa.</li>
+		<li>Ves a <strong>Extensions → Afegeix → Puja una extensió</strong>, tria <code>pressley-pro.zip</code>, fes clic a <strong>Instal·la ara</strong> i després a <strong>Activa</strong>.</li>
+		<li>Apareix una entrada nova <strong>Pro</strong> sota <strong>Pressley</strong> al menú. El requadre de dalt mostra la teva llicència i el pla.</li>
+	</ol>
+	<p>Per actualitzar Pro, puja el <code>pressley-pro.zip</code> nou i tria <strong>Substitueix l'actual per la pujada</strong>, igual que amb Pressley. Quan tots dos tenen versió nova, actualitza primer Pressley.</p>
+	<div class="note"><b>Si la llicència s'acaba</b>No es trenca res ni es perd res. Els controls Pro que ja tenies continuen actius, les funcions Pro noves s'aturen i encara pots exportar l'expedient durant 30 dies.</div>
+
+	<h3>L'expedient i l'informe per al client</h3>
+	<p><strong>Pressley → Pro → Expedient i informes</strong> converteix el registre de canvis en un document que pots lliurar. De cada canvi apunta qui el va demanar i des de quina aplicació, si l'assistent va crear o modificar l'element, qui el va aprovar o rebutjar i amb quin rol, i si l'assistent el va tornar a canviar després d'aprovar-lo.</p>
+	<figure>
+		<img src="screenshots/30-pro-dossier.png" alt="La pestanya Expedient i informes de Pressley Pro">
+		<figcaption><b>Figura 21.</b> L'informe mensual, l'exportació CSV, l'exportació signada i els ajustos dels informes.</figcaption>
+	</figure>
+	<ul>
+		<li><strong>Obre l'informe</strong> mostra els canvis d'un mes en la llengua del client, a punt per imprimir o desar en PDF. Si omples <strong>Envia l'informe a</strong>, s'envia per correu a principi de cada mes.</li>
+		<li><strong>Descarrega el CSV</strong> dona una línia per canvi per a un full de càlcul. <strong>Descarrega el fitxer signat</strong> dona el mateix registre encadenat i signat pel web: <strong>Comprova</strong> et diu si algú n'ha editat, eliminat o reordenat alguna línia.</li>
+		<li><strong>Elements aprovats</strong>: quan una persona aprova una pàgina o un producte, el canvi següent de l'assistent en aquest element també espera aprovació, encara que el mode d'aprovació estigui desactivat.</li>
+		<li>La <strong>retenció legal</strong> conserva totes les còpies fins que la desactives; <strong>treure correus i telèfons</strong> els deixa fora de les exportacions.</li>
+	</ul>
+	<figure>
+		<img src="screenshots/31-pro-report.png" alt="L'informe mensual per al client">
+		<figcaption><b>Figura 22.</b> L'informe per al client: els totals i després cada canvi, qui el va demanar i la seva revisió. Un canvi que encara espera surt marcat com a «no publicat».</figcaption>
+	</figure>
+
+	<h3>Una política per a cada connexió</h3>
+	<p>A <strong>Política</strong>, cada aplicació connectada rep només l'accés que la seva feina necessita:</p>
+	<ul>
+		<li><strong>Accés</strong>: permisos habituals, cada canvi a revisió, només esborranys (mai no pot tocar una pàgina publicada) o només lectura.</li>
+		<li><strong>Acaba</strong>: al cap de 24 hores, 7 o 30 dies; útil per a una feina puntual.</li>
+		<li><strong>Parts del web</strong> i <strong>adreces</strong>: limita una connexió a la botiga, per exemple, o a les crides des de la teva oficina.</li>
+		<li><strong>Canvis al dia</strong>: un sostre; quan s'hi arriba, la connexió s'atura fins l'endemà.</li>
+	</ul>
+	<figure>
+		<img src="screenshots/32-pro-policy.png" alt="La pestanya Política: cada connexió i les regles per a totes">
+		<figcaption><b>Figura 23.</b> Cada connexió a dalt, i les regles per a totes les connexions a sota.</figcaption>
+	</figure>
+	<p>Les regles per a totes les connexions afegeixen les <strong>hores de silenci</strong> (els canvis de nit esperen aprovació), les <strong>instruccions amagades</strong> (després que l'assistent llegeixi comentaris, ressenyes o formularis, els seus canvis esperen aprovació 30 minuts), les <strong>dades personals</strong> (correus, telèfons, IBAN i números de targeta s'emmascaren en el que altres extensions passen a l'assistent), <strong>dues persones</strong> per a la portada i les pàgines que indiquis, i <strong>aprova per correu</strong>: la persona que hi posis rep un enllaç per veure el canvi i aprovar-lo o rebutjar-lo sense compte de WordPress. L'enllaç funciona 72 hores.</p>
+
+	<h3>Altres extensions</h3>
+	<p>WooCommerce, Elementor i les extensions de SEO i de formularis poden oferir eines pròpies a l'assistent. Pressley ja refusa les que retornen dades personals o esborren coses; a <strong>Altres extensions</strong> decideixes sobre la resta. Una eina que aparegui després d'actualitzar una extensió queda bloquejada fins que tornis a desar la llista.</p>
+	<figure>
+		<img src="screenshots/33-pro-other-plugins.png" alt="La pestanya Altres extensions: bloqueja eines d'altres extensions">
+		<figcaption><b>Figura 24.</b> Marca una eina per bloquejar-la. La columna de la dreta mostra la regla de Pressley per a aquesta eina.</figcaption>
+	</figure>
+
+	<h3>La carta i els horaris</h3>
+	<p>Envia a l'assistent una foto o un PDF de la carta i demana-li que actualitzi el web. Pro guarda la carta com a dades, la mostra allà on posis <code>[pressley_menu]</code>, i l'assistent et diu exactament què ha canviat: <em>«Paella 16 € → 18 €, 1 plat eliminat»</em>.</p>
+	<div class="chat">
+		<div class="msg user">Aquí tens la carta d'hivern (foto). Posa-la al web.</div>
+		<div class="msg ai"><span class="tool">pressley · menu-set</span><br>Fet. La paella passa de 16 € a 18 € i el «Mel i mató» ja no és a la carta. La resta queda igual.</div>
+	</div>
+	<figure class="half">
+		<img src="screenshots/35-pro-menu-page.png" alt="La carta tal com la veuen els visitants">
+		<figcaption><b>Figura 25.</b> La carta al web, des de <code>[pressley_menu]</code>.</figcaption>
+	</figure>
+	<p>Els horaris funcionen igual: <em>«Tanquem del 23 al 31 de desembre»</em> actualitza d'un sol cop tots els llocs on surten els horaris —<code>[pressley_hours]</code>, <code>[pressley_open_now]</code> i l'avís <code>[pressley_hours_notice]</code>— i les dades que llegeixen els cercadors. L'avís de vacances desapareix sol després de l'últim dia.</p>
+	<figure class="half">
+		<img src="screenshots/38-pro-hours-page.png" alt="Horaris amb un tancament per vacances">
+		<figcaption><b>Figura 26.</b> «Tancat ara», la setmana i el tancament de Nadal.</figcaption>
+	</figure>
+
+	<h3>Canvis a tot el web</h3>
+	<p>Tres feines canvien molts elements alhora. Cadascuna mostra primer què canviaria, espera el teu sí i després surt com <strong>una sola línia al registre de canvis amb un sol Desfés</strong>:</p>
+	<ul>
+		<li><strong>Cerca i substitueix</strong> a pàgines, entrades, extractes, títols i dissenys d'Elementor: un telèfon nou, un producte que canvia de nom.</li>
+		<li><strong>SEO en bloc</strong>: títols i descripcions de moltes pàgines, amb Yoast SEO o Rank Math.</li>
+		<li><strong>Preus des d'un full de càlcul</strong>: «42 preus, 3 productes no trobats» abans de canviar res.</li>
+	</ul>
+
+	<h3>Punts de restauració i aprovar per a una data</h3>
+	<p>A <strong>Punts de restauració</strong>, posa nom a un moment abans d'una tanda gran de canvis («abans de la carta d'hivern»). Si va malament, <strong>Torna a aquest punt</strong> desfà tots els canvis posteriors, del més nou al més antic, amb el Desfés de Pressley.</p>
+	<p>A la mateixa pestanya, <strong>Aprova per a una data</strong> llista els canvis que esperen aprovació: tria data i hora i el canvi es publica aleshores («els preus nous a partir de l'1 de gener»). Fins llavors el web manté la versió actual.</p>
+	<figure>
+		<img src="screenshots/36-pro-restore-points.png" alt="Aprovar per a una data i punts de restauració">
+		<figcaption><b>Figura 27.</b> Un canvi de preu pendent per aprovar per a l'1 de gener, i un punt de restauració amb els dos canvis fets des d'aleshores.</figcaption>
+	</figure>
+
+	<h3>La revisió del web</h3>
+	<p>Després de cada actualització d'extensions, tema o WordPress, i un cop al dia, Pro carrega la portada i les pàgines clau com ho faria un visitant. Si alguna respon amb un error, mostra un error de PHP o perd gran part del text, reps un correu i un avís a <strong>Revisió del web</strong>. Si diu «No es pot comprovar», el servidor no deixa que WordPress carregui les seves pròpies pàgines: demana al proveïdor d'allotjament que permeti les «loopback requests».</p>
+
+	<h3>Per a agències: el centre i la marca blanca</h3>
+	<p>Instal·la Pro al web de l'agència i a cada web de client. A cada web de client, obre <strong>Centre</strong> i fes clic a <strong>Crea una clau de centre</strong>. Al web de l'agència, enganxa una línia per client —<code>nom | adreça | clau de centre</code>— i fes clic a <strong>Afegeix els webs</strong>. El centre mostra en una sola pantalla els canvis pendents de cada web, les xifres del mes i la revisió del web, i hi pots aprovar o rebutjar. <strong>Elimina la clau</strong> talla el centre a l'instant.</p>
+	<figure>
+		<img src="screenshots/37-pro-hub.png" alt="La pestanya Centre">
+		<figcaption><b>Figura 28.</b> Afegir webs de clients, i la clau de centre d'aquest web.</figcaption>
+	</figure>
+	<p><strong>Marca blanca</strong> (Expedient i informes → Ajustos): el nom de la teva agència substitueix «Pressley» al menú, i Pressley Pro es pot amagar als altres administradors del client. El registre de canvis, els permisos i la connexió sempre continuen visibles per a tots els administradors: el propietari del web sempre veu què fa l'assistent.</p>
+</section>
+
 <!-- 12. Preguntes freqüents ----------------------------------------------- -->
 <section class="chapter" id="faq">
-	<div class="kicker">Capítol 12</div>
+	<div class="kicker">Capítol 13</div>
 	<h2>Problemes i preguntes freqüents</h2>
 
 	<h4>La pantalla de connexió diu que el connector no està disponible.</h4>
@@ -693,7 +802,7 @@
 	</ol>
 	<figure>
 		<img src="screenshots/22-portal-staff.png" alt="Cua de l'equip al portal de peticions">
-		<figcaption><b>Figura 21.</b> La cua de l'equip amb tots els webs de clients.</figcaption>
+		<figcaption><b>Figura 29.</b> La cua de l'equip amb tots els webs de clients.</figcaption>
 	</figure>
 	<div class="note"><b>Normes de la casa</b>Els canvis estructurals van primer a la còpia de proves. No enganxis mai les credencials d'un client en un xat: els webs es registren una sola vegada des de la línia d'ordres i les eines només veuen noms de webs. Quan actualitzis l'extensió en un web de client, puja sempre el fitxer sobre la versió antiga: esborrar-la elimina el registre de canvis. Mantén la còpia de seguretat completa diària independent de Pressley.</div>
 

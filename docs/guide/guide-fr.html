@@ -140,7 +140,7 @@
 	<h1>Guide de l'utilisateur</h1>
 	<p class="cover__sub">Connectez un assistant IA à votre site WordPress avec une adresse et un clic, et gardez le dernier mot sur chaque modification.</p>
 	<div class="cover__meta">
-		<span>Version</span><b>Pressley 0.2.2 · décembre 2026</b>
+		<span>Version</span><b>Pressley 0.5.0 · Pressley Pro 0.5.0 · décembre 2026</b>
 		<span>Pour</span><b>Propriétaires de sites, éditeurs et l'équipe Nexe</b>
 		<span>Nécessite</span><b>WordPress 6.9 ou ultérieur · PHP 8.1 ou ultérieur</b>
 		<span>Éditeur</span><b>Nexe · Andorre</b>
@@ -163,7 +163,8 @@
 		<li><span class="n">9</span><a href="#plugins">Travailler avec vos extensions<small>Elementor, WooCommerce, Yoast SEO, Rank Math, ACF, Polylang et WPML</small></a></li>
 		<li><span class="n">10</span><a href="#portal">Le portail de demandes<small>Pour les clients du service de maintenance Nexe</small></a></li>
 		<li><span class="n">11</span><a href="#security">Comment Pressley protège votre site<small>Les protections, expliquées sans jargon</small></a></li>
-		<li><span class="n">12</span><a href="#faq">Problèmes et questions fréquentes</a></li>
+		<li><span class="n">12</span><a href="#pro">Pressley Pro<small>Le dossier, les rapports client, des règles par connexion, carte et horaires, et le centre pour les agences</small></a></li>
+		<li><span class="n">13</span><a href="#faq">Problèmes et questions fréquentes</a></li>
 		<li><span class="n">A</span><a href="#tools">Annexe&nbsp;: les outils que votre assistant peut utiliser</a></li>
 		<li><span class="n">B</span><a href="#operators">Annexe&nbsp;: notes pour l'équipe Nexe</a></li>
 	</ol>
@@ -227,6 +228,8 @@
 	<p class="aside">Les captures d'écran de ce guide sont en anglais, quelle que soit la langue de votre site.</p>
 
 	<div class="note"><b>Des réglages prudents par défaut</b>D'origine, l'assistant ne peut modifier que le contenu (textes, pages, articles, images et menus). Les modifications de design, de boutique et de système restent désactivées jusqu'à ce que vous les activiez.</div>
+
+	<div class="tip"><b>Pressley Pro</b>Le module payant s'installe de la même façon, après Pressley. Voir le chapitre 12.</div>
 
 	<h3>Mettre à jour vers une nouvelle version</h3>
 	<ol class="steps">
@@ -596,9 +599,115 @@
 
 </section>
 
+<!-- 12. Pro ------------------------------------------------------------- -->
+<section class="chapter" id="pro">
+	<div class="kicker">Chapitre 12</div>
+	<h2>Pressley Pro</h2>
+	<p class="lead">Pressley Pro est un module payant pour ceux qui rendent des comptes sur le site à quelqu'un d'autre&nbsp;: un client, un responsable, un auditeur. Il ajoute un dossier que vous pouvez remettre, un contrôle plus fin de chaque connexion et des tâches toutes prêtes pour les cartes, les horaires et les prix.</p>
+
+	<p>Pro ne remplace jamais l'extension gratuite et ne débloque rien de ce que Pressley refuse&nbsp;: il ne peut qu'ajouter des contrôles. Tout ce que décrivent les chapitres précédents fonctionne exactement de la même façon.</p>
+
+	<table>
+		<tr><th class="c-label">Formule</th><th>Ce qu'elle ajoute</th></tr>
+		<tr><td><strong>Solo</strong> · un site</td><td>Le dossier et l'export CSV, le rapport mensuel pour le client (aussi par e-mail), les copies conservées 90&nbsp;jours, des règles pour chaque connexion (lecture seule, relecture, brouillons uniquement, limites, date de fin, parties du site, adresses), les heures calmes, la protection contre les instructions cachées, le masquage des données personnelles, l'approbation pour une date, la vérification du site, la carte et les horaires.</td></tr>
+		<tr><td><strong>Studio</strong> · plusieurs sites</td><td>Tout Solo, plus le nom et le logo de votre agence sur les rapports, la marque blanche, les exports signés et la conservation légale, deux personnes pour approuver les pages clés, des règles pour les autres extensions, les points de restauration, l'approbation par lien e-mail, rechercher-remplacer sur tout le site, le SEO en masse, les prix des produits depuis un tableur, et le centre.</td></tr>
+		<tr><td><strong>Agency</strong></td><td>Tout Studio pour davantage de sites, plus la copie des règles d'un site vers tous les sites du centre.</td></tr>
+	</table>
+
+	<h3>Installer Pro</h3>
+	<ol class="steps">
+		<li>Vérifiez que <strong>Pressley</strong> (l'extension gratuite) est installée, active et à jour. Pro en a besoin et ne s'active pas sans elle.</li>
+		<li>Allez dans <strong>Extensions → Ajouter → Téléverser une extension</strong>, choisissez <code>pressley-pro.zip</code>, cliquez sur <strong>Installer maintenant</strong> puis sur <strong>Activer</strong>.</li>
+		<li>Une nouvelle entrée <strong>Pro</strong> apparaît sous <strong>Pressley</strong> dans le menu. Le cadre du haut affiche votre licence et sa formule.</li>
+	</ol>
+	<p>Pour mettre Pro à jour, téléversez le nouveau <code>pressley-pro.zip</code> et choisissez <strong>Remplacer l'actuelle par celle téléversée</strong>, exactement comme pour Pressley. Quand les deux ont une nouvelle version, mettez d'abord Pressley à jour.</p>
+	<div class="note"><b>Si la licence prend fin</b>Rien ne casse et rien n'est perdu. Les contrôles Pro déjà en place restent actifs, les nouvelles fonctions Pro s'arrêtent, et vous pouvez encore exporter votre dossier pendant 30&nbsp;jours.</div>
+
+	<h3>Le dossier et le rapport client</h3>
+	<p><strong>Pressley → Pro → Dossier et rapports</strong> transforme le journal des modifications en un document que vous pouvez remettre. Pour chaque modification, il note qui l'a demandée et par quelle application, si l'assistant a créé ou modifié l'élément, qui l'a approuvée ou refusée et avec quel rôle, et si l'assistant l'a de nouveau modifié après son approbation.</p>
+	<figure>
+		<img src="screenshots/30-pro-dossier.png" alt="L'onglet Dossier et rapports de Pressley Pro">
+		<figcaption><b>Figure 21.</b> Le rapport mensuel, l'export CSV, l'export signé et les réglages des rapports.</figcaption>
+	</figure>
+	<ul>
+		<li><strong>Ouvrir le rapport</strong> affiche un mois de modifications dans la langue du client, prêt à imprimer ou à enregistrer en PDF. Remplissez <strong>Envoyer le rapport à</strong> et il part par e-mail au début de chaque mois.</li>
+		<li><strong>Télécharger le CSV</strong> donne une ligne par modification pour un tableur. <strong>Télécharger le fichier signé</strong> donne le même registre chaîné et signé par le site&nbsp;: <strong>Vérifier</strong> vous dit si quelqu'un a modifié, supprimé ou réordonné une ligne.</li>
+		<li><strong>Éléments approuvés</strong>&nbsp;: dès qu'une personne approuve une page ou un produit, la modification suivante de l'assistant sur cet élément attend aussi une approbation, même si le mode approbation est désactivé.</li>
+		<li>La <strong>conservation légale</strong> garde toutes les copies jusqu'à ce que vous la désactiviez&nbsp;; <strong>retirer les e-mails et les téléphones</strong> les exclut des exports.</li>
+	</ul>
+	<figure>
+		<img src="screenshots/31-pro-report.png" alt="Le rapport mensuel pour le client">
+		<figcaption><b>Figure 22.</b> Le rapport client&nbsp;: les totaux, puis chaque modification avec qui l'a demandée et sa relecture. Une modification encore en attente est marquée «&nbsp;non publiée&nbsp;».</figcaption>
+	</figure>
+
+	<h3>Des règles pour chaque connexion</h3>
+	<p>Dans <strong>Règles</strong>, chaque application connectée reçoit uniquement l'accès dont sa tâche a besoin&nbsp;:</p>
+	<ul>
+		<li><strong>Accès</strong>&nbsp;: autorisations habituelles, chaque modification en relecture, brouillons uniquement (elle ne peut jamais toucher une page publiée) ou lecture seule.</li>
+		<li><strong>Fin</strong>&nbsp;: après 24&nbsp;heures, 7 ou 30&nbsp;jours, pratique pour une mission ponctuelle.</li>
+		<li><strong>Parties du site</strong> et <strong>adresses</strong>&nbsp;: limitez une connexion à la boutique, par exemple, ou aux appels venant de votre bureau.</li>
+		<li><strong>Modifications par jour</strong>&nbsp;: un plafond&nbsp;; une fois atteint, la connexion s'arrête jusqu'au lendemain.</li>
+	</ul>
+	<figure>
+		<img src="screenshots/32-pro-policy.png" alt="L'onglet Règles : chaque connexion et les règles communes">
+		<figcaption><b>Figure 23.</b> Chaque connexion en haut, et les règles pour toutes les connexions en dessous.</figcaption>
+	</figure>
+	<p>Les règles communes ajoutent les <strong>heures calmes</strong> (les modifications de nuit attendent une approbation), les <strong>instructions cachées</strong> (après que l'assistant a lu des commentaires, avis ou formulaires, ses modifications attendent une approbation pendant 30&nbsp;minutes), les <strong>données personnelles</strong> (e-mails, téléphones, IBAN et numéros de carte sont masqués dans ce que les autres extensions transmettent à l'assistant), <strong>deux personnes</strong> pour la page d'accueil et les pages que vous indiquez, et <strong>approuver par e-mail</strong>&nbsp;: la personne indiquée reçoit un lien pour voir la modification et l'approuver ou la refuser sans compte WordPress. Le lien est valable 72&nbsp;heures.</p>
+
+	<h3>Autres extensions</h3>
+	<p>WooCommerce, Elementor et les extensions de SEO et de formulaires peuvent proposer leurs propres outils à l'assistant. Pressley refuse déjà ceux qui renvoient des données personnelles ou suppriment des éléments&nbsp;; dans <strong>Autres extensions</strong>, vous décidez pour le reste. Un outil qui apparaît après une mise à jour d'extension reste bloqué jusqu'à ce que vous enregistriez à nouveau la liste.</p>
+	<figure>
+		<img src="screenshots/33-pro-other-plugins.png" alt="L'onglet Autres extensions : bloquer les outils d'autres extensions">
+		<figcaption><b>Figure 24.</b> Cochez un outil pour le bloquer. La colonne de droite indique la règle de Pressley pour cet outil.</figcaption>
+	</figure>
+
+	<h3>La carte et les horaires</h3>
+	<p>Envoyez à l'assistant une photo ou un PDF de la carte et demandez-lui de mettre le site à jour. Pro garde la carte sous forme de données, l'affiche là où vous placez <code>[pressley_menu]</code>, et l'assistant vous dit exactement ce qui a changé&nbsp;: <em>«&nbsp;Paella 16&nbsp;€ → 18&nbsp;€, 1 plat retiré&nbsp;»</em>.</p>
+	<div class="chat">
+		<div class="msg user">Voici la carte d'hiver (photo). Mets-la sur le site.</div>
+		<div class="msg ai"><span class="tool">pressley · menu-set</span><br>C'est fait. La paella passe de 16&nbsp;€ à 18&nbsp;€ et le «&nbsp;Mel i mató&nbsp;» n'est plus à la carte. Le reste est inchangé.</div>
+	</div>
+	<figure class="half">
+		<img src="screenshots/35-pro-menu-page.png" alt="La carte telle que la voient les visiteurs">
+		<figcaption><b>Figure 25.</b> La carte sur le site, grâce à <code>[pressley_menu]</code>.</figcaption>
+	</figure>
+	<p>Les horaires fonctionnent de la même façon&nbsp;: <em>«&nbsp;Nous fermons du 23 au 31 décembre&nbsp;»</em> met à jour d'un coup tous les endroits où les horaires apparaissent —&nbsp;<code>[pressley_hours]</code>, <code>[pressley_open_now]</code> et le bandeau <code>[pressley_hours_notice]</code>&nbsp;— ainsi que les données lues par les moteurs de recherche. L'avis de fermeture disparaît tout seul après le dernier jour.</p>
+	<figure class="half">
+		<img src="screenshots/38-pro-hours-page.png" alt="Horaires avec une fermeture pour congés">
+		<figcaption><b>Figure 26.</b> «&nbsp;Fermé en ce moment&nbsp;», la semaine et la fermeture de Noël.</figcaption>
+	</figure>
+
+	<h3>Des modifications sur tout le site</h3>
+	<p>Trois tâches modifient de nombreux éléments à la fois. Chacune montre d'abord ce qu'elle changerait, attend votre accord, puis apparaît comme <strong>une seule ligne dans le journal des modifications avec une seule Annulation</strong>&nbsp;:</p>
+	<ul>
+		<li><strong>Rechercher et remplacer</strong> dans les pages, articles, extraits, titres et mises en page Elementor&nbsp;: un nouveau numéro de téléphone, un produit renommé.</li>
+		<li><strong>SEO en masse</strong>&nbsp;: titres et descriptions de nombreuses pages, avec Yoast SEO ou Rank Math.</li>
+		<li><strong>Prix depuis un tableur</strong>&nbsp;: «&nbsp;42 prix, 3 produits introuvables&nbsp;» avant toute modification.</li>
+	</ul>
+
+	<h3>Points de restauration et approbation pour une date</h3>
+	<p>Dans <strong>Points de restauration</strong>, nommez un moment avant une grande série de modifications («&nbsp;avant la carte d'hiver&nbsp;»). Si cela tourne mal, <strong>Revenir à ce point</strong> annule toutes les modifications suivantes, de la plus récente à la plus ancienne, avec l'Annulation de Pressley.</p>
+	<p>Dans le même onglet, <strong>Approuver pour une date</strong> liste les modifications en attente&nbsp;: choisissez une date et une heure et la modification sera publiée à ce moment-là («&nbsp;les nouveaux prix à partir du 1er&nbsp;janvier&nbsp;»). D'ici là, le site garde la version actuelle.</p>
+	<figure>
+		<img src="screenshots/36-pro-restore-points.png" alt="Approuver pour une date et points de restauration">
+		<figcaption><b>Figure 27.</b> Une modification de prix en attente à approuver pour le 1er&nbsp;janvier, et un point de restauration avec les deux modifications faites depuis.</figcaption>
+	</figure>
+
+	<h3>La vérification du site</h3>
+	<p>Après chaque mise à jour d'extension, de thème ou de WordPress, et une fois par jour, Pro charge la page d'accueil et vos pages clés comme le ferait un visiteur. Si l'une d'elles répond par une erreur, affiche une erreur PHP ou perd l'essentiel de son texte, vous recevez un e-mail et un avis dans <strong>Vérification du site</strong>. S'il est indiqué «&nbsp;Impossible de vérifier&nbsp;», votre serveur n'autorise pas WordPress à charger ses propres pages&nbsp;: demandez à votre hébergeur d'autoriser les «&nbsp;loopback requests&nbsp;».</p>
+
+	<h3>Pour les agences&nbsp;: le centre et la marque blanche</h3>
+	<p>Installez Pro sur le site de l'agence et sur chaque site client. Sur chaque site client, ouvrez <strong>Centre</strong> et cliquez sur <strong>Créer une clé de centre</strong>. Sur le site de l'agence, collez une ligne par client —&nbsp;<code>nom | adresse | clé de centre</code>&nbsp;— puis cliquez sur <strong>Ajouter les sites</strong>. Le centre affiche alors sur un seul écran les modifications en attente de chaque site, les chiffres du mois et la vérification du site, et vous approuvez ou refusez depuis là. <strong>Supprimer la clé</strong> coupe le centre immédiatement.</p>
+	<figure>
+		<img src="screenshots/37-pro-hub.png" alt="L'onglet Centre">
+		<figcaption><b>Figure 28.</b> Ajouter des sites clients, et la clé de centre de ce site.</figcaption>
+	</figure>
+	<p><strong>Marque blanche</strong> (Dossier et rapports → Réglages)&nbsp;: le nom de votre agence remplace «&nbsp;Pressley&nbsp;» dans le menu, et Pressley Pro peut être masqué aux autres administrateurs du client. Le journal des modifications, les autorisations et la connexion restent toujours visibles pour tous les administrateurs&nbsp;: le propriétaire du site voit toujours ce que fait l'assistant.</p>
+</section>
+
 <!-- 12. Questions fréquentes ----------------------------------------------- -->
 <section class="chapter" id="faq">
-	<div class="kicker">Chapitre 12</div>
+	<div class="kicker">Chapitre 13</div>
 	<h2>Problèmes et questions fréquentes</h2>
 
 	<h4>L'écran de connexion indique que le connecteur n'est pas disponible.</h4>
@@ -693,7 +802,7 @@
 	</ol>
 	<figure>
 		<img src="screenshots/22-portal-staff.png" alt="File de l'équipe dans le portail de demandes">
-		<figcaption><b>Figure 21.</b> La file de l'équipe, tous sites clients confondus.</figcaption>
+		<figcaption><b>Figure 29.</b> La file de l'équipe, tous sites clients confondus.</figcaption>
 	</figure>
 	<div class="note"><b>Règles de la maison</b>Les modifications structurelles passent d'abord par la copie de test. Ne collez jamais les identifiants d'un client dans une conversation&nbsp;: les sites sont enregistrés une seule fois en ligne de commande et les outils ne voient que des noms de sites. Lors de la mise à jour de l'extension sur un site client, téléversez toujours par-dessus l'ancienne version&nbsp;: la supprimer efface le journal des modifications. Gardez la sauvegarde complète quotidienne indépendante de Pressley.</div>
 

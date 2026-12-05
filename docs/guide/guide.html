@@ -140,7 +140,7 @@
 	<h1>User Guide</h1>
 	<p class="cover__sub">Connect an AI assistant to your WordPress site with one address and one click — and stay in control of every change it makes.</p>
 	<div class="cover__meta">
-		<span>Version</span><b>Pressley 0.2.2 · December 2026</b>
+		<span>Version</span><b>Pressley 0.5.0 · Pressley Pro 0.5.0 · December 2026</b>
 		<span>For</span><b>Site owners, editors and the Nexe team</b>
 		<span>Requires</span><b>WordPress 6.9 or newer · PHP 8.1 or newer</b>
 		<span>Publisher</span><b>Nexe · Andorra</b>
@@ -163,7 +163,8 @@
 		<li><span class="n">9</span><a href="#plugins">Working with your plugins<small>Elementor, WooCommerce, Yoast SEO, Rank Math, ACF, Polylang and WPML</small></a></li>
 		<li><span class="n">10</span><a href="#portal">The request portal<small>For clients of the Nexe maintenance service</small></a></li>
 		<li><span class="n">11</span><a href="#security">How Pressley keeps your site safe<small>The safeguards, explained without jargon</small></a></li>
-		<li><span class="n">12</span><a href="#faq">Troubleshooting and questions</a></li>
+		<li><span class="n">12</span><a href="#pro">Pressley Pro<small>The dossier, client reports, a policy per connection, menu and hours, and the agency hub</small></a></li>
+		<li><span class="n">13</span><a href="#faq">Troubleshooting and questions</a></li>
 		<li><span class="n">A</span><a href="#tools">Appendix: the tools your assistant can use</a></li>
 		<li><span class="n">B</span><a href="#operators">Appendix: notes for Nexe operators</a></li>
 	</ol>
@@ -226,6 +227,8 @@
 	</figure>
 
 	<div class="note"><b>Safe defaults</b>Out of the box the assistant may only change content (texts, pages, posts, images and menus). Design, store and system changes stay off until you switch them on.</div>
+
+	<div class="tip"><b>Pressley Pro</b>The paid add-on is installed the same way, after Pressley. See Chapter 12.</div>
 
 	<h3>Updating to a new version</h3>
 	<ol class="steps">
@@ -595,9 +598,115 @@
 
 </section>
 
+<!-- 12. Pro ------------------------------------------------------------- -->
+<section class="chapter" id="pro">
+	<div class="kicker">Chapter 12</div>
+	<h2>Pressley Pro</h2>
+	<p class="lead">Pressley Pro is a paid add-on for people who answer for the site to someone else — a client, a manager, an auditor. It adds a record you can hand over, finer control over each connection, and ready-made jobs for menus, opening hours and prices.</p>
+
+	<p>Pro never replaces the free plugin and never unlocks anything that Pressley refuses: it can only add checks. Everything in the earlier chapters keeps working exactly the same.</p>
+
+	<table>
+		<tr><th class="c-label">Plan</th><th>What it adds</th></tr>
+		<tr><td><strong>Solo</strong> · one site</td><td>The dossier and CSV export, the monthly client report (also by e-mail), copies kept 90 days, a policy per connection (read-only, review, drafts only, limits, end date, parts of the site, addresses), quiet hours, protection against hidden instructions, masking of personal data, approve for a date, the site check, the menu and the opening hours.</td></tr>
+		<tr><td><strong>Studio</strong> · several sites</td><td>Everything in Solo, plus your agency’s name and logo on reports, white label, signed exports and legal hold, two approvers for key pages, rules for other plugins, restore points, approval by e-mail link, bulk find and replace, SEO in bulk, product prices from a spreadsheet, and the hub.</td></tr>
+		<tr><td><strong>Agency</strong></td><td>Everything in Studio for more sites, plus copying one site’s policy to every site in the hub.</td></tr>
+	</table>
+
+	<h3>Installing Pro</h3>
+	<ol class="steps">
+		<li>Make sure <strong>Pressley</strong> (the free plugin) is installed, active and up to date. Pro needs it and will not activate without it.</li>
+		<li>Go to <strong>Plugins → Add New → Upload Plugin</strong>, choose <code>pressley-pro.zip</code>, click <strong>Install Now</strong> and then <strong>Activate</strong>.</li>
+		<li>A new <strong>Pro</strong> entry appears under <strong>Pressley</strong> in the menu. The box at the top shows your licence and its plan.</li>
+	</ol>
+	<p>To update Pro, upload the new <code>pressley-pro.zip</code> and choose <strong>Replace current with uploaded</strong>, exactly as for Pressley. Update Pressley first when both have a new version.</p>
+	<div class="note"><b>If the licence ends</b>Nothing breaks and nothing is lost. The Pro checks you already set stay in force, new Pro features stop, and you can still export your dossier for 30 days.</div>
+
+	<h3>The dossier and the client report</h3>
+	<p><strong>Pressley → Pro → Dossier and reports</strong> turns the change log into something you can hand over. For every change it records who asked and through which app, whether the assistant created or modified the item, who approved or rejected it and with which role, and whether the assistant changed it again after it was approved.</p>
+	<figure>
+		<img src="screenshots/30-pro-dossier.png" alt="The Dossier and reports tab of Pressley Pro">
+		<figcaption><b>Figure 21.</b> The monthly report, the CSV export, the signed export and the report settings.</figcaption>
+	</figure>
+	<ul>
+		<li><strong>Open the report</strong> shows one month of changes in the client’s language, ready to print or save as PDF. Fill in <strong>Send the report to</strong> and it is e-mailed at the start of every month.</li>
+		<li><strong>Download CSV</strong> gives one line per change for a spreadsheet. <strong>Download signed file</strong> gives the same record chained and signed by the site: <strong>Check</strong> tells you if anyone edited, removed or reordered a line.</li>
+		<li><strong>Approved items</strong>: once a person approves a page or product, the assistant’s next change to it waits for approval too, even if approval mode is off.</li>
+		<li><strong>Legal hold</strong> keeps every copy until you switch it off; <strong>Remove e-mail addresses and phone numbers</strong> keeps them out of exports.</li>
+	</ul>
+	<figure>
+		<img src="screenshots/31-pro-report.png" alt="The monthly client report">
+		<figcaption><b>Figure 22.</b> The client report: totals, then every change with who asked for it and its review. A change still waiting is marked “not live”.</figcaption>
+	</figure>
+
+	<h3>A policy for each connection</h3>
+	<p>On <strong>Policy</strong>, each connected app gets only the access its job needs:</p>
+	<ul>
+		<li><strong>Access</strong>: usual permissions, every change for review, drafts only (it may never touch a published page), or read-only.</li>
+		<li><strong>Ends</strong>: after 24 hours, 7 or 30 days — useful for a one-off job.</li>
+		<li><strong>Parts of the site</strong> and <strong>addresses</strong>: limit a connection to the shop, for example, or to calls from your office.</li>
+		<li><strong>Changes a day</strong>: a ceiling; the connection stops for the day when it is reached.</li>
+	</ul>
+	<figure>
+		<img src="screenshots/32-pro-policy.png" alt="The Policy tab: each connection and the rules for every connection">
+		<figcaption><b>Figure 23.</b> Each connection above, and the rules for every connection below.</figcaption>
+	</figure>
+	<p>The rules for every connection add <strong>quiet hours</strong> (changes at night wait for approval), <strong>hidden instructions</strong> (after the assistant reads comments, reviews or form entries, its changes wait 30 minutes for approval), <strong>personal data</strong> (e-mails, phones, IBANs and card numbers are masked in what other plugins hand to the assistant), <strong>two people</strong> for the front page and the pages you list, and <strong>approve by e-mail</strong>: the person you name receives a link to see the change and approve or reject it without a WordPress account. The link works for 72 hours.</p>
+
+	<h3>Other plugins</h3>
+	<p>WooCommerce, Elementor, SEO and form plugins can offer their own tools to the assistant. Pressley already refuses those that return personal data or delete things; on <strong>Other plugins</strong> you decide about the rest. A tool that appears after a plugin update stays blocked until you save the list again.</p>
+	<figure>
+		<img src="screenshots/33-pro-other-plugins.png" alt="The Other plugins tab: block abilities offered by other plugins">
+		<figcaption><b>Figure 24.</b> Tick a tool to block it. The right-hand column shows Pressley’s own rule for it.</figcaption>
+	</figure>
+
+	<h3>The menu and the opening hours</h3>
+	<p>Send the assistant a photo or PDF of the menu and ask it to update the website. Pro keeps the menu as data, shows it wherever you put <code>[pressley_menu]</code>, and the assistant tells you exactly what changed: <em>“Paella 16 € → 18 €, 1 dessert removed”</em>.</p>
+	<div class="chat">
+		<div class="msg user">Here is the winter menu (photo). Put it on the website.</div>
+		<div class="msg ai"><span class="tool">pressley · menu-set</span><br>Done. Paella goes from 16 € to 18 €, and “Mel i mató” is no longer on the menu. Everything else is the same.</div>
+	</div>
+	<figure class="half">
+		<img src="screenshots/35-pro-menu-page.png" alt="The menu as visitors see it">
+		<figcaption><b>Figure 25.</b> The menu on the site, from <code>[pressley_menu]</code>.</figcaption>
+	</figure>
+	<p>Opening hours work the same way: <em>“We close from 23 to 31 December”</em> updates every place the hours appear at once — <code>[pressley_hours]</code>, <code>[pressley_open_now]</code> and the <code>[pressley_hours_notice]</code> banner — and the data search engines read. The holiday notice disappears by itself after the last day.</p>
+	<figure class="half">
+		<img src="screenshots/38-pro-hours-page.png" alt="Opening hours with a holiday closing">
+		<figcaption><b>Figure 26.</b> “Closed now”, the week, and the Christmas closing.</figcaption>
+	</figure>
+
+	<h3>Changes across the whole site</h3>
+	<p>Three jobs change many items at once. Each one first shows what it would change, waits for your yes, and then appears as <strong>one line in the change log with one Undo</strong>:</p>
+	<ul>
+		<li><strong>Find and replace</strong> across pages, posts, excerpts, titles and Elementor layouts — a new phone number, a renamed product.</li>
+		<li><strong>SEO in bulk</strong>: titles and descriptions for many pages, with Yoast SEO or Rank Math.</li>
+		<li><strong>Prices from a spreadsheet</strong>: “42 prices, 3 products not found” before anything changes.</li>
+	</ul>
+
+	<h3>Restore points and approve for a date</h3>
+	<p>On <strong>Restore points</strong>, name a moment before a big round of changes (“before the winter menu”). If it goes wrong, <strong>Go back to this point</strong> undoes every later change, newest first, with Pressley’s own Undo.</p>
+	<p>In the same tab, <strong>Approve for a date</strong> lists the changes waiting for approval: choose a date and time and the change goes live then (“the new prices from 1 January”). Until that moment the site keeps the current version.</p>
+	<figure>
+		<img src="screenshots/36-pro-restore-points.png" alt="Approve for a date and restore points">
+		<figcaption><b>Figure 27.</b> A waiting price change to approve for 1 January, and a restore point with the two changes made since.</figcaption>
+	</figure>
+
+	<h3>The site check</h3>
+	<p>After every plugin, theme or WordPress update, and once a day, Pro loads the front page and your key pages as a visitor would. If one answers with an error, shows a PHP error or loses most of its text, you get an e-mail and a notice on <strong>Site check</strong>. If it says “Cannot be checked”, your server does not let WordPress load its own pages: ask your hosting provider to allow “loopback requests”.</p>
+
+	<h3>For agencies: the hub and white label</h3>
+	<p>Install Pro on the agency’s own site and on each client site. On each client site, open <strong>Hub</strong> and click <strong>Create a hub key</strong>. On the agency’s site, paste one line per client — <code>name | address | hub key</code> — and click <strong>Add sites</strong>. The hub then shows every site’s waiting changes, this month’s figures and the site check on one screen, and you approve or reject from there. <strong>Remove the key</strong> cuts the hub off at once.</p>
+	<figure>
+		<img src="screenshots/37-pro-hub.png" alt="The Hub tab">
+		<figcaption><b>Figure 28.</b> Adding client sites, and this site’s own hub key.</figcaption>
+	</figure>
+	<p><strong>White label</strong> (Dossier and reports → Settings): your agency’s name replaces “Pressley” in the menu, and Pressley Pro can be hidden from the client’s other administrators. The change log, the permissions and the connection always stay visible to every administrator: the site’s owner always sees what the assistant does.</p>
+</section>
+
 <!-- 12. FAQ ------------------------------------------------------------- -->
 <section class="chapter" id="faq">
-	<div class="kicker">Chapter 12</div>
+	<div class="kicker">Chapter 13</div>
 	<h2>Troubleshooting and questions</h2>
 
 	<h4>The Connection screen says the connector is not available.</h4>
@@ -692,7 +801,7 @@
 	</ol>
 	<figure>
 		<img src="screenshots/22-portal-staff.png" alt="Staff queue in the request portal">
-		<figcaption><b>Figure 21.</b> The staff queue across all client sites.</figcaption>
+		<figcaption><b>Figure 29.</b> The staff queue across all client sites.</figcaption>
 	</figure>
 	<div class="note"><b>House rules</b>Structural changes go to staging first. Never paste a client’s credentials into a chat: sites are registered once from the command line and tools only ever see site names. When updating the plugin on a client site, always upload over the old version — deleting it erases the change log. Keep the daily full backup independent of Pressley.</div>
 

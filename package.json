@@ -25,7 +25,8 @@
 		"i18n:pro": "node tools/i18n/build-pro.mjs",
 		"playground:pro": "node tools/playground/start.mjs --port 9430 --blueprint tools/playground/blueprint-pro.json --with-pro",
 		"e2e:pro": "node --test --test-concurrency=1 tools/e2e/pro.test.mjs",
-		"wporg:assets": "node tools/wporg/make-assets.mjs"
+		"wporg:assets": "node tools/wporg/make-assets.mjs",
+		"screenshots:pro": "node tools/screenshots/capture-pro.mjs"
 	},
 	"devDependencies": {
 		"@wp-playground/cli": "3.1.66",

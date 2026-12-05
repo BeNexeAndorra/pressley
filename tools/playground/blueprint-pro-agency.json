@@ -1,0 +1,35 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"siteOptions": {
+		"blogname": "Restaurant El Roure",
+		"permalink_structure": "/%postname%/"
+	},
+	"steps": [
+		{
+			"step": "defineWpConfigConsts",
+			"consts": {
+				"WP_ENVIRONMENT_TYPE": "local",
+				"WP_DEBUG": true,
+				"WP_DEBUG_LOG": true,
+				"WP_DEBUG_DISPLAY": false,
+				"PRESSLEY_PRO_PLAN": "agency"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "pressley/pressley.php"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "pressley-pro/pressley-pro.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require '/pressley-tools/seed.php';"
+		}
+	]
+}
