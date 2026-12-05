@@ -16,6 +16,7 @@ in the free plugin is ever moved into it or limited because of it.
   transfer or PayPal), get a reference and payment instructions by email, and the
   owner gets a notice with a link to the order. "Payment received" in Staff → Orders
   issues the licence and emails the key.
+- Order form: conditions of sale, privacy policy and immediate-delivery consent (never pre-ticked, stored with the order), data protection notice, seller details, and an "Order with obligation to pay" button.
 - `scripts/deploy.sh` updates the portal on the server from GitHub and restarts it.
 - Redesigned order form and order page in the ne-xe.com style: plan cards with what each includes, founder licences, payment method cards, a live order summary, copy buttons for IBAN, amount and reference.
 

@@ -5,7 +5,7 @@ import { formatDateTime as formatDate } from '../dates.js';
 import { html, safe } from '../html.js';
 import { LOCALE_NAMES } from '../i18n/index.js';
 import { planName, sitesLimit } from '../licenses.js';
-import { formatEur, formatIban, orderTitle, paypalTarget } from '../orders.js';
+import { formatEur, formatIban, orderTitle, paypalTarget, sellerLine } from '../orders.js';
 import { csrfField, layout, notice } from './layout.js';
 
 /** @typedef {import('./layout.js').ViewContext} ViewContext */
@@ -21,6 +21,8 @@ import { csrfField, layout, notice } from './layout.js';
  * @property {string} country
  * @property {string} tax_id
  * @property {string} note
+ * @property {boolean} accept_terms
+ * @property {boolean} accept_delivery
  */
 
 /** What each plan includes, as i18n keys (shown on the plan cards). */
@@ -186,6 +188,7 @@ ${stepHead('3', t('buy.step_details'), t('buy.email_hint'))}
 <input id="b-website" name="website" type="text" tabindex="-1" autocomplete="off">
 </div>
 </div>
+${privacyNotice(v)}
 </div>
 <aside class="buy-columns__side" aria-labelledby="summary-title">
 <div class="buy-summary">
@@ -197,6 +200,7 @@ ${stepHead('3', t('buy.step_details'), t('buy.email_hint'))}
 <div><dt>${t('buy.method')}</dt><dd><span data-summary="method">${methods.includes(/** @type {any} */ (form.method)) ? t(`order.method.${form.method}`) : '—'}</span></dd></div>
 </dl>
 <div class="buy-summary__total"><span>${t('buy.summary_total')}</span><strong data-summary="price">${chosen ? formatEur(chosen.amount, t.intl) : '—'}</strong></div>
+${consents(v, form)}
 <button class="buy-button buy-button--block" type="submit">${t('buy.submit')} ${ICON.arrow}</button>
 <p class="buy-summary__note">${t('buy.how')}</p>
 </div>
@@ -214,6 +218,7 @@ ${stepHead('3', t('buy.step_details'), t('buy.email_hint'))}
 <li><span class="buy-how__icon">${ICON.key}</span><h3>${t('buy.how3_title')}</h3><p>${t('buy.how3')}</p></li>
 </ol>
 ${v.config.contactEmail ? html`<p class="buy-how__contact">${t('order.questions')} <a href="mailto:${v.config.contactEmail}">${v.config.contactEmail}</a></p>` : ''}
+${legalFooter(v)}
 </div>
 </section>`;
 
@@ -227,6 +232,63 @@ ${v.config.contactEmail ? html`<p class="buy-how__contact">${t('order.questions'
  * @param {string} value   shown
  * @param {string} [copy]  copied (defaults to the shown value)
  */
+/**
+ * A link to a legal page in the visitor's language, or the bare words when the URL is not configured.
+ * @param {string} url
+ * @param {string} label
+ */
+function legalLink(url, label) {
+	return url ? html`<a href="${url}" target="_blank" rel="noopener">${label}</a>` : label;
+}
+
+/**
+ * The two boxes the customer must tick before ordering. Never pre-ticked.
+ * @param {ViewContext} v
+ * @param {BuyForm} form
+ */
+function consents(v, form) {
+	const { t, config, locale } = v;
+	return html`<div class="buy-consents">
+<label class="buy-consent"><input type="checkbox" name="accept_terms" value="1" required${form.accept_terms ? safe(' checked') : ''}>
+<span>${t('buy.accept_terms_before')} ${legalLink(config.termsUrl[locale] ?? '', t('buy.terms_link'))} ${t('buy.accept_terms_and')} ${legalLink(config.privacyUrl[locale] ?? '', t('buy.privacy_link'))}.</span></label>
+<label class="buy-consent"><input type="checkbox" name="accept_delivery" value="1" required${form.accept_delivery ? safe(' checked') : ''}>
+<span>${t('buy.accept_delivery')}</span></label>
+</div>`;
+}
+
+/**
+ * First layer of data protection information, next to the form that collects the data.
+ * @param {ViewContext} v
+ */
+function privacyNotice(v) {
+	const { t, config, locale } = v;
+	const who = config.seller.name || 'Nexe';
+	const contact = config.contactEmail;
+	return html`<div class="buy-privacy">
+<p class="buy-privacy__title">${t('buy.privacy_title')}</p>
+<dl class="buy-privacy__rows">
+<div><dt>${t('buy.privacy_who')}</dt><dd>${who}</dd></div>
+<div><dt>${t('buy.privacy_why')}</dt><dd>${t('buy.privacy_why_text')}</dd></div>
+<div><dt>${t('buy.privacy_basis')}</dt><dd>${t('buy.privacy_basis_text')}</dd></div>
+<div><dt>${t('buy.privacy_share')}</dt><dd>${t('buy.privacy_share_text')}</dd></div>
+<div><dt>${t('buy.privacy_rights')}</dt><dd>${t('buy.privacy_rights_text')}${contact ? html` <a href="mailto:${contact}">${contact}</a>` : ''}. ${legalLink(config.privacyUrl[locale] ?? '', t('buy.privacy_more'))}</dd></div>
+</dl>
+</div>`;
+}
+
+/**
+ * Who sells, with links to the conditions and the privacy policy.
+ * @param {ViewContext} v
+ */
+function legalFooter(v) {
+	const { t, config, locale } = v;
+	const line = sellerLine(t, config);
+	const terms = config.termsUrl[locale];
+	const privacy = config.privacyUrl[locale];
+	if (!line && !terms && !privacy) return '';
+	return html`<p class="buy-legal">${line}${terms ? html`${line ? ' · ' : ''}<a href="${terms}" target="_blank" rel="noopener">${t('buy.terms_title')}</a>` : ''}${privacy ? html` · <a href="${privacy}" target="_blank" rel="noopener">${t('buy.privacy_link_title')}</a>` : ''}</p>`;
+}
+
 function copyRow(v, label, value, copy = value) {
 	return html`<div class="buy-copy">
 <dt class="buy-copy__label">${label}</dt>
@@ -281,6 +343,7 @@ ${config.contactEmail ? html`<p class="buy-summary__note">${t('order.questions')
 </div>
 </aside>
 </div>
+${legalFooter(v)}
 </div></section>`;
 	}
 
@@ -398,6 +461,7 @@ ${notice('success', saved)}
 <div><dt>${t('buy.country')}</dt><dd>${order.country || '—'}</dd></div>
 <div><dt>${t('buy.tax_id')}</dt><dd>${order.tax_id || '—'}</dd></div>
 <div><dt>${t('staff.license.locale')}</dt><dd>${LOCALE_NAMES[order.locale] ?? order.locale}</dd></div>
+<div><dt>${t('staff.orders.consent')}</dt><dd>${order.terms_accepted_at ? t('staff.orders.consent_text', { when: formatDate(order.terms_accepted_at, fmt), version: order.terms_version }) : '—'}</dd></div>
 ${order.paid_at ? html`<div><dt>${t('staff.orders.paid_at')}</dt><dd>${formatDate(order.paid_at, fmt)}</dd></div>` : ''}
 </dl>
 ${order.note ? html`<p class="request-text">${order.note}</p>` : ''}

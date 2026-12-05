@@ -5,7 +5,7 @@ import { loadConfig } from '../src/config.js';
 import { formatIban, generateReference, paypalTarget } from '../src/orders.js';
 import { Client, csrfFrom, seedTwoSites, signIn, startApp } from './helpers.js';
 
-const ENV = { PAYMENT_IBAN: 'AD71 0003 1101 1037 9211 0102', PAYMENT_HOLDER: 'Nexe Disseny Digital', PAYMENT_PAYPAL: 'pay@nexe.example', ORDERS_EMAIL: 'orders@nexe.example', LIFETIME_LIMIT: '1' };
+const ENV = { SELLER_NAME: 'BeNexe S.L.', SELLER_TAX_ID: 'L-706916-E', TERMS_URL: 'ca=https://www.ne-xe.com/condicions/,en=https://www.ne-xe.com/en/terms/', PAYMENT_IBAN: 'AD71 0003 1101 1037 9211 0102', PAYMENT_HOLDER: 'Nexe Disseny Digital', PAYMENT_PAYPAL: 'pay@nexe.example', ORDERS_EMAIL: 'orders@nexe.example', LIFETIME_LIMIT: '1' };
 
 /** @type {Awaited<ReturnType<typeof startApp>>} */
 let ctx;
@@ -39,6 +39,8 @@ async function order(fields = {}, { client = new Client(ctx.base), path = '/buy'
 		tax_id: '',
 		note: '',
 		website: '',
+		accept_terms: '1',
+		accept_delivery: '1',
 		...fields,
 	});
 	return { client, response };
@@ -95,6 +97,8 @@ test('invalid orders are refused and bots store nothing', async () => {
 	assert.equal((await order({ method: 'bitcoin' })).response.status, 422);
 	assert.equal((await order({ customer_email: 'nope' })).response.status, 422);
 	assert.equal((await order({ country: '' })).response.status, 422);
+	assert.equal((await order({ accept_terms: '' })).response.status, 422, 'the conditions must be accepted');
+	assert.equal((await order({ accept_delivery: '' })).response.status, 422, 'immediate delivery must be accepted');
 	assert.equal((await order({ website: 'http://spam.example' })).response.status, 200);
 	assert.equal(ctx.db.get('SELECT COUNT(*) AS n FROM orders').n, before);
 });
@@ -164,4 +168,21 @@ test('without payment settings the form says orders are closed', async () => {
 	} finally {
 		await closed.close();
 	}
+});
+
+test('the order records the accepted conditions and shows the seller', async () => {
+	const { client, response } = await order({ customer_email: 'legal@example.com' }, { path: '/buy?lang=ca' });
+	assert.equal(response.status, 303);
+	const row = ctx.db.get("SELECT * FROM orders WHERE customer_email = 'legal@example.com'");
+	assert.equal(row.delivery_consent, 1);
+	assert.equal(row.terms_version, '2026-12-05');
+	assert.ok(row.terms_accepted_at);
+	const form = await (await client.get('/buy?lang=ca')).text();
+	assert.match(form, /name="accept_terms" value="1" required>/, 'never pre-ticked');
+	assert.match(form, /href="https:\/\/www\.ne-xe\.com\/condicions\/"/);
+	assert.match(form, /BeNexe S\.L\. · NRT L-706916-E/);
+	const mail = ctx.mails.find((m) => m.to === 'legal@example.com');
+	assert.ok(mail);
+	assert.match(mail.text, /2026-12-05/);
+	assert.match(mail.text, /ne-xe\.com\/condicions/);
 });

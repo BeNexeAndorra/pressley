@@ -37,6 +37,10 @@ export class ConfigError extends Error {
  * @property {string} paymentPaypal   PayPal address or https://paypal.me/... link; '' turns PayPal off
  * @property {string} ordersEmail     where new orders are announced ('' = CONTACT_EMAIL)
  * @property {number} lifetimeLimit   founder (lifetime) licences on sale; 0 hides them
+ * @property {{ name: string, taxId: string, address: string }} seller  who sells Pro (order form, emails)
+ * @property {Record<string, string>} termsUrl    conditions of sale, per locale ('' = not set)
+ * @property {Record<string, string>} privacyUrl  privacy policy, per locale ('' = not set)
+ * @property {string} termsVersion  stored with each order the customer accepts
  * @property {string[]} warnings
  */
 
@@ -128,6 +132,9 @@ export function loadConfig(env = process.env) {
 	const lifetimeLimit = get('LIFETIME_LIMIT') === '' ? 100 : Number(get('LIFETIME_LIMIT'));
 	if (!Number.isInteger(lifetimeLimit) || lifetimeLimit < 0) problems.push('LIFETIME_LIMIT must be a whole number (0 hides lifetime licences)');
 
+	const termsUrl = localizedUrls(get('TERMS_URL'), 'TERMS_URL', problems);
+	const privacyUrl = localizedUrls(get('PRIVACY_URL'), 'PRIVACY_URL', problems);
+
 	if (problems.length) throw new ConfigError(problems);
 
 	return Object.freeze({
@@ -153,6 +160,36 @@ export function loadConfig(env = process.env) {
 		paymentPaypal,
 		ordersEmail: ordersEmail || get('CONTACT_EMAIL'),
 		lifetimeLimit,
+		seller: Object.freeze({ name: get('SELLER_NAME'), taxId: get('SELLER_TAX_ID'), address: get('SELLER_ADDRESS') }),
+		termsUrl,
+		privacyUrl,
+		termsVersion: get('TERMS_VERSION') || '2026-12-05',
 		warnings,
 	});
+}
+
+/**
+ * One https URL for every language, or one per language: "ca=https://…,es=https://…".
+ * Missing languages fall back to the first one given.
+ * @param {string} value
+ * @param {string} name
+ * @param {string[]} problems
+ * @returns {Record<string, string>}
+ */
+function localizedUrls(value, name, problems) {
+	/** @type {Record<string, string>} */
+	const out = Object.fromEntries(LOCALES.map((l) => [l, '']));
+	if (!value) return Object.freeze(out);
+	const parts = value.includes('=') ? value.split(',').map((p) => p.trim().split(/=(.*)/s).slice(0, 2)) : LOCALES.map((l) => [l, value]);
+	let first = '';
+	for (const [locale, url] of parts) {
+		if (!LOCALES.includes(/** @type {any} */ (locale)) || !/^https:\/\/\S+$/.test(url ?? '')) {
+			problems.push(`${name} must be an https URL, or "ca=https://…,es=https://…" with the languages ${LOCALES.join(', ')}`);
+			return Object.freeze(out);
+		}
+		out[locale] = url;
+		first ||= url;
+	}
+	for (const l of LOCALES) out[l] ||= first;
+	return Object.freeze(out);
 }

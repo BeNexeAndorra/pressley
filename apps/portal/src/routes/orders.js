@@ -37,6 +37,8 @@ function emptyForm(ctx) {
 		country: '',
 		tax_id: '',
 		note: '',
+		accept_terms: false,
+		accept_delivery: false,
 	};
 }
 
@@ -80,6 +82,8 @@ export const orderRoutes = [
 				country: text('country', 60),
 				tax_id: text('tax_id', 40),
 				note: text('note', 1000),
+				accept_terms: ctx.form.get('accept_terms') === '1',
+				accept_delivery: ctx.form.get('accept_delivery') === '1',
 			};
 			// Bots fill the hidden field; they get the form back and nothing is stored.
 			if ((ctx.form.get('website') ?? '') !== '') return renderBuy(ctx, emptyForm(ctx));
@@ -98,6 +102,9 @@ export const orderRoutes = [
 			if (form.company.length > 120 || form.tax_id.length > 40 || form.note.length > 1000) {
 				return renderBuy(ctx, form, { status: 422, error: ctx.t('buy.error.too_long') });
 			}
+			if (!form.accept_terms || !form.accept_delivery) {
+				return renderBuy(ctx, form, { status: 422, error: ctx.t('buy.error.consent') });
+			}
 			if (!ctx.app.hit('ordersPerEmail', email).ok) return renderBuy(ctx, form, { status: 429, error: ctx.t('buy.error.too_many') });
 
 			const { order, token } = createOrder(
@@ -112,6 +119,7 @@ export const orderRoutes = [
 					taxId: form.tax_id,
 					note: form.note,
 					locale: ctx.locale,
+					termsVersion: ctx.config.termsVersion,
 				},
 				ctx.now,
 			);

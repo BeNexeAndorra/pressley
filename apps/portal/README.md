@@ -91,6 +91,9 @@ Everything comes from environment variables. `npm start`, `npm run dev` and
 | `PAYMENT_PAYPAL` | empty | PayPal email or `https://paypal.me/<name>` link. Empty turns PayPal off. With both payment settings empty, `/buy` says orders are closed. |
 | `ORDERS_EMAIL` | `CONTACT_EMAIL` | Who is emailed about each new order (with a link to manage it). |
 | `LIFETIME_LIMIT` | `100` | Founder (lifetime) licences on sale; `0` hides them. |
+| `SELLER_NAME`, `SELLER_TAX_ID`, `SELLER_ADDRESS` | empty | Who sells Pro, shown on the order form, order page and order email. |
+| `TERMS_URL`, `PRIVACY_URL` | empty | Conditions of sale and privacy policy: one https URL, or `ca=…,es=…,en=…,fr=…`. |
+| `TERMS_VERSION` | `2026-12-05` | Stored with each order the customer accepts. Change it when the conditions change. |
 
 In production the server refuses to start unless the three secrets are set, at
 least 32 characters long and different from each other, and `BASE_URL`, `SMTP_URL`
@@ -277,6 +280,13 @@ the same two functions.
    and press **Payment received**: the licence is issued (one year from today,
    or no expiry for a founder licence) and the key is emailed. The order can
    also be cancelled. Both actions only work on a pending order.
+
+Before ordering, the customer ticks two boxes that are never pre-ticked: the
+conditions of sale and privacy policy, and the immediate delivery of the key
+(which ends the consumer's 14-day right of withdrawal once the key is sent).
+The order stores when they accepted, which version of the conditions, and the
+delivery consent. The form also shows the first layer of data protection
+information and who sells; the button says the order carries an obligation to pay.
 
 Yearly prices come from `LICENSE_PLANS`; founder prices from
 `LIFETIME_PRICES_EUR` in `src/orders.js`. Founder licences disappear from the

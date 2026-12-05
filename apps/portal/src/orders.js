@@ -32,6 +32,9 @@ import { renderMail } from './mail-template.js';
  * @property {number} created_at
  * @property {number} updated_at
  * @property {number | null} paid_at
+ * @property {number | null} terms_accepted_at
+ * @property {string} terms_version
+ * @property {0 | 1} delivery_consent
  */
 
 export const ORDER_STATUSES = /** @type {const} */ (['pending', 'paid', 'cancelled']);
@@ -141,6 +144,7 @@ export function paypalTarget(config, amount) {
  * @property {string} taxId
  * @property {string} note
  * @property {string} locale
+ * @property {string} termsVersion  version of the conditions of sale the customer accepted
  */
 
 /**
@@ -160,8 +164,8 @@ export function createOrder(db, input, now) {
 		}
 		const id = db.run(
 			`INSERT INTO orders (reference, token_hash, plan, term, amount_eur, method, customer_name, company, customer_email, country, tax_id, note,
-			                     locale, status, created_at, updated_at)
-			 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`,
+			                     locale, status, created_at, updated_at, terms_accepted_at, terms_version, delivery_consent)
+			 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, 1)`,
 			reference,
 			hashOrderToken(token),
 			input.offer.plan,
@@ -177,8 +181,10 @@ export function createOrder(db, input, now) {
 			input.locale,
 			now,
 			now,
+			now,
+			input.termsVersion,
 		).lastInsertRowid;
-		db.audit(now, input.customerEmail, 'order.create', { order: id, reference, plan: input.offer.plan, term: input.offer.term, amount: input.offer.amount, method: input.method });
+		db.audit(now, input.customerEmail, 'order.create', { order: id, reference, plan: input.offer.plan, term: input.offer.term, amount: input.offer.amount, method: input.method, terms: input.termsVersion, delivery_consent: true });
 		return { order: /** @type {Order} */ (getOrder(db, id)), token };
 	});
 }
@@ -280,6 +286,17 @@ export function paymentLines(t, config, order) {
 }
 
 /**
+ * "Sold by BeNexe S.L. · NRT … · address", or '' when the seller is not configured.
+ * @param {import('./i18n/index.js').Translator} t
+ * @param {import('./config.js').Config} config
+ */
+export function sellerLine(t, config) {
+	const { name, taxId, address } = config.seller;
+	if (!name) return '';
+	return t('legal.seller', { seller: [name, taxId && t('legal.tax_id', { id: taxId }), address].filter(Boolean).join(' · ') });
+}
+
+/**
  * Email to the customer with the reference and how to pay.
  * @param {{ config: import('./config.js').Config, order: Order, token: string }} input
  */
@@ -294,7 +311,12 @@ export function orderMail({ config, order, token }) {
 		code: order.reference,
 		followUp: [t('mail.order.next')],
 		button: { href: orderUrl(config, token), label: t('mail.order.button') },
-		notes: [t('mail.order.ignore')],
+		notes: [
+			t('mail.order.ignore'),
+			t('mail.order.accepted', { version: order.terms_version }),
+			...(config.termsUrl[order.locale] ? [t('legal.terms_at', { url: config.termsUrl[order.locale] })] : []),
+			...(sellerLine(t, config) ? [sellerLine(t, config)] : []),
+		],
 	});
 }
 

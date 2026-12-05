@@ -197,6 +197,14 @@ const MIGRATIONS = [
 	CREATE INDEX orders_status ON orders (status, created_at);
 	CREATE INDEX orders_email ON orders (customer_email);
 	`,
+	// 5: what the customer accepted when ordering: the conditions of sale (and
+	// which version) and the immediate delivery of the key, which ends the
+	// consumer's right of withdrawal once the key is sent.
+	`
+	ALTER TABLE orders ADD COLUMN terms_accepted_at INTEGER;
+	ALTER TABLE orders ADD COLUMN terms_version TEXT NOT NULL DEFAULT '';
+	ALTER TABLE orders ADD COLUMN delivery_consent INTEGER NOT NULL DEFAULT 0 CHECK (delivery_consent IN (0, 1));
+	`,
 ];
 
 export class Db {
