@@ -75,6 +75,38 @@ makes the assistant safe to use will ever move behind a price.
 
 English, Catalan, Spanish and French, interface and documentation.
 
+== External services ==
+
+Pressley does not contact any service on its own. Two features reach outside your
+site, and only after you have set them up yourself.
+
+= Image generation =
+
+The tool that creates an image from a description sends that description to the
+image service **you** choose in Pressley, using **your own** API key. Nothing is
+sent until you have entered a key, and no image is generated unless the assistant
+is asked for one. What is sent: the description you or the assistant wrote, and
+the size of the image. No site content, no visitor data and no personal data are
+sent. The generated image is saved to your media library.
+
+The services you can choose are:
+
+* **Hugging Face Inference** (router.huggingface.co) — terms: https://huggingface.co/terms-of-service · privacy: https://huggingface.co/privacy
+* **OpenAI Images** (api.openai.com) — terms: https://openai.com/policies/business-terms · privacy: https://openai.com/policies/privacy-policy
+* **A service of your own**, at a web address you enter yourself. Its terms and privacy policy are whatever that service publishes.
+
+Leave the image service unset and the plugin makes no outgoing request at all.
+
+= Your AI assistant =
+
+Claude, ChatGPT or any other assistant connects **to** your site; the plugin never
+calls them. When you ask an assistant to do something, it reads and writes through
+this plugin, so whatever it reads passes through its maker's service under your own
+agreement with them — Anthropic (https://www.anthropic.com/legal/consumer-terms,
+https://www.anthropic.com/legal/privacy) or OpenAI (https://openai.com/policies/terms-of-use,
+https://openai.com/policies/privacy-policy). The plugin does not send them anything
+by itself, and revoking access in Pressley stops it immediately.
+
 == Installation ==
 
 1. Plugins → Add New → Upload Plugin, choose the zip, install and activate.

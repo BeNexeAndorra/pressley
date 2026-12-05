@@ -189,7 +189,10 @@ final class Theme_Tools extends Tools {
 	public function widgets_list(): array {
 		global $wp_registered_sidebars;
 		$areas = array();
-		foreach ( (array) wp_get_sidebars_widgets() as $sidebar => $widget_ids ) {
+		// The option, not wp_get_sidebars_widgets(): that function is private to core.
+		$assigned = get_option( 'sidebars_widgets', array() );
+		unset( $assigned['array_version'] );
+		foreach ( (array) $assigned as $sidebar => $widget_ids ) {
 			if ( 'wp_inactive_widgets' === $sidebar || ! is_array( $widget_ids ) ) {
 				continue;
 			}
