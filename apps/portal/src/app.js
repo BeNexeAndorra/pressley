@@ -16,6 +16,8 @@ import { DEFAULT_LIMITS, RateLimiter } from './ratelimit.js';
 import { apiRoutes } from './routes/api.js';
 import { authRoutes } from './routes/auth.js';
 import { clientRoutes } from './routes/client.js';
+import { licenseApiRoutes, licenseStaffRoutes } from './routes/licenses.js';
+import { releaseApiRoutes, releaseStaffRoutes } from './routes/releases.js';
 import { staffRoutes } from './routes/staff.js';
 import { getUser, linkedSites } from './store.js';
 import { MAX_FILES, MAX_FILE_BYTES } from './uploads.js';
@@ -214,7 +216,7 @@ export class App {
 		};
 
 		/** @type {Route[]} */
-		this.routes = [...authRoutes, ...clientRoutes, ...staffRoutes, ...apiRoutes];
+		this.routes = [...authRoutes, ...clientRoutes, ...staffRoutes, ...licenseStaffRoutes, ...releaseStaffRoutes, ...apiRoutes, ...licenseApiRoutes, ...releaseApiRoutes];
 
 		this.handler = this.handler.bind(this);
 		purgeExpired(db, now());
@@ -289,7 +291,7 @@ export class App {
 			const url = new URL(rawUrl, 'http://portal.invalid');
 			path = url.pathname;
 			ctx = new Context(this, req, res, url);
-			isApi = path.startsWith('/api/') || path === '/healthz';
+			isApi = path.startsWith('/api/') || path.startsWith('/download/') || path === '/healthz';
 
 			if (path.startsWith('/static/')) return this.serveStatic(ctx);
 			if (path === '/robots.txt') {
@@ -497,7 +499,9 @@ export class App {
 					aborted: 'The request body was not received completely.',
 					internal_error: 'Something went wrong on our side.',
 				});
-				ctx.apiError(status, code === 'too_large' ? 'payload_too_large' : code, messages[code] ?? 'Request failed.', extra);
+				// A route with its own limits can name them (`apiMessage`, set by the route itself).
+				const own = error && typeof error === 'object' && 'apiMessage' in error ? String(error.apiMessage) : '';
+				ctx.apiError(status, code === 'too_large' ? 'payload_too_large' : code, own || messages[code] || 'Request failed.', extra);
 			} else {
 				if (!ctx.prepared) {
 					// Failed before the route ran (unknown path, wrong method): still greet the user properly.

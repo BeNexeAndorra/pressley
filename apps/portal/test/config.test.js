@@ -7,6 +7,7 @@ import { createMailer } from '../src/mailer.js';
 
 const SECRET_A = 'a'.repeat(32);
 const SECRET_B = 'b'.repeat(32);
+const SECRET_C = 'c'.repeat(32);
 const PRODUCTION = {
 	NODE_ENV: 'production',
 	BASE_URL: 'https://portal.example.com',
@@ -14,6 +15,7 @@ const PRODUCTION = {
 	MAIL_FROM: 'Pressley <no-reply@example.com>',
 	PORTAL_INTAKE_SECRET: SECRET_A,
 	PORTAL_EVENTS_SECRET: SECRET_B,
+	PORTAL_DOWNLOAD_SECRET: SECRET_C,
 };
 
 /** @param {Record<string, string>} env */
@@ -38,7 +40,7 @@ test('defaults for local development', () => {
 	assert.equal(config.trustProxy, false);
 	assert.equal(config.defaultLocale, 'ca');
 	assert.equal(config.timeZone, 'Europe/Andorra');
-	assert.equal(config.warnings.length, 2, 'missing secrets are only a warning outside production');
+	assert.equal(config.warnings.length, 3, 'missing secrets are only a warning outside production');
 });
 
 test('production starts with a complete configuration', () => {
@@ -52,13 +54,16 @@ test('production starts with a complete configuration', () => {
 });
 
 test('production refuses to start when a secret is missing or shorter than 32 characters', () => {
-	for (const name of ['PORTAL_INTAKE_SECRET', 'PORTAL_EVENTS_SECRET']) {
+	for (const name of ['PORTAL_INTAKE_SECRET', 'PORTAL_EVENTS_SECRET', 'PORTAL_DOWNLOAD_SECRET']) {
 		assert.deepEqual(problems({ ...PRODUCTION, [name]: '' }), [`${name} is required in production`]);
 		assert.deepEqual(problems({ ...PRODUCTION, [name]: 'x'.repeat(31) }), [`${name} must be at least 32 characters`]);
 		assert.deepEqual(problems({ ...PRODUCTION, [name]: `  ${'x'.repeat(31)}  ` }), [`${name} must be at least 32 characters`], 'padding does not count');
 	}
 	assert.deepEqual(problems({ ...PRODUCTION, PORTAL_EVENTS_SECRET: SECRET_A }), ['PORTAL_INTAKE_SECRET and PORTAL_EVENTS_SECRET must be different']);
-	assert.equal(problems({ NODE_ENV: 'production' }).length, 5, 'every problem is reported at once');
+	for (const other of [SECRET_A, SECRET_B]) {
+		assert.deepEqual(problems({ ...PRODUCTION, PORTAL_DOWNLOAD_SECRET: other }), ['PORTAL_DOWNLOAD_SECRET must be different from PORTAL_INTAKE_SECRET and PORTAL_EVENTS_SECRET']);
+	}
+	assert.equal(problems({ NODE_ENV: 'production' }).length, 6, 'every problem is reported at once');
 });
 
 test('production needs a public URL and a way to send mail', () => {

@@ -111,7 +111,7 @@ final class Changes {
 		global $wpdb;
 		$table = Installer::tables()['changes'];
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom table, name from $wpdb->prefix.
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", $id ), ARRAY_A );
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $table, $id ), ARRAY_A );
 		return $row ? self::decode( $row ) : null;
 	}
 
@@ -157,12 +157,11 @@ final class Changes {
 		$sql      = implode( ' AND ', $where );
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- custom table; $sql is built from fixed fragments with placeholders only.
-		$count_sql = "SELECT COUNT(*) FROM {$table} WHERE {$sql}";
-		$total     = (int) ( $params ? $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) : $wpdb->get_var( $count_sql ) );
+		$total     = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE {$sql}", array_merge( array( $table ), $params ) ) );
 		$rows      = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT * FROM {$table} WHERE {$sql} ORDER BY created_gmt DESC, id DESC LIMIT %d OFFSET %d",
-				array_merge( $params, array( $per_page, ( $page - 1 ) * $per_page ) )
+				"SELECT * FROM %i WHERE {$sql} ORDER BY created_gmt DESC, id DESC LIMIT %d OFFSET %d",
+				array_merge( array( $table ), $params, array( $per_page, ( $page - 1 ) * $per_page ) )
 			),
 			ARRAY_A
 		);
@@ -186,8 +185,8 @@ final class Changes {
 		$table = Installer::tables()['changes'];
 		$start = gmdate( 'Y-m-d H:i:s', current_datetime()->modify( 'first day of this month' )->setTime( 0, 0 )->getTimestamp() );
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom table, name from $wpdb->prefix.
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT status, COUNT(*) AS total FROM {$table} WHERE created_gmt >= %s AND status IN ('applied','undone','rejected') GROUP BY status", $start ), ARRAY_A );
-		$last = $wpdb->get_var( "SELECT MAX(created_gmt) FROM {$table} WHERE status IN ('applied','undone')" );
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT status, COUNT(*) AS total FROM %i WHERE created_gmt >= %s AND status IN ('applied','undone','rejected') GROUP BY status", $table, $start ), ARRAY_A );
+		$last = $wpdb->get_var( $wpdb->prepare( "SELECT MAX(created_gmt) FROM %i WHERE status IN ('applied','undone')", $table ) );
 		// phpcs:enable
 		$stats = array(
 			'applied'  => 0,
@@ -210,7 +209,7 @@ final class Changes {
 		self::expire_pending();
 		$table = Installer::tables()['changes'];
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom table, name from $wpdb->prefix.
-		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE status = 'pending'" );
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE status = 'pending'", $table ) );
 	}
 
 	/**
@@ -247,8 +246,8 @@ final class Changes {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- custom tables; $match is one of two fixed fragments with placeholders only.
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
-				"SELECT c.id, c.object_title FROM {$tables['changes']} c INNER JOIN {$tables['snapshots']} s ON s.change_id = c.id WHERE c.status = 'pending' AND c.id <> %d AND s.kind = 'before' AND ( {$match} ) ORDER BY c.id ASC LIMIT 1",
-				$params
+				"SELECT c.id, c.object_title FROM %i c INNER JOIN %i s ON s.change_id = c.id WHERE c.status = 'pending' AND c.id <> %d AND s.kind = 'before' AND ( {$match} ) ORDER BY c.id ASC LIMIT 1",
+				array_merge( array( $tables['changes'], $tables['snapshots'] ), $params )
 			),
 			ARRAY_A
 		);
@@ -1024,7 +1023,7 @@ final class Changes {
 		// In batches, so a backlog is cleared at once without one huge query.
 		for ( $batch = 0; $batch < 20; $batch++ ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom table, name from $wpdb->prefix.
-			$ids = (array) $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$tables['changes']} WHERE status = 'pending' AND created_gmt < %s ORDER BY id ASC LIMIT 100", $cutoff ) );
+			$ids = (array) $wpdb->get_col( $wpdb->prepare( "SELECT id FROM %i WHERE status = 'pending' AND created_gmt < %s ORDER BY id ASC LIMIT 100", $tables['changes'], $cutoff ) );
 			foreach ( $ids as $id ) {
 				$row = self::get( (int) $id );
 				if ( $row ) {
@@ -1038,7 +1037,7 @@ final class Changes {
 		}
 		// Proposals made before their copies were kept while pending, or while the retention was shorter.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom tables, names from $wpdb->prefix.
-		$wpdb->query( $wpdb->prepare( "UPDATE {$tables['snapshots']} SET expires_gmt = %s WHERE expires_gmt < %s AND change_id IN ( SELECT id FROM {$tables['changes']} WHERE status = 'pending' )", self::KEPT_WHILE_PENDING, self::KEPT_WHILE_PENDING ) );
+		$wpdb->query( $wpdb->prepare( "UPDATE %i SET expires_gmt = %s WHERE expires_gmt < %s AND change_id IN ( SELECT id FROM %i WHERE status = 'pending' )", $tables['snapshots'], self::KEPT_WHILE_PENDING, self::KEPT_WHILE_PENDING, $tables['changes'] ) );
 		return $total;
 	}
 
@@ -1184,7 +1183,7 @@ final class Changes {
 		}
 		$table = Installer::tables()['changes'];
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom table, name from $wpdb->prefix.
-		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE object_type = %s AND object_id = %s AND status = 'applied' AND id > %d", $row['object_type'], $row['object_id'], $row['id'] ) );
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE object_type = %s AND object_id = %s AND status = 'applied' AND id > %d", $table, $row['object_type'], $row['object_id'], $row['id'] ) );
 	}
 
 	/**

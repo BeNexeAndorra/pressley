@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Pressley Pro
  * Description:       Adds to Pressley the record agencies answer for: who approved each AI change, with which role, and whether an assistant touched it again afterwards, plus exports and monthly client reports.
- * Version:           0.5.0
+ * Version:           0.5.1
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Requires Plugins:  pressley
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PRESSLEY_PRO_VERSION', '0.5.0' );
+define( 'PRESSLEY_PRO_VERSION', '0.5.1' );
 define( 'PRESSLEY_PRO_FILE', __FILE__ );
 define( 'PRESSLEY_PRO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PRESSLEY_PRO_URL', plugin_dir_url( __FILE__ ) );
@@ -43,6 +43,14 @@ add_action(
 
 // The licence client must start early, whether or not the free plugin can run.
 Pressley\Pro\License::boot();
+
+// The daily licence check comes back by itself when the add-on is activated again.
+register_deactivation_hook(
+	__FILE__,
+	static function (): void {
+		wp_clear_scheduled_hook( Pressley\Pro\License\Portal::EVENT );
+	}
+);
 
 // Pressley fires this at the end of its own boot, on plugins_loaded.
 add_action( 'pressley_booted', array( Pressley\Pro\Plugin::class, 'boot' ) );

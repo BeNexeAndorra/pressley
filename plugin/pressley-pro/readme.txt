@@ -4,7 +4,7 @@ Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: pressley
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,12 +74,31 @@ it waits for approval too.
   data for search engines: [pressley_hours], [pressley_open_now], [pressley_hours_notice].
 * Product prices from a spreadsheet, with a dry run first and one Undo for all.
 
+= Licence =
+
+Paste the licence key you received after buying (PRSLY-XXXX-XXXX-XXXX-XXXX) in
+Pressley → Pro and press Activate. The same screen shows the plan, expiry date and
+how many sites use the licence, and lets you check it again or deactivate it on this
+site to free the place for another one.
+
+The key is checked with Nexe's licence server (portal.ne-xe.com) when you activate,
+check or deactivate it, and once a day. Only the key, this site's address and name,
+and the WordPress and Pressley Pro versions are sent. If the server cannot be reached,
+the licence keeps its last known state.
+
+Updates of Pressley Pro come from the same server and appear in Dashboard → Updates
+like any other plugin. Without an active licence you still see that a new version
+exists, but it can only be installed after renewing.
+
 = When a licence expires =
 
 Pro stops adding new behaviour. What it recorded stays in Pressley's change log, and
 can be exported for 30 more days. Pressley's own protections are not affected.
 
 == Changelog ==
+
+= 0.5.1 =
+* Licence keys from Nexe: paste the key, see the plan, sites used and expiry, check or deactivate per site. Automatic updates from Nexe's server for sites with an active licence.
 
 = 0.5.0 =
 * Connection scopes and drafts only, personal data masking, bulk find and replace, SEO in bulk, approval for a date, the report e-mailed monthly, signed exports, redaction, legal hold and white label.

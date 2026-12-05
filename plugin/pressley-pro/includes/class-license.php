@@ -41,16 +41,29 @@ final class License {
 	 * Picks the provider and starts it. Runs while the plugin file loads.
 	 */
 	public static function boot(): void {
-		self::adapter()->boot();
+		$adapter = self::adapter();
+		// Without Freemius the licence form is offered, so a key can be pasted at any time.
+		if ( ! $adapter instanceof License\Freemius_Adapter ) {
+			License\Portal::register();
+		}
+		$adapter->boot();
 	}
 
 	/**
-	 * Provider in use: Freemius when its SDK and configuration are installed,
-	 * otherwise the wp-config.php constants.
+	 * Provider in use, first match wins:
+	 *   1. Freemius, when its SDK and configuration are installed;
+	 *   2. a Nexe licence key, when one is stored on the site;
+	 *   3. the wp-config.php constants.
 	 */
 	public static function adapter(): License\Adapter {
 		if ( null === self::$adapter ) {
-			self::$adapter = License\Freemius_Adapter::available() ? new License\Freemius_Adapter() : new License\Constant_Adapter();
+			if ( License\Freemius_Adapter::available() ) {
+				self::$adapter = new License\Freemius_Adapter();
+			} elseif ( License\Portal::has_key() ) {
+				self::$adapter = new License\Portal_Adapter();
+			} else {
+				self::$adapter = new License\Constant_Adapter();
+			}
 		}
 		return self::$adapter;
 	}

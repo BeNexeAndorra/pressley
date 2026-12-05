@@ -4,7 +4,7 @@ Tags: ai, mcp, claude, chatgpt, undo
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -179,6 +179,9 @@ connector.
 6. Permissions: areas, locked pages and staging-first.
 
 == Changelog ==
+
+= 0.5.1 =
+* Fixed: WordPress.org review checks — no mb_chr(), table names passed to queries with the %i placeholder, third-party hook names (WPML, Rank Math) documented.
 
 = 0.5.0 =
 * Added: the pressley_tool_result filter, so an add-on can mask personal data in what the assistant reads.

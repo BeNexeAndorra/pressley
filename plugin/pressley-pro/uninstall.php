@@ -10,3 +10,6 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 delete_option( 'pressley_pro_settings' );
 delete_option( 'pressley_pro_approved_items' );
+delete_option( 'pressley_pro_license' );
+wp_clear_scheduled_hook( 'pressley_pro_license_check' );
+delete_site_transient( 'pressley_pro_update_info' );

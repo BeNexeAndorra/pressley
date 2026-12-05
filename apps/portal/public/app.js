@@ -13,3 +13,9 @@ for (const input of document.querySelectorAll('[data-file-input]')) {
 for (const button of document.querySelectorAll('[data-print]')) {
 	button.addEventListener('click', () => window.print());
 }
+
+// "Copy" next to a read-only field (download links on the staff licence page). The text is selected too, as a fallback.
+for (const button of document.querySelectorAll('[data-copy]')) {
+	const field = document.getElementById(button.dataset.copy);
+	button.addEventListener('click', () => field?.select() ?? navigator.clipboard?.writeText(field?.value ?? ''));
+}

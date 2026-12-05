@@ -105,6 +105,8 @@ function headerNav(v, { area, current, site, sites }) {
 		return html`<nav class="site-header__nav" aria-label="${t('nav.main')}">
 ${link('/staff', 'nav.queue', 'queue')}
 ${link('/staff/sites', 'nav.sites', 'sites')}
+${link('/staff/licenses', 'nav.licenses', 'licenses')}
+${link('/staff/releases', 'nav.releases', 'releases')}
 ${signOut}
 </nav>`;
 	}

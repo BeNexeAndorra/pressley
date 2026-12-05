@@ -5,6 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { crc32, deflateRawSync } from 'node:zlib';
 
 import { createApp } from '../src/app.js';
 import { createLoginToken } from '../src/auth.js';
@@ -14,6 +15,7 @@ import { createSite, ensureUser, getSiteByKey, linkUserToSite } from '../src/sto
 
 export const INTAKE_SECRET = 'intake-secret-for-tests-0123456789abcdef';
 export const EVENTS_SECRET = 'events-secret-for-tests-0123456789abcdef';
+export const DOWNLOAD_SECRET = 'download-secret-for-tests-0123456789abcdef';
 
 /** 2026-11-25 12:00 in Andorra (UTC+1). */
 export const NOON = Date.UTC(2026, 10, 25, 11, 0, 0);
@@ -29,6 +31,7 @@ export async function startApp({ env = {}, limits = {}, now = NOON } = {}) {
 		DATA_DIR: dataDir,
 		PORTAL_INTAKE_SECRET: INTAKE_SECRET,
 		PORTAL_EVENTS_SECRET: EVENTS_SECRET,
+		PORTAL_DOWNLOAD_SECRET: DOWNLOAD_SECRET,
 		CONTACT_WHATSAPP: '+376 600 000',
 		CONTACT_EMAIL: 'hola@nexe.example',
 		DEFAULT_LOCALE: 'en',
@@ -185,3 +188,63 @@ export async function signIn(ctx, user) {
 /** Smallest valid-looking files for upload tests (only the magic bytes matter). */
 export const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.from('fake png body')]);
 export const PDF = Buffer.from('%PDF-1.7\n%fake pdf body\n');
+
+/**
+ * Build a zip in memory (deflated entries) for release tests.
+ * @param {Record<string, string | Buffer>} files name → content
+ * @returns {Buffer}
+ */
+export function makeZip(files) {
+	/** @type {Buffer[]} */
+	const locals = [];
+	/** @type {Buffer[]} */
+	const centrals = [];
+	let offset = 0;
+	for (const [name, content] of Object.entries(files)) {
+		const data = Buffer.isBuffer(content) ? content : Buffer.from(content, 'utf8');
+		const packed = deflateRawSync(data);
+		const nameBytes = Buffer.from(name, 'utf8');
+		const crc = crc32(data) >>> 0;
+		const local = Buffer.alloc(30);
+		local.writeUInt32LE(0x04034b50, 0);
+		local.writeUInt16LE(20, 4);
+		local.writeUInt16LE(0x800, 6);
+		local.writeUInt16LE(8, 8);
+		local.writeUInt32LE(crc, 14);
+		local.writeUInt32LE(packed.length, 18);
+		local.writeUInt32LE(data.length, 22);
+		local.writeUInt16LE(nameBytes.length, 26);
+		const central = Buffer.alloc(46);
+		central.writeUInt32LE(0x02014b50, 0);
+		central.writeUInt16LE(20, 4);
+		central.writeUInt16LE(20, 6);
+		central.writeUInt16LE(0x800, 8);
+		central.writeUInt16LE(8, 10);
+		central.writeUInt32LE(crc, 16);
+		central.writeUInt32LE(packed.length, 20);
+		central.writeUInt32LE(data.length, 24);
+		central.writeUInt16LE(nameBytes.length, 28);
+		central.writeUInt32LE(offset, 42);
+		locals.push(local, nameBytes, packed);
+		centrals.push(central, nameBytes);
+		offset += local.length + nameBytes.length + packed.length;
+	}
+	const directory = Buffer.concat(centrals);
+	const end = Buffer.alloc(22);
+	end.writeUInt32LE(0x06054b50, 0);
+	end.writeUInt16LE(Object.keys(files).length, 8);
+	end.writeUInt16LE(Object.keys(files).length, 10);
+	end.writeUInt32LE(directory.length, 12);
+	end.writeUInt32LE(offset, 16);
+	return Buffer.concat([...locals, directory, end]);
+}
+
+/**
+ * A Pressley Pro plugin zip with the usual header.
+ * @param {string} version
+ * @param {Record<string, string>} [extra]
+ */
+export function proZip(version, extra = {}) {
+	const main = `<?php\n/**\n * Plugin Name: Pressley Pro\n * Version: ${version}\n * Requires at least: 6.4\n * Tested up to: 6.7\n * Requires PHP: 8.1\n */\n`;
+	return makeZip({ 'pressley-pro/pressley-pro.php': main, 'pressley-pro/readme.txt': 'Pressley Pro', ...extra });
+}

@@ -560,6 +560,7 @@ final class Translation_Tools extends Tools {
 				);
 			}
 			do_action(
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's public hook API.
 				'wpml_set_element_language_details',
 				array(
 					'element_id'           => $post->ID,
@@ -675,6 +676,7 @@ final class Translation_Tools extends Tools {
 	private function link_wpml( int $post_id, string $target, WP_Post $source, string $source_language ) {
 		$type    = $this->wpml_element_type( $source->post_type );
 		$details = apply_filters(
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's public hook API.
 			'wpml_element_language_details',
 			null,
 			array(
@@ -682,11 +684,13 @@ final class Translation_Tools extends Tools {
 				'element_type' => $source->post_type,
 			)
 		);
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's public hook API.
 		$trid    = is_object( $details ) && ! empty( $details->trid ) ? (int) $details->trid : (int) apply_filters( 'wpml_element_trid', null, $source->ID, $type );
 		if ( ! $trid ) {
 			return new WP_Error( 'pressley_link_failed', 'WPML has no translation group for the original, so nothing was created.', array( 'status' => 500 ) );
 		}
 		do_action(
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's public hook API.
 			'wpml_set_element_language_details',
 			array(
 				'element_id'           => $post_id,
@@ -756,6 +760,7 @@ final class Translation_Tools extends Tools {
 			}
 			return $out;
 		}
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's public hook API.
 		$list = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) );
 		foreach ( is_array( $list ) ? $list : array() as $key => $item ) {
 			$code  = (string) ( $item['language_code'] ?? $item['code'] ?? $key );
@@ -776,6 +781,7 @@ final class Translation_Tools extends Tools {
 		if ( 'polylang' === $this->plugin ) {
 			return (string) pll_default_language( 'slug' );
 		}
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's public hook API.
 		return (string) apply_filters( 'wpml_default_language', null );
 	}
 
@@ -803,6 +809,7 @@ final class Translation_Tools extends Tools {
 			return (string) pll_get_post_language( $post->ID, 'slug' );
 		}
 		$details = apply_filters(
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's public hook API.
 			'wpml_element_language_details',
 			null,
 			array(
@@ -827,11 +834,13 @@ final class Translation_Tools extends Tools {
 			return array_map( 'intval', (array) pll_get_post_translations( $post->ID ) );
 		}
 		$type = $this->wpml_element_type( $post->post_type );
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's public hook API.
 		$trid = apply_filters( 'wpml_element_trid', null, $post->ID, $type );
 		if ( ! $trid ) {
 			return array();
 		}
 		$out = array();
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's public hook API.
 		foreach ( (array) apply_filters( 'wpml_get_element_translations', null, $trid, $type ) as $code => $row ) {
 			if ( is_object( $row ) && ! empty( $row->element_id ) ) {
 				$out[ (string) ( $row->language_code ?? $code ) ] = (int) $row->element_id;
@@ -849,6 +858,7 @@ final class Translation_Tools extends Tools {
 		if ( 'polylang' === $this->plugin ) {
 			return (bool) pll_is_translated_post_type( $post_type );
 		}
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's public hook API.
 		$answer = apply_filters( 'wpml_is_translated_post_type', null, $post_type );
 		return null === $answer ? true : (bool) $answer;
 	}
@@ -864,6 +874,7 @@ final class Translation_Tools extends Tools {
 		if ( 'polylang' === $this->plugin ) {
 			return (int) pll_get_post( $object_id, $code );
 		}
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's public hook API.
 		return (int) apply_filters( 'wpml_object_id', $object_id, $post_type, false, $code );
 	}
 
@@ -873,6 +884,7 @@ final class Translation_Tools extends Tools {
 	 * @param string $post_type Post type.
 	 */
 	private function wpml_element_type( string $post_type ): string {
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's public hook API.
 		$type = apply_filters( 'wpml_element_type', $post_type );
 		return is_string( $type ) && $type !== $post_type ? $type : 'post_' . $post_type;
 	}

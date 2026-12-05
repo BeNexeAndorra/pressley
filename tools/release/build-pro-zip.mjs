@@ -57,7 +57,7 @@ cpSync( source, stage, {
 	filter: ( from ) => ! [ 'node_modules', '.gitignore' ].includes( path.relative( source, from ).split( path.sep )[ 0 ] ),
 } );
 if ( ! existsSync( path.join( source, 'vendor', 'freemius', 'start.php' ) ) ) {
-	console.warn( 'No Freemius SDK in vendor/freemius: this zip reads the licence from wp-config.php only (PRESSLEY_PRO_PLAN).' );
+	console.warn( 'No Freemius SDK in vendor/freemius: this zip uses Nexe licence keys (portal) or wp-config.php (PRESSLEY_PRO_PLAN).' );
 }
 
 const zip = `pressley-pro-${ version }.zip`;

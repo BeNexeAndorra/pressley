@@ -18,7 +18,7 @@ global $wpdb;
 Pressley\Assistant_User::delete();
 
 foreach ( Pressley\Installer::tables() as $pressley_table ) {
-	$wpdb->query( "DROP TABLE IF EXISTS {$pressley_table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name built from $wpdb->prefix.
+	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $pressley_table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange -- removing the plugin's own tables on uninstall.
 }
 
 foreach ( array( 'pressley_settings', 'pressley_connection', 'pressley_db_version', 'pressley_images', 'pressley_images_usage' ) as $pressley_option ) {

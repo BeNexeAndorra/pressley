@@ -21,6 +21,7 @@ const C = {
 	muted: '#5e574a',
 };
 const FONT_BODY = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+const FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
 const FONT_DISPLAY = "Fraunces, Georgia, 'Times New Roman', serif";
 
 /**
@@ -30,6 +31,8 @@ const FONT_DISPLAY = "Fraunces, Georgia, 'Times New Roman', serif";
  * @property {string} subject
  * @property {string} greeting
  * @property {string[]} paragraphs        before the button
+ * @property {string} [code]              shown in a monospace box after the paragraphs (a licence key)
+ * @property {string[]} [followUp]        after the code box, before the button
  * @property {{ href: string, label: string }} [button]
  * @property {string[]} [notes]           small print after the button
  *
@@ -40,7 +43,7 @@ const FONT_DISPLAY = "Fraunces, Georgia, 'Times New Roman', serif";
  * @param {MailContent} mail
  * @returns {RenderedMail}
  */
-export function renderMail({ t, config, subject, greeting, paragraphs, button, notes = [] }) {
+export function renderMail({ t, config, subject, greeting, paragraphs, code, followUp = [], button, notes = [] }) {
 	const contact = [
 		config.contactEmail && { label: t('contact.email'), value: config.contactEmail, href: `mailto:${config.contactEmail}` },
 		config.contactWhatsapp && { label: 'WhatsApp', value: config.contactWhatsapp, href: `https://wa.me/${config.contactWhatsapp.replace(/[^\d]/g, '')}` },
@@ -72,6 +75,12 @@ export function renderMail({ t, config, subject, greeting, paragraphs, button, n
 <tr><td style="background:${C.surface};border:1px solid ${C.border};border-radius:8px;padding:32px;">
 <p style="${p}">${greeting}</p>
 ${paragraphs.map((text) => html`<p style="${p}">${text}</p>`)}
+${code
+	? html`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;"><tr>
+<td style="background:${C.bg};border:1px solid ${C.border};border-radius:6px;padding:14px 16px;font-family:${FONT_MONO};font-size:17px;font-weight:600;letter-spacing:0.04em;color:${C.navy};word-break:break-all;">${code}</td>
+</tr></table>`
+	: ''}
+${followUp.map((text) => html`<p style="${p}">${text}</p>`)}
 ${button
 	? html`<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px;"><tr>
 <td style="background:${C.navy};border-radius:6px;"><a href="${button.href}" style="display:inline-block;padding:13px 24px;font-family:${FONT_BODY};font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:6px;">${button.label}</a></td>
@@ -102,6 +111,8 @@ ${contact.map((c) => html` &nbsp;·&nbsp; ${c.label}: <a href="${c.href}" style=
 		greeting,
 		'',
 		...paragraphs.flatMap((line) => [line, '']),
+		...(code ? [code, ''] : []),
+		...followUp.flatMap((line) => [line, '']),
 		...(button ? [button.href, ''] : []),
 		...notes,
 		'',

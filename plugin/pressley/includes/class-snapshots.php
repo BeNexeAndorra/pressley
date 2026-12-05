@@ -140,7 +140,7 @@ final class Snapshots {
 		global $wpdb;
 		$table = Installer::tables()['snapshots'];
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom table, name from $wpdb->prefix.
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, object_type, object_id, payload FROM {$table} WHERE change_id = %d AND kind = %s ORDER BY id ASC", $change_id, $kind ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, object_type, object_id, payload FROM %i WHERE change_id = %d AND kind = %s ORDER BY id ASC', $table, $change_id, $kind ), ARRAY_A );
 		$out  = array();
 		foreach ( (array) $rows as $row ) {
 			$payload = json_decode( (string) $row['payload'], true );
@@ -180,7 +180,7 @@ final class Snapshots {
 		global $wpdb;
 		$table = Installer::tables()['snapshots'];
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom table, name from $wpdb->prefix.
-		return (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE expires_gmt < %s", gmdate( 'Y-m-d H:i:s' ) ) );
+		return (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE expires_gmt < %s', $table, gmdate( 'Y-m-d H:i:s' ) ) );
 	}
 
 	/**

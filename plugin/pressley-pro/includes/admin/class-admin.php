@@ -332,11 +332,186 @@ final class Admin {
 			}
 			?>
 			</p>
+			<?php
+			if ( ! License::adapter() instanceof License\Freemius_Adapter ) {
+				self::license_key_section( $names );
+			}
+			?>
 			<?php if ( '' !== $account ) : ?>
 				<p><a class="button" href="<?php echo esc_url( $account ); ?>"><?php esc_html_e( 'Manage licence', 'pressley-pro' ); ?></a></p>
 			<?php endif; ?>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Licence key: activate, check now, deactivate on this site.
+	 *
+	 * @param array<string,string> $names Plan names.
+	 */
+	private static function license_key_section( array $names ): void {
+		$data   = License\Portal::stored();
+		$notice = License\Portal::take_notice();
+		if ( null !== $notice ) {
+			self::license_notice( $notice );
+		} elseif ( ! License\Portal::is_activated() && '' !== $data['last_error'] ) {
+			// Learned by the daily check, e.g. the activation was removed from the account.
+			self::license_notice( array( 'code' => $data['last_error'] ) );
+		}
+		$date_format = (string) get_option( 'date_format' );
+		$time_format = (string) get_option( 'time_format' );
+		?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="<?php echo esc_attr( License\Portal::ACTION ); ?>">
+			<?php wp_nonce_field( License\Portal::ACTION ); ?>
+			<?php if ( License\Portal::is_activated() ) : ?>
+				<?php
+				$license = (array) $data['license'];
+				if ( License\Portal::is_stale() ) {
+					printf(
+						'<div class="notice notice-warning inline"><p>%s</p></div>',
+						esc_html(
+							sprintf(
+								/* translators: %s: date of the last answer from the licence server. */
+								__( 'The licence server has not answered since %s. Pressley Pro keeps the licence as it was then; check that this site can make outgoing connections.', 'pressley-pro' ),
+								wp_date( $date_format, (int) $data['last_checked'] )
+							)
+						)
+					);
+				}
+				$statuses = array(
+					'active'  => __( 'Active', 'pressley-pro' ),
+					'expired' => __( 'Expired', 'pressley-pro' ),
+					'revoked' => __( 'Cancelled', 'pressley-pro' ),
+				);
+				$status   = 'active' === $license['status'] && 'expired' === License::status() ? 'expired' : (string) $license['status'];
+				$plan     = '' !== $license['plan_name'] ? (string) $license['plan_name'] : ( $names[ $license['plan'] ] ?? (string) $license['plan'] );
+				if ( '' !== $license['licensee'] ) {
+					if ( '' !== $license['licensee_email'] ) {
+						/* translators: 1: customer name, 2: customer e-mail address, partly hidden. */
+						$licensed_to = sprintf( __( 'Licensed to: %1$s (%2$s)', 'pressley-pro' ), $license['licensee'], $license['licensee_email'] );
+					} else {
+						/* translators: %s: customer name. */
+						$licensed_to = sprintf( __( 'Licensed to: %s', 'pressley-pro' ), $license['licensee'] );
+					}
+					echo '<p>' . esc_html( $licensed_to ) . '</p>';
+				}
+				?>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Licence key', 'pressley-pro' ); ?></th>
+						<td><code><?php echo esc_html( License\Portal::masked_key( $data['key'] ) ); ?></code></td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Plan', 'pressley-pro' ); ?></th>
+						<td><?php echo esc_html( $plan ); ?></td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Status', 'pressley-pro' ); ?></th>
+						<td><?php echo esc_html( $statuses[ $status ] ?? $status ); ?></td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Expires', 'pressley-pro' ); ?></th>
+						<td>
+							<?php
+							$expires = null === $license['expires_at'] ? false : strtotime( $license['expires_at'] . ' 00:00:00 UTC' );
+							echo esc_html( $expires ? wp_date( $date_format, $expires, new \DateTimeZone( 'UTC' ) ) : __( 'Does not expire', 'pressley-pro' ) );
+							?>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Sites', 'pressley-pro' ); ?></th>
+						<td>
+							<?php
+							echo esc_html(
+								$license['sites_limit'] > 0
+									/* translators: 1: sites using the licence, 2: sites the licence allows. */
+									? sprintf( __( '%1$d of %2$d', 'pressley-pro' ), $license['sites_used'], $license['sites_limit'] )
+									: (string) $license['sites_used']
+							);
+							?>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Last check', 'pressley-pro' ); ?></th>
+						<td><?php echo esc_html( $data['last_checked'] ? wp_date( $date_format . ' ' . $time_format, (int) $data['last_checked'] ) : __( 'Never', 'pressley-pro' ) ); ?></td>
+					</tr>
+				</table>
+				<p>
+					<button type="submit" class="button" name="license_action" value="check"><?php esc_html_e( 'Check now', 'pressley-pro' ); ?></button>
+					<button type="submit" class="button" name="license_action" value="deactivate"><?php esc_html_e( 'Deactivate on this site', 'pressley-pro' ); ?></button>
+				</p>
+			<?php else : ?>
+				<p>
+					<label for="pressley-pro-license-key"><?php esc_html_e( 'Licence key', 'pressley-pro' ); ?></label><br>
+					<input id="pressley-pro-license-key" class="regular-text code" type="text" name="license_key" value="<?php echo esc_attr( $data['key'] ); ?>" placeholder="PRSLY-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+					<button type="submit" class="button button-primary" name="license_action" value="activate"><?php esc_html_e( 'Activate', 'pressley-pro' ); ?></button>
+					<?php if ( License\Portal::has_key() ) : ?>
+						<button type="submit" class="button" name="license_action" value="deactivate"><?php esc_html_e( 'Remove the key from this site', 'pressley-pro' ); ?></button>
+					<?php endif; ?>
+				</p>
+				<p class="description"><?php esc_html_e( 'Paste the key you received by e-mail after buying Pressley Pro.', 'pressley-pro' ); ?></p>
+			<?php endif; ?>
+		</form>
+		<?php
+	}
+
+	/**
+	 * Says what happened to the licence, in words.
+	 *
+	 * @param array<string,mixed> $notice Code, and the site counts for site_limit_reached.
+	 */
+	private static function license_notice( array $notice ): void {
+		$code = isset( $notice['code'] ) ? (string) $notice['code'] : '';
+		$type = 'error';
+		switch ( $code ) {
+			case 'activated':
+				$type = 'success';
+				$text = __( 'Licence activated on this site.', 'pressley-pro' );
+				break;
+			case 'checked':
+				$type = 'success';
+				$text = __( 'Licence checked: the details below are up to date.', 'pressley-pro' );
+				break;
+			case 'deactivated':
+				$type = 'success';
+				$text = __( 'Licence deactivated on this site. This site no longer counts towards the licence.', 'pressley-pro' );
+				break;
+			case 'deactivated_offline':
+				$type = 'warning';
+				$text = __( 'The key was removed from this site, but the licence server could not be reached, so it may still count this site. Remove the site from your account if you need the place.', 'pressley-pro' );
+				break;
+			case 'invalid_key':
+				$text = __( 'That is not a Pressley Pro licence key. Keys look like PRSLY-XXXX-XXXX-XXXX-XXXX.', 'pressley-pro' );
+				break;
+			case 'invalid_request':
+				$text = __( 'The licence server could not read the request. Check the key and try again.', 'pressley-pro' );
+				break;
+			case 'license_not_found':
+				$text = __( 'No licence matches this key. Check that you copied the whole key from the e-mail you received.', 'pressley-pro' );
+				break;
+			case 'license_revoked':
+				$text = __( 'This licence has been cancelled, so the Pro features are off. Contact Nexe if you think this is a mistake.', 'pressley-pro' );
+				break;
+			case 'license_expired':
+				$text = __( 'This licence has expired. Renew it in your account, then try again.', 'pressley-pro' );
+				break;
+			case 'site_limit_reached':
+				$text = ! empty( $notice['sites_limit'] )
+					/* translators: 1: sites using the licence, 2: sites the licence allows. */
+					? sprintf( __( 'This licence is already in use on all the sites it allows (%1$d of %2$d). Deactivate it on a site you no longer look after, or move to a plan with more sites.', 'pressley-pro' ), (int) ( $notice['sites_used'] ?? 0 ), (int) $notice['sites_limit'] )
+					: __( 'This licence is already in use on all the sites it allows. Deactivate it on a site you no longer look after, or move to a plan with more sites.', 'pressley-pro' );
+				break;
+			case 'activation_not_found':
+				$text = __( 'This site is no longer activated for the licence; it was probably removed from your account. Activate the key again to use the Pro features here.', 'pressley-pro' );
+				break;
+			case 'unreachable':
+				$text = __( 'The licence server could not be reached. Nothing has changed; try again in a few minutes.', 'pressley-pro' );
+				break;
+			default:
+				$text = __( 'The licence server answered with an unexpected error. Nothing has changed; try again in a few minutes.', 'pressley-pro' );
+		}
+		printf( '<div class="notice notice-%s inline"><p>%s</p></div>', esc_attr( $type ), esc_html( $text ) );
 	}
 
 	/**

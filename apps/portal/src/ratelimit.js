@@ -51,4 +51,5 @@ export const DEFAULT_LIMITS = Object.freeze({
 	verifyPerIp: { limit: 30, windowMs: 15 * 60_000 },
 	requestsPerUser: { limit: 30, windowMs: 60 * 60_000 },
 	apiPerIp: { limit: 120, windowMs: 60_000 },
+	licensePerIp: { limit: 30, windowMs: 60_000 },
 });

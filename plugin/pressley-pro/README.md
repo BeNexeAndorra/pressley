@@ -30,12 +30,44 @@ feature registry, so no licence state can switch them off.
 ## Licences
 
 `Pressley\Pro\License` is the only place that asks what was bought. Providers sit
-behind `License\Adapter`:
+behind `License\Adapter`, and `License::adapter()` takes the first that applies:
+Freemius, then a Nexe licence key stored on the site, then wp-config.php.
 
 - **Freemius** (`License\Freemius_Adapter`) — active when `vendor/freemius/start.php`
   (the SDK) and `config/freemius.php` (product ID and public key; copy
   `config/freemius-sample.php`) are both present. Plan names in the Freemius dashboard:
   Solo, Studio, Agency, Agency 200.
+- **Nexe licence key** (`License\Portal_Adapter`, client in `License\Portal`) — when a
+  key (`PRSLY-XXXX-XXXX-XXXX-XXXX`) is stored. The owner pastes it in Pressley → Pro →
+  Licence and presses Activate; the screen then shows the plan, status, expiry, sites
+  used, last check, and the *Check now* and *Deactivate on this site* buttons.
+  - Server: `PRESSLEY_PRO_LICENSE_SERVER` if defined in wp-config.php, otherwise
+    `https://portal.ne-xe.com`. Calls: `POST /api/v1/licenses/activate`
+    (`key`, `site_url` = `home_url()`, `site_name`, `wp_version`, `plugin_version`),
+    `/check` and `/deactivate` (`key`, `instance_id`), JSON, 15-second timeout.
+  - Storage: option `pressley_pro_license` (not autoloaded) with the key, this site's
+    `instance_id`, the last licence the server described, `last_checked`,
+    `last_attempt` and `last_error`. Plan, status and expiry are read from it, so a
+    normal page load never calls the server.
+  - WP-Cron event `pressley_pro_license_check` re-checks once a day; it is scheduled on
+    activation, put back on `init` if missing, and cleared on deactivation of the key or
+    the add-on and on uninstall.
+  - Only a definite answer changes the state: revoked, or a key or activation the server
+    no longer knows, means no licence; expired means expired. A licence the server
+    called active also counts as expired from the day after its `expires_at` (UTC).
+    When the server cannot be reached the last known state stays in force, and after
+    7 days without an answer the licence screen shows a warning.
+  - Updates (`License\Updater`): with a key stored, WordPress's own update check also
+    asks `POST /api/v1/updates/check` (`key`, `instance_id`, `slug`, `version`; 5-second
+    timeout). The answer is cached 12 hours in the site transient
+    `pressley_pro_update_info` (1 hour when the server cannot be reached), cleared when a
+    key is activated or deactivated. It feeds `pre_set_site_transient_update_plugins`
+    and the *View details* window (`plugins_api`). Without an active licence the server
+    sends no `download_url`, so WordPress shows the new version with "Automatic update
+    is unavailable". The signed download address is asked for again when the update
+    starts (`upgrader_package_options`), since the cached one may have expired.
+  - Uninstalling removes the option, the event and the update cache; it does not free the site on the
+    server (use *Deactivate on this site* first, or remove the site from the account).
 - **wp-config.php** (`License\Constant_Adapter`) — for development and Nexe's own
   sites, when no SDK is installed:
 

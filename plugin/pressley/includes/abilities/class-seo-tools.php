@@ -733,6 +733,7 @@ final class Seo_Tools extends Tools {
 					$watcher->build_indexable( $post_id );
 				}
 			} elseif ( 'rankmath' === $plugin ) {
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Rank Math's public hook API.
 				do_action( 'rank_math/sitemap/invalidate_object_type', 'post', $post_id ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- Rank Math's own hook.
 			}
 		} catch ( \Throwable $error ) {

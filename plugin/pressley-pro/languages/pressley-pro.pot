@@ -11,7 +11,7 @@ msgstr ""
 msgid "Dossier and reports"
 msgstr ""
 
-#: includes/admin/class-admin.php:59 includes/dossier/class-export.php:396 includes/hub/class-panel.php:112 includes/operations/class-restore-points.php:140 includes/operations/class-schedule.php:131
+#: includes/admin/class-admin.php:59 includes/dossier/class-export.php:396 includes/hub/class-panel.php:112 includes/license/class-portal.php:300 includes/operations/class-restore-points.php:140 includes/operations/class-schedule.php:131
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -240,11 +240,171 @@ msgid ""
 "are off."
 msgstr ""
 
-#: includes/admin/class-admin.php:336
+#: includes/admin/class-admin.php:341
 msgid "Manage licence"
 msgstr ""
 
-#: includes/admin/class-admin.php:359
+#: includes/admin/class-admin.php:376
+msgid ""
+"The licence server has not answered since %s. Pressley Pro keeps the "
+"licence as it was then; check that this site can make outgoing connections."
+msgstr ""
+
+#: includes/admin/class-admin.php:383
+msgid "Active"
+msgstr ""
+
+#: includes/admin/class-admin.php:384
+msgid "Expired"
+msgstr ""
+
+#: includes/admin/class-admin.php:385
+msgid "Cancelled"
+msgstr ""
+
+#: includes/admin/class-admin.php:392
+msgid "Licensed to: %1$s (%2$s)"
+msgstr ""
+
+#: includes/admin/class-admin.php:395
+msgid "Licensed to: %s"
+msgstr ""
+
+#: includes/admin/class-admin.php:402 includes/admin/class-admin.php:446
+msgid "Licence key"
+msgstr ""
+
+#: includes/admin/class-admin.php:406
+msgid "Plan"
+msgstr ""
+
+#: includes/admin/class-admin.php:410
+msgid "Status"
+msgstr ""
+
+#: includes/admin/class-admin.php:414
+msgid "Expires"
+msgstr ""
+
+#: includes/admin/class-admin.php:418
+msgid "Does not expire"
+msgstr ""
+
+#: includes/admin/class-admin.php:423
+msgid "Sites"
+msgstr ""
+
+#: includes/admin/class-admin.php:429
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: includes/admin/class-admin.php:436 includes/admin/class-tabs.php:396
+msgid "Last check"
+msgstr ""
+
+#: includes/admin/class-admin.php:437 includes/admin/class-tabs.php:212
+msgid "Never"
+msgstr ""
+
+#: includes/admin/class-admin.php:441 includes/admin/class-tabs.php:423
+msgid "Check now"
+msgstr ""
+
+#: includes/admin/class-admin.php:442
+msgid "Deactivate on this site"
+msgstr ""
+
+#: includes/admin/class-admin.php:448
+msgid "Activate"
+msgstr ""
+
+#: includes/admin/class-admin.php:450
+msgid "Remove the key from this site"
+msgstr ""
+
+#: includes/admin/class-admin.php:453
+msgid "Paste the key you received by e-mail after buying Pressley Pro."
+msgstr ""
+
+#: includes/admin/class-admin.php:470
+msgid "Licence activated on this site."
+msgstr ""
+
+#: includes/admin/class-admin.php:474
+msgid "Licence checked: the details below are up to date."
+msgstr ""
+
+#: includes/admin/class-admin.php:478
+msgid ""
+"Licence deactivated on this site. This site no longer counts towards the "
+"licence."
+msgstr ""
+
+#: includes/admin/class-admin.php:482
+msgid ""
+"The key was removed from this site, but the licence server could not be "
+"reached, so it may still count this site. Remove the site from your account "
+"if you need the place."
+msgstr ""
+
+#: includes/admin/class-admin.php:485
+msgid ""
+"That is not a Pressley Pro licence key. Keys look like "
+"PRSLY-XXXX-XXXX-XXXX-XXXX."
+msgstr ""
+
+#: includes/admin/class-admin.php:488
+msgid "The licence server could not read the request. Check the key and try again."
+msgstr ""
+
+#: includes/admin/class-admin.php:491
+msgid ""
+"No licence matches this key. Check that you copied the whole key from the "
+"e-mail you received."
+msgstr ""
+
+#: includes/admin/class-admin.php:494
+msgid ""
+"This licence has been cancelled, so the Pro features are off. Contact Nexe "
+"if you think this is a mistake."
+msgstr ""
+
+#: includes/admin/class-admin.php:497
+msgid "This licence has expired. Renew it in your account, then try again."
+msgstr ""
+
+#: includes/admin/class-admin.php:502
+msgid ""
+"This licence is already in use on all the sites it allows (%1$d of %2$d). "
+"Deactivate it on a site you no longer look after, or move to a plan with "
+"more sites."
+msgstr ""
+
+#: includes/admin/class-admin.php:503
+msgid ""
+"This licence is already in use on all the sites it allows. Deactivate it on "
+"a site you no longer look after, or move to a plan with more sites."
+msgstr ""
+
+#: includes/admin/class-admin.php:506
+msgid ""
+"This site is no longer activated for the licence; it was probably removed "
+"from your account. Activate the key again to use the Pro features here."
+msgstr ""
+
+#: includes/admin/class-admin.php:509
+msgid ""
+"The licence server could not be reached. Nothing has changed; try again in "
+"a few minutes."
+msgstr ""
+
+#: includes/admin/class-admin.php:512
+msgid ""
+"The licence server answered with an unexpected error. Nothing has changed; "
+"try again in a few minutes."
+msgstr ""
+
+#: includes/admin/class-admin.php:534
 msgid "Site language"
 msgstr ""
 
@@ -308,10 +468,6 @@ msgstr ""
 
 #: includes/admin/class-tabs.php:210
 msgid "Ended"
-msgstr ""
-
-#: includes/admin/class-tabs.php:212
-msgid "Never"
 msgstr ""
 
 #: includes/admin/class-tabs.php:217
@@ -550,10 +706,6 @@ msgid "Page"
 msgstr ""
 
 #: includes/admin/class-tabs.php:396
-msgid "Last check"
-msgstr ""
-
-#: includes/admin/class-tabs.php:396
 msgid "Result"
 msgstr ""
 
@@ -569,10 +721,6 @@ msgstr ""
 
 #: includes/admin/class-tabs.php:412 includes/admin/class-tabs.php:581
 msgid "Looks fine"
-msgstr ""
-
-#: includes/admin/class-tabs.php:423
-msgid "Check now"
 msgstr ""
 
 #: includes/admin/class-tabs.php:428

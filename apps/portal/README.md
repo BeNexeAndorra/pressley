@@ -12,6 +12,9 @@ The request portal for Pressley, the WordPress maintenance service by Nexe.
 - **Machines** talk to it over a small signed JSON API: the n8n workflow posts
   requests that arrive by email, WhatsApp or a form; the MCP server posts every
   change it makes (and every undo), which feeds the plan usage and the report.
+- **Pressley Pro** licences are issued by staff here; WordPress sites activate
+  and check them, and get Pro updates, through the licence API (see
+  *Licences* and *Pro releases and updates*).
 
 It is a plain Node application: `node:http`, the built-in `node:sqlite`,
 server-rendered HTML, one stylesheet, a dozen lines of optional JavaScript.
@@ -78,13 +81,14 @@ Everything comes from environment variables. `npm start`, `npm run dev` and
 | `MAIL_FROM` | `Pressley <no-reply@localhost>` | Required in production. |
 | `PORTAL_INTAKE_SECRET` | empty | HMAC secret for `POST /api/v1/intake` (shared with n8n). |
 | `PORTAL_EVENTS_SECRET` | empty | HMAC secret for `POST /api/v1/events` (shared with the MCP server). |
+| `PORTAL_DOWNLOAD_SECRET` | empty | HMAC secret for the Pressley Pro download links (update checks, licence emails). Without it, outside production, `download_url` is empty. |
 | `CONTACT_WHATSAPP` | empty | Shown in "You can also ask by". Empty hides the row. |
 | `CONTACT_EMAIL` | empty | Same. |
 | `DEFAULT_LOCALE` | `ca` | `en`, `ca`, `es` or `fr`. |
 | `TIME_ZONE` | `Europe/Andorra` | Optional. Decides what "today" and "this month" mean. |
 
-In production the server refuses to start unless both secrets are set, at least
-32 characters long and different from each other, and `BASE_URL`, `SMTP_URL`
+In production the server refuses to start unless the three secrets are set, at
+least 32 characters long and different from each other, and `BASE_URL`, `SMTP_URL`
 and `MAIL_FROM` are set. Outside production a missing secret is a warning and
 the endpoint that needs it answers `503 not_configured`. Generate secrets with
 `openssl rand -hex 32`.
@@ -245,6 +249,229 @@ Response: `{ "id": "chg_01HZX", "status": "applied", "request_id": 42 }`.
 | 429 | `rate_limited` | More than 120 calls a minute from one address; see `Retry-After`. |
 | 503 | `not_configured` | The secret for this endpoint is not set (never in production). |
 
+## Licences
+
+Pressley Pro is a paid add-on for the WordPress plugin. Nexe staff issue the
+licences here by hand once the customer has been invoiced; WordPress sites
+running Pressley Pro activate and check them through a small public JSON API.
+Payments are not part of the portal. `issueLicense()` in `src/licenses.js`
+creates a licence and writes the audit row, and `sendLicenseEmail()` sends the
+key, so a future payment webhook can call the same two functions.
+
+### Plans
+
+The plan table lives in `src/licenses.js` (`LICENSE_PLANS`) and nowhere else.
+Prices are shown to staff only; nothing is charged.
+
+| Plan | Id | Active sites | Price (display only) |
+|------|----|--------------|----------------------|
+| Solo | `solo` | 5 | €5.90 / month or €49 / year |
+| Studio | `studio` | 25 | €12.90 / month or €119 / year |
+| Agency | `agency` | 100 | €24.90 / month or €249 / year |
+| Agency 200 | `agency200` | 200 | €34.90 / month or €349 / year |
+
+Plan ids are stored with each licence; the database does not restrict them,
+so limits, names and prices can change in that one table. Rename an id only
+together with a migration.
+
+### Keys
+
+`PRSLY-XXXX-XXXX-XXXX-XXXX`: 80 random bits in Crockford base32 (no I, L, O
+or U), nothing derived from the customer. The database keeps only the SHA-256
+of the key and its last four characters. Keys are normalised before hashing:
+spaces and hyphens are ignored, letters are upper-cased, and the look-alikes
+Crockford allows are mapped (`O` → `0`, `I`/`L` → `1`), so a key typed by hand
+still works.
+
+Because only the hash is stored, a key cannot be sent again. Staff use
+**Regenerate key** instead: the old key stops working at once (sites already
+active keep their seat and simply use the new key from then on).
+
+### Staff flow
+
+**Licences** in the staff navigation (`/staff/licenses`):
+
+- **List.** Search by name, email or the last four characters of the key;
+  filter by plan and by status (*active*, *expired*, *revoked*). Each row shows
+  sites in use / limit and the expiry date.
+- **New licence.** Plan, customer name and email, email language, expiry
+  (default: a year from today; or *never expires*), internal note, and
+  *Email the key to the customer* (ticked by default). After saving, the key is
+  shown **once** on the licence page. It is never stored: it is held in memory
+  for that one page view (10 minutes at most, only for the staff member who
+  created it), so reloading the page does not show it again.
+- **Licence page.** Customer details (full email), plan, sites in use, expiry,
+  the last four characters of the key, and the sites using it (address, site
+  name, WordPress and Pressley versions, last seen) with **Free this site** to
+  release a seat. Actions: renew or extend (new expiry date, or no expiry),
+  change plan (sites already active stay active after a downgrade; new ones
+  need a free seat), revoke / reactivate, regenerate the key (shown once,
+  optionally emailed), edit the customer details, and **Get a download link**
+  (see *Pro releases and updates*).
+
+Every action is a POST with a CSRF token, answers with a redirect, and writes
+an audit row (`license.create`, `license.email`, `license.expiry`,
+`license.plan`, `license.status`, `license.customer`,
+`license.regenerate_key`, `license.deactivate`, `license.download_link`). The
+key never appears in the audit trail or in the logs.
+
+**The licence email** goes out in the language chosen for the licence. It
+holds the plan and its site limit, the expiry date, who the licence belongs
+to (name and full email), the key in a monospace box, the activation steps
+(*WordPress → Pressley → Pro → Licence → paste the key → Activate*), and a
+**Download Pressley Pro** button: a signed link to the current release, valid
+7 days (or `https://www.ne-xe.com` when no release has been published yet).
+
+### API for WordPress sites
+
+JSON in, JSON out, no cookies and no signature: the licence key is the
+credential, so call it over https only. Errors have the same shape as the rest
+of the API (`{ "error": { "code", "message" } }`); some also carry the
+`license` object. Bodies are limited to 8 KB, and each address may make 30
+licence calls a minute (`429 rate_limited` with `Retry-After`).
+
+The `license` object:
+
+```json
+{
+  "plan": "studio",
+  "plan_name": "Studio",
+  "status": "active",
+  "expires_at": "2027-11-25",
+  "sites_limit": 25,
+  "sites_used": 3,
+  "licensee": "Marta Vila",
+  "licensee_email": "m***@client.com"
+}
+```
+
+- `status` is `active`, `expired` or `revoked`. A licence is *expired* once
+  `expires_at` (its last valid day) is before today in `TIME_ZONE`;
+  `expires_at` is `null` when it never expires. Revoked wins over expired.
+- `licensee` is the customer name (`""` when not set); `licensee_email` is the
+  customer email masked to its first character and domain. The full address
+  is only shown to staff and in the licence email.
+
+#### `POST /api/v1/licenses/activate`
+
+```json
+{ "key": "PRSLY-AB12-CD34-EF56-GH78", "site_url": "https://www.client.com", "site_name": "Client", "wp_version": "6.7.1", "plugin_version": "1.2.0" }
+```
+
+`site_url` is required (http or https); it is stored as origin + path with no
+trailing slash, query or fragment. The other fields are optional strings.
+
+`200 { "license": { ... }, "instance_id": "<32 hex characters>" }`. Keep the
+`instance_id`: `check`, `deactivate` and the update check need it. Activating
+the same `site_url` again returns the same `instance_id` and does not use
+another seat.
+
+#### `POST /api/v1/licenses/check`
+
+`{ "key": "...", "instance_id": "..." }` (optionally `wp_version` and
+`plugin_version`, which are recorded). Answers
+`200 { "license": { ... }, "instance_id": "..." }` whatever the status:
+the site reads `license.status` to decide whether Pro features stay on. Records
+the time as *last seen*.
+
+#### `POST /api/v1/licenses/deactivate`
+
+`{ "key": "...", "instance_id": "..." }` → `200 { "ok": true }`. The seat is
+free at once.
+
+#### Errors
+
+| Status | `code` | When |
+|--------|--------|------|
+| 400 | `invalid_request` | Not a JSON object, a missing or malformed field (the message names it), or a key that cannot be a Pressley key. |
+| 403 | `license_revoked` | activate: the licence has been revoked. Carries `license`. |
+| 403 | `license_expired` | activate: the licence has expired. Carries `license`. |
+| 404 | `license_not_found` | No licence has that key (unknown and replaced keys look the same). |
+| 404 | `activation_not_found` | check / deactivate / update check: the `instance_id` is not an active site of this licence. |
+| 409 | `site_limit_reached` | activate: every seat is in use. Carries `license`. |
+| 413 | `payload_too_large` | Body over 8 KB. |
+| 429 | `rate_limited` | More than 30 licence calls a minute from one address. |
+
+## Pro releases and updates
+
+Pressley Pro is not on WordPress.org: the portal keeps the plugin zip and
+hands it only to licensed sites, through links signed with
+`PORTAL_DOWNLOAD_SECRET`.
+
+### Publishing a release
+
+**Releases** in the staff navigation (`/staff/releases`): upload
+`pressley-pro-<version>.zip` (up to 25 MB) with a changelog, and tick *Offer
+this release to licensed sites now* to make it the current release. The portal
+checks the file itself:
+
+- it must be a zip (read with a small built-in reader, `src/zip.js`; no ZIP64
+  or encryption), with every file inside a `pressley-pro/` folder, so
+  WordPress installs it in the right place;
+- `Version`, `Requires at least`, `Tested up to` and `Requires PHP` are read
+  from the header of `pressley-pro/pressley-pro.php`; a missing or malformed
+  `Version` is refused;
+- a version can be published once.
+
+The file is stored as `DATA_DIR/releases/pressley-pro-<version>.zip`, outside
+`public/`. Exactly one release is current; any older one can be made current
+again from the list (to roll back).
+
+From a deploy script, the same thing on the command line:
+
+```sh
+node --env-file=.env scripts/release.js dist/pressley-pro-1.2.0.zip --changelog="- Faster saves" [--json]
+node --env-file=.env scripts/release.js dist/pressley-pro-1.2.0.zip --changelog-file CHANGELOG.txt --not-current
+```
+
+(Write `--changelog="..."` with `=` when the text starts with `-`.) It exits
+non-zero with the reason when the zip is refused.
+
+In the changelog, `= 1.2.0 =` or `## 1.2.0` lines become headings and lines
+starting with `- ` or `* ` a list; it is escaped and sent to WordPress as
+`changelog_html`.
+
+### `POST /api/v1/updates/check`
+
+```json
+{ "key": "PRSLY-...", "instance_id": "<from activate>", "slug": "pressley-pro", "version": "1.1.0" }
+```
+
+`version` is the installed version (recorded on the site's activation).
+
+```json
+{
+  "version": "1.2.0",
+  "requires": "6.4",
+  "requires_php": "8.1",
+  "tested": "6.7",
+  "last_updated": "2026-11-25T11:00:00.000Z",
+  "changelog_html": "<h4>1.2.0</h4>\n<ul><li>Faster saves</li></ul>",
+  "download_url": "https://portal.example.com/download/pressley-pro/1.2.0.zip?exp=1795000000&sig=…"
+}
+```
+
+The answer always describes the current release; the plugin compares
+versions. `download_url` is valid for one hour, and is `""` when the licence
+is expired or revoked (the site still learns that an update exists). Errors as
+for `check` (`license_not_found`, `activation_not_found`, `invalid_request`,
+`rate_limited`), plus `404 no_release` before anything has been published.
+Same 8 KB body limit and 30 calls a minute.
+
+### `GET /download/pressley-pro/<version>.zip?exp=…&sig=…`
+
+`sig = HMAC-SHA256(PORTAL_DOWNLOAD_SECRET, "pressley-pro/<version>.zip:<exp>")`,
+hex, with `exp` in Unix seconds. A valid, unexpired link streams the file as
+`application/zip` with `Content-Disposition: attachment;
+filename="pressley-pro.zip"`; otherwise `403 link_invalid` or
+`403 link_expired` (JSON errors), or `404` for an unknown version. No cookies.
+
+Links handed to customers last 7 days: the one in the licence email, and the
+one staff get from **Get a download link** on a licence page (a fresh link
+each time, with a *Copy the link* button). Anyone holding a link can download
+until it expires; rotating `PORTAL_DOWNLOAD_SECRET` invalidates every link
+already handed out.
+
 ## Security notes
 
 - **Sign-in.** Magic links only. The token is 32 random bytes; the database
@@ -295,6 +522,10 @@ Response: `{ "id": "chg_01HZX", "status": "applied", "request_id": 42 }`.
   email, link included, is printed to stdout.
 - **Audit.** Every staff action and every sign-in writes a row to `audit`
   (who, what, when, details as JSON).
+- **Licences and downloads.** Licence keys are stored as SHA-256 hashes only
+  and never logged; the licence API is limited per address and to 8 KB
+  bodies. Release zips live outside `public/` and are served only through
+  HMAC-signed, expiring links (compared in constant time).
 
 Things to know:
 
@@ -314,7 +545,7 @@ Things to know:
   `/requests`.
 - One process is enough; SQLite runs in WAL mode. Do not put `DATA_DIR` on a
   network file system.
-- **Back up `DATA_DIR`**: it holds everything (database and uploads). For a
+- **Back up `DATA_DIR`**: it holds everything (database, uploads and Pro releases). For a
   consistent copy of a live database use `sqlite3 data/portal.sqlite ".backup
   backup.sqlite"` or stop the service; copy `uploads/` alongside. Test a
   restore.
@@ -341,8 +572,11 @@ switcher, stored on the account), else the language of their site, else
 ```
 src/server.js        entry point
 src/app.js           router, request context, session/CSRF/limits/headers
-src/routes/          auth.js · client.js · staff.js · api.js
-src/views/           layout.js · dashboard.js · report.js · staff.js · pages.js
+src/routes/          auth.js · client.js · staff.js · api.js · licenses.js · releases.js
+src/views/           layout.js · dashboard.js · report.js · staff.js · pages.js · licenses.js · releases.js
+src/licenses.js      licence plans, keys, activation rules, licence email
+src/releases.js      Pro releases: zip checks, storage, signed download links
+src/zip.js           minimal zip reader (central directory + inflate)
 src/html.js          the escaping template helper
 src/auth.js          magic links, sessions, CSRF, safe redirects
 src/signature.js     sign() / verify() for the machine API
@@ -354,14 +588,15 @@ src/uploads.js       attachment rules (magic bytes) and storage
 src/dates.js         time-zone aware dates
 src/i18n/            en · ca · es · fr
 public/              tokens.css (copy of brand/tokens.css) · app.css · app.js · logo.svg · fonts/
-scripts/             seed.js · copy-fonts.js
+scripts/             seed.js · copy-fonts.js · release.js
 test/                node --test suites
 ```
 
 ## Intentionally not included
 
 - **Billing and invoicing.** Plans are assigned by Nexe; usage over the quota
-  is displayed, not charged or blocked.
+  is displayed, not charged or blocked. Pressley Pro licences are created by
+  staff after invoicing; the prices in the licence plan table are for display.
 - **Sign-up.** There is no public registration. Staff create sites and give
   people access; staff accounts are created from the command line.
 - Passwords, OAuth and two-factor sign-in. Access is by emailed link.

@@ -817,6 +817,36 @@ a.contact__value:hover {
 	font-weight: 600;
 }
 
+/* ---------- Licences ---------- */
+.chip--license-active {
+	background: var(--pressley-success-bg);
+	color: var(--pressley-success);
+}
+.chip--license-expired {
+	background: var(--pressley-tint);
+	color: var(--pressley-gold-ink);
+}
+.chip--license-revoked {
+	background: var(--pressley-danger-bg);
+	color: var(--pressley-danger);
+}
+.license-key {
+	padding: 14px 16px;
+	border: 1px solid var(--pressley-line);
+	border-radius: var(--pressley-radius-control);
+	background: var(--pressley-tint);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+	font-size: 18px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	overflow-wrap: anywhere;
+	user-select: all;
+}
+.license-last4 {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+	white-space: nowrap;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
 	width: 100%;

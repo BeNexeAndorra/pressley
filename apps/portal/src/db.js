@@ -113,6 +113,62 @@ const MIGRATIONS = [
 	) STRICT;
 	CREATE INDEX audit_at ON audit (at);
 	`,
+	// 2: Pressley Pro licences. The plan is checked in src/licenses.js (not here) so
+	// the plan table can change without a migration. Only the key's hash is stored.
+	`
+	CREATE TABLE licenses (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		key_hash TEXT NOT NULL UNIQUE CHECK (length(key_hash) = 64),
+		key_last4 TEXT NOT NULL,
+		plan TEXT NOT NULL,
+		customer_name TEXT NOT NULL DEFAULT '',
+		customer_email TEXT NOT NULL CHECK (customer_email = lower(customer_email)),
+		note TEXT NOT NULL DEFAULT '',
+		locale TEXT NOT NULL CHECK (locale IN ('en', 'ca', 'es', 'fr')),
+		status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'revoked')),
+		expires_at TEXT CHECK (expires_at IS NULL OR expires_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+		created_at INTEGER NOT NULL,
+		updated_at INTEGER NOT NULL,
+		created_by INTEGER REFERENCES users (id) ON DELETE SET NULL
+	) STRICT;
+	CREATE INDEX licenses_email ON licenses (customer_email);
+	CREATE INDEX licenses_created ON licenses (created_at);
+
+	CREATE TABLE license_activations (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		license_id INTEGER NOT NULL REFERENCES licenses (id) ON DELETE CASCADE,
+		instance_id TEXT NOT NULL UNIQUE CHECK (length(instance_id) = 32),
+		site_url TEXT NOT NULL,
+		site_name TEXT NOT NULL DEFAULT '',
+		wp_version TEXT NOT NULL DEFAULT '',
+		plugin_version TEXT NOT NULL DEFAULT '',
+		activated_at INTEGER NOT NULL,
+		last_seen_at INTEGER NOT NULL,
+		deactivated_at INTEGER
+	) STRICT;
+	CREATE INDEX license_activations_license ON license_activations (license_id, deactivated_at);
+	-- One active seat per site address and licence.
+	CREATE UNIQUE INDEX license_activations_active_site ON license_activations (license_id, site_url) WHERE deactivated_at IS NULL;
+	`,
+	// 3: Pressley Pro releases. The zip lives in DATA_DIR/releases/<file_name>.
+	`
+	CREATE TABLE releases (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		version TEXT NOT NULL UNIQUE,
+		requires TEXT NOT NULL DEFAULT '',
+		tested TEXT NOT NULL DEFAULT '',
+		requires_php TEXT NOT NULL DEFAULT '',
+		changelog TEXT NOT NULL DEFAULT '',
+		file_name TEXT NOT NULL UNIQUE,
+		size INTEGER NOT NULL,
+		sha256 TEXT NOT NULL,
+		is_current INTEGER NOT NULL DEFAULT 0 CHECK (is_current IN (0, 1)),
+		created_at INTEGER NOT NULL,
+		created_by INTEGER REFERENCES users (id) ON DELETE SET NULL
+	) STRICT;
+	-- At most one release is offered to sites.
+	CREATE UNIQUE INDEX releases_current ON releases (is_current) WHERE is_current = 1;
+	`,
 ];
 
 export class Db {

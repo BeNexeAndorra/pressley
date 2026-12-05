@@ -27,6 +27,7 @@ export class ConfigError extends Error {
  * @property {string} mailFrom
  * @property {string} intakeSecret
  * @property {string} eventsSecret
+ * @property {string} downloadSecret  signs Pressley Pro download links
  * @property {string} contactWhatsapp
  * @property {string} contactEmail
  * @property {string} defaultLocale
@@ -85,6 +86,10 @@ export function loadConfig(env = process.env) {
 	if (isProduction && intakeSecret && intakeSecret === eventsSecret) {
 		problems.push('PORTAL_INTAKE_SECRET and PORTAL_EVENTS_SECRET must be different');
 	}
+	const downloadSecret = secret('PORTAL_DOWNLOAD_SECRET');
+	if (isProduction && downloadSecret && (downloadSecret === intakeSecret || downloadSecret === eventsSecret)) {
+		problems.push('PORTAL_DOWNLOAD_SECRET must be different from PORTAL_INTAKE_SECRET and PORTAL_EVENTS_SECRET');
+	}
 
 	const smtpUrl = get('SMTP_URL');
 	const mailFrom = get('MAIL_FROM') || 'Pressley <no-reply@localhost>';
@@ -122,6 +127,7 @@ export function loadConfig(env = process.env) {
 		mailFrom,
 		intakeSecret,
 		eventsSecret,
+		downloadSecret,
 		contactWhatsapp: get('CONTACT_WHATSAPP'),
 		contactEmail: get('CONTACT_EMAIL'),
 		defaultLocale,

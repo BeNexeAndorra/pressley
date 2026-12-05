@@ -4,6 +4,29 @@ Notable changes to the Pressley WordPress plugin. The plugin is free and
 GPL-2.0-or-later. Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
 in the free plugin is ever moved into it or limited because of it.
 
+## 0.5.1 — 5 December 2026
+
+### Free plugin
+
+- WordPress.org review checks: no `mb_chr()` (the scanner ties it to WordPress 7.1),
+  table names passed to queries with the `%i` placeholder, third-party hook names
+  (WPML, Rank Math) documented, no mention of a private core function.
+
+### Pressley Pro 0.5.1
+
+- **Licence keys from Nexe:** paste the key in Pressley → Pro → Licence; the screen
+  shows who it is licensed to, the plan, sites used and the expiry, with "Check now"
+  and "Deactivate on this site". Checked once a day; a server outage keeps the last
+  known state.
+- **Automatic updates** from Nexe's portal for sites with an active licence.
+
+### Portal
+
+- Licences: staff issue keys by plan (Solo 5 sites, Studio 25, Agency 100,
+  Agency 200), email them, see activations, renew, change plan, revoke, regenerate.
+- Pro releases: upload a zip, signed download links, update API for WordPress.
+- Branded HTML emails with logo and signature.
+
 ## 0.5.0 — 4 December 2026
 
 ### Free plugin
