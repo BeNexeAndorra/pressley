@@ -582,9 +582,8 @@ Things to know:
 - Updating: `scripts/deploy.sh` (run on the server, from the clone) pulls the
   repository, installs dependencies and restarts the service; migrations run
   on start.
-- Inside this repository the portal is an npm workspace: `npm install` at the
-  root installs it too. To install only this folder, use
-  `npm install --workspaces=false`.
+- The portal has its own `package-lock.json`: install it from this folder with
+  `npm ci --omit=dev --workspaces=false`.
 
 ## Languages
 

@@ -36,7 +36,7 @@ if [ "$before" = "$after" ] && [ "${1:-}" != "--force" ]; then
 fi
 
 echo "Updating $before -> $after"
-npm ci --omit=dev --workspace apps/portal --no-audit --no-fund
+(cd apps/portal && npm ci --omit=dev --workspaces=false --no-audit --no-fund)
 
 if command -v systemctl >/dev/null 2>&1 && systemctl list-unit-files "$SERVICE.service" >/dev/null 2>&1; then
 	sudo systemctl restart "$SERVICE"
