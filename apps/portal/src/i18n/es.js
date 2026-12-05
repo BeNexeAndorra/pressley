@@ -40,6 +40,9 @@ export default {
 	'mail.login.ignore': 'Si no lo has pedido, puedes ignorar este correo.',
 	'mail.invite.subject': 'Tu portal de Pressley para {site}',
 	'mail.invite.body': 'Ya tienes acceso al portal de Pressley de {site}. Desde ahí puedes pedir cambios en tu web y ver cómo van. Usa este enlace para entrar:',
+	'mail.button_fallback': 'Si el botón no funciona, copia esta dirección en el navegador:',
+	'mail.signature.team': 'El equipo de Pressley',
+	'mail.signature.tagline': 'Mantenimiento de WordPress con IA, de Nexe.',
 
 	// Dashboard
 	'dashboard.title': 'Tus peticiones',

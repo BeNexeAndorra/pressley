@@ -3,7 +3,7 @@
 // copy the sign-in link.
 
 /**
- * @typedef {{ to: string, subject: string, text: string, html?: string }} Mail
+ * @typedef {{ to: string, subject: string, text: string, html?: string, attachments?: object[] }} Mail
  * @typedef {{ send: (mail: Mail) => Promise<void> }} Mailer
  */
 
@@ -34,6 +34,7 @@ export function createMailer(config, log = console) {
 				subject: mail.subject,
 				text: mail.text,
 				html: mail.html,
+				attachments: mail.attachments,
 				disableFileAccess: true,
 				disableUrlAccess: true,
 			});

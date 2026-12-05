@@ -1,8 +1,8 @@
 // Sign-in by magic link, sign-out and the language switcher.
 import { consumeLoginToken, createLoginToken, createSession, destroySession, isLoginTokenValid, normaliseEmail, safeNext } from '../auth.js';
 import { HttpError, serializeCookie } from '../http.js';
-import { html } from '../html.js';
 import { isLocale, translator } from '../i18n/index.js';
+import { renderMail } from '../mail-template.js';
 import { getUser, getUserByEmail, linkedSites } from '../store.js';
 import { helpAssistantPage, loginPage, loginSentPage, verifyInvalidPage, verifyPage } from '../views/pages.js';
 
@@ -48,20 +48,17 @@ export function sendSignInLink(ctx, user, { next = '/', invitedTo } = {}) {
 	const hello = user.name ? t('mail.hello_name', { name: user.name }) : t('mail.hello');
 	const intro = invitedTo ? t('mail.invite.body', { site: invitedTo }) : t('mail.login.body');
 	const subject = invitedTo ? t('mail.invite.subject', { site: invitedTo }) : t('mail.login.subject');
-	const lines = [hello, '', intro, '', link.href, '', t('mail.login.expiry'), t('mail.login.ignore'), '', 'Pressley'];
+	const mail = renderMail({
+		t,
+		config: ctx.config,
+		subject,
+		greeting: hello,
+		paragraphs: [intro],
+		button: { href: link.href, label: t('mail.login.button') },
+		notes: [t('mail.login.expiry'), t('mail.login.ignore')],
+	});
 
-	const body = html`<!doctype html>
-<html lang="${t.locale}">
-<body>
-<p>${hello}</p>
-<p>${intro}</p>
-<p><a href="${link.href}">${t('mail.login.button')}</a></p>
-<p>${t('mail.login.expiry')} ${t('mail.login.ignore')}</p>
-<p>Pressley</p>
-</body>
-</html>`;
-
-	ctx.app.mailer.send({ to: user.email, subject, text: lines.join('\n'), html: body.toString() }).catch((error) => {
+	ctx.app.mailer.send({ to: user.email, ...mail }).catch((error) => {
 		// The message (and the link in it) is never logged.
 		ctx.app.log.error(`sign-in email could not be sent: ${error instanceof Error ? error.message : 'unknown error'}`);
 	});

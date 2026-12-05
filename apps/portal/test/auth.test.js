@@ -319,3 +319,23 @@ test('nothing secret reaches the log', async () => {
 	for (const secret of [token, sid, csrf]) assert.ok(!log.includes(secret), 'secret value found in log');
 	assert.ok(!log.includes('token='), 'query strings are not logged');
 });
+
+test('sign-in email: branded HTML with inline logo, button, fallback link and signature', async () => {
+	const fresh = await startApp();
+	seedTwoSites(fresh);
+	try {
+		await requestLink(new Client(fresh.base), 'anna@example.com');
+	} finally {
+		await fresh.close();
+	}
+	const mail = fresh.mails.at(-1);
+	assert.ok(mail?.html, 'an HTML part is sent');
+	const link = /href="(http:\/\/portal\.test\/auth\/verify\?[^"]+)"/.exec(mail.html);
+	assert.ok(link, 'the button links to the sign-in URL');
+	assert.ok(mail.html.includes('src="cid:pressley-logo@portal"'), 'the logo is referenced inline');
+	assert.equal(mail.attachments?.length, 1);
+	assert.equal(mail.attachments[0].cid, 'pressley-logo@portal');
+	assert.ok(Buffer.isBuffer(mail.attachments[0].content) && mail.attachments[0].content.length > 0);
+	assert.ok(mail.html.includes('hola@nexe.example'), 'the signature carries the contact email');
+	assert.ok(mail.text.includes('--\n'), 'the text part ends with a signature');
+});

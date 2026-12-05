@@ -40,6 +40,9 @@ export default {
 	'mail.login.ignore': "Si no l'has demanat, pots ignorar aquest correu.",
 	'mail.invite.subject': 'El teu portal de Pressley per a {site}',
 	'mail.invite.body': "Ja tens accés al portal de Pressley de {site}. Des d'allà pots demanar canvis al teu web i veure com van. Fes servir aquest enllaç per entrar:",
+	'mail.button_fallback': "Si el botó no funciona, copia aquesta adreça al navegador:",
+	'mail.signature.team': "L'equip de Pressley",
+	'mail.signature.tagline': 'Manteniment de WordPress amb IA, de Nexe.',
 
 	// Dashboard
 	'dashboard.title': 'Les teves peticions',
