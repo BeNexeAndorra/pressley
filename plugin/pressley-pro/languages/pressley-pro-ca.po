@@ -358,15 +358,23 @@ msgstr "Treu la clau d'aquest web"
 msgid "Paste the key you received by e-mail after buying Pressley Pro."
 msgstr "Enganxa la clau que vas rebre per correu electrònic en comprar Pressley Pro."
 
-#: includes/admin/class-admin.php:470
+#: includes/admin/class-admin.php:458
+msgid "No key yet?"
+msgstr "Encara no tens clau?"
+
+#: includes/admin/class-admin.php:458
+msgid "Buy a licence"
+msgstr "Compra una llicència"
+
+#: includes/admin/class-admin.php:475
 msgid "Licence activated on this site."
 msgstr "Llicència activada en aquest web."
 
-#: includes/admin/class-admin.php:474
+#: includes/admin/class-admin.php:479
 msgid "Licence checked: the details below are up to date."
 msgstr "Llicència revisada: les dades d'aquí sota estan al dia."
 
-#: includes/admin/class-admin.php:478
+#: includes/admin/class-admin.php:483
 msgid ""
 "Licence deactivated on this site. This site no longer counts towards the "
 "licence."
@@ -374,7 +382,7 @@ msgstr ""
 "Llicència desactivada en aquest web. Aquest web ja no compta dins de la "
 "llicència."
 
-#: includes/admin/class-admin.php:482
+#: includes/admin/class-admin.php:487
 msgid ""
 "The key was removed from this site, but the licence server could not be "
 "reached, so it may still count this site. Remove the site from your account "
@@ -384,7 +392,7 @@ msgstr ""
 "servidor de llicències, així que potser encara compta aquest web. Treu el "
 "web del teu compte si necessites la plaça."
 
-#: includes/admin/class-admin.php:485
+#: includes/admin/class-admin.php:490
 msgid ""
 "That is not a Pressley Pro licence key. Keys look like "
 "PRSLY-XXXX-XXXX-XXXX-XXXX."
@@ -392,13 +400,13 @@ msgstr ""
 "Això no és una clau de llicència de Pressley Pro. Les claus tenen aquesta "
 "forma: PRSLY-XXXX-XXXX-XXXX-XXXX."
 
-#: includes/admin/class-admin.php:488
+#: includes/admin/class-admin.php:493
 msgid "The licence server could not read the request. Check the key and try again."
 msgstr ""
 "El servidor de llicències no ha pogut llegir la petició. Comprova la clau i "
 "torna-ho a provar."
 
-#: includes/admin/class-admin.php:491
+#: includes/admin/class-admin.php:496
 msgid ""
 "No licence matches this key. Check that you copied the whole key from the "
 "e-mail you received."
@@ -406,7 +414,7 @@ msgstr ""
 "Cap llicència no correspon a aquesta clau. Comprova que has copiat la clau "
 "sencera del correu que vas rebre."
 
-#: includes/admin/class-admin.php:494
+#: includes/admin/class-admin.php:499
 msgid ""
 "This licence has been cancelled, so the Pro features are off. Contact Nexe "
 "if you think this is a mistake."
@@ -414,13 +422,13 @@ msgstr ""
 "Aquesta llicència s'ha cancel·lat, així que les funcions Pro estan "
 "desactivades. Contacta amb Nexe si creus que és un error."
 
-#: includes/admin/class-admin.php:497
+#: includes/admin/class-admin.php:502
 msgid "This licence has expired. Renew it in your account, then try again."
 msgstr ""
 "Aquesta llicència ha caducat. Renova-la des del teu compte i torna-ho a "
 "provar."
 
-#: includes/admin/class-admin.php:502
+#: includes/admin/class-admin.php:507
 msgid ""
 "This licence is already in use on all the sites it allows (%1$d of %2$d). "
 "Deactivate it on a site you no longer look after, or move to a plan with "
@@ -429,7 +437,7 @@ msgstr ""
 "Aquesta llicència ja s'utilitza en tots els webs que permet (%1$d de %2$d). "
 "Desactiva-la en un web que ja no portis o passa a un pla amb més webs."
 
-#: includes/admin/class-admin.php:503
+#: includes/admin/class-admin.php:508
 msgid ""
 "This licence is already in use on all the sites it allows. Deactivate it on "
 "a site you no longer look after, or move to a plan with more sites."
@@ -437,7 +445,7 @@ msgstr ""
 "Aquesta llicència ja s'utilitza en tots els webs que permet. Desactiva-la "
 "en un web que ja no portis o passa a un pla amb més webs."
 
-#: includes/admin/class-admin.php:506
+#: includes/admin/class-admin.php:511
 msgid ""
 "This site is no longer activated for the licence; it was probably removed "
 "from your account. Activate the key again to use the Pro features here."
@@ -446,7 +454,7 @@ msgstr ""
 "del teu compte. Torna a activar la clau per fer servir les funcions Pro "
 "aquí."
 
-#: includes/admin/class-admin.php:509
+#: includes/admin/class-admin.php:514
 msgid ""
 "The licence server could not be reached. Nothing has changed; try again in "
 "a few minutes."
@@ -454,7 +462,7 @@ msgstr ""
 "No s'ha pogut contactar amb el servidor de llicències. No ha canviat res; "
 "torna-ho a provar d'aquí a uns minuts."
 
-#: includes/admin/class-admin.php:512
+#: includes/admin/class-admin.php:517
 msgid ""
 "The licence server answered with an unexpected error. Nothing has changed; "
 "try again in a few minutes."
@@ -462,7 +470,7 @@ msgstr ""
 "El servidor de llicències ha respost amb un error inesperat. No ha canviat "
 "res; torna-ho a provar d'aquí a uns minuts."
 
-#: includes/admin/class-admin.php:534
+#: includes/admin/class-admin.php:539
 msgid "Site language"
 msgstr "Llengua del web"
 

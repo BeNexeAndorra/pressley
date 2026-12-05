@@ -980,3 +980,14 @@ a.contact__value:hover {
 		print-color-adjust: exact;
 	}
 }
+
+/* ---------- Order form ---------- */
+fieldset.field {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+fieldset.field .checkbox input[type="radio"] {
+	flex: none;
+}

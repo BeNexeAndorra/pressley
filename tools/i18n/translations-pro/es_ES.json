@@ -287,5 +287,7 @@
 	"This licence is already in use on all the sites it allows. Deactivate it on a site you no longer look after, or move to a plan with more sites.": "Esta licencia ya se usa en todas las webs que permite. Desactívala en una web que ya no lleves o pasa a un plan con más webs.",
 	"This site is no longer activated for the licence; it was probably removed from your account. Activate the key again to use the Pro features here.": "Esta web ya no está activada para la licencia; probablemente se quitó de tu cuenta. Vuelve a activar la clave para usar las funciones Pro aquí.",
 	"The licence server could not be reached. Nothing has changed; try again in a few minutes.": "No se ha podido contactar con el servidor de licencias. No ha cambiado nada; vuelve a intentarlo dentro de unos minutos.",
-	"The licence server answered with an unexpected error. Nothing has changed; try again in a few minutes.": "El servidor de licencias ha respondido con un error inesperado. No ha cambiado nada; vuelve a intentarlo dentro de unos minutos."
+	"The licence server answered with an unexpected error. Nothing has changed; try again in a few minutes.": "El servidor de licencias ha respondido con un error inesperado. No ha cambiado nada; vuelve a intentarlo dentro de unos minutos.",
+	"No key yet?": "¿Aún no tienes clave?",
+	"Buy a licence": "Comprar una licencia"
 }

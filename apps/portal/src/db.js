@@ -169,6 +169,34 @@ const MIGRATIONS = [
 	-- At most one release is offered to sites.
 	CREATE UNIQUE INDEX releases_current ON releases (is_current) WHERE is_current = 1;
 	`,
+	// 4: Pressley Pro orders paid by bank transfer or PayPal. Staff mark an order
+	// paid by hand; that issues the licence. Plan and term are checked in src/orders.js.
+	`
+	CREATE TABLE orders (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		reference TEXT NOT NULL UNIQUE,
+		token_hash TEXT NOT NULL UNIQUE,
+		plan TEXT NOT NULL,
+		term TEXT NOT NULL,
+		amount_eur INTEGER NOT NULL CHECK (amount_eur > 0),
+		method TEXT NOT NULL CHECK (method IN ('transfer', 'paypal')),
+		customer_name TEXT NOT NULL,
+		company TEXT NOT NULL DEFAULT '',
+		customer_email TEXT NOT NULL CHECK (customer_email = lower(customer_email)),
+		country TEXT NOT NULL DEFAULT '',
+		tax_id TEXT NOT NULL DEFAULT '',
+		note TEXT NOT NULL DEFAULT '',
+		locale TEXT NOT NULL CHECK (locale IN ('en', 'ca', 'es', 'fr')),
+		status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'paid', 'cancelled')),
+		license_id INTEGER REFERENCES licenses (id) ON DELETE SET NULL,
+		created_at INTEGER NOT NULL,
+		updated_at INTEGER NOT NULL,
+		paid_at INTEGER,
+		handled_by INTEGER REFERENCES users (id) ON DELETE SET NULL
+	) STRICT;
+	CREATE INDEX orders_status ON orders (status, created_at);
+	CREATE INDEX orders_email ON orders (customer_email);
+	`,
 ];
 
 export class Db {

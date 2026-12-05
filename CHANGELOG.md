@@ -4,6 +4,20 @@ Notable changes to the Pressley WordPress plugin. The plugin is free and
 GPL-2.0-or-later. Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
 in the free plugin is ever moved into it or limited because of it.
 
+## Unreleased
+
+### Pressley Pro
+
+- The licence screen links to the order page when no key is entered yet ("No key yet? Buy a licence").
+
+### Portal
+
+- **Orders:** customers buy Pressley Pro at `/buy` (yearly or founder licence, bank
+  transfer or PayPal), get a reference and payment instructions by email, and the
+  owner gets a notice with a link to the order. "Payment received" in Staff → Orders
+  issues the licence and emails the key.
+- `scripts/deploy.sh` updates the portal on the server from GitHub and restarts it.
+
 ## 0.5.1 — 5 December 2026
 
 ### Free plugin

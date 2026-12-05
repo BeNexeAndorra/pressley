@@ -358,21 +358,29 @@ msgstr "Retirer la clé de ce site"
 msgid "Paste the key you received by e-mail after buying Pressley Pro."
 msgstr "Collez la clé reçue par e-mail après l’achat de Pressley Pro."
 
-#: includes/admin/class-admin.php:470
+#: includes/admin/class-admin.php:458
+msgid "No key yet?"
+msgstr "Vous n'avez pas encore de clé ?"
+
+#: includes/admin/class-admin.php:458
+msgid "Buy a licence"
+msgstr "Acheter une licence"
+
+#: includes/admin/class-admin.php:475
 msgid "Licence activated on this site."
 msgstr "Licence activée sur ce site."
 
-#: includes/admin/class-admin.php:474
+#: includes/admin/class-admin.php:479
 msgid "Licence checked: the details below are up to date."
 msgstr "Licence vérifiée : les informations ci-dessous sont à jour."
 
-#: includes/admin/class-admin.php:478
+#: includes/admin/class-admin.php:483
 msgid ""
 "Licence deactivated on this site. This site no longer counts towards the "
 "licence."
 msgstr "Licence désactivée sur ce site. Ce site n’est plus compté dans la licence."
 
-#: includes/admin/class-admin.php:482
+#: includes/admin/class-admin.php:487
 msgid ""
 "The key was removed from this site, but the licence server could not be "
 "reached, so it may still count this site. Remove the site from your account "
@@ -382,7 +390,7 @@ msgstr ""
 "être joint ; il compte peut-être encore ce site. Retirez le site de votre "
 "compte si vous avez besoin de la place."
 
-#: includes/admin/class-admin.php:485
+#: includes/admin/class-admin.php:490
 msgid ""
 "That is not a Pressley Pro licence key. Keys look like "
 "PRSLY-XXXX-XXXX-XXXX-XXXX."
@@ -390,13 +398,13 @@ msgstr ""
 "Ce n’est pas une clé de licence Pressley Pro. Les clés ont cette forme : "
 "PRSLY-XXXX-XXXX-XXXX-XXXX."
 
-#: includes/admin/class-admin.php:488
+#: includes/admin/class-admin.php:493
 msgid "The licence server could not read the request. Check the key and try again."
 msgstr ""
 "Le serveur de licences n’a pas pu lire la demande. Vérifiez la clé et "
 "réessayez."
 
-#: includes/admin/class-admin.php:491
+#: includes/admin/class-admin.php:496
 msgid ""
 "No licence matches this key. Check that you copied the whole key from the "
 "e-mail you received."
@@ -404,7 +412,7 @@ msgstr ""
 "Aucune licence ne correspond à cette clé. Vérifiez que vous avez copié la "
 "clé entière depuis l’e-mail reçu."
 
-#: includes/admin/class-admin.php:494
+#: includes/admin/class-admin.php:499
 msgid ""
 "This licence has been cancelled, so the Pro features are off. Contact Nexe "
 "if you think this is a mistake."
@@ -412,11 +420,11 @@ msgstr ""
 "Cette licence a été annulée, les fonctions Pro sont donc désactivées. "
 "Contactez Nexe si vous pensez qu’il s’agit d’une erreur."
 
-#: includes/admin/class-admin.php:497
+#: includes/admin/class-admin.php:502
 msgid "This licence has expired. Renew it in your account, then try again."
 msgstr "Cette licence a expiré. Renouvelez-la depuis votre compte, puis réessayez."
 
-#: includes/admin/class-admin.php:502
+#: includes/admin/class-admin.php:507
 msgid ""
 "This licence is already in use on all the sites it allows (%1$d of %2$d). "
 "Deactivate it on a site you no longer look after, or move to a plan with "
@@ -426,7 +434,7 @@ msgstr ""
 "%2$d). Désactivez-la sur un site dont vous ne vous occupez plus, ou passez "
 "à une offre avec plus de sites."
 
-#: includes/admin/class-admin.php:503
+#: includes/admin/class-admin.php:508
 msgid ""
 "This licence is already in use on all the sites it allows. Deactivate it on "
 "a site you no longer look after, or move to a plan with more sites."
@@ -435,7 +443,7 @@ msgstr ""
 "Désactivez-la sur un site dont vous ne vous occupez plus, ou passez à une "
 "offre avec plus de sites."
 
-#: includes/admin/class-admin.php:506
+#: includes/admin/class-admin.php:511
 msgid ""
 "This site is no longer activated for the licence; it was probably removed "
 "from your account. Activate the key again to use the Pro features here."
@@ -443,7 +451,7 @@ msgstr ""
 "Ce site n’est plus activé pour la licence ; il a probablement été retiré de "
 "votre compte. Activez de nouveau la clé pour utiliser les fonctions Pro ici."
 
-#: includes/admin/class-admin.php:509
+#: includes/admin/class-admin.php:514
 msgid ""
 "The licence server could not be reached. Nothing has changed; try again in "
 "a few minutes."
@@ -451,7 +459,7 @@ msgstr ""
 "Le serveur de licences n’a pas pu être joint. Rien n’a changé ; réessayez "
 "dans quelques minutes."
 
-#: includes/admin/class-admin.php:512
+#: includes/admin/class-admin.php:517
 msgid ""
 "The licence server answered with an unexpected error. Nothing has changed; "
 "try again in a few minutes."
@@ -459,7 +467,7 @@ msgstr ""
 "Le serveur de licences a répondu par une erreur inattendue. Rien n’a changé "
 "; réessayez dans quelques minutes."
 
-#: includes/admin/class-admin.php:534
+#: includes/admin/class-admin.php:539
 msgid "Site language"
 msgstr "Langue du site"
 

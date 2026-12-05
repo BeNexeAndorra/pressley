@@ -17,6 +17,7 @@ import { apiRoutes } from './routes/api.js';
 import { authRoutes } from './routes/auth.js';
 import { clientRoutes } from './routes/client.js';
 import { licenseApiRoutes, licenseStaffRoutes } from './routes/licenses.js';
+import { orderRoutes, orderStaffRoutes } from './routes/orders.js';
 import { releaseApiRoutes, releaseStaffRoutes } from './routes/releases.js';
 import { staffRoutes } from './routes/staff.js';
 import { getUser, linkedSites } from './store.js';
@@ -216,7 +217,7 @@ export class App {
 		};
 
 		/** @type {Route[]} */
-		this.routes = [...authRoutes, ...clientRoutes, ...staffRoutes, ...licenseStaffRoutes, ...releaseStaffRoutes, ...apiRoutes, ...licenseApiRoutes, ...releaseApiRoutes];
+		this.routes = [...authRoutes, ...orderRoutes, ...clientRoutes, ...staffRoutes, ...licenseStaffRoutes, ...orderStaffRoutes, ...releaseStaffRoutes, ...apiRoutes, ...licenseApiRoutes, ...releaseApiRoutes];
 
 		this.handler = this.handler.bind(this);
 		purgeExpired(db, now());

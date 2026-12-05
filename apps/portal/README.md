@@ -86,6 +86,11 @@ Everything comes from environment variables. `npm start`, `npm run dev` and
 | `CONTACT_EMAIL` | empty | Same. |
 | `DEFAULT_LOCALE` | `ca` | `en`, `ca`, `es` or `fr`. |
 | `TIME_ZONE` | `Europe/Andorra` | Optional. Decides what "today" and "this month" mean. |
+| `PAYMENT_IBAN` | empty | Bank account shown on Pressley Pro orders. Empty turns bank transfer off. |
+| `PAYMENT_HOLDER` | empty | Account holder shown next to the IBAN. |
+| `PAYMENT_PAYPAL` | empty | PayPal email or `https://paypal.me/<name>` link. Empty turns PayPal off. With both payment settings empty, `/buy` says orders are closed. |
+| `ORDERS_EMAIL` | `CONTACT_EMAIL` | Who is emailed about each new order (with a link to manage it). |
+| `LIFETIME_LIMIT` | `100` | Founder (lifetime) licences on sale; `0` hides them. |
 
 In production the server refuses to start unless the three secrets are set, at
 least 32 characters long and different from each other, and `BASE_URL`, `SMTP_URL`
@@ -254,9 +259,29 @@ Response: `{ "id": "chg_01HZX", "status": "applied", "request_id": 42 }`.
 Pressley Pro is a paid add-on for the WordPress plugin. Nexe staff issue the
 licences here by hand once the customer has been invoiced; WordPress sites
 running Pressley Pro activate and check them through a small public JSON API.
-Payments are not part of the portal. `issueLicense()` in `src/licenses.js`
-creates a licence and writes the audit row, and `sendLicenseEmail()` sends the
-key, so a future payment webhook can call the same two functions.
+Customers can also order one themselves (see *Orders* below). `issueLicense()`
+in `src/licenses.js` creates a licence and writes the audit row, and
+`sendLicenseEmail()` sends the key; orders and any future payment webhook use
+the same two functions.
+
+### Orders (`/buy`)
+
+1. The visitor opens `/buy` (links may carry `?plan=studio&term=year&lang=ca`),
+   picks a yearly or founder (lifetime) licence and bank transfer or PayPal,
+   and leaves name, email, country and, for the invoice, company and tax ID.
+2. The portal stores the order with a reference such as `PRS-7K3M9Q` and shows
+   a private page (`/buy/order/<token>`) with the amount, the IBAN or PayPal
+   address and the reference to put in the payment concept. The customer gets
+   the same by email; `ORDERS_EMAIL` gets a notice with a button to the order.
+3. When the money arrives, staff open **Staff → Orders**, check the reference
+   and press **Payment received**: the licence is issued (one year from today,
+   or no expiry for a founder licence) and the key is emailed. The order can
+   also be cancelled. Both actions only work on a pending order.
+
+Yearly prices come from `LICENSE_PLANS`; founder prices from
+`LIFETIME_PRICES_EUR` in `src/orders.js`. Founder licences disappear from the
+form once `LIFETIME_LIMIT` of them have been paid. Limits: 5 orders per address
+per hour and 3 per email per day; a hidden field catches simple bots.
 
 ### Plans
 
@@ -554,6 +579,9 @@ Things to know:
 - `SIGTERM` and `SIGINT` shut down cleanly. `GET /healthz` is the health check.
 - Example unit: `ExecStart=/usr/bin/node /srv/pressley/apps/portal/src/server.js`
   with the variables in an `EnvironmentFile` readable only by the service user.
+- Updating: `scripts/deploy.sh` (run on the server, from the clone) pulls the
+  repository, installs dependencies and restarts the service; migrations run
+  on start.
 - Inside this repository the portal is an npm workspace: `npm install` at the
   root installs it too. To install only this folder, use
   `npm install --workspaces=false`.
@@ -572,9 +600,10 @@ switcher, stored on the account), else the language of their site, else
 ```
 src/server.js        entry point
 src/app.js           router, request context, session/CSRF/limits/headers
-src/routes/          auth.js · client.js · staff.js · api.js · licenses.js · releases.js
-src/views/           layout.js · dashboard.js · report.js · staff.js · pages.js · licenses.js · releases.js
+src/routes/          auth.js · client.js · staff.js · api.js · licenses.js · orders.js · releases.js
+src/views/           layout.js · dashboard.js · report.js · staff.js · pages.js · licenses.js · orders.js · releases.js
 src/licenses.js      licence plans, keys, activation rules, licence email
+src/orders.js        Pro orders: offers, references, payment instructions, mark paid
 src/releases.js      Pro releases: zip checks, storage, signed download links
 src/zip.js           minimal zip reader (central directory + inflate)
 src/html.js          the escaping template helper
@@ -595,8 +624,9 @@ test/                node --test suites
 ## Intentionally not included
 
 - **Billing and invoicing.** Plans are assigned by Nexe; usage over the quota
-  is displayed, not charged or blocked. Pressley Pro licences are created by
-  staff after invoicing; the prices in the licence plan table are for display.
+  is displayed, not charged or blocked. Pressley Pro orders record what the
+  customer owes; checking the bank or PayPal and sending the invoice is done
+  by hand.
 - **Sign-up.** There is no public registration. Staff create sites and give
   people access; staff accounts are created from the command line.
 - Passwords, OAuth and two-factor sign-in. Access is by emailed link.

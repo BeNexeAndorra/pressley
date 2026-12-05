@@ -54,7 +54,7 @@ const reveals = new Map();
  * @param {number} licenseId
  * @param {string} key
  */
-function stashKey(ctx, licenseId, key) {
+export function stashKey(ctx, licenseId, key) {
 	for (const [token, entry] of reveals) if (entry.expiresAt <= ctx.now) reveals.delete(token);
 	const token = randomBytes(18).toString('base64url');
 	reveals.set(token, { userId: /** @type {import('../store.js').User} */ (ctx.user).id, licenseId, key, expiresAt: ctx.now + REVEAL_TTL_MS });

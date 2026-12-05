@@ -326,85 +326,93 @@ msgstr ""
 msgid "Paste the key you received by e-mail after buying Pressley Pro."
 msgstr ""
 
-#: includes/admin/class-admin.php:470
+#: includes/admin/class-admin.php:458
+msgid "No key yet?"
+msgstr ""
+
+#: includes/admin/class-admin.php:458
+msgid "Buy a licence"
+msgstr ""
+
+#: includes/admin/class-admin.php:475
 msgid "Licence activated on this site."
 msgstr ""
 
-#: includes/admin/class-admin.php:474
+#: includes/admin/class-admin.php:479
 msgid "Licence checked: the details below are up to date."
 msgstr ""
 
-#: includes/admin/class-admin.php:478
+#: includes/admin/class-admin.php:483
 msgid ""
 "Licence deactivated on this site. This site no longer counts towards the "
 "licence."
 msgstr ""
 
-#: includes/admin/class-admin.php:482
+#: includes/admin/class-admin.php:487
 msgid ""
 "The key was removed from this site, but the licence server could not be "
 "reached, so it may still count this site. Remove the site from your account "
 "if you need the place."
 msgstr ""
 
-#: includes/admin/class-admin.php:485
+#: includes/admin/class-admin.php:490
 msgid ""
 "That is not a Pressley Pro licence key. Keys look like "
 "PRSLY-XXXX-XXXX-XXXX-XXXX."
 msgstr ""
 
-#: includes/admin/class-admin.php:488
+#: includes/admin/class-admin.php:493
 msgid "The licence server could not read the request. Check the key and try again."
 msgstr ""
 
-#: includes/admin/class-admin.php:491
+#: includes/admin/class-admin.php:496
 msgid ""
 "No licence matches this key. Check that you copied the whole key from the "
 "e-mail you received."
 msgstr ""
 
-#: includes/admin/class-admin.php:494
+#: includes/admin/class-admin.php:499
 msgid ""
 "This licence has been cancelled, so the Pro features are off. Contact Nexe "
 "if you think this is a mistake."
 msgstr ""
 
-#: includes/admin/class-admin.php:497
+#: includes/admin/class-admin.php:502
 msgid "This licence has expired. Renew it in your account, then try again."
 msgstr ""
 
-#: includes/admin/class-admin.php:502
+#: includes/admin/class-admin.php:507
 msgid ""
 "This licence is already in use on all the sites it allows (%1$d of %2$d). "
 "Deactivate it on a site you no longer look after, or move to a plan with "
 "more sites."
 msgstr ""
 
-#: includes/admin/class-admin.php:503
+#: includes/admin/class-admin.php:508
 msgid ""
 "This licence is already in use on all the sites it allows. Deactivate it on "
 "a site you no longer look after, or move to a plan with more sites."
 msgstr ""
 
-#: includes/admin/class-admin.php:506
+#: includes/admin/class-admin.php:511
 msgid ""
 "This site is no longer activated for the licence; it was probably removed "
 "from your account. Activate the key again to use the Pro features here."
 msgstr ""
 
-#: includes/admin/class-admin.php:509
+#: includes/admin/class-admin.php:514
 msgid ""
 "The licence server could not be reached. Nothing has changed; try again in "
 "a few minutes."
 msgstr ""
 
-#: includes/admin/class-admin.php:512
+#: includes/admin/class-admin.php:517
 msgid ""
 "The licence server answered with an unexpected error. Nothing has changed; "
 "try again in a few minutes."
 msgstr ""
 
-#: includes/admin/class-admin.php:534
+#: includes/admin/class-admin.php:539
 msgid "Site language"
 msgstr ""
 

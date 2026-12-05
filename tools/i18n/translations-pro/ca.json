@@ -287,5 +287,7 @@
 	"This licence is already in use on all the sites it allows. Deactivate it on a site you no longer look after, or move to a plan with more sites.": "Aquesta llicència ja s'utilitza en tots els webs que permet. Desactiva-la en un web que ja no portis o passa a un pla amb més webs.",
 	"This site is no longer activated for the licence; it was probably removed from your account. Activate the key again to use the Pro features here.": "Aquest web ja no està activat per a la llicència; probablement s'ha tret del teu compte. Torna a activar la clau per fer servir les funcions Pro aquí.",
 	"The licence server could not be reached. Nothing has changed; try again in a few minutes.": "No s'ha pogut contactar amb el servidor de llicències. No ha canviat res; torna-ho a provar d'aquí a uns minuts.",
-	"The licence server answered with an unexpected error. Nothing has changed; try again in a few minutes.": "El servidor de llicències ha respost amb un error inesperat. No ha canviat res; torna-ho a provar d'aquí a uns minuts."
+	"The licence server answered with an unexpected error. Nothing has changed; try again in a few minutes.": "El servidor de llicències ha respost amb un error inesperat. No ha canviat res; torna-ho a provar d'aquí a uns minuts.",
+	"No key yet?": "Encara no tens clau?",
+	"Buy a licence": "Compra una llicència"
 }

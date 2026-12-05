@@ -451,6 +451,11 @@ final class Admin {
 					<?php endif; ?>
 				</p>
 				<p class="description"><?php esc_html_e( 'Paste the key you received by e-mail after buying Pressley Pro.', 'pressley-pro' ); ?></p>
+				<?php
+				$pressley_pro_lang = substr( determine_locale(), 0, 2 );
+				$pressley_pro_buy  = add_query_arg( 'lang', in_array( $pressley_pro_lang, array( 'ca', 'es', 'fr', 'en' ), true ) ? $pressley_pro_lang : 'en', License\Portal::server() . '/buy' );
+				?>
+				<p><?php esc_html_e( 'No key yet?', 'pressley-pro' ); ?> <a href="<?php echo esc_url( $pressley_pro_buy ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Buy a licence', 'pressley-pro' ); ?></a></p>
 			<?php endif; ?>
 		</form>
 		<?php

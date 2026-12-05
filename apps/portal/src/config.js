@@ -32,6 +32,11 @@ export class ConfigError extends Error {
  * @property {string} contactEmail
  * @property {string} defaultLocale
  * @property {string} timeZone
+ * @property {string} paymentIban     shown on order instructions; '' turns bank transfer off
+ * @property {string} paymentHolder   account holder shown next to the IBAN
+ * @property {string} paymentPaypal   PayPal address or https://paypal.me/... link; '' turns PayPal off
+ * @property {string} ordersEmail     where new orders are announced ('' = CONTACT_EMAIL)
+ * @property {number} lifetimeLimit   founder (lifetime) licences on sale; 0 hides them
  * @property {string[]} warnings
  */
 
@@ -112,6 +117,17 @@ export function loadConfig(env = process.env) {
 	const trustProxyRaw = get('TRUST_PROXY');
 	if (trustProxyRaw && !['0', '1'].includes(trustProxyRaw)) problems.push('TRUST_PROXY must be 0 or 1');
 
+	const paymentIban = get('PAYMENT_IBAN').replace(/\s+/g, '').toUpperCase();
+	if (paymentIban && !/^[A-Z]{2}\d{2}[A-Z0-9]{8,30}$/.test(paymentIban)) problems.push('PAYMENT_IBAN must be an IBAN such as AD1200012030200359100100');
+	const paymentPaypal = get('PAYMENT_PAYPAL');
+	if (paymentPaypal && !/^https:\/\/(www\.)?paypal\.(me|com)\/\S+$/i.test(paymentPaypal) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(paymentPaypal)) {
+		problems.push('PAYMENT_PAYPAL must be a PayPal email address or an https://paypal.me/... link');
+	}
+	const ordersEmail = get('ORDERS_EMAIL');
+	if (ordersEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ordersEmail)) problems.push('ORDERS_EMAIL must be an email address');
+	const lifetimeLimit = get('LIFETIME_LIMIT') === '' ? 100 : Number(get('LIFETIME_LIMIT'));
+	if (!Number.isInteger(lifetimeLimit) || lifetimeLimit < 0) problems.push('LIFETIME_LIMIT must be a whole number (0 hides lifetime licences)');
+
 	if (problems.length) throw new ConfigError(problems);
 
 	return Object.freeze({
@@ -132,6 +148,11 @@ export function loadConfig(env = process.env) {
 		contactEmail: get('CONTACT_EMAIL'),
 		defaultLocale,
 		timeZone,
+		paymentIban,
+		paymentHolder: get('PAYMENT_HOLDER'),
+		paymentPaypal,
+		ordersEmail: ordersEmail || get('CONTACT_EMAIL'),
+		lifetimeLimit,
 		warnings,
 	});
 }
