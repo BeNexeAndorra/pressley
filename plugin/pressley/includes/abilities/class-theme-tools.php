@@ -189,7 +189,7 @@ final class Theme_Tools extends Tools {
 	public function widgets_list(): array {
 		global $wp_registered_sidebars;
 		$areas = array();
-		// The option, not wp_get_sidebars_widgets(): that function is private to core.
+		// Read the option directly: core's own accessor for it is private.
 		$assigned = get_option( 'sidebars_widgets', array() );
 		unset( $assigned['array_version'] );
 		foreach ( (array) $assigned as $sidebar => $widget_ids ) {

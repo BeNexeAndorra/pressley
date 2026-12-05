@@ -1028,8 +1028,21 @@ final class Elementor_Tools extends Tools {
 				'/\\\\([0-9a-f]{1,6})\s?|\\\\(.)/is',
 				static function ( array $match ): string {
 					if ( '' !== $match[1] ) {
-						$code = hexdec( $match[1] );
-						return ( $code > 0 && $code <= 0x10FFFF ) ? (string) mb_chr( (int) $code, 'UTF-8' ) : "\u{FFFD}";
+						$code = (int) hexdec( $match[1] );
+						if ( $code <= 0 || $code > 0x10FFFF || ( $code >= 0xD800 && $code <= 0xDFFF ) ) {
+							return "\u{FFFD}";
+						}
+						// UTF-8 by hand, so nothing depends on mbstring.
+						if ( $code < 0x80 ) {
+							return chr( $code );
+						}
+						if ( $code < 0x800 ) {
+							return chr( 0xC0 | ( $code >> 6 ) ) . chr( 0x80 | ( $code & 0x3F ) );
+						}
+						if ( $code < 0x10000 ) {
+							return chr( 0xE0 | ( $code >> 12 ) ) . chr( 0x80 | ( ( $code >> 6 ) & 0x3F ) ) . chr( 0x80 | ( $code & 0x3F ) );
+						}
+						return chr( 0xF0 | ( $code >> 18 ) ) . chr( 0x80 | ( ( $code >> 12 ) & 0x3F ) ) . chr( 0x80 | ( ( $code >> 6 ) & 0x3F ) ) . chr( 0x80 | ( $code & 0x3F ) );
 					}
 					return $match[2];
 				},
