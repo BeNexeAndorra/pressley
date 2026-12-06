@@ -361,7 +361,7 @@ final class Seo_Tools extends Tools {
 	 * @param string $keyphrase Keyphrase.
 	 */
 	private static function fold( string $keyphrase ): string {
-		return mb_strtolower( trim( (string) preg_replace( '/\s+/u', ' ', $keyphrase ) ), 'UTF-8' );
+		return Differ::lower( trim( (string) preg_replace( '/\s+/u', ' ', $keyphrase ) ) );
 	}
 
 	/**
@@ -923,6 +923,6 @@ final class Seo_Tools extends Tools {
 	 * @param string $text Text.
 	 */
 	private static function length( string $text ): int {
-		return mb_strlen( $text, 'UTF-8' );
+		return Differ::length( $text );
 	}
 }

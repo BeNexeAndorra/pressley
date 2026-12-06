@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
  * Builds release/pressley-<version>.zip: the free plugin exactly as it goes to
- * WordPress.org (built dashboard, translations, fonts), without sources, dev
- * tools or node_modules. The same folder is what the WordPress.org deploy
- * publishes (see .github/workflows/wporg-deploy.yml).
+ * WordPress.org: the built dashboard together with its human-readable sources
+ * and build configuration (src/, scripts/, package.json, package-lock.json),
+ * fonts and the translation template, without node_modules. Translations
+ * (.po, .mo, .json, .l10n.php) stay in the repository: WordPress.org serves
+ * them from translate.wordpress.org. The same folder is what the
+ * WordPress.org deploy publishes (see .github/workflows/wporg-deploy.yml).
  *
  *   npm run build --prefix plugin/pressley
  *   npm run release
@@ -42,13 +45,23 @@ if ( problems.length ) {
 	throw new Error( problems.join( '\n' ) );
 }
 
-const skip = new Set( [ 'node_modules', 'src', 'scripts', 'package.json', 'package-lock.json', '.gitignore' ] );
+const skip = new Set( [ 'node_modules', '.gitignore' ] );
+// Translation files other than the template are left to translate.wordpress.org.
+const translation = /^languages[\\/].+\.(po|mo|json|l10n\.php|php)$/i;
 rmSync( stage, { recursive: true, force: true } );
 mkdirSync( stage, { recursive: true } );
 cpSync( source, stage, {
 	recursive: true,
-	filter: ( from ) => ! skip.has( path.relative( source, from ).split( path.sep )[ 0 ] ),
+	filter: ( from ) => {
+		const relative = path.relative( source, from );
+		return ! skip.has( relative.split( path.sep )[ 0 ] ) && ! translation.test( relative );
+	},
 } );
+for ( const required of [ 'src/index.js', 'package.json' ] ) {
+	if ( ! existsSync( path.join( stage, required ) ) ) {
+		throw new Error( `The zip must include the dashboard sources (${ required }) next to the build.` );
+	}
+}
 
 // No archives or executables in a WordPress.org plugin (the old .mcpb included).
 const banned = /\.(mcpb|zip|phar|exe|dll|so|dylib|sh|bat)$/i;

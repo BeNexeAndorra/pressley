@@ -184,7 +184,7 @@
 	<div class="cols">
 		<div class="card"><h4>A copy before every change</h4><p>Before the assistant touches anything, Pressley keeps a copy of how it was. Copies are kept for 30 days.</p></div>
 		<div class="card"><h4>Every change can be undone</h4><p>Each change appears in the change log with a before-and-after. One button puts the old version back.</p></div>
-		<div class="card"><h4>You decide what it may touch</h4><p>Switch whole areas on or off — content, design, the store, the system — and lock pages it must never modify.</p></div>
+		<div class="card"><h4>You decide what it may touch</h4><p>Switch whole areas on or off — content, the store, the system — and lock pages it must never modify.</p></div>
 		<div class="card"><h4>No passwords in the chat</h4><p>The assistant works through its own restricted account. Your password is never shared, and you can disconnect any app in one click.</p></div>
 	</div>
 
@@ -226,7 +226,7 @@
 		<figcaption><b>Figure 1.</b> Pressley right after activation. Only the Content area is switched on, and two legal pages are already locked in this example.</figcaption>
 	</figure>
 
-	<div class="note"><b>Safe defaults</b>Out of the box the assistant may only change content (texts, pages, posts, images and menus). Design, store and system changes stay off until you switch them on.</div>
+	<div class="note"><b>Safe defaults</b>Out of the box the assistant may only change content (texts, pages, posts, images and menus). Store and system changes stay off until you switch them on. Pressley never changes theme options, site settings, plugins, themes, users or code.</div>
 
 	<div class="tip"><b>Pressley Pro</b>The paid add-on is installed the same way, after Pressley. See Chapter 12.</div>
 
@@ -305,7 +305,7 @@
 	<p>Tools that run on your own computer do not use the connector address. For those, click <strong>Use an access key instead (Claude Code, Cursor, local models)</strong> at the bottom of the same screen. The wizard then gains a middle step.</p>
 	<p>Choose how much the key may reach:</p>
 	<ul>
-		<li><strong>Full (recommended)</strong> — every tool, including design and the store when you allow them.</li>
+		<li><strong>Full (recommended)</strong> — every tool, including the store when you allow it.</li>
 		<li><strong>Light</strong> — content, media and menus only, whatever the Permissions screen says.</li>
 	</ul>
 	<figure>
@@ -339,7 +339,7 @@
 		<tr><th class="c-narrow">Area</th><th>Examples</th></tr>
 		<tr><td>Content</td><td>“Add our Christmas opening hours to the home page.” · “Rewrite the About us paragraph in a warmer tone.” · “Create a draft page for the New Year’s Eve menu.” · “Put the Contact page back in the menu.”</td></tr>
 		<tr><td>Images</td><td>“Use the new terrace photo as the featured image of the Summer post.” · “Write alternative text for the images on the home page.” · “Create a photo of a cosy dining room at Christmas for the banner.”</td></tr>
-		<tr><td>Design</td><td>“Make the footer text say ‘© 2027’.” · “Use our gold colour for buttons.” (Design area on; tried on staging first.)</td></tr>
+		<tr><td>Design (Pressley Pro)</td><td>“Make the footer text say ‘© 2027’.” · “Use our gold colour for buttons.” (Design area on; tried on staging first.)</td></tr>
 		<tr><td>Store</td><td>“The 50 € gift voucher is sold out.” · “Put the walking boots on sale at 89 € until Sunday.” (Store area on.)</td></tr>
 		<tr><td>Checking</td><td>“What changed on the site this week?” · “Are there plugin updates pending?” · “Undo the last change on the Menu page.”</td></tr>
 	</table>
@@ -442,7 +442,7 @@
 	<table>
 		<tr><th class="c-narrow">Area</th><th>Includes</th><th class="c-narrow">Default</th></tr>
 		<tr><td><strong>Content</strong></td><td>Texts, pages, posts, images, media details and menus.</td><td><span class="pill">On</span></td></tr>
-		<tr><td><strong>Design</strong></td><td>Templates, header and footer, colours and fonts, theme options, widgets, additional CSS.</td><td><span class="pill off">Off</span></td></tr>
+		<tr><td><strong>Design</strong> (Pressley Pro)</td><td>Templates, header and footer, colours and fonts, theme options, widgets, additional CSS.</td><td><span class="pill off">Off</span></td></tr>
 		<tr><td><strong>Store</strong></td><td>WooCommerce products, prices and stock. Orders can be consulted but never changed, and never include customer details.</td><td><span class="pill off">Off</span></td></tr>
 		<tr><td><strong>System</strong></td><td>Clearing the cache and other maintenance tasks.</td><td><span class="pill off">Off</span></td></tr>
 	</table>
@@ -461,9 +461,9 @@
 	</figure>
 	<ul>
 		<li><strong>Review changes before they go live.</strong> Turns on approval mode (chapter 6).</li>
-		<li><strong>Allow structural changes on the live site.</strong> Off by default: templates, global styles and theme options are refused on the live site and should be tried on a staging copy first. Content changes are always allowed.</li>
+		<li><strong>Allow structural changes on the live site.</strong> Shown only with Pressley Pro, which adds the Design area. Off by default: templates, global styles and theme options are refused on the live site and should be tried on a staging copy first. Content changes are always allowed.</li>
 		<li><strong>This site is</strong> the live site or a staging copy. Pressley detects it from WordPress’s environment setting; you can override it.</li>
-		<li><strong>Keep copies for</strong> — 30 days by default, up to a year. After that a change can no longer be undone.</li>
+		<li><strong>Keep copies for</strong> — 30 days by default, up to ten years. After that a change can no longer be undone.</li>
 		<li><strong>Changes allowed every 10 minutes</strong> — 60 by default. A safety net for an assistant that gets stuck repeating itself.</li>
 	</ul>
 
@@ -767,8 +767,8 @@
 		<tr><td><code>image-generate</code></td><td>Create an image with your image service and save it to the library.</td><td>Content</td></tr>
 		<tr><td><code>menus-list</code> · <code>menu-item-update</code> · <code>menu-item-add</code> · <code>menu-item-hide</code></td><td>Read and edit classic navigation menus.</td><td>Content</td></tr>
 		<tr><td><code>blocks-get</code> · <code>blocks-update</code> · <code>blocks-insert</code> · <code>patterns-list</code></td><td>Work block by block in the block editor; insert patterns.</td><td>Content</td></tr>
-		<tr><td><code>global-styles-get</code> · <code>global-styles-update</code></td><td>Colours, fonts and global styles of block themes.</td><td>Design</td></tr>
-		<tr><td><code>theme-mods-get</code> · <code>theme-mods-update</code> · <code>widgets-list</code> · <code>widget-update</code> · <code>custom-css-get</code> · <code>custom-css-update</code></td><td>Classic themes: customizer options, widgets (often the footer), additional CSS.</td><td>Design</td></tr>
+		<tr><td><code>global-styles-get</code> · <code>global-styles-update</code></td><td>Colours, fonts and global styles of block themes.</td><td>Design (Pressley Pro)</td></tr>
+		<tr><td><code>theme-mods-get</code> · <code>theme-mods-update</code> · <code>widgets-list</code> · <code>widget-update</code> · <code>custom-css-get</code> · <code>custom-css-update</code></td><td>Classic themes: customizer options, widgets (often the footer), additional CSS.</td><td>Design (Pressley Pro)</td></tr>
 		<tr><td><code>elementor-get</code> · <code>elementor-replace-text</code> · <code>elementor-update-element</code> · <code>elementor-set-data</code> · <code>elementor-css-regenerate</code></td><td>Elementor pages: read the layout, replace text across widgets, change one element, rebuild a page, refresh styles.</td><td>Content</td></tr>
 		<tr><td><code>products-list</code> · <code>product-get</code> · <code>product-update</code> · <code>orders-list</code></td><td>WooCommerce: products, prices and stock; recent orders without customer data.</td><td>Store</td></tr>
 		<tr><td><code>seo-get</code> · <code>seo-update</code> · <code>seo-audit</code></td><td>Yoast SEO or Rank Math: titles, descriptions, focus keyphrase, canonical, noindex; a site-wide check.</td><td>Content</td></tr>

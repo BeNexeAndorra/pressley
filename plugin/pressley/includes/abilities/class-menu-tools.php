@@ -188,7 +188,7 @@ final class Menu_Tools extends Tools {
 	 * @return array<string,mixed>|WP_Error
 	 */
 	public function add_item( array $input, Change $change ) {
-		if ( ! current_user_can( 'edit_theme_options' ) ) {
+		if ( ! self::can_edit_menus() ) {
 			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to edit menus.', 'pressley' ), array( 'status' => 403 ) );
 		}
 		$menu = wp_get_nav_menu_object( (int) $input['menu_id'] );
@@ -282,6 +282,16 @@ final class Menu_Tools extends Tools {
 	}
 
 	/**
+	 * Whether the caller may change menu items. Pressley treats the labels and
+	 * links of a menu as content, so the Editor-level capability to edit other
+	 * people's pages is enough here; WordPress itself ties menus to
+	 * edit_theme_options, which the assistant's role does not hold.
+	 */
+	private static function can_edit_menus(): bool {
+		return current_user_can( 'edit_theme_options' ) || current_user_can( 'edit_others_pages' );
+	}
+
+	/**
 	 * Loads a menu item the current user may edit.
 	 *
 	 * @param int $item_id Menu item ID.
@@ -292,7 +302,7 @@ final class Menu_Tools extends Tools {
 		if ( ! $post || 'nav_menu_item' !== $post->post_type ) {
 			return new WP_Error( 'pressley_not_found', 'There is no menu item with that ID.', array( 'status' => 404 ) );
 		}
-		if ( ! current_user_can( 'edit_theme_options' ) ) {
+		if ( ! self::can_edit_menus() ) {
 			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to edit menus.', 'pressley' ), array( 'status' => 403 ) );
 		}
 		return $post;

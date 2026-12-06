@@ -534,8 +534,8 @@ final class Acf_Tools extends Tools {
 					return $invalid( 'needs text.' );
 				}
 				$max = (int) ( $field['maxlength'] ?? 0 );
-				if ( $max > 0 && mb_strlen( $value ) > $max ) {
-					return $invalid( sprintf( 'allows at most %d characters; the new text has %d.', $max, mb_strlen( $value ) ) );
+				if ( $max > 0 && Differ::length( $value ) > $max ) {
+					return $invalid( sprintf( 'allows at most %d characters; the new text has %d.', $max, Differ::length( $value ) ) );
 				}
 				$valid = Html_Guard::validate_change( is_string( $current ) ? $current : '', $value );
 				return is_wp_error( $valid ) ? $valid : $value;

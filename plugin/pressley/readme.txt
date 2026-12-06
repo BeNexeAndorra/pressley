@@ -16,9 +16,18 @@ A client asks for the lunch menu to go up to 16 €. With an AI assistant that t
 thirty seconds — and today it usually means handing the assistant an administrator
 account, with nothing copied, nothing logged, and nobody sure what it touched.
 
-Pressley closes that gap. The assistant gets its own restricted WordPress user, can
-only act through the tools you switch on, and every change it makes leaves a copy and
-a line in a change log written for you, not for a developer.
+Pressley closes that gap. You, the site owner, choose an AI client (Claude, ChatGPT or
+another assistant that speaks MCP) and delegate content editing to it. Pressley gives
+it its own WordPress user with at most an Editor's permissions (and the same rights
+over WooCommerce products, if you allow the store), which you authorise and can
+revoke at any time; it can only act through the tools you switch on, and
+every change it makes leaves a copy and a line in a change log written for you, not
+for a developer.
+
+Pressley works on content only: pages and posts, blocks, media, menus, SEO fields,
+custom fields, translations, Elementor page content and WooCommerce products. It
+cannot change theme options, site settings, plugins, themes, users or code, and it
+never writes scripts or custom CSS.
 
 = Connect with one address =
 
@@ -32,27 +41,28 @@ screen.
 
 = You decide the limits =
 
-* Four permission areas — content, design, store, system — each a switch.
+* Permission areas — content, store and cache clearing — each a switch.
 * Lock any page and the assistant can never touch it, whatever it is asked.
-* Structural changes (templates, headers, global styles) can be refused on a live site.
 * Approval mode: changes wait in a queue and you see exactly what would change,
   including links and settings, before anything is published.
 * Revoke access at any time, or disconnect one app and leave the others working.
 
 = Nothing is lost =
 
-* A copy is taken before every write, at the data layer, and kept for a retention you
-  choose.
+* A copy is taken before every write, at the data layer, and kept for as long as you
+  choose (from one day to ten years).
 * The change log shows what changed, where, who asked and through which channel, with
   the text before and after.
 * Undo puts any change back. Apply it again if you change your mind.
 
 = What the assistant can do =
 
-53 tools, registered as WordPress abilities, so they also work with the official MCP
-Adapter: pages and posts, media and image generation, menus, the block editor, theme
-options and CSS, Elementor, SEO (Yoast, Rank Math), custom fields (ACF), translations
-(Polylang, WPML), WooCommerce products, and recent orders without customer data.
+45 content tools, registered as WordPress abilities, so they also work with the
+official MCP Adapter: pages and posts, media and image generation, menus, the block
+editor and its patterns, Elementor page content, SEO (Yoast, Rank Math), custom fields
+(ACF), translations (Polylang, WPML), WooCommerce products, and recent orders without
+customer data. Every change is made by the assistant's own logged-in WordPress user,
+so WordPress's own permission checks apply to it as to any Editor.
 
 Abilities registered by other plugins are judged by Pressley's own policy: anything
 that returns personal data is refused, and writes that duplicate a Pressley tool are
@@ -60,16 +70,17 @@ refused by name.
 
 = Free, with no asterisk =
 
-* No metered calls. The plugin talks to nobody but your own site — there is no relay
-  and no daily limit on how often the assistant may work.
+* No metered calls and no relay: your assistant talks to your own site directly, and
+  there is no daily limit on how often it may work. The only outgoing requests the
+  plugin makes are for image generation, when you have set it up (see External
+  services).
 * No locked safety. Permissions, copies, the change log, Undo, approval mode, locked
   pages and revoking access are the product, not the upsell.
 * No account with us, nothing phoning home, nothing to unlock. The only subscription
   you pay for is your own assistant's, to Anthropic or OpenAI.
 * Image generation uses your own provider and your own monthly cap.
 
-Everything above stays in this plugin, free, in every future version. Nothing that
-makes the assistant safe to use will ever move behind a price.
+Nothing that makes the assistant safe to use will ever move behind a price.
 
 = Languages =
 
@@ -77,35 +88,56 @@ English, Catalan, Spanish and French, interface and documentation.
 
 == External services ==
 
-Pressley does not contact any service on its own. Two features reach outside your
-site, and only after you have set them up yourself.
+Pressley does not contact any service on its own: activating it, using the
+dashboard and the change log make no outgoing requests. Only image generation
+reaches outside your site, and only after you have set it up yourself.
 
 = Image generation =
 
-The tool that creates an image from a description sends that description to the
-image service **you** choose in Pressley, using **your own** API key. Nothing is
-sent until you have entered a key, and no image is generated unless the assistant
-is asked for one. What is sent: the description you or the assistant wrote, and
-the size of the image. No site content, no visitor data and no personal data are
-sent. The generated image is saved to your media library.
+The "Generate an image" tool and the Pressley → Images screen send a description to
+the image service **you** choose in Pressley → Images. Nothing is sent until you
+have chosen a service (and, for the services below that need one, entered **your
+own** API key), and an image is only requested when you, or the assistant you
+connected, ask for one. What is sent, each time: the description of the image, the
+requested size or shape, the model name if you set one, and your API key to
+authenticate. No page content, no visitor data and no personal data are sent. The
+image that comes back is saved to your media library.
 
 The services you can choose are:
 
-* **Hugging Face Inference** (router.huggingface.co) — terms: https://huggingface.co/terms-of-service · privacy: https://huggingface.co/privacy
-* **OpenAI Images** (api.openai.com) — terms: https://openai.com/policies/business-terms · privacy: https://openai.com/policies/privacy-policy
-* **A service of your own**, at a web address you enter yourself. Its terms and privacy policy are whatever that service publishes.
+* **WordPress AI** (WordPress 7.0 or newer): the AI service you connected to
+  WordPress itself. Pressley hands the description to WordPress's own AI client,
+  which sends it to that service with the credentials stored in WordPress; that
+  service's terms and privacy policy apply.
+* **Hugging Face Inference Providers** — router.huggingface.co, and the image file
+  from the same service. Terms of service: https://huggingface.co/terms-of-service ·
+  Privacy policy: https://huggingface.co/privacy
+* **OpenAI Images API** — api.openai.com (if OpenAI answers with a link instead of
+  the image, the image is downloaded from that link, on OpenAI's servers). Terms of
+  use: https://openai.com/policies/business-terms · Privacy policy:
+  https://openai.com/policies/privacy-policy
+* **An OpenAI-compatible service of your own**, at an https:// address you enter
+  yourself. Its own terms and privacy policy apply.
 
-Leave the image service unset and the plugin makes no outgoing request at all.
+Leave the image service set to "None" and the plugin makes no outgoing request at all.
 
 = Your AI assistant =
 
-Claude, ChatGPT or any other assistant connects **to** your site; the plugin never
-calls them. When you ask an assistant to do something, it reads and writes through
+You decide which AI client edits your content: Claude, ChatGPT or any other
+assistant connects **to** your site, as the WordPress user you authorised; the
+plugin never calls them. When you ask an assistant to do something, it reads and writes through
 this plugin, so whatever it reads passes through its maker's service under your own
 agreement with them — Anthropic (https://www.anthropic.com/legal/consumer-terms,
 https://www.anthropic.com/legal/privacy) or OpenAI (https://openai.com/policies/terms-of-use,
 https://openai.com/policies/privacy-policy). The plugin does not send them anything
 by itself, and revoking access in Pressley stops it immediately.
+
+== Source code ==
+
+The dashboard is a JavaScript application built with @wordpress/scripts. Its
+human-readable sources are included in this plugin: `src/` (JavaScript and SCSS),
+`scripts/copy-fonts.mjs`, `package.json` and `package-lock.json`. To rebuild
+`build/`, run `npm ci` and then `npm run build` in the plugin folder.
 
 == Installation ==
 
@@ -123,17 +155,19 @@ permissions, the change log and the connections.
 
 = Does my site send content to an AI company? =
 
-Only what you ask the assistant to read, and only while you are talking to it. Pressley
-itself sends nothing anywhere: your assistant connects to your site, not the other way
-round. What that assistant does with the text is governed by your agreement with
-Anthropic or OpenAI.
+Only what you ask the assistant to read, and only while you are talking to it: your
+assistant connects to your site, not the other way round. What that assistant does
+with the text is governed by your agreement with its maker, such as Anthropic or
+OpenAI. Pressley itself sends nothing of your content anywhere; image generation, if
+you set it up, sends only the description of the image (see External services).
 
 = Can the assistant break my site? =
 
-It can change what you allow it to change, and anything it changes can be undone. It
-cannot install or edit plugins and themes, manage users, or run code: its WordPress
-role does not include those capabilities, and new HTML goes through WordPress's own
-filter, so scripts and event handlers are refused.
+It can change the content you allow it to change, and anything it changes can be
+undone. Its WordPress role is based on Editor and never has more: it cannot change
+theme options, site settings, plugins, themes or users, and it cannot run or add
+code. New HTML goes through WordPress's own filter, so scripts, event handlers and
+custom CSS are refused.
 
 = What happens if I revoke access? =
 
@@ -148,11 +182,9 @@ without customer details.
 
 = Is there a paid version? =
 
-There is an optional add-on for agencies, Pressley Pro, sold separately. It does not
-unlock anything in this plugin: it adds a record of who approved each change and with
-which role, exports, monthly reports for clients, and longer retention. This plugin
-works completely without it, and no feature of this plugin will ever be removed or
-limited to push you towards it.
+There is an optional add-on for agencies, Pressley Pro, sold separately on our own
+site. It does not unlock anything in this plugin, which works completely without it
+and has no limits, trials or locked settings.
 
 = How do I report a security issue? =
 
@@ -176,7 +208,7 @@ connector.
 3. WordPress asks you to authorize the app, on your own site.
 4. The change log, with the text before and after, and Undo.
 5. Approval mode: a change waiting, and exactly what approving it would change.
-6. Permissions: areas, locked pages and staging-first.
+6. Permissions: areas and locked pages.
 
 == Changelog ==
 

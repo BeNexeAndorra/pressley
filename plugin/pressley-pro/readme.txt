@@ -67,6 +67,23 @@ it waits for approval too.
   one screen; approve or reject from there; copy one site's rules to all (Agency).
 * Site check after every update: e-mail and notice when a key page breaks.
 
+= Site design =
+
+Changes to the whole site's design are not part of the free plugin, which works on
+content only. Pro adds them as a Design area on Pressley → Permissions (off until you
+switch it on), with the same copy before every change, approval mode, change log and
+Undo as every other tool. Changes marked structural are held back on the live site
+unless you allow them.
+
+* theme-mods-get, theme-mods-update: the customizer options of a classic theme.
+* widgets-list, widget-update: the text of block, text and custom HTML widgets.
+* custom-css-get, custom-css-update: the theme's Additional CSS (no HTML, imports or
+  script-like values).
+* global-styles-get, global-styles-update: colours, fonts and styles of a block theme.
+
+For these, the assistant's role also gets the edit_theme_options capability while
+Pro is active and licensed.
+
 = Jobs a business recognises =
 
 * The menu or price list from a photo or PDF, with a readable diff: [pressley_menu].

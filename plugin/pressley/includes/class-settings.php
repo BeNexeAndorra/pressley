@@ -19,9 +19,22 @@ final class Settings {
 	public const OPTION = 'pressley_settings';
 
 	/**
-	 * Areas a site owner can switch on and off.
+	 * Longest retention the owner can choose, in days (ten years).
+	 */
+	public const MAX_RETENTION_DAYS = 3650;
+
+	/**
+	 * Every area a setting can name. Kept for stored settings and add-ons;
+	 * which of them a site owner can actually switch on is available_areas().
 	 */
 	public const AREAS = array( 'content', 'design', 'store', 'system' );
+
+	/**
+	 * Areas this plugin has tools for. Design (theme options, widgets,
+	 * additional CSS, global styles, templates) is not among them: it changes
+	 * the whole site, not content.
+	 */
+	private const BUILT_IN_AREAS = array( 'content', 'store', 'system' );
 
 	/**
 	 * Per-request cache.
@@ -103,7 +116,7 @@ final class Settings {
 		 * @param int $days Days from the Permissions screen.
 		 */
 		$days = (int) apply_filters( 'pressley_retention_days', (int) self::get( 'retention_days' ) );
-		return max( (int) self::get( 'retention_days' ), min( 3650, $days ) );
+		return max( (int) self::get( 'retention_days' ), min( self::MAX_RETENTION_DAYS, $days ) );
 	}
 
 	/**
@@ -114,13 +127,39 @@ final class Settings {
 	}
 
 	/**
+	 * Areas that exist on this site and can be switched on.
+	 *
+	 * @return string[]
+	 */
+	public static function available_areas(): array {
+		/**
+		 * Filters which permission areas exist on this site. An add-on that
+		 * registers tools for an area of self::AREAS not built in (such as
+		 * "design") adds it here. Unknown names are ignored.
+		 *
+		 * @param string[] $areas Area keys.
+		 */
+		$areas = (array) apply_filters( 'pressley_areas', self::BUILT_IN_AREAS );
+		return array_values( array_intersect( self::AREAS, array_map( 'strval', $areas ) ) );
+	}
+
+	/**
+	 * Whether an area exists on this site.
+	 *
+	 * @param string $area Area key.
+	 */
+	public static function area_available( string $area ): bool {
+		return in_array( $area, self::available_areas(), true );
+	}
+
+	/**
 	 * Whether the owner switched an area on. The connection mode chosen in the
 	 * wizard narrows this further: "light" only ever allows Content.
 	 *
 	 * @param string $area One of self::AREAS.
 	 */
 	public static function area_enabled( string $area ): bool {
-		if ( ! in_array( $area, self::AREAS, true ) ) {
+		if ( ! self::area_available( $area ) ) {
 			return false;
 		}
 		if ( 'content' !== $area && 'light' === Assistant_User::connection()['mode'] ) {
@@ -189,7 +228,7 @@ final class Settings {
 		return array(
 			'areas'                    => $areas,
 			'locked_posts'             => $locked,
-			'retention_days'           => max( 1, min( 365, absint( $raw['retention_days'] ?? $defaults['retention_days'] ) ) ),
+			'retention_days'           => max( 1, min( self::MAX_RETENTION_DAYS, absint( $raw['retention_days'] ?? $defaults['retention_days'] ) ) ),
 			'allow_structural_on_live' => ! empty( $raw['allow_structural_on_live'] ),
 			'environment'              => $environment,
 			'write_limit'              => max( 1, min( 1000, absint( $raw['write_limit'] ?? $defaults['write_limit'] ) ) ),

@@ -192,30 +192,23 @@ test( 'an embed the owner added survives an edit by the assistant', async () => 
 } );
 
 test( 'switched-off areas are refused in plain words', async () => {
-	const css = await assistant.run( 'pressley/custom-css-update', { css: 'body{color:red}' } );
-	assert.equal( css.status, 403 );
-	assert.equal( css.body.code, 'pressley_area_disabled' );
-	assert.match( css.body.message, /Design/ );
-
 	const cache = await assistant.run( 'pressley/cache-flush' );
 	assert.equal( cache.status, 403 );
 	assert.equal( cache.body.code, 'pressley_area_disabled' );
+	assert.match( cache.body.message, /System/ );
 } );
 
-test( 'structural changes are held back on a live site', async () => {
-	await admin.call( 'POST', '/pressley/v1/settings', { areas: { design: true }, environment: 'production' } );
-	const blocked = await assistant.run( 'pressley/custom-css-update', { css: '.site-title{letter-spacing:.02em}' } );
-	assert.equal( blocked.status, 403 );
-	assert.equal( blocked.body.code, 'pressley_staging_first' );
-
-	await admin.call( 'POST', '/pressley/v1/settings', { environment: 'staging' } );
-	const allowed = await assistant.run( 'pressley/custom-css-update', { css: '.site-title{letter-spacing:.02em}', summary: 'Title spacing' } );
-	assert.equal( allowed.status, 200, JSON.stringify( allowed.body ) );
-
-	const unsafe = await assistant.run( 'pressley/custom-css-update', { css: '</style><script>alert(1)</script>' } );
-	assert.equal( unsafe.status, 400 );
-
-	await admin.call( 'POST', '/pressley/v1/settings', { areas: { design: false }, environment: '' } );
+test( 'the free plugin has no site design tools and no Design area', async () => {
+	for ( const name of [ 'theme-mods-update', 'widget-update', 'custom-css-update', 'global-styles-update', 'custom-css-get' ] ) {
+		const call = await assistant.run( `pressley/${ name }`, {} );
+		assert.equal( call.status, 404, `${ name } must not exist without Pressley Pro` );
+	}
+	const saved = await admin.call( 'POST', '/pressley/v1/settings', { areas: { design: true } } );
+	assert.equal( saved.status, 200 );
+	assert.deepEqual( saved.body.settings.available_areas, [ 'content', 'store', 'system' ] );
+	const detect = await assistant.run( 'pressley/site-detect' );
+	assert.equal( detect.body.areas.design, false );
+	await admin.call( 'POST', '/pressley/v1/settings', { areas: { design: false } } );
 } );
 
 test( 'block tools edit one block and leave the rest alone', async () => {

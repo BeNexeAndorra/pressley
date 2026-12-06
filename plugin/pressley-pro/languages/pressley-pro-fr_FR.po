@@ -1043,6 +1043,38 @@ msgstr ""
 "Mettez Pressley à jour ; en attendant, les fonctions Pro restent "
 "désactivées et rien d’autre ne change."
 
+#: includes/design/class-theme-tools.php:231
+msgid "The assistant is not allowed to change theme options."
+msgstr "L'assistant n'est pas autorisé à modifier les options du thème."
+
+#: includes/design/class-theme-tools.php:271
+msgid "Theme options"
+msgstr "Options du thème"
+
+#: includes/design/class-theme-tools.php:327
+msgid "The assistant is not allowed to edit widgets."
+msgstr "L'assistant n'est pas autorisé à modifier les widgets."
+
+#: includes/design/class-theme-tools.php:378
+msgid "Widgets"
+msgstr "Widgets"
+
+#: includes/design/class-theme-tools.php:398
+msgid "The assistant is not allowed to change the CSS."
+msgstr "L'assistant n'est pas autorisé à modifier le CSS."
+
+#: includes/design/class-theme-tools.php:424
+msgid "Additional CSS"
+msgstr "CSS additionnel"
+
+#: includes/design/class-theme-tools.php:465
+msgid "The assistant is not allowed to change global styles."
+msgstr "L'assistant n'est pas autorisé à modifier les styles globaux."
+
+#: includes/design/class-theme-tools.php:501
+msgid "Global styles"
+msgstr "Styles globaux"
+
 #: includes/dossier/class-dossier.php:274
 msgid "e-mail link"
 msgstr "lien par e-mail"

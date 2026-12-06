@@ -1,6 +1,6 @@
 <?php
 /**
- * Block editor content, patterns and global styles.
+ * Block editor content and patterns.
  *
  * @package Pressley
  */
@@ -17,8 +17,7 @@ use WP_Error;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * blocks-get, blocks-update, blocks-insert, patterns-list, global-styles-get
- * and global-styles-update.
+ * blocks-get, blocks-update, blocks-insert and patterns-list.
  */
 final class Block_Tools extends Tools {
 
@@ -82,33 +81,6 @@ final class Block_Tools extends Tools {
 					'name'   => self::string( 'Return the markup of this pattern.' ),
 				),
 				'callback'    => array( $this, 'patterns' ),
-			),
-			array(
-				'name'        => 'global-styles-get',
-				'label'       => 'Read global styles',
-				'description' => 'Colours, fonts and other global styles of a block theme (theme.json plus the owner\'s customisations).',
-				'area'        => 'design',
-				'write'       => false,
-				'callback'    => array( $this, 'styles_get' ),
-			),
-			array(
-				'name'        => 'global-styles-update',
-				'label'       => 'Change global styles',
-				'description' => 'Changes global styles of a block theme by merging a partial theme.json ("settings" and/or "styles") into the owner\'s customisations. Affects the whole site: a structural change.',
-				'area'        => 'design',
-				'write'       => true,
-				'structural'  => true,
-				'input'       => array(
-					'settings' => array(
-						'type'        => 'object',
-						'description' => 'Partial theme.json "settings", e.g. {"color":{"palette":{"custom":[…]}}}.',
-					),
-					'styles'   => array(
-						'type'        => 'object',
-						'description' => 'Partial theme.json "styles", e.g. {"color":{"background":"#fbf8f2"}}.',
-					),
-				),
-				'callback'    => array( $this, 'styles_update' ),
 			),
 		);
 	}
@@ -263,86 +235,6 @@ final class Block_Tools extends Tools {
 	}
 
 	/**
-	 * Reads global styles.
-	 *
-	 * @return array<string,mixed>|WP_Error
-	 */
-	public function styles_get() {
-		if ( ! wp_theme_has_theme_json() ) {
-			return new WP_Error( 'pressley_no_theme_json', 'This theme has no global styles (it is a classic theme). Use theme-mods-get instead.', array( 'status' => 409 ) );
-		}
-		$settings = wp_get_global_settings();
-		return array(
-			'palette'    => $settings['color']['palette'] ?? array(),
-			'fonts'      => $settings['typography']['fontFamilies'] ?? array(),
-			'font_sizes' => $settings['typography']['fontSizes'] ?? array(),
-			'layout'     => $settings['layout'] ?? array(),
-			'styles'     => wp_get_global_styles(),
-			'custom'     => $this->user_styles()['config'],
-		);
-	}
-
-	/**
-	 * Updates global styles.
-	 *
-	 * @param array<string,mixed> $input  Tool input.
-	 * @param Change              $change Change being recorded.
-	 * @return array<string,mixed>|WP_Error
-	 */
-	public function styles_update( array $input, Change $change ) {
-		if ( ! wp_theme_has_theme_json() ) {
-			return new WP_Error( 'pressley_no_theme_json', 'This theme has no global styles (it is a classic theme). Use theme-mods-update instead.', array( 'status' => 409 ) );
-		}
-		if ( ! current_user_can( 'edit_theme_options' ) ) {
-			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to change global styles.', 'pressley' ), array( 'status' => 403 ) );
-		}
-		$patch = array_intersect_key( $input, array_flip( array( 'settings', 'styles' ) ) );
-		if ( ! $patch ) {
-			return new WP_Error( 'pressley_nothing_to_do', 'Give settings and/or styles to change.', array( 'status' => 400 ) );
-		}
-		$user = $this->user_styles();
-		if ( ! $user['id'] ) {
-			return new WP_Error( 'pressley_styles_unavailable', 'The global styles of this theme could not be loaded.', array( 'status' => 500 ) );
-		}
-		$protected = $change->protect( 'post', $user['id'] );
-		if ( is_wp_error( $protected ) ) {
-			return $protected;
-		}
-		$config                              = array_replace_recursive( $user['config'], $patch );
-		$config['version']                   = $config['version'] ?? \WP_Theme_JSON::LATEST_SCHEMA;
-		$config['isGlobalStylesUserThemeJSON'] = true;
-
-		// WordPress's own filter removes unsafe properties for users without unfiltered_html.
-		$result = wp_update_post(
-			wp_slash(
-				array(
-					'ID'           => $user['id'],
-					'post_content' => (string) wp_json_encode( $config ),
-				)
-			),
-			true
-		);
-		if ( is_wp_error( $result ) ) {
-			return $result;
-		}
-		wp_clean_theme_json_cache();
-		$change->describe(
-			array(
-				'object_type'  => 'post',
-				'object_id'    => $user['id'],
-				'object_title' => __( 'Global styles', 'pressley' ),
-				'before'       => '',
-				'after'        => Differ::clip( (string) wp_json_encode( $patch ), 200 ),
-				'fields'       => array( 'post_content' ),
-			)
-		);
-		return array(
-			'updated' => array_keys( $patch ),
-			'custom'  => $this->user_styles()['config'],
-		);
-	}
-
-	/**
 	 * Validates and saves new block content for a post.
 	 *
 	 * @param \WP_Post $post    Post.
@@ -395,20 +287,6 @@ final class Block_Tools extends Tools {
 		return array(
 			'id'     => $post->ID,
 			'blocks' => $outline,
-		);
-	}
-
-	/**
-	 * The owner's global-styles customisations (post ID and decoded config).
-	 *
-	 * @return array{id:int,config:array<string,mixed>}
-	 */
-	private function user_styles(): array {
-		$data   = \WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme(), true );
-		$config = isset( $data['post_content'] ) ? json_decode( (string) $data['post_content'], true ) : array();
-		return array(
-			'id'     => (int) ( $data['ID'] ?? 0 ),
-			'config' => is_array( $config ) ? $config : array(),
 		);
 	}
 

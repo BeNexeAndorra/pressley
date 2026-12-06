@@ -171,7 +171,7 @@ final class Mcp_Server {
 			case 'prompts/list':
 				return self::rpc_result( $id, array( 'prompts' => array() ) );
 			default:
-				return self::rpc_error( $id, -32601, 'Method not found: ' . mb_substr( $method, 0, 80 ) );
+				return self::rpc_error( $id, -32601, 'Method not found: ' . Differ::cut( $method, 80 ) );
 		}
 	}
 
@@ -247,7 +247,7 @@ final class Mcp_Server {
 				return self::run( $ability, $args );
 			}
 		}
-		return new WP_Error( 'unknown_tool', 'Unknown tool: ' . mb_substr( $name, 0, 80 ) . '. Call tools/list to see the tools.' );
+		return new WP_Error( 'unknown_tool', 'Unknown tool: ' . Differ::cut( $name, 80 ) . '. Call tools/list to see the tools.' );
 	}
 
 	/**
@@ -274,8 +274,12 @@ final class Mcp_Server {
 		}
 		$schema = $ability->get_input_schema();
 		$object = is_array( $schema ) && 'object' === ( $schema['type'] ?? '' ) && ! array_key_exists( 'default', $schema );
-		$result = $ability->execute( $input || $object ? $input : null );
-		Foreign_Abilities::rehook();
+		try {
+			$result = $ability->execute( $input || $object ? $input : null );
+		} finally {
+			// Whatever happened, the mark enforce() left must not outlive this call.
+			Foreign_Abilities::release( $name );
+		}
 		/**
 		 * Fires after the assistant ran another plugin's ability through the
 		 * connector. Its output may contain text written by visitors.
@@ -334,7 +338,7 @@ final class Mcp_Server {
 	 */
 	private static function find_ability( string $name ) {
 		if ( ! preg_match( self::NAME, $name ) ) {
-			return new WP_Error( 'ability_name_invalid', sprintf( '"%s" is not an ability name; names look like "pressley/content-update". Use abilities_list to see them.', mb_substr( $name, 0, 80 ) ) );
+			return new WP_Error( 'ability_name_invalid', sprintf( '"%s" is not an ability name; names look like "pressley/content-update". Use abilities_list to see them.', Differ::cut( $name, 80 ) ) );
 		}
 		foreach ( self::all_abilities() as $ability ) {
 			if ( $ability->get_name() === $name ) {
@@ -496,7 +500,7 @@ final class Mcp_Server {
 		return array(
 			'name'        => $ability->get_name(),
 			'label'       => (string) $ability->get_label(),
-			'description' => mb_strlen( $description ) > 400 ? mb_substr( $description, 0, 399 ) . '…' : $description,
+			'description' => Differ::clip( $description, 400 ),
 			'category'    => method_exists( $ability, 'get_category' ) ? (string) $ability->get_category() : '',
 			'area'        => $meta['pressley']['area'] ?? null,
 			'readonly'    => ! self::is_write( $ability ),

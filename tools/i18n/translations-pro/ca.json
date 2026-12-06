@@ -289,5 +289,13 @@
 	"The licence server could not be reached. Nothing has changed; try again in a few minutes.": "No s'ha pogut contactar amb el servidor de llicències. No ha canviat res; torna-ho a provar d'aquí a uns minuts.",
 	"The licence server answered with an unexpected error. Nothing has changed; try again in a few minutes.": "El servidor de llicències ha respost amb un error inesperat. No ha canviat res; torna-ho a provar d'aquí a uns minuts.",
 	"No key yet?": "Encara no tens clau?",
-	"Buy a licence": "Compra una llicència"
+	"Buy a licence": "Compra una llicència",
+	"The assistant is not allowed to change theme options.": "L'assistent no té permís per canviar les opcions del tema.",
+	"Theme options": "Opcions del tema",
+	"The assistant is not allowed to edit widgets.": "L'assistent no té permís per editar els ginys.",
+	"Widgets": "Ginys",
+	"The assistant is not allowed to change the CSS.": "L'assistent no té permís per canviar el CSS.",
+	"Additional CSS": "CSS addicional",
+	"The assistant is not allowed to change global styles.": "L'assistent no té permís per canviar els estils globals.",
+	"Global styles": "Estils globals"
 }

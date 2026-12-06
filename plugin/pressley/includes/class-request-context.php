@@ -86,12 +86,12 @@ final class Request_Context {
 		if ( isset( self::$forced[ $key ] ) ) {
 			$raw = self::$forced[ $key ];
 		} elseif ( isset( $_SERVER[ $server_key ] ) ) {
-			// Header values may arrive percent-encoded so that non-ASCII names survive HTTP.
-			$raw = rawurldecode( wp_unslash( $_SERVER[ $server_key ] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below.
+			// Header values may arrive percent-encoded so that non-ASCII names
+			// survive HTTP: decode, then sanitize, in the same expression.
+			$raw = sanitize_text_field( rawurldecode( wp_unslash( (string) $_SERVER[ $server_key ] ) ) );
 		} else {
 			return '';
 		}
-		$clean = sanitize_text_field( wp_check_invalid_utf8( (string) $raw ) );
-		return function_exists( 'mb_substr' ) ? mb_substr( $clean, 0, $max ) : substr( $clean, 0, $max );
+		return Differ::cut( sanitize_text_field( (string) $raw ), $max );
 	}
 }

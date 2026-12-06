@@ -48,8 +48,19 @@ final class Guard {
 		if ( ! self::can_use_tools() ) {
 			return new WP_Error( 'pressley_revoked', __( 'Access for the assistant has been revoked on this site.', 'pressley' ), array( 'status' => 403 ) );
 		}
+		if ( ! Settings::area_available( $area ) ) {
+			return new WP_Error(
+				'pressley_area_unavailable',
+				sprintf(
+					/* translators: %s: area name, e.g. "Design". */
+					__( 'Pressley works on content. “%s” is not something the assistant can change on this site; the site owner makes these changes in the dashboard.', 'pressley' ),
+					self::area_label( $area )
+				),
+				array( 'status' => 403 )
+			);
+		}
 		if ( ! $write && ! in_array( $area, array( 'store', 'system' ), true ) ) {
-			// Reading content and design is always allowed while connected.
+			// Reading content (and design, where it exists) is always allowed while connected.
 			return true;
 		}
 		if ( ! Settings::area_enabled( $area ) ) {

@@ -78,13 +78,22 @@ final class Foreign_Abilities {
 	}
 
 	/**
+	 * Calls that enforce() already judged and counted, by ability name, each
+	 * waiting for the one execution it was judged for.
+	 *
+	 * @var array<string,int>
+	 */
+	private static array $cleared = array();
+
+	/**
 	 * Hooks the policy into the Abilities API.
 	 *
 	 * Two hooks, one decision: `wp_ability_permission_result` is where the
 	 * Abilities REST API stops a call (it checks permissions before running),
 	 * and `wp_pre_execute_ability` (priority 5, before Recorder's area gate at
 	 * 10) catches every other route into WP_Ability::execute(), such as the
-	 * MCP Adapter.
+	 * MCP Adapter. The filters stay hooked for the whole request, so every
+	 * ability another ability runs from inside its own execution is judged too.
 	 */
 	public static function register(): void {
 		add_filter( 'wp_pre_execute_ability', array( __CLASS__, 'pre_execute' ), 5, 4 );
@@ -92,26 +101,20 @@ final class Foreign_Abilities {
 		// WordPress 6.9 has neither filter (they arrive with 7.0), so the
 		// Abilities REST API is also checked before it dispatches.
 		add_filter( 'rest_pre_dispatch', array( __CLASS__, 'rest_gate' ), 11, 3 );
-	}
-
-	/**
-	 * The filters that carry the policy on WordPress 7.0+.
-	 *
-	 * @return array<int,array{0:string,1:callable,2:int}>
-	 */
-	private static function hooks(): array {
-		return array(
-			array( 'wp_pre_execute_ability', array( __CLASS__, 'pre_execute' ), 5 ),
-			array( 'wp_ability_permission_result', array( __CLASS__, 'permission' ), 5 ),
-			array( 'wp_pre_execute_ability', array( Recorder::class, 'gate_foreign_ability' ), 10 ),
-		);
+		add_filter( 'rest_request_after_callbacks', array( __CLASS__, 'after_rest_callbacks' ), 10, 1 );
 	}
 
 	/**
 	 * Applies the whole policy to another plugin's ability right now: this
 	 * class's rules, then the Permissions areas, the rate limit and approval
-	 * mode. On success the filters are unhooked so the same call is not judged
-	 * (and counted) twice on WordPress 7.0+; call rehook() after executing.
+	 * mode.
+	 *
+	 * On success the call is marked as judged, so that Recorder's area gate
+	 * does not count it a second time when WordPress 7.0+ runs its filters for
+	 * the same execution. The mark covers one execution of that ability only:
+	 * the policy filters themselves stay in place, so anything the ability
+	 * runs in turn is still judged. Call release() once the execution is over,
+	 * whatever its outcome (in a finally block).
 	 *
 	 * @param \WP_Ability $ability Ability about to run.
 	 * @param mixed       $input   Its input.
@@ -127,21 +130,48 @@ final class Foreign_Abilities {
 		if ( $refusal ) {
 			return $refusal;
 		}
-		foreach ( self::hooks() as $hook ) {
-			remove_filter( $hook[0], $hook[1], $hook[2] );
-		}
+		self::$cleared[ $name ] = ( self::$cleared[ $name ] ?? 0 ) + 1;
 		return null;
 	}
 
 	/**
-	 * Puts the filters back after enforce().
+	 * Takes back the mark enforce() left for an ability (or for every ability
+	 * when no name is given), whether or not its execution used it.
+	 *
+	 * @param string $name Ability name, or '' for all.
+	 */
+	public static function release( string $name = '' ): void {
+		if ( '' === $name ) {
+			self::$cleared = array();
+			return;
+		}
+		if ( isset( self::$cleared[ $name ] ) && --self::$cleared[ $name ] <= 0 ) {
+			unset( self::$cleared[ $name ] );
+		}
+	}
+
+	/**
+	 * Kept for add-ons written against earlier versions: the filters are no
+	 * longer removed, so there is nothing to put back. Releases every mark.
+	 *
+	 * @deprecated Call release() after enforce().
 	 */
 	public static function rehook(): void {
-		foreach ( self::hooks() as $hook ) {
-			if ( false === has_filter( $hook[0], $hook[1] ) ) {
-				add_filter( $hook[0], $hook[1], $hook[2], 4 );
-			}
+		self::release();
+	}
+
+	/**
+	 * Uses up the mark of a call enforce() already judged. Called by
+	 * Recorder's area gate; true means "already judged and counted".
+	 *
+	 * @param string $name Ability name.
+	 */
+	public static function consume_clearance( string $name ): bool {
+		if ( empty( self::$cleared[ $name ] ) ) {
+			return false;
 		}
+		self::release( $name );
+		return true;
 	}
 
 	/**
@@ -171,6 +201,18 @@ final class Foreign_Abilities {
 		}
 		$refusal = self::enforce( $ability, $request->get_param( 'input' ) );
 		return $refusal ? $refusal : $result;
+	}
+
+	/**
+	 * Once a REST request has run its callbacks, no mark from rest_gate()
+	 * may outlive it.
+	 *
+	 * @param mixed $response Response.
+	 * @return mixed
+	 */
+	public static function after_rest_callbacks( $response ) {
+		self::release();
+		return $response;
 	}
 
 	/**

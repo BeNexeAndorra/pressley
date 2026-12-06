@@ -289,5 +289,13 @@
 	"The licence server could not be reached. Nothing has changed; try again in a few minutes.": "Le serveur de licences n’a pas pu être joint. Rien n’a changé ; réessayez dans quelques minutes.",
 	"The licence server answered with an unexpected error. Nothing has changed; try again in a few minutes.": "Le serveur de licences a répondu par une erreur inattendue. Rien n’a changé ; réessayez dans quelques minutes.",
 	"No key yet?": "Vous n'avez pas encore de clé ?",
-	"Buy a licence": "Acheter une licence"
+	"Buy a licence": "Acheter une licence",
+	"The assistant is not allowed to change theme options.": "L'assistant n'est pas autorisé à modifier les options du thème.",
+	"Theme options": "Options du thème",
+	"The assistant is not allowed to edit widgets.": "L'assistant n'est pas autorisé à modifier les widgets.",
+	"Widgets": "Widgets",
+	"The assistant is not allowed to change the CSS.": "L'assistant n'est pas autorisé à modifier le CSS.",
+	"Additional CSS": "CSS additionnel",
+	"The assistant is not allowed to change global styles.": "L'assistant n'est pas autorisé à modifier les styles globaux.",
+	"Global styles": "Styles globaux"
 }

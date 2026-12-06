@@ -2,12 +2,39 @@
 
 Notable changes to the Pressley WordPress plugin. The plugin is free and
 GPL-2.0-or-later. Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
-in the free plugin is ever moved into it or limited because of it.
+in the free plugin is limited because of it.
 
 ## Unreleased
 
+### Free plugin (WordPress.org review)
+
+- **Content only.** The site design tools (`theme-mods-get`, `theme-mods-update`,
+  `widgets-list`, `widget-update`, `custom-css-get`, `custom-css-update`,
+  `global-styles-get`, `global-styles-update`) and the Design area move to Pressley
+  Pro. The assistant's role no longer gets `edit_theme_options` and stays at Editor
+  level (plus WooCommerce's product capabilities with the Store area); menus,
+  including block-theme navigation, remain editable as content. New filters for
+  add-ons: `pressley_areas` and `pressley_assistant_capabilities`.
+- Elementor tools refuse to write custom CSS or custom code fields.
+- Copies can be kept up to 3,650 days from the Permissions screen.
+- OAuth and request headers are sanitized where they are read (`esc_url_raw()` for
+  `redirect_uri` and `resource`, `sanitize_text_field()` otherwise, a strict pattern
+  for Bearer tokens); no `mb_*` functions are needed any more.
+- Other plugins' abilities: the policy filters stay hooked for the whole request,
+  so abilities run from inside another ability are judged too.
+- Activation: index prefixes that fit older InnoDB with utf8mb4 (schema version 2),
+  the schema version is recorded only once the tables exist, and nothing is printed.
+- Dashboard assets load on Pressley's own screens only.
+- Image generation uses WordPress's AI client (WordPress 7.0+) when the owner
+  chooses it; the direct providers remain. The readme lists every external service.
+- The WordPress.org zip includes the dashboard sources (`src/`, `package.json`) and
+  leaves translations to translate.wordpress.org.
+
 ### Pressley Pro
 
+- Site design tools: theme options, widgets, additional CSS and global styles, with
+  the Design area, moved here from the free plugin with the same names, schemas,
+  permissions, copies and Undo (feature `design_tools`, Solo and up).
 - The licence screen links to the order page when no key is entered yet ("No key yet? Buy a licence").
 
 ### Portal

@@ -45,6 +45,64 @@ final class Differ {
 	}
 
 	/**
+	 * The first $max characters of a text, without an ellipsis. Counts
+	 * characters, not bytes, and needs no mbstring.
+	 *
+	 * @param string $text Text.
+	 * @param int    $max  Maximum number of characters.
+	 */
+	public static function cut( string $text, int $max ): string {
+		if ( strlen( $text ) <= $max ) {
+			return $text;
+		}
+		return implode( '', array_slice( self::chars( $text ), 0, max( 0, $max ) ) );
+	}
+
+	/**
+	 * Number of characters in a text, without mbstring.
+	 *
+	 * @param string $text Text.
+	 */
+	public static function length( string $text ): int {
+		return count( self::chars( $text ) );
+	}
+
+	/**
+	 * Lower-case version of a text for case-insensitive comparisons; uses
+	 * mbstring where available and plain ASCII lower-casing otherwise.
+	 *
+	 * @param string $text Text.
+	 */
+	public static function lower( string $text ): string {
+		return function_exists( 'mb_strtolower' ) ? mb_strtolower( $text, 'UTF-8' ) : strtolower( $text );
+	}
+
+	/**
+	 * Where a query first appears in a text, ignoring case: the text before
+	 * the match and the match itself, or null. Needs no mbstring.
+	 *
+	 * @param string $text  Text.
+	 * @param string $query Query.
+	 * @return array{0:string,1:string}|null
+	 */
+	public static function find_ci( string $text, string $query ): ?array {
+		if ( '' === $query || ! preg_match( '/' . preg_quote( $query, '/' ) . '/iu', $text, $match, PREG_OFFSET_CAPTURE ) ) {
+			return null;
+		}
+		return array( substr( $text, 0, (int) $match[0][1] ), (string) $match[0][0] );
+	}
+
+	/**
+	 * Whether a text contains a query, ignoring case. Needs no mbstring.
+	 *
+	 * @param string $text  Text.
+	 * @param string $query Query.
+	 */
+	public static function contains_ci( string $text, string $query ): bool {
+		return null !== self::find_ci( $text, $query );
+	}
+
+	/**
 	 * The visible text of a piece of markup, one entry per paragraph, heading,
 	 * list item or other block-level piece.
 	 *

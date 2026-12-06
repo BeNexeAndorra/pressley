@@ -53,6 +53,8 @@ final class Features {
 		'menu'                => 'solo',   // Menu or price list as data, updated with a diff.
 		'hours'               => 'solo',   // Opening hours as the single source of truth.
 		'price_import'        => 'studio', // Product prices from a spreadsheet, with a dry run.
+		// Site design, kept out of the free plugin because it changes the whole site.
+		'design_tools'        => 'solo',   // Theme options, widgets, additional CSS and global styles.
 	);
 
 	/**

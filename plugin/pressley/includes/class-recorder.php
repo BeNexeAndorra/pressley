@@ -543,6 +543,10 @@ final class Recorder {
 		if ( ! Assistant_User::is_current() || str_starts_with( $name, 'pressley/' ) || str_starts_with( $name, 'mcp-adapter/' ) ) {
 			return $pre;
 		}
+		if ( Foreign_Abilities::consume_clearance( (string) $name ) ) {
+			// Already judged and counted by Foreign_Abilities::enforce() for this very execution.
+			return $pre;
+		}
 		$annotations = (array) $ability->get_meta_item( 'annotations', array() );
 		if ( ! empty( $annotations['readonly'] ) ) {
 			return $pre;

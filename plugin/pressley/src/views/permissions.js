@@ -36,6 +36,9 @@ export default function Permissions( { status, setStatus } ) {
 	};
 
 	const live = site.environment === 'production';
+	// Structural changes (templates, theme options, global styles) only exist
+	// where an add-on provides the Design area.
+	const hasDesign = ( settings.available_areas || [] ).includes( 'design' );
 
 	return (
 		<>
@@ -80,25 +83,27 @@ export default function Permissions( { status, setStatus } ) {
 					/>
 				</div>
 
-				<div className="pressley-area">
-					<label className="pressley-area__text" htmlFor="pressley-structural">
-						<span className="pressley-area__name">{ __( 'Allow structural changes on the live site', 'pressley' ) }</span>
-						<span className="pressley-muted">
-							{ live
-								? __(
-										'Off: templates, global styles and theme options are refused here and should be tried on a staging copy first.',
-										'pressley'
-								  )
-								: __( 'This site is not marked as live, so structural changes are already allowed here.', 'pressley' ) }
-						</span>
-					</label>
-					<FormToggle
-						id="pressley-structural"
-						checked={ !! settings.allow_structural_on_live }
-						disabled={ busy }
-						onChange={ () => save( { allow_structural_on_live: ! settings.allow_structural_on_live } ) }
-					/>
-				</div>
+				{ hasDesign && (
+					<div className="pressley-area">
+						<label className="pressley-area__text" htmlFor="pressley-structural">
+							<span className="pressley-area__name">{ __( 'Allow structural changes on the live site', 'pressley' ) }</span>
+							<span className="pressley-muted">
+								{ live
+									? __(
+											'Off: templates, global styles and theme options are refused here and should be tried on a staging copy first.',
+											'pressley'
+									  )
+									: __( 'This site is not marked as live, so structural changes are already allowed here.', 'pressley' ) }
+							</span>
+						</label>
+						<FormToggle
+							id="pressley-structural"
+							checked={ !! settings.allow_structural_on_live }
+							disabled={ busy }
+							onChange={ () => save( { allow_structural_on_live: ! settings.allow_structural_on_live } ) }
+						/>
+					</div>
+				) }
 
 				<div className="pressley-fields">
 					<SelectControl
@@ -125,7 +130,7 @@ export default function Permissions( { status, setStatus } ) {
 						__nextHasNoMarginBottom
 						type="number"
 						min={ 1 }
-						max={ 365 }
+						max={ settings.max_retention || 3650 }
 						label={ __( 'Keep copies for (days)', 'pressley' ) }
 						help={ __( 'After this, a change can no longer be undone.', 'pressley' ) }
 						value={ retention }

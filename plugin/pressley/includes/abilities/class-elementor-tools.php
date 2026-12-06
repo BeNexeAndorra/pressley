@@ -561,7 +561,7 @@ final class Elementor_Tools extends Tools {
 			static function ( array &$element ) use ( &$matches, $query ): void {
 				foreach ( self::strings( (array) ( $element['settings'] ?? array() ) ) as $leaf ) {
 					$plain = Differ::plain( $leaf['value'] );
-					if ( count( $matches ) < 8 && false !== mb_stripos( $plain, $query ) ) {
+					if ( count( $matches ) < 8 && Differ::contains_ci( $plain, $query ) ) {
 						$matches[] = array(
 							'where'      => 'elementor',
 							'element_id' => (string) $element['id'],
@@ -943,8 +943,12 @@ final class Elementor_Tools extends Tools {
 		$is_url        = false;
 		$in_attributes = false;
 		$is_css        = false;
+		$custom_code   = false;
 		foreach ( $path as $segment ) {
 			$segment = strtolower( (string) $segment );
+			if ( str_contains( $segment, 'custom_css' ) || str_contains( $segment, 'custom_js' ) ) {
+				$custom_code = true;
+			}
 			if ( in_array( $segment, self::URL_KEYS, true ) || str_ends_with( $segment, '_url' ) ) {
 				$is_url = true;
 			}
@@ -954,6 +958,11 @@ final class Elementor_Tools extends Tools {
 			if ( str_contains( $segment, 'css' ) || 'styles' === $segment ) {
 				$is_css = true;
 			}
+		}
+		if ( $custom_code && $new !== $old && '' !== trim( $new ) ) {
+			// Element and page "Custom CSS" (and any custom code field) is code for
+			// the whole page, not content: the assistant may clear it, never write it.
+			return new WP_Error( 'pressley_custom_code', __( 'This change writes custom CSS or code, which the assistant is not allowed to do. Nothing was changed. The site owner can add it in Elementor.', 'pressley' ), array( 'status' => 400 ) );
 		}
 		if ( Html_Guard::needed() && $is_css && $new !== $old && self::css_adds_unsafe( $old, $new ) ) {
 			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds CSS the assistant is not allowed to write (scripts, imports or a closing style tag). Nothing was changed.', 'pressley' ), array( 'status' => 400 ) );

@@ -46,7 +46,9 @@ final class Installer {
 	}
 
 	/**
-	 * Idempotent install: safe to run on every version change.
+	 * Idempotent install: safe to run on every version change. The schema
+	 * version is recorded only once both tables exist, so an install that
+	 * could not create them is tried again on the next request.
 	 */
 	private static function install(): void {
 		self::create_tables();
@@ -54,7 +56,24 @@ final class Installer {
 		if ( false === get_option( Settings::OPTION ) ) {
 			add_option( Settings::OPTION, Settings::defaults(), '', false );
 		}
-		update_option( 'pressley_db_version', PRESSLEY_DB_VERSION, false );
+		if ( self::tables_exist() ) {
+			update_option( 'pressley_db_version', PRESSLEY_DB_VERSION, false );
+		}
+	}
+
+	/**
+	 * Whether both tables exist.
+	 */
+	public static function tables_exist(): bool {
+		global $wpdb;
+		foreach ( self::tables() as $table ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- schema check during install.
+			$found = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
+			if ( $found !== $table ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**
@@ -72,55 +91,88 @@ final class Installer {
 
 	/**
 	 * Creates or updates the two tables with dbDelta.
+	 *
+	 * Indexes on text columns use prefixes of at most 191 characters in all,
+	 * so they fit the 767-byte limit of older InnoDB versions with utf8mb4.
+	 * Nothing is printed, whatever the database answers.
 	 */
 	private static function create_tables(): void {
 		global $wpdb;
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
-		$tables  = self::tables();
-		$collate = $wpdb->get_charset_collate();
+		$tables     = self::tables();
+		$collate    = $wpdb->get_charset_collate();
+		$suppressed = $wpdb->suppress_errors( true );
+
+		self::drop_unprefixed_index( $tables['changes'], 'object_ref' );
 
 		dbDelta(
 			"CREATE TABLE {$tables['changes']} (
-				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-				created_gmt datetime NOT NULL,
-				status varchar(20) NOT NULL DEFAULT 'pending',
-				user_id bigint(20) unsigned NOT NULL DEFAULT 0,
-				tool varchar(100) NOT NULL DEFAULT '',
-				area varchar(20) NOT NULL DEFAULT '',
-				summary text NOT NULL,
-				object_type varchar(40) NOT NULL DEFAULT '',
-				object_id varchar(191) NOT NULL DEFAULT '',
-				object_title text NOT NULL,
-				before_text text NOT NULL,
-				after_text text NOT NULL,
-				origin varchar(100) NOT NULL DEFAULT '',
-				channel varchar(20) NOT NULL DEFAULT '',
-				requested_by varchar(100) NOT NULL DEFAULT '',
-				request_ref varchar(100) NOT NULL DEFAULT '',
-				meta longtext NOT NULL,
-				undone_gmt datetime DEFAULT NULL,
-				undone_by bigint(20) unsigned NOT NULL DEFAULT 0,
-				PRIMARY KEY  (id),
-				KEY status_created (status, created_gmt),
-				KEY object_ref (object_type, object_id)
-			) $collate;"
+id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+created_gmt datetime NOT NULL,
+status varchar(20) NOT NULL DEFAULT 'pending',
+user_id bigint(20) unsigned NOT NULL DEFAULT 0,
+tool varchar(100) NOT NULL DEFAULT '',
+area varchar(20) NOT NULL DEFAULT '',
+summary text NOT NULL,
+object_type varchar(40) NOT NULL DEFAULT '',
+object_id varchar(191) NOT NULL DEFAULT '',
+object_title text NOT NULL,
+before_text text NOT NULL,
+after_text text NOT NULL,
+origin varchar(100) NOT NULL DEFAULT '',
+channel varchar(20) NOT NULL DEFAULT '',
+requested_by varchar(100) NOT NULL DEFAULT '',
+request_ref varchar(100) NOT NULL DEFAULT '',
+meta longtext NOT NULL,
+undone_gmt datetime DEFAULT NULL,
+undone_by bigint(20) unsigned NOT NULL DEFAULT 0,
+PRIMARY KEY  (id),
+KEY status_created (status,created_gmt),
+KEY object_ref (object_type(20),object_id(150))
+) $collate;"
 		);
 
 		dbDelta(
 			"CREATE TABLE {$tables['snapshots']} (
-				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-				change_id bigint(20) unsigned NOT NULL DEFAULT 0,
-				kind varchar(10) NOT NULL DEFAULT 'before',
-				object_type varchar(40) NOT NULL DEFAULT '',
-				object_id varchar(191) NOT NULL DEFAULT '',
-				payload longtext NOT NULL,
-				created_gmt datetime NOT NULL,
-				expires_gmt datetime NOT NULL,
-				PRIMARY KEY  (id),
-				KEY change_kind (change_id, kind),
-				KEY expires (expires_gmt)
-			) $collate;"
+id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+change_id bigint(20) unsigned NOT NULL DEFAULT 0,
+kind varchar(10) NOT NULL DEFAULT 'before',
+object_type varchar(40) NOT NULL DEFAULT '',
+object_id varchar(191) NOT NULL DEFAULT '',
+payload longtext NOT NULL,
+created_gmt datetime NOT NULL,
+expires_gmt datetime NOT NULL,
+PRIMARY KEY  (id),
+KEY change_kind (change_id,kind),
+KEY expires (expires_gmt)
+) $collate;"
 		);
+
+		$wpdb->suppress_errors( $suppressed );
+	}
+
+	/**
+	 * Drops an index created by an earlier version without column prefixes,
+	 * so dbDelta can add it again in its current form (it cannot alter an
+	 * index in place).
+	 *
+	 * @param string $table Table name.
+	 * @param string $index Index name.
+	 */
+	private static function drop_unprefixed_index( string $table, string $index ): void {
+		global $wpdb;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- schema upgrade of the plugin's own table.
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) !== $table ) {
+			return;
+		}
+		$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SHOW INDEX FROM %i', $table ), ARRAY_A );
+		foreach ( $rows as $row ) {
+			if ( ( $row['Key_name'] ?? '' ) === $index && ( $row['Column_name'] ?? '' ) === 'object_id' && empty( $row['Sub_part'] ) ) {
+				$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i DROP INDEX %i', $table, $index ) );
+				break;
+			}
+		}
+		// phpcs:enable
 	}
 }

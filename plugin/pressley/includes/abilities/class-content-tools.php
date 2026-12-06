@@ -285,7 +285,7 @@ final class Content_Tools extends Tools {
 				continue;
 			}
 			$matches = array();
-			if ( false !== mb_stripos( $post->post_title, $query ) ) {
+			if ( Differ::contains_ci( $post->post_title, $query ) ) {
 				$matches[] = array(
 					'where'   => 'title',
 					'snippet' => $post->post_title,
@@ -614,14 +614,29 @@ final class Content_Tools extends Tools {
 	 * @param string $query Query.
 	 */
 	public static function snippet( string $text, string $query ): string {
-		$position = mb_stripos( $text, $query );
-		if ( false === $position ) {
+		$found = Differ::find_ci( $text, $query );
+		if ( null === $found ) {
 			return '';
 		}
-		$start = max( 0, $position - 60 );
-		$piece = mb_substr( $text, $start, mb_strlen( $query ) + 120 );
-		return ( $start > 0 ? '…' : '' ) . trim( $piece ) . ( $start + mb_strlen( $piece ) < mb_strlen( $text ) ? '…' : '' );
+		list( $before, $match ) = $found;
+		$lead  = Differ::length( $before ) > 60;
+		$start = $lead ? self::last_chars( $before, 60 ) : $before;
+		$rest  = substr( $text, strlen( $before ) + strlen( $match ) );
+		$after = Differ::cut( $rest, 120 - Differ::length( $start ) );
+		return ( $lead ? '…' : '' ) . trim( $start . $match . $after ) . ( strlen( $after ) < strlen( $rest ) ? '…' : '' );
 	}
+
+	/**
+	 * The last $count characters of a text.
+	 *
+	 * @param string $text  Text.
+	 * @param int    $count Characters.
+	 */
+	private static function last_chars( string $text, int $count ): string {
+		$chars = preg_split( '//u', $text, -1, PREG_SPLIT_NO_EMPTY );
+		return is_array( $chars ) ? implode( '', array_slice( $chars, -$count ) ) : substr( $text, -$count );
+	}
+
 
 	/**
 	 * Validates a content type the tools may work with.

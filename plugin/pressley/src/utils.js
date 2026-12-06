@@ -226,35 +226,41 @@ export function toastMessage( action ) {
 	}
 }
 
-/** The four areas of the Permissions screen. */
-export const areas = () => [
-	{
-		id: 'content',
-		name: __( 'Content', 'pressley' ),
-		hint: __( 'Texts, pages, posts, images and menus', 'pressley' ),
-	},
-	{
-		id: 'design',
-		name: __( 'Design', 'pressley' ),
-		hint: __(
-			'Templates, header, footer, colours and fonts. Tried on staging first.',
-			'pressley'
-		),
-	},
-	{
-		id: 'store',
-		name: __( 'Store', 'pressley' ),
-		hint: __(
-			'Products, prices and stock. Orders can only be consulted.',
-			'pressley'
-		),
-	},
-	{
-		id: 'system',
-		name: __( 'System', 'pressley' ),
-		hint: __( 'Updates, plugins and cache', 'pressley' ),
-	},
-];
+/**
+ * The areas of the Permissions screen that exist on this site.
+ *
+ * @param {string[]} [available] Area IDs the site offers (settings.available_areas).
+ * @return {Array<{id: string, name: string, hint: string}>} Areas.
+ */
+export const areas = ( available ) =>
+	[
+		{
+			id: 'content',
+			name: __( 'Content', 'pressley' ),
+			hint: __( 'Texts, pages, posts, images and menus', 'pressley' ),
+		},
+		{
+			id: 'design',
+			name: __( 'Design', 'pressley' ),
+			hint: __(
+				'Templates, header, footer, colours and fonts. Tried on staging first.',
+				'pressley'
+			),
+		},
+		{
+			id: 'store',
+			name: __( 'Store', 'pressley' ),
+			hint: __(
+				'Products, prices and stock. Orders can only be consulted.',
+				'pressley'
+			),
+		},
+		{
+			id: 'system',
+			name: __( 'System', 'pressley' ),
+			hint: __( 'Clearing caches, and tools other plugins add', 'pressley' ),
+		},
+	].filter( ( area ) => ! available || available.includes( area.id ) );
 
 /**
  * Copies text to the clipboard, with a fallback for non-secure contexts.

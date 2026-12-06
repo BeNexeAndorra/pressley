@@ -327,7 +327,7 @@ export default function Connect( { status, setStatus } ) {
 							<Choice
 								name={ __( 'Full (recommended)', 'pressley' ) }
 								hint={ __(
-									'Every tool, including design and the store when you allow them. Uses this plugin, which you already have installed.',
+									'Every tool, including the store when you allow it. Uses this plugin, which you already have installed.',
 									'pressley'
 								) }
 								selected={ mode === 'full' }
@@ -336,7 +336,7 @@ export default function Connect( { status, setStatus } ) {
 							<Choice
 								name={ __( 'Light', 'pressley' ) }
 								hint={ __(
-									'Only content, media and menus. It cannot edit the design or the store.',
+									'Only content, media and menus. It cannot edit the store.',
 									'pressley'
 								) }
 								selected={ mode === 'light' }

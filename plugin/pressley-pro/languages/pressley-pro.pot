@@ -915,6 +915,38 @@ msgid ""
 "Pressley; until then the Pro features stay off and nothing else changes."
 msgstr ""
 
+#: includes/design/class-theme-tools.php:231
+msgid "The assistant is not allowed to change theme options."
+msgstr ""
+
+#: includes/design/class-theme-tools.php:271
+msgid "Theme options"
+msgstr ""
+
+#: includes/design/class-theme-tools.php:327
+msgid "The assistant is not allowed to edit widgets."
+msgstr ""
+
+#: includes/design/class-theme-tools.php:378
+msgid "Widgets"
+msgstr ""
+
+#: includes/design/class-theme-tools.php:398
+msgid "The assistant is not allowed to change the CSS."
+msgstr ""
+
+#: includes/design/class-theme-tools.php:424
+msgid "Additional CSS"
+msgstr ""
+
+#: includes/design/class-theme-tools.php:465
+msgid "The assistant is not allowed to change global styles."
+msgstr ""
+
+#: includes/design/class-theme-tools.php:501
+msgid "Global styles"
+msgstr ""
+
 #: includes/dossier/class-dossier.php:274
 msgid "e-mail link"
 msgstr ""

@@ -55,7 +55,6 @@ final class Registry {
 			new Image_Tools(),
 			new Menu_Tools(),
 			new Block_Tools(),
-			new Theme_Tools(),
 			new Change_Tools(),
 			new System_Tools(),
 		);

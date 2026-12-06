@@ -17,6 +17,13 @@ final class Admin {
 	private const SLUG = 'pressley';
 
 	/**
+	 * Hook suffixes of Pressley's own screens, filled in by menu().
+	 *
+	 * @var string[]
+	 */
+	private array $hooks = array();
+
+	/**
 	 * Screens: menu slug suffix => view name used by the app.
 	 *
 	 * @return array<string,array{view:string,label:string}>
@@ -60,10 +67,11 @@ final class Admin {
 	 */
 	public function menu(): void {
 		$icon = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="black" d="M2 5.5 8.6 8.8v2.4L2 14.5zM18 5.5l-6.6 3.3v2.4L18 14.5z"/><rect fill="black" x="8.2" y="7.8" width="3.6" height="4.4" rx="1"/></svg>' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- inline menu icon.
-		add_menu_page( 'Pressley', 'Pressley', 'manage_options', self::SLUG, array( $this, 'render' ), $icon, 59 );
+		$this->hooks[] = (string) add_menu_page( 'Pressley', 'Pressley', 'manage_options', self::SLUG, array( $this, 'render' ), $icon, 59 );
 		foreach ( self::screens() as $slug => $screen ) {
-			add_submenu_page( self::SLUG, 'Pressley — ' . $screen['label'], $screen['label'], 'manage_options', $slug, array( $this, 'render' ) );
+			$this->hooks[] = (string) add_submenu_page( self::SLUG, 'Pressley — ' . $screen['label'], $screen['label'], 'manage_options', $slug, array( $this, 'render' ) );
 		}
+		$this->hooks = array_values( array_filter( array_unique( $this->hooks ) ) );
 	}
 
 	/**
@@ -81,12 +89,13 @@ final class Admin {
 	}
 
 	/**
-	 * Loads the app on Pressley screens only.
+	 * Loads the app on Pressley's own screens only (not on add-on screens
+	 * under the same menu, nor anywhere else in the dashboard).
 	 *
 	 * @param string $hook Current admin page hook.
 	 */
 	public function assets( $hook ): void {
-		if ( ! str_contains( (string) $hook, self::SLUG ) ) {
+		if ( ! in_array( (string) $hook, $this->hooks, true ) ) {
 			return;
 		}
 		$asset_file = PRESSLEY_DIR . 'build/index.asset.php';

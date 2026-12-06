@@ -81,7 +81,7 @@ export default function PermissionsCard( { status, setStatus } ) {
 				</Notice>
 			) }
 			<div className="pressley-areas">
-				{ areas().map( ( area ) => {
+				{ areas( settings.available_areas ).map( ( area ) => {
 					const disabled = saving === area.id || ( light && area.id !== 'content' );
 					const checked = !! settings.areas[ area.id ] && ! ( light && area.id !== 'content' );
 					const inputId = `${ titleId }-${ area.id }`;

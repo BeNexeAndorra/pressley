@@ -18,7 +18,9 @@ and bridge, operations and hub, site check, and the business jobs).
 | `pressley_retention_days` filter | Keep copies 90 days. The filter can only **lengthen** retention. |
 | `pressley_authorize_tool` filter | Refuse calls from a read-only, ended or over-budget connection. Can only refuse. |
 | `pressley_before_approve` filter | Wait for a second, different person on key pages. Can only stop an approval. |
-| `pressley_tool_groups` filter | Add the menu, hours and price-import tools as `pressley/*` abilities, with copies, approval and Undo. |
+| `pressley_tool_groups` filter | Add the menu, hours and price-import tools, and the site design tools (`theme-mods-get`, `theme-mods-update`, `widgets-list`, `widget-update`, `custom-css-get`, `custom-css-update`, `global-styles-get`, `global-styles-update`, in `includes/design/class-theme-tools.php`), as `pressley/*` abilities, with copies, approval and Undo. |
+| `pressley_areas` filter | Make the Design area available on the Permissions screen for the design tools (the free plugin offers content, store and system only). |
+| `pressley_assistant_capabilities` filter | Add `edit_theme_options` to the assistant's role for the design tools. The free plugin keeps the role at Editor level and removes anything in its never-list afterwards. |
 | `pressley_foreign_ability_ran` action | Mark a connection that read visitors' text (hidden-instruction protection). |
 | `pressley_foreign_ability_policy` filter | Add the owner's blocks and unreviewed abilities to Pressley's list. Only adds. |
 | `pressley_tool_result` filter | Mask personal data in what other plugins' abilities return to the assistant. |

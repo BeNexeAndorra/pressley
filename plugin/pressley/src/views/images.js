@@ -35,6 +35,8 @@ export default function Images( { status, setStatus } ) {
 	const [ generateError, setGenerateError ] = useState( '' );
 
 	const current = images.providers.find( ( item ) => item.id === provider );
+	// WordPress's own AI client keeps the credentials: nothing to enter here.
+	const ownKey = current && current.needs_key !== false;
 
 	const apply = ( next ) => {
 		setImages( next );
@@ -177,7 +179,15 @@ export default function Images( { status, setStatus } ) {
 							setModel( '' );
 						} }
 					/>
-					{ current && (
+					{ current && ! ownKey && (
+						<p className="pressley-muted">
+							{ __(
+								'Images are created by the AI service connected to WordPress itself, with the account set up there.',
+								'pressley'
+							) }
+						</p>
+					) }
+					{ ownKey && (
 						<TextControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
@@ -206,7 +216,7 @@ export default function Images( { status, setStatus } ) {
 							onChange={ setBaseUrl }
 						/>
 					) }
-					{ current && (
+					{ ownKey && (
 						<TextControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom

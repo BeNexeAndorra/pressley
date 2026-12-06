@@ -442,3 +442,27 @@ test( 'the agency name replaces Pressley in the menu', async () => {
 	assert.match( screen.text, /Nexe Care/ );
 	await save( 'dossier', { brand_name: '' } );
 } );
+
+test( 'site design tools come with Pro: Design area, staging first, unsafe CSS refused', async () => {
+	const off = await assistant.run( 'pressley/custom-css-update', { css: 'body{color:red}' } );
+	assert.equal( off.status, 403 );
+	assert.equal( off.body.code, 'pressley_area_disabled' );
+	assert.match( off.body.message, /Design/ );
+
+	await settings( { areas: { design: true }, environment: 'production' } );
+	const blocked = await assistant.run( 'pressley/custom-css-update', { css: '.site-title{letter-spacing:.02em}' } );
+	assert.equal( blocked.status, 403 );
+	assert.equal( blocked.body.code, 'pressley_staging_first' );
+
+	await settings( { environment: 'staging' } );
+	const allowed = await assistant.run( 'pressley/custom-css-update', { css: '.site-title{letter-spacing:.02em}', summary: 'Title spacing' } );
+	assert.equal( allowed.status, 200, JSON.stringify( allowed.body ) );
+
+	const unsafe = await assistant.run( 'pressley/custom-css-update', { css: '</style><script>alert(1)</script>' } );
+	assert.equal( unsafe.status, 400 );
+
+	const mods = await assistant.run( 'pressley/theme-mods-get' );
+	assert.equal( mods.status, 200, JSON.stringify( mods.body ) );
+
+	await settings( { areas: { design: false }, environment: '' } );
+} );

@@ -60,7 +60,10 @@ final class Assistant_User {
 	);
 
 	/**
-	 * Store capabilities granted while the Store area is on.
+	 * WooCommerce's own capabilities for the product post type, granted while
+	 * the Store area is on. They are the product-type equivalent of the post
+	 * and page capabilities an Editor already has; nothing that manages the
+	 * shop itself (settings, orders, customers, reports) is among them.
 	 */
 	private const STORE_CAPS = array(
 		'edit_products',
@@ -105,25 +108,66 @@ final class Assistant_User {
 		add_filter( 'wp_is_application_passwords_available_for_user', array( __CLASS__, 'filter_app_passwords' ), 10, 2 );
 		add_action( 'application_password_did_authenticate', array( __CLASS__, 'touch' ), 10, 1 );
 		add_filter( 'rest_pre_dispatch', array( __CLASS__, 'guard_rest' ), 10, 3 );
+		add_action( 'init', array( __CLASS__, 'maybe_sync_role' ), 20 );
 	}
 
 	/**
-	 * Creates or refreshes the role. Based on Editor, minus anything that would
-	 * let model output run code or manage the site.
+	 * Capabilities of the assistant's role: Editor's, minus anything that would
+	 * let model output run code or manage the site, plus the product
+	 * equivalents of Editor's post capabilities. Never more than an Editor can
+	 * do with content: no theme options, settings, plugins, themes or users.
+	 *
+	 * @return array<string,bool>
 	 */
-	public static function sync_role(): void {
+	public static function role_capabilities(): array {
 		$editor = get_role( 'editor' );
 		$caps   = $editor ? $editor->capabilities : array( 'read' => true );
-		foreach ( self::NEVER as $cap ) {
-			unset( $caps[ $cap ] );
-		}
-		$caps[ self::CAP ]          = true;
-		$caps['edit_theme_options'] = true;
+		unset( $caps['edit_theme_options'] );
+		$caps[ self::CAP ] = true;
 		foreach ( self::STORE_CAPS as $cap ) {
 			$caps[ $cap ] = true;
 		}
+		/**
+		 * Filters the capabilities of the assistant's role. An add-on that
+		 * registers tools needing more (such as edit_theme_options for theme
+		 * options) adds them here. Capabilities that would let the assistant
+		 * run code, manage plugins, themes, users or settings are removed
+		 * afterwards whatever the filter returns.
+		 *
+		 * @param array<string,bool> $caps Capabilities.
+		 */
+		$caps = (array) apply_filters( 'pressley_assistant_capabilities', $caps );
+		foreach ( self::NEVER as $cap ) {
+			unset( $caps[ $cap ] );
+		}
+		$caps = array_filter( array_map( 'boolval', $caps ) );
+		ksort( $caps );
+		return $caps;
+	}
+
+	/**
+	 * Creates or refreshes the role.
+	 */
+	public static function sync_role(): void {
 		remove_role( self::ROLE );
-		add_role( self::ROLE, 'Pressley Assistant', $caps );
+		add_role( self::ROLE, 'Pressley Assistant', self::role_capabilities() );
+	}
+
+	/**
+	 * Refreshes the role when what it should hold changed (an update of this
+	 * plugin, an add-on switched on or off). Runs on `init`, after add-ons
+	 * have hooked in, and only touches the database when something differs.
+	 */
+	public static function maybe_sync_role(): void {
+		$role = get_role( self::ROLE );
+		if ( ! $role ) {
+			return;
+		}
+		$current = array_filter( array_map( 'boolval', (array) $role->capabilities ) );
+		ksort( $current );
+		if ( self::role_capabilities() !== $current ) {
+			self::sync_role();
+		}
 	}
 
 	/**
@@ -416,6 +460,16 @@ final class Assistant_User {
 		}
 		if ( ! $is_design && ! Settings::area_enabled( 'content' ) && 'product' !== $post->post_type && 'product_variation' !== $post->post_type ) {
 			return array( 'do_not_allow' );
+		}
+		if ( 'wp_navigation' === $post->post_type ) {
+			// Block-theme menus are content here, as classic menus are (Menu_Tools).
+			// WordPress maps them to edit_theme_options, which the assistant's
+			// role does not hold; ask for the Editor capability that covers
+			// other people's pages instead.
+			$caps = array_map(
+				static fn( $primitive ) => 'edit_theme_options' === $primitive ? 'edit_others_pages' : $primitive,
+				(array) $caps
+			);
 		}
 		return $caps;
 	}

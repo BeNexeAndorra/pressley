@@ -121,7 +121,14 @@ final class Admin_Controller {
 				'pending'  => $stats['pending'],
 				'last'     => self::iso( $stats['last_gmt'] ),
 			),
-			'settings'     => array_merge( $settings, array( 'locked' => $locked ) ),
+			'settings'     => array_merge(
+				$settings,
+				array(
+					'locked'          => $locked,
+					'available_areas' => Settings::available_areas(),
+					'max_retention'   => Settings::MAX_RETENTION_DAYS,
+				)
+			),
 			'requirements' => array(
 				'app_passwords' => wp_is_application_passwords_available(),
 			),

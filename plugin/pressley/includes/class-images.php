@@ -13,9 +13,14 @@ use WP_Error;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Generates an image with the provider the site owner configured (Hugging
- * Face, OpenAI or any OpenAI-compatible API) and stores it in the media
- * library.
+ * Generates an image with the provider the site owner configured and stores
+ * it in the media library.
+ *
+ * Where WordPress has its own AI client (7.0+) and the owner has connected an
+ * image-capable service to it, that is the first choice: the request then
+ * goes through WordPress, with the credentials the owner set up there. The
+ * direct Hugging Face, OpenAI and OpenAI-compatible providers remain for older
+ * WordPress versions and for owners who prefer them.
  *
  * The API key belongs to the site owner. It is encrypted at rest, only an
  * administrator can set it, and it is never returned by any endpoint or tool:
@@ -45,7 +50,19 @@ final class Images {
 	 * @return array<string,array<string,mixed>>
 	 */
 	public static function providers(): array {
-		$providers = array(
+		$providers = array();
+		if ( self::core_client_available() ) {
+			$providers['wordpress'] = array(
+				'label'         => __( 'WordPress AI (the service connected in Settings)', 'pressley' ),
+				'default_model' => '',
+				'endpoint'      => '',
+				'key_url'       => '',
+				'custom_url'    => false,
+				'needs_key'     => false,
+				'callback'      => array( __CLASS__, 'call_wordpress' ),
+			);
+		}
+		$providers += array(
 			'huggingface' => array(
 				'label'         => 'Hugging Face',
 				'default_model' => 'black-forest-labs/FLUX.1-schnell',
@@ -111,6 +128,7 @@ final class Images {
 				'default_model' => (string) ( $provider['default_model'] ?? '' ),
 				'key_url'       => (string) ( $provider['key_url'] ?? '' ),
 				'custom_url'    => ! empty( $provider['custom_url'] ),
+				'needs_key'     => self::needs_key( $provider ),
 			);
 		}
 		return array_merge(
@@ -123,6 +141,7 @@ final class Images {
 				'providers'    => $providers,
 				'aspects'      => array_keys( self::SIZES ),
 				'can_encrypt'  => function_exists( 'sodium_crypto_secretbox' ),
+				'core_client'  => self::core_client_available(),
 				'disclosure'   => true,
 			)
 		);
@@ -188,10 +207,26 @@ final class Images {
 	public static function ready(): bool {
 		$settings = self::settings();
 		$provider = self::providers()[ $settings['provider'] ] ?? null;
-		if ( ! $provider || '' === self::api_key() ) {
+		if ( ! $provider || ( self::needs_key( $provider ) && '' === self::api_key() ) ) {
 			return false;
 		}
 		return empty( $provider['custom_url'] ) || '' !== $settings['base_url'];
+	}
+
+	/**
+	 * Whether a provider needs an API key stored in Pressley.
+	 *
+	 * @param array<string,mixed> $provider Provider definition.
+	 */
+	private static function needs_key( array $provider ): bool {
+		return ! array_key_exists( 'needs_key', $provider ) || ! empty( $provider['needs_key'] );
+	}
+
+	/**
+	 * Whether WordPress's own AI client (WordPress 7.0+) can be used here.
+	 */
+	public static function core_client_available(): bool {
+		return function_exists( 'wp_ai_client_prompt' ) && ( ! function_exists( 'wp_supports_ai' ) || wp_supports_ai() );
 	}
 
 	/**
@@ -265,6 +300,59 @@ final class Images {
 			false
 		);
 		return Media_Tools::summarize( get_post( $id ) );
+	}
+
+	/**
+	 * WordPress's own AI client: the image service the owner connected to
+	 * WordPress, with the credentials stored there. Pressley sends only the
+	 * description and the shape of the image.
+	 *
+	 * @param string              $prompt   Prompt.
+	 * @param int                 $width    Width.
+	 * @param int                 $height   Height.
+	 * @param array<string,mixed> $settings Provider definition merged with settings.
+	 * @param string              $key      Unused: WordPress holds the credentials.
+	 * @return array{bytes:string}|WP_Error
+	 */
+	public static function call_wordpress( string $prompt, int $width, int $height, array $settings, string $key ) {
+		unset( $settings, $key );
+		if ( ! self::core_client_available() ) {
+			return new WP_Error( 'pressley_images_not_set_up', __( 'This WordPress has no AI client. Choose another image service in Pressley → Images.', 'pressley' ), array( 'status' => 409 ) );
+		}
+		$builder = wp_ai_client_prompt( $prompt );
+		if ( $width === $height ) {
+			$builder = $builder->as_output_media_orientation( \WordPress\AiClient\Files\Enums\MediaOrientationEnum::square() );
+		} elseif ( $width > $height ) {
+			$builder = $builder->as_output_media_orientation( \WordPress\AiClient\Files\Enums\MediaOrientationEnum::landscape() );
+		} else {
+			$builder = $builder->as_output_media_orientation( \WordPress\AiClient\Files\Enums\MediaOrientationEnum::portrait() );
+		}
+		if ( ! $builder->is_supported_for_image_generation() ) {
+			return new WP_Error( 'pressley_images_not_set_up', __( 'No image service is connected to WordPress. Connect one in the WordPress AI settings, or choose another image service in Pressley → Images.', 'pressley' ), array( 'status' => 409 ) );
+		}
+		$file = $builder->generate_image();
+		if ( is_wp_error( $file ) ) {
+			return new WP_Error( 'pressley_images_failed', Differ::clip( sanitize_text_field( $file->get_error_message() ), 300 ), array( 'status' => 502 ) );
+		}
+		$data = is_object( $file ) && method_exists( $file, 'getBase64Data' ) ? $file->getBase64Data() : null;
+		if ( is_string( $data ) && '' !== $data ) {
+			$bytes = base64_decode( $data, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- image transport, type-checked before it is stored.
+			return false === $bytes ? self::bad_response() : array( 'bytes' => $bytes );
+		}
+		$url = is_object( $file ) && method_exists( $file, 'getUrl' ) ? (string) $file->getUrl() : '';
+		if ( '' !== $url && self::endpoint_allowed( $url ) ) {
+			$image = wp_safe_remote_get(
+				$url,
+				array(
+					'timeout'             => 60,
+					'limit_response_size' => self::MAX_BYTES,
+				)
+			);
+			if ( ! is_wp_error( $image ) && 200 === wp_remote_retrieve_response_code( $image ) ) {
+				return array( 'bytes' => (string) wp_remote_retrieve_body( $image ) );
+			}
+		}
+		return self::bad_response();
 	}
 
 	/**

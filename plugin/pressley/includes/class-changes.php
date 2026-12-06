@@ -699,7 +699,7 @@ final class Changes {
 	 * @param string $text Text.
 	 */
 	private static function short( string $text ): bool {
-		return mb_strlen( $text ) <= self::REVIEW_SHORT && false === strpos( $text, "\n" );
+		return Differ::length( $text ) <= self::REVIEW_SHORT && false === strpos( $text, "\n" );
 	}
 
 	/**
@@ -750,7 +750,7 @@ final class Changes {
 			}
 			$lead = '';
 			$j    = $i - 1;
-			while ( $j >= 0 && '=' === $ops[ $j ][0] && mb_strlen( $lead ) < 40 ) {
+			while ( $j >= 0 && '=' === $ops[ $j ][0] && Differ::length( $lead ) < 40 ) {
 				$lead = $ops[ $j ][1] . $lead;
 				--$j;
 			}
@@ -775,7 +775,7 @@ final class Changes {
 					$run .= $ops[ $k ][1];
 					++$k;
 				}
-				if ( $k < $total && mb_strlen( $run ) <= 12 ) {
+				if ( $k < $total && Differ::length( $run ) <= 12 ) {
 					$before .= $run;
 					$after  .= $run;
 					$i       = $k;
@@ -785,7 +785,7 @@ final class Changes {
 			}
 			$tail = '';
 			$j    = $i;
-			while ( $j < $total && '=' === $ops[ $j ][0] && mb_strlen( $tail ) < 40 ) {
+			while ( $j < $total && '=' === $ops[ $j ][0] && Differ::length( $tail ) < 40 ) {
 				$tail .= $ops[ $j ][1];
 				++$j;
 			}

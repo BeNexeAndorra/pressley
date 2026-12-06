@@ -24,7 +24,7 @@ define( 'PRESSLEY_VERSION', '0.5.1' );
  * public method that add-ons rely on changes, not on every release.
  */
 define( 'PRESSLEY_API_VERSION', 3 );
-define( 'PRESSLEY_DB_VERSION', '1' );
+define( 'PRESSLEY_DB_VERSION', '2' );
 define( 'PRESSLEY_FILE', __FILE__ );
 define( 'PRESSLEY_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PRESSLEY_URL', plugin_dir_url( __FILE__ ) );

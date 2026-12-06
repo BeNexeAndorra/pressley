@@ -1,24 +1,40 @@
 <?php
 /**
- * Classic themes: customizer values, widgets and additional CSS.
+ * Site design tools: theme options, widgets, additional CSS and global styles.
  *
- * @package Pressley
+ * @package Pressley\Pro
  */
 
-namespace Pressley\Abilities;
+namespace Pressley\Pro\Design;
 
+use Pressley\Abilities\Tools as Base;
 use Pressley\Change;
 use Pressley\Differ;
 use Pressley\Html_Guard;
+use Pressley\Pro\Features;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * theme-mods-get, theme-mods-update, widgets-list, widget-update,
- * custom-css-get and custom-css-update.
+ * custom-css-get, custom-css-update, global-styles-get and
+ * global-styles-update.
+ *
+ * These change the whole site rather than one piece of content, so they are
+ * not part of the free plugin. Registered through Pressley's
+ * pressley_tool_groups filter, each is a `pressley/<name>` ability with the
+ * same permissions, copy before writing, approval mode, change log and Undo
+ * as Pressley's own. They belong to the Design area, which this class also
+ * makes available, and they need `edit_theme_options`, which it adds to the
+ * assistant's role while the feature is enabled.
  */
-final class Theme_Tools extends Tools {
+final class Theme_Tools extends Base {
+
+	/**
+	 * Feature key in Features.
+	 */
+	public const FEATURE = 'design_tools';
 
 	/**
 	 * Widget types whose text can be edited, and the field that holds it.
@@ -28,6 +44,62 @@ final class Theme_Tools extends Tools {
 		'text'        => 'text',
 		'custom_html' => 'content',
 	);
+
+	/**
+	 * Adds the group, the Design area and the capability it needs.
+	 */
+	public static function register(): void {
+		if ( class_exists( \Pressley\Abilities\Theme_Tools::class ) ) {
+			// Pressley 0.5.1 and earlier still carry these tools themselves.
+			return;
+		}
+		add_filter( 'pressley_tool_groups', array( __CLASS__, 'add_group' ) );
+		add_filter( 'pressley_areas', array( __CLASS__, 'add_area' ) );
+		add_filter( 'pressley_assistant_capabilities', array( __CLASS__, 'add_capabilities' ) );
+	}
+
+	/**
+	 * `pressley_tool_groups`: adds this group.
+	 *
+	 * @param mixed $groups Tool groups.
+	 * @return array<int,mixed>
+	 */
+	public static function add_group( $groups ): array {
+		$groups = (array) $groups;
+		if ( Features::enabled( self::FEATURE ) ) {
+			$groups[] = new self();
+		}
+		return $groups;
+	}
+
+	/**
+	 * `pressley_areas`: makes the Design area available on the Permissions screen.
+	 *
+	 * @param mixed $areas Available areas.
+	 * @return string[]
+	 */
+	public static function add_area( $areas ): array {
+		$areas = array_map( 'strval', (array) $areas );
+		if ( Features::enabled( self::FEATURE ) && ! in_array( 'design', $areas, true ) ) {
+			$areas[] = 'design';
+		}
+		return $areas;
+	}
+
+	/**
+	 * `pressley_assistant_capabilities`: theme options need `edit_theme_options`.
+	 * Pressley still removes it whenever the Content and Design areas are both off.
+	 *
+	 * @param mixed $caps Role capabilities.
+	 * @return array<string,bool>
+	 */
+	public static function add_capabilities( $caps ): array {
+		$caps = (array) $caps;
+		if ( Features::enabled( self::FEATURE ) ) {
+			$caps['edit_theme_options'] = true;
+		}
+		return $caps;
+	}
 
 	/**
 	 * {@inheritDoc}
@@ -102,6 +174,33 @@ final class Theme_Tools extends Tools {
 				'required'    => array( 'css' ),
 				'callback'    => array( $this, 'css_update' ),
 			),
+			array(
+				'name'        => 'global-styles-get',
+				'label'       => 'Read global styles',
+				'description' => 'Colours, fonts and other global styles of a block theme (theme.json plus the owner\'s customisations).',
+				'area'        => 'design',
+				'write'       => false,
+				'callback'    => array( $this, 'styles_get' ),
+			),
+			array(
+				'name'        => 'global-styles-update',
+				'label'       => 'Change global styles',
+				'description' => 'Changes global styles of a block theme by merging a partial theme.json ("settings" and/or "styles") into the owner\'s customisations. Affects the whole site: a structural change.',
+				'area'        => 'design',
+				'write'       => true,
+				'structural'  => true,
+				'input'       => array(
+					'settings' => array(
+						'type'        => 'object',
+						'description' => 'Partial theme.json "settings", e.g. {"color":{"palette":{"custom":[…]}}}.',
+					),
+					'styles'   => array(
+						'type'        => 'object',
+						'description' => 'Partial theme.json "styles", e.g. {"color":{"background":"#fbf8f2"}}.',
+					),
+				),
+				'callback'    => array( $this, 'styles_update' ),
+			),
 		);
 	}
 
@@ -133,7 +232,7 @@ final class Theme_Tools extends Tools {
 	 */
 	public function mods_update( array $input, Change $change ) {
 		if ( ! current_user_can( 'edit_theme_options' ) ) {
-			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to change theme options.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to change theme options.', 'pressley-pro' ), array( 'status' => 403 ) );
 		}
 		$current = (array) get_theme_mods();
 		$clean   = array();
@@ -173,7 +272,7 @@ final class Theme_Tools extends Tools {
 			array(
 				'object_type'  => 'option',
 				'object_id'    => 'theme_mods_' . get_stylesheet(),
-				'object_title' => __( 'Theme options', 'pressley' ),
+				'object_title' => __( 'Theme options', 'pressley-pro' ),
 				'before'       => Differ::clip( (string) wp_json_encode( $before ), 200 ),
 				'after'        => Differ::clip( (string) wp_json_encode( $clean ), 200 ),
 			)
@@ -229,7 +328,7 @@ final class Theme_Tools extends Tools {
 	 */
 	public function widget_update( array $input, Change $change ) {
 		if ( ! current_user_can( 'edit_theme_options' ) ) {
-			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to edit widgets.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to edit widgets.', 'pressley-pro' ), array( 'status' => 403 ) );
 		}
 		$widget = $this->widget( (string) $input['widget_id'] );
 		if ( null === $widget ) {
@@ -280,7 +379,7 @@ final class Theme_Tools extends Tools {
 			array(
 				'object_type'  => 'option',
 				'object_id'    => $option,
-				'object_title' => __( 'Widgets', 'pressley' ),
+				'object_title' => __( 'Widgets', 'pressley-pro' ),
 				'before'       => $before,
 				'after'        => $after,
 			)
@@ -300,7 +399,7 @@ final class Theme_Tools extends Tools {
 	 */
 	public function css_update( array $input, Change $change ) {
 		if ( ! current_user_can( 'edit_theme_options' ) ) {
-			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to change the CSS.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to change the CSS.', 'pressley-pro' ), array( 'status' => 403 ) );
 		}
 		$css = (string) $input['css'];
 		if ( preg_match( '#</?\w|<!--|@import|expression\s*\(|javascript\s*:|behaviou?r\s*:|-moz-binding#i', $css ) ) {
@@ -326,13 +425,107 @@ final class Theme_Tools extends Tools {
 			array(
 				'object_type'  => 'post',
 				'object_id'    => $post->ID,
-				'object_title' => __( 'Additional CSS', 'pressley' ),
+				'object_title' => __( 'Additional CSS', 'pressley-pro' ),
 				'before'       => $before,
 				'after'        => $after,
 				'fields'       => array( 'post_content' ),
 			)
 		);
 		return array( 'length' => strlen( $css ) );
+	}
+
+	/**
+	 * Reads global styles.
+	 *
+	 * @return array<string,mixed>|WP_Error
+	 */
+	public function styles_get() {
+		if ( ! wp_theme_has_theme_json() ) {
+			return new WP_Error( 'pressley_no_theme_json', 'This theme has no global styles (it is a classic theme). Use theme-mods-get instead.', array( 'status' => 409 ) );
+		}
+		$settings = wp_get_global_settings();
+		return array(
+			'palette'    => $settings['color']['palette'] ?? array(),
+			'fonts'      => $settings['typography']['fontFamilies'] ?? array(),
+			'font_sizes' => $settings['typography']['fontSizes'] ?? array(),
+			'layout'     => $settings['layout'] ?? array(),
+			'styles'     => wp_get_global_styles(),
+			'custom'     => $this->user_styles()['config'],
+		);
+	}
+
+	/**
+	 * Updates global styles.
+	 *
+	 * @param array<string,mixed> $input  Tool input.
+	 * @param Change              $change Change being recorded.
+	 * @return array<string,mixed>|WP_Error
+	 */
+	public function styles_update( array $input, Change $change ) {
+		if ( ! wp_theme_has_theme_json() ) {
+			return new WP_Error( 'pressley_no_theme_json', 'This theme has no global styles (it is a classic theme). Use theme-mods-update instead.', array( 'status' => 409 ) );
+		}
+		if ( ! current_user_can( 'edit_theme_options' ) ) {
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to change global styles.', 'pressley-pro' ), array( 'status' => 403 ) );
+		}
+		$patch = array_intersect_key( $input, array_flip( array( 'settings', 'styles' ) ) );
+		if ( ! $patch ) {
+			return new WP_Error( 'pressley_nothing_to_do', 'Give settings and/or styles to change.', array( 'status' => 400 ) );
+		}
+		$user = $this->user_styles();
+		if ( ! $user['id'] ) {
+			return new WP_Error( 'pressley_styles_unavailable', 'The global styles of this theme could not be loaded.', array( 'status' => 500 ) );
+		}
+		$protected = $change->protect( 'post', $user['id'] );
+		if ( is_wp_error( $protected ) ) {
+			return $protected;
+		}
+		$config                                = array_replace_recursive( $user['config'], $patch );
+		$config['version']                     = $config['version'] ?? \WP_Theme_JSON::LATEST_SCHEMA;
+		$config['isGlobalStylesUserThemeJSON'] = true;
+
+		// WordPress's own filter removes unsafe properties for users without unfiltered_html.
+		$result = wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $user['id'],
+					'post_content' => (string) wp_json_encode( $config ),
+				)
+			),
+			true
+		);
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+		wp_clean_theme_json_cache();
+		$change->describe(
+			array(
+				'object_type'  => 'post',
+				'object_id'    => $user['id'],
+				'object_title' => __( 'Global styles', 'pressley-pro' ),
+				'before'       => '',
+				'after'        => Differ::clip( (string) wp_json_encode( $patch ), 200 ),
+				'fields'       => array( 'post_content' ),
+			)
+		);
+		return array(
+			'updated' => array_keys( $patch ),
+			'custom'  => $this->user_styles()['config'],
+		);
+	}
+
+	/**
+	 * The owner's global-styles customisations (post ID and decoded config).
+	 *
+	 * @return array{id:int,config:array<string,mixed>}
+	 */
+	private function user_styles(): array {
+		$data   = \WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme(), true );
+		$config = isset( $data['post_content'] ) ? json_decode( (string) $data['post_content'], true ) : array();
+		return array(
+			'id'     => (int) ( $data['ID'] ?? 0 ),
+			'config' => is_array( $config ) ? $config : array(),
+		);
 	}
 
 	/**

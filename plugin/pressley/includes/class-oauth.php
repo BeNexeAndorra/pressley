@@ -226,7 +226,7 @@ final class OAuth {
 	 * insertion), which never reach the REST API.
 	 */
 	public static function serve_well_known(): void {
-		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only compared below.
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
 		if ( ! str_contains( $path, '/.well-known/' ) ) {
 			return;
@@ -326,7 +326,9 @@ final class OAuth {
 			return self::error( 'invalid_redirect_uri', 'Give between one and ten redirect_uris.' );
 		}
 		foreach ( $redirect_uris as $uri ) {
-			if ( strlen( $uri ) > self::MAX_URI || ! self::valid_redirect_uri( $uri ) ) {
+			// Stored only as esc_url_raw() leaves it, so the authorization request
+			// (sanitized the same way) can match it exactly.
+			if ( strlen( $uri ) > self::MAX_URI || esc_url_raw( $uri, array( 'https', 'http' ) ) !== $uri || ! self::valid_redirect_uri( $uri ) ) {
 				return self::error( 'invalid_redirect_uri', 'Redirect URIs must use https, or http on localhost, and be at most 500 characters.' );
 			}
 		}
@@ -342,7 +344,7 @@ final class OAuth {
 		if ( '' === $name ) {
 			$name = (string) wp_parse_url( $redirect_uris[0], PHP_URL_HOST );
 		}
-		$name = mb_substr( $name, 0, 80 );
+		$name = Differ::cut( $name, 80 );
 
 		$client_id = 'prs_' . self::random( 16 );
 		$secret    = 'none' === $method ? '' : self::random( 32 );
@@ -415,12 +417,12 @@ final class OAuth {
 		if ( ! current_user_can( 'manage_options' ) || Assistant_User::is_current() ) {
 			wp_die( esc_html__( 'Only an administrator can connect an assistant.', 'pressley' ), '', array( 'response' => 403 ) );
 		}
-		$params = self::authorize_params( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
+		$params = self::authorize_params( 'post' );
 		$check  = self::check_authorize_request( $params );
 		if ( is_wp_error( $check ) ) {
 			self::fail_authorization( $check, $params );
 		}
-		if ( empty( $_POST['approve'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
+		if ( empty( $_POST['approve'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_referer() above.
 			self::redirect_with( $params['redirect_uri'], array( 'error' => 'access_denied', 'error_description' => 'The site owner cancelled.' ), $params['state'] );
 		}
 
@@ -447,19 +449,38 @@ final class OAuth {
 	}
 
 	/**
-	 * Authorization request parameters, from the query string or the form.
+	 * Authorization request parameters, from the query string or the consent
+	 * form, each sanitized as it is read: the two addresses with
+	 * esc_url_raw(), everything else with sanitize_text_field(), and the
+	 * client and PKCE values further narrowed to the characters they are made of.
 	 *
-	 * @param array<string,mixed>|null $source Source array; defaults to $_GET.
+	 * @param string $from "get" for the query string, "post" for the consent form.
 	 * @return array<string,string>
 	 */
-	private static function authorize_params( ?array $source = null ): array {
-		$source = $source ?? $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- an OAuth request, validated against the registered client.
-		$keys   = array( 'response_type', 'client_id', 'redirect_uri', 'state', 'code_challenge', 'code_challenge_method', 'scope', 'resource' );
+	private static function authorize_params( string $from = 'get' ): array {
 		$params = array();
-		foreach ( $keys as $key ) {
-			$value          = isset( $source[ $key ] ) ? wp_unslash( $source[ $key ] ) : '';
-			$params[ $key ] = is_string( $value ) ? mb_substr( trim( $value ), 0, 2000 ) : '';
+		// phpcs:disable WordPress.Security.NonceVerification -- an OAuth request is validated against the registered client; the consent form's nonce is checked by the caller.
+		foreach ( array( 'redirect_uri', 'resource' ) as $key ) {
+			if ( 'post' === $from ) {
+				$value = isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? esc_url_raw( wp_unslash( $_POST[ $key ] ), array( 'https', 'http' ) ) : '';
+			} else {
+				$value = isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ? esc_url_raw( wp_unslash( $_GET[ $key ] ), array( 'https', 'http' ) ) : '';
+			}
+			$params[ $key ] = strlen( $value ) <= self::MAX_URI ? $value : '';
 		}
+		foreach ( array( 'response_type', 'client_id', 'state', 'code_challenge', 'code_challenge_method', 'scope' ) as $key ) {
+			if ( 'post' === $from ) {
+				$value = isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
+			} else {
+				$value = isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ? sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) : '';
+			}
+			if ( in_array( $key, array( 'response_type', 'client_id', 'code_challenge', 'code_challenge_method' ), true ) ) {
+				// RFC 3986 unreserved characters: all these values are made of.
+				$value = substr( (string) preg_replace( '/[^A-Za-z0-9._~-]/', '', $value ), 0, 128 );
+			}
+			$params[ $key ] = Differ::cut( $value, 'state' === $key ? 500 : 200 );
+		}
+		// phpcs:enable WordPress.Security.NonceVerification
 		return $params;
 	}
 
@@ -1041,10 +1062,12 @@ final class OAuth {
 
 	/**
 	 * Bearer token straight from the server variables (before REST parses headers).
+	 * Only the RFC 6750 token alphabet is accepted.
 	 */
 	private static function bearer_from_server(): string {
 		foreach ( array( 'HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION' ) as $key ) {
-			if ( ! empty( $_SERVER[ $key ] ) && preg_match( '/^Bearer\s+(\S+)$/i', trim( (string) wp_unslash( $_SERVER[ $key ] ) ), $match ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- matched against a strict pattern.
+			$header = isset( $_SERVER[ $key ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) : '';
+			if ( '' !== $header && preg_match( '#^Bearer\s+([A-Za-z0-9._~+/-]{1,512}=*)$#i', $header, $match ) ) {
 				return $match[1];
 			}
 		}
