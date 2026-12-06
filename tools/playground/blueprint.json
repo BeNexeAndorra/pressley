@@ -15,7 +15,7 @@
 				"WP_DEBUG_DISPLAY": false
 			}
 		},
-		{ "step": "activatePlugin", "pluginPath": "pressley/pressley.php" },
+		{ "step": "activatePlugin", "pluginPath": "nexe-pressley/nexe-pressley.php" },
 		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require '/pressley-tools/seed.php';" }
 	]
 }

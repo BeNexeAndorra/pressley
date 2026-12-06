@@ -22,7 +22,7 @@ function ConnectedApps( { apps, setStatus } ) {
 			.finally( () => setBusy( '' ) );
 	};
 	return (
-		<ul className="pressley-apps" aria-label={ __( 'Connected apps', 'pressley' ) }>
+		<ul className="pressley-apps" aria-label={ __( 'Connected apps', 'nexe-pressley' ) }>
 			{ apps.map( ( app ) => (
 				<li key={ app.id }>
 					<span>
@@ -31,18 +31,18 @@ function ConnectedApps( { apps, setStatus } ) {
 							{ app.last_used
 								? sprintf(
 										/* translators: %s: relative time, e.g. "3 minutes ago". */
-										__( 'last used %s', 'pressley' ),
+										__( 'last used %s', 'nexe-pressley' ),
 										timeAgo( app.last_used )
 								  )
 								: sprintf(
 										/* translators: %s: relative time, e.g. "3 minutes ago". */
-										__( 'connected %s', 'pressley' ),
+										__( 'connected %s', 'nexe-pressley' ),
 										timeAgo( app.created )
 								  ) }
 						</span>
 					</span>
 					<Plain isBusy={ busy === app.id } disabled={ !! busy } onClick={ () => disconnect( app.id ) }>
-						{ __( 'Disconnect', 'pressley' ) }
+						{ __( 'Disconnect', 'nexe-pressley' ) }
 					</Plain>
 				</li>
 			) ) }
@@ -66,33 +66,33 @@ export default function RevokeCard( { status, setStatus } ) {
 	};
 
 	return (
-		<section className="pressley-card" aria-label={ __( 'Access', 'pressley' ) }>
+		<section className="pressley-card" aria-label={ __( 'Access', 'nexe-pressley' ) }>
 			<div className="pressley-row">
 				<div>
-					<span className="pressley-strong">{ __( 'Revoke access', 'pressley' ) }</span>
+					<span className="pressley-strong">{ __( 'Revoke access', 'nexe-pressley' ) }</span>
 					<p className="pressley-muted">
-						{ __( 'The assistant stops seeing the site at once. The change log is kept.', 'pressley' ) }
+						{ __( 'The assistant stops seeing the site at once. The change log is kept.', 'nexe-pressley' ) }
 					</p>
 				</div>
-				<Danger onClick={ () => setOpen( true ) }>{ __( 'Revoke', 'pressley' ) }</Danger>
+				<Danger onClick={ () => setOpen( true ) }>{ __( 'Revoke', 'nexe-pressley' ) }</Danger>
 			</div>
 			<ConnectedApps apps={ apps } setStatus={ setStatus } />
 			{ open && (
 				<Modal
-					title={ __( 'Revoke the assistant’s access?', 'pressley' ) }
+					title={ __( 'Revoke the assistant’s access?', 'nexe-pressley' ) }
 					onRequestClose={ () => setOpen( false ) }
 					size="small"
 				>
 					<p>
 						{ __(
 							'Its access key is deleted and every connected app is cut off now. To connect it again, go to Connection.',
-							'pressley'
+							'nexe-pressley'
 						) }
 					</p>
 					<div className="pressley-actions pressley-actions--end">
-						<Secondary onClick={ () => setOpen( false ) }>{ __( 'Cancel', 'pressley' ) }</Secondary>
+						<Secondary onClick={ () => setOpen( false ) }>{ __( 'Cancel', 'nexe-pressley' ) }</Secondary>
 						<Danger className="is-solid" isBusy={ busy } disabled={ busy } onClick={ revoke }>
-							{ __( 'Yes, revoke it', 'pressley' ) }
+							{ __( 'Yes, revoke it', 'nexe-pressley' ) }
 						</Danger>
 					</div>
 				</Modal>

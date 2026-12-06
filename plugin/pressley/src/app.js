@@ -40,7 +40,7 @@ export default function App( { view } ) {
 				setError(
 					errorMessage(
 						reason,
-						__( 'Pressley could not load. Reload the page to try again.', 'pressley' )
+						__( 'Pressley could not load. Reload the page to try again.', 'nexe-pressley' )
 					)
 				);
 			} );
@@ -64,7 +64,7 @@ export default function App( { view } ) {
 				{ ! status && ! error && (
 					<div className="pressley__loading" role="status">
 						<Spinner />
-						<span>{ __( 'Loading…', 'pressley' ) }</span>
+						<span>{ __( 'Loading…', 'nexe-pressley' ) }</span>
 					</div>
 				) }
 				{ status && <View status={ status } setStatus={ setStatus } reload={ reload } /> }

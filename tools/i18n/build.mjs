@@ -10,14 +10,14 @@
  *         stdout and exit 0, so new strings can be translated in one go)
  *
  * Inputs
- *   plugin/pressley/pressley.php, uninstall.php, includes/**\/*.php   (PHP gettext calls)
+ *   plugin/pressley/nexe-pressley.php, uninstall.php, includes/**\/*.php (PHP gettext calls)
  *   plugin/pressley/src/**\/*.js                                      (@wordpress/i18n calls)
  *   tools/i18n/translations/{locale}.json                            (human translations)
  *
  * Outputs (plugin/pressley/languages/)
- *   pressley.pot
- *   pressley-{locale}.po / .mo
- *   pressley-{locale}-{md5("build/index.js")}.json   (JED 1.x, script translations)
+ *   nexe-pressley.pot
+ *   nexe-pressley-{locale}.po / .mo
+ *   nexe-pressley-{locale}-{md5("build/index.js")}.json   (JED 1.x, script translations)
  *
  * Exits with code 1 when a string is untranslated, when a translation drops
  * or alters a printf placeholder or an inline tag, or when the sources
@@ -35,7 +35,8 @@ const ROOT = resolve( HERE, '..', '..' );
 const PLUGIN = join( ROOT, 'plugin', 'pressley' );
 const LANG_DIR = join( PLUGIN, 'languages' );
 const TRANSLATIONS_DIR = join( HERE, 'translations' );
-const DOMAIN = 'pressley';
+const DOMAIN = 'nexe-pressley';
+const MAIN_FILE = 'nexe-pressley.php';
 const SCRIPT_PATH = 'build/index.js'; // Relative to the plugin root, as load_script_textdomain() hashes it.
 const REPORT_MISSING = process.argv.includes( '--report-missing' );
 const CHECK_ONLY = process.argv.includes( '--check' ) || REPORT_MISSING;
@@ -107,7 +108,7 @@ function walk( dir, ext ) {
 const rel = ( file ) => relative( PLUGIN, file ).split( sep ).join( '/' );
 
 const PHP_FILES = [
-	join( PLUGIN, 'pressley.php' ),
+	join( PLUGIN, MAIN_FILE ),
 	join( PLUGIN, 'uninstall.php' ),
 	...walk( join( PLUGIN, 'includes' ), '.php' ),
 ].filter( existsSync );
@@ -469,7 +470,7 @@ function extractPhp( file ) {
 /* ------------------------------------------------------------------------ */
 
 function extractHeader() {
-	const file = join( PLUGIN, 'pressley.php' );
+	const file = join( PLUGIN, MAIN_FILE );
 	const src = readFileSync( file, 'utf8' ).slice( 0, 8192 );
 	const header = {};
 	for ( const field of [ 'Plugin Name', 'Description', 'Version', 'Text Domain' ] ) {
@@ -479,11 +480,11 @@ function extractHeader() {
 		}
 	}
 	if ( header[ 'Text Domain' ] && header[ 'Text Domain' ] !== DOMAIN ) {
-		errors.push( `pressley.php: Text Domain header is "${ header[ 'Text Domain' ] }", expected "${ DOMAIN }".` );
+		errors.push( `${ MAIN_FILE }: Text Domain header is "${ header[ 'Text Domain' ] }", expected "${ DOMAIN }".` );
 	}
 	for ( const field of [ 'Plugin Name', 'Description' ] ) {
 		if ( header[ field ] ) {
-			addEntry( { msgid: header[ field ], ref: 'pressley.php', comment: `${ field } of the plugin`, kind: 'php' } );
+			addEntry( { msgid: header[ field ], ref: MAIN_FILE, comment: `${ field } of the plugin`, kind: 'php' } );
 		}
 	}
 	return header;
@@ -735,7 +736,7 @@ const buildPot = ( date ) =>
 	gettextParser.po.compile(
 		poTable(
 			{
-				'Project-Id-Version': `Pressley ${ version }`,
+				'Project-Id-Version': `Nexe Pressley ${ version }`,
 				'Report-Msgid-Bugs-To': 'https://github.com/BeNexeAndorra/pressley/issues',
 				'Last-Translator': 'FULL NAME <EMAIL@ADDRESS>',
 				'Language-Team': 'LANGUAGE <LL@li.org>',
@@ -832,7 +833,7 @@ for ( const [ locale, meta ] of Object.entries( LOCALES ) ) {
 
 	const build = ( date ) => {
 		const headers = {
-			'Project-Id-Version': `Pressley ${ version }`,
+			'Project-Id-Version': `Nexe Pressley ${ version }`,
 			'Report-Msgid-Bugs-To': 'https://github.com/BeNexeAndorra/pressley/issues',
 			'POT-Creation-Date': previousHeader( potFile, 'POT-Creation-Date' ) || now,
 			'PO-Revision-Date': date,

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Starts a local WordPress (WordPress Playground: PHP compiled to WebAssembly,
- * SQLite) with the Pressley plugin mounted from this repository. No PHP,
- * Docker or database needed.
+ * SQLite) with the Nexe Pressley plugin mounted from this repository as
+ * wp-content/plugins/nexe-pressley (its WordPress.org slug). No PHP, Docker or
+ * database needed.
  *
  *   node tools/playground/start.mjs [--port 9400] [--wp latest] [--blueprint file.json] [--with-pro]
  *
@@ -37,7 +38,7 @@ const args = [
 	`--blueprint=${ blueprint }`,
 	'--mount-dir',
 	path.join( root, 'plugin', 'pressley' ),
-	'/wordpress/wp-content/plugins/pressley',
+	'/wordpress/wp-content/plugins/nexe-pressley',
 	'--mount-dir',
 	here,
 	'/pressley-tools',

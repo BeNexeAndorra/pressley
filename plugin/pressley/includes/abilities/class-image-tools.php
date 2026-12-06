@@ -50,7 +50,7 @@ final class Image_Tools extends Tools {
 	 */
 	public function generate( array $input, Change $change ) {
 		if ( ! current_user_can( 'upload_files' ) ) {
-			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to add images.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to add images.', 'nexe-pressley' ), array( 'status' => 403 ) );
 		}
 		$media = Images::generate( $input );
 		if ( is_wp_error( $media ) ) {
@@ -61,7 +61,7 @@ final class Image_Tools extends Tools {
 			array(
 				'object_type'  => 'post',
 				'object_id'    => $media['id'],
-				'object_title' => __( 'Media library', 'pressley' ),
+				'object_title' => __( 'Media library', 'nexe-pressley' ),
 				'before'       => '',
 				'after'        => (string) $media['title'],
 			)

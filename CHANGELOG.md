@@ -1,13 +1,19 @@
 # Changelog
 
-Notable changes to the Pressley WordPress plugin. The plugin is free and
+Notable changes to the Nexe Pressley WordPress plugin. The plugin is free and
 GPL-2.0-or-later. Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
 in the free plugin is limited because of it.
 
-## Unreleased
+## 0.5.2 — 6 December 2026
 
 ### Free plugin (WordPress.org review)
 
+- Renamed to Nexe Pressley (slug `nexe-pressley`): the plugin folder and main file
+  are now `nexe-pressley/nexe-pressley.php` and the text domain is `nexe-pressley`.
+  Options, tables, the `pressley/v1` REST namespace, `pressley/*` abilities, hooks and
+  the admin page slug are unchanged, so a site keeps its data when it moves from the
+  old `pressley/` folder to the new one. Pressley Pro now declares
+  `Requires Plugins: nexe-pressley`.
 - **Content only.** The site design tools (`theme-mods-get`, `theme-mods-update`,
   `widgets-list`, `widget-update`, `custom-css-get`, `custom-css-update`,
   `global-styles-get`, `global-styles-update`) and the Design area move to Pressley
@@ -24,7 +30,7 @@ in the free plugin is limited because of it.
   so abilities run from inside another ability are judged too.
 - Activation: index prefixes that fit older InnoDB with utf8mb4 (schema version 2),
   the schema version is recorded only once the tables exist, and nothing is printed.
-- Dashboard assets load on Pressley's own screens only.
+- Dashboard assets load on Nexe Pressley's own screens only.
 - Image generation uses WordPress's AI client (WordPress 7.0+) when the owner
   chooses it; the direct providers remain. The readme lists every external service.
 - The WordPress.org zip includes the dashboard sources (`src/`, `package.json`) and
@@ -57,7 +63,7 @@ in the free plugin is limited because of it.
 
 ### Pressley Pro 0.5.1
 
-- **Licence keys from Nexe:** paste the key in Pressley → Pro → Licence; the screen
+- **Licence keys from Nexe:** paste the key in Nexe Pressley → Pro → Licence; the screen
   shows who it is licensed to, the plan, sites used and the expiry, with "Check now"
   and "Deactivate on this site". Checked once a day; a server outage keeps the last
   known state.
@@ -102,7 +108,7 @@ MainWP:
 
 ### Free plugin
 
-- **More extension points**, all of which can only make Pressley stricter:
+- **More extension points**, all of which can only make Nexe Pressley stricter:
   `pressley_tool_groups` (add-on tools run through the same permissions, copies,
   approval mode and change log), `pressley_authorize_tool` (refuse a call),
   `pressley_before_approve` (stop an approval), the `pressley_foreign_ability_ran`
@@ -140,7 +146,7 @@ Ready for WordPress.org, and ready for add-ons.
 
 - **Extension points for add-ons.** `PRESSLEY_API_VERSION` (an integer that moves only
   when something add-ons rely on changes), the `pressley_booted` action, and two
-  filters that can only make Pressley stricter: `pressley_requires_approval` (hold a
+  filters that can only make Nexe Pressley stricter: `pressley_requires_approval` (hold a
   write for approval; it cannot switch the owner's approval mode off) and
   `pressley_retention_days` (keep copies longer; never shorter than the owner's
   setting).
@@ -193,7 +199,7 @@ plugin is its own connector.
 - Revoking access raises a revocation counter, so tokens and authorization codes
   issued before it stop working even if a request in flight writes the old state
   back.
-- Pressley's policy for other plugins' abilities is enforced directly on the
+- Nexe Pressley's policy for other plugins' abilities is enforced directly on the
   connector and on the Abilities REST API. It previously relied on
   `wp_pre_execute_ability` and `wp_ability_permission_result`, which WordPress 6.9
   does not fire.

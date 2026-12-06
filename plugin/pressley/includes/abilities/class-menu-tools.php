@@ -168,7 +168,7 @@ final class Menu_Tools extends Tools {
 			array(
 				'object_type'  => 'post',
 				'object_id'    => $item->ID,
-				'object_title' => __( 'Menu', 'pressley' ),
+				'object_title' => __( 'Menu', 'nexe-pressley' ),
 				'before'       => $before,
 				'after'        => $after,
 				'fields'       => $fields,
@@ -189,7 +189,7 @@ final class Menu_Tools extends Tools {
 	 */
 	public function add_item( array $input, Change $change ) {
 		if ( ! self::can_edit_menus() ) {
-			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to edit menus.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to edit menus.', 'nexe-pressley' ), array( 'status' => 403 ) );
 		}
 		$menu = wp_get_nav_menu_object( (int) $input['menu_id'] );
 		if ( ! $menu ) {
@@ -269,7 +269,7 @@ final class Menu_Tools extends Tools {
 			array(
 				'object_type'  => 'post',
 				'object_id'    => $item->ID,
-				'object_title' => __( 'Menu', 'pressley' ),
+				'object_title' => __( 'Menu', 'nexe-pressley' ),
 				'before'       => $title,
 				'after'        => '',
 				'fields'       => array( 'post_status' ),
@@ -303,7 +303,7 @@ final class Menu_Tools extends Tools {
 			return new WP_Error( 'pressley_not_found', 'There is no menu item with that ID.', array( 'status' => 404 ) );
 		}
 		if ( ! self::can_edit_menus() ) {
-			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to edit menus.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to edit menus.', 'nexe-pressley' ), array( 'status' => 403 ) );
 		}
 		return $post;
 	}

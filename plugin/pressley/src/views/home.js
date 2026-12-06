@@ -27,31 +27,31 @@ export default function Home( { status, setStatus } ) {
 	const active = connection.status === 'active';
 	const revoked = connection.status === 'revoked';
 
-	let title = __( 'Connect your AI assistant', 'pressley' );
+	let title = __( 'Connect your AI assistant', 'nexe-pressley' );
 	let lead = __(
 		'Three steps and your assistant can update this site for you. Every change is logged and can be undone.',
-		'pressley'
+		'nexe-pressley'
 	);
 	if ( active ) {
-		title = __( 'All in order', 'pressley' );
-		lead = __( 'The assistant is connected and works within the limits you set here.', 'pressley' );
+		title = __( 'All in order', 'nexe-pressley' );
+		lead = __( 'The assistant is connected and works within the limits you set here.', 'nexe-pressley' );
 	} else if ( revoked ) {
-		title = __( 'Access revoked', 'pressley' );
-		lead = __( 'The assistant cannot see this site. You can connect it again whenever you like.', 'pressley' );
+		title = __( 'Access revoked', 'nexe-pressley' );
+		lead = __( 'The assistant cannot see this site. You can connect it again whenever you like.', 'nexe-pressley' );
 	}
 
-	let connectionValue = __( 'Not connected', 'pressley' );
-	let connectionDetail = __( 'No assistant has access', 'pressley' );
+	let connectionValue = __( 'Not connected', 'nexe-pressley' );
+	let connectionDetail = __( 'No assistant has access', 'nexe-pressley' );
 	if ( active ) {
-		connectionValue = __( 'Active', 'pressley' );
+		connectionValue = __( 'Active', 'nexe-pressley' );
 		connectionDetail = sprintf(
 			/* translators: 1: assistant name, e.g. "Claude". 2: relative time, e.g. "3 days ago". */
-			__( '%1$s, connected %2$s', 'pressley' ),
+			__( '%1$s, connected %2$s', 'nexe-pressley' ),
 			assistantName( connection.assistant ),
 			timeAgo( connection.created )
 		);
 	} else if ( revoked ) {
-		connectionValue = __( 'Revoked', 'pressley' );
+		connectionValue = __( 'Revoked', 'nexe-pressley' );
 	}
 
 	const light = connection.mode === 'light';
@@ -60,15 +60,15 @@ export default function Home( { status, setStatus } ) {
 	let monthDetail = total
 		? sprintf(
 				/* translators: 1: number of undone changes. 2: relative time of the last change, e.g. "12 minutes ago". */
-				_n( '%1$d undone · last change %2$s', '%1$d undone · last change %2$s', stats.undone, 'pressley' ),
+				_n( '%1$d undone · last change %2$s', '%1$d undone · last change %2$s', stats.undone, 'nexe-pressley' ),
 				stats.undone,
 				timeAgo( stats.last )
 		  )
-		: __( 'Nothing yet', 'pressley' );
+		: __( 'Nothing yet', 'nexe-pressley' );
 	if ( waiting > 0 ) {
 		const waitingText = sprintf(
 			/* translators: %d: number of changes waiting for the owner's approval. */
-			_n( '%d waiting for your approval', '%d waiting for your approval', waiting, 'pressley' ),
+			_n( '%d waiting for your approval', '%d waiting for your approval', waiting, 'nexe-pressley' ),
 			waiting
 		);
 		monthDetail = total ? `${ waitingText } · ${ monthDetail }` : waitingText;
@@ -81,39 +81,39 @@ export default function Home( { status, setStatus } ) {
 				lead={ lead }
 				action={
 					active ? (
-						<Primary href={ urls.changes }>{ __( 'See the change log', 'pressley' ) }</Primary>
+						<Primary href={ urls.changes }>{ __( 'See the change log', 'nexe-pressley' ) }</Primary>
 					) : (
-						<Primary href={ urls.connect }>{ __( 'Connect an assistant', 'pressley' ) }</Primary>
+						<Primary href={ urls.connect }>{ __( 'Connect an assistant', 'nexe-pressley' ) }</Primary>
 					)
 				}
 			/>
 
 			<div className="pressley-stats">
 				<Stat
-					label={ __( 'Connection', 'pressley' ) }
+					label={ __( 'Connection', 'nexe-pressley' ) }
 					value={ connectionValue }
 					detail={ connectionDetail }
 					dot={ active ? 'on' : 'off' }
 				/>
 				<Stat
-					label={ __( 'Mode', 'pressley' ) }
-					value={ light ? __( 'Light', 'pressley' ) : __( 'Full', 'pressley' ) }
+					label={ __( 'Mode', 'nexe-pressley' ) }
+					value={ light ? __( 'Light', 'nexe-pressley' ) : __( 'Full', 'nexe-pressley' ) }
 					detail={
 						light
-							? __( 'Content, media and menus only', 'pressley' )
-							: __( 'All tools available', 'pressley' )
+							? __( 'Content, media and menus only', 'nexe-pressley' )
+							: __( 'All tools available', 'nexe-pressley' )
 					}
 				/>
 				<Stat
-					label={ __( 'Builder detected', 'pressley' ) }
+					label={ __( 'Builder detected', 'nexe-pressley' ) }
 					value={ site.builder_label }
-					detail={ site.woocommerce ? __( 'with WooCommerce', 'pressley' ) : site.name }
+					detail={ site.woocommerce ? __( 'with WooCommerce', 'nexe-pressley' ) : site.name }
 				/>
 				<Stat
-					label={ __( 'This month', 'pressley' ) }
+					label={ __( 'This month', 'nexe-pressley' ) }
 					value={ sprintf(
 						/* translators: %d: number of changes. */
-						_n( '%d change', '%d changes', total, 'pressley' ),
+						_n( '%d change', '%d changes', total, 'nexe-pressley' ),
 						total
 					) }
 					detail={

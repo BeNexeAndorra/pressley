@@ -2,7 +2,7 @@
 
 <img src="plugin/pressley/assets/logo.svg" width="72" alt="">
 
-# Pressley
+# Nexe Pressley
 
 **The butler for your website.**
 
@@ -25,7 +25,7 @@ Also in [català](docs/guide/Pressley-Guia-usuari-ca.pdf) · [español](docs/gui
 
 </div>
 
-<img src="docs/guide/screenshots/06-home.png" alt="The Pressley home screen: connection active, mode, builder detected, changes this month, permissions">
+<img src="docs/guide/screenshots/06-home.png" alt="The Nexe Pressley home screen: connection active, mode, builder detected, changes this month, permissions">
 
 ---
 
@@ -36,7 +36,7 @@ a page builder and twenty minutes. With an AI assistant it is thirty seconds —
 risk: the assistant is an administrator, nothing is copied, nothing is logged, and
 nobody knows what it touched.
 
-Pressley closes that gap. The assistant gets its own restricted WordPress user, can
+Nexe Pressley closes that gap. The assistant gets its own restricted WordPress user, can
 only act through tools the owner has switched on, and every write leaves a copy and a
 line in a change log that a non-technical owner can read.
 
@@ -83,7 +83,7 @@ desktop and on mobile.
 </table>
 
 The owner never handles a password. Claude registers itself, WordPress asks the owner
-once, and the assistant receives a short-lived token that acts as the Pressley
+once, and the assistant receives a short-lived token that acts as the Nexe Pressley
 assistant user — never as the owner's account. Each connected app is listed and can be
 disconnected on its own; **Revoke access** cuts every app off at once.
 
@@ -192,12 +192,12 @@ queue, and the client sees their plan usage and a monthly report.
 | | |
 |---|---|
 | **Its own user** | A `pressley_assistant` role based on Editor, minus anything that lets model output run code: no `unfiltered_html`, no plugin, theme or user management. It cannot sign in to the dashboard. |
-| **Only through the tools** | Non-GET REST writes by that user are refused outside Pressley's abilities, so nothing changes without a copy and a log entry. |
+| **Only through the tools** | Non-GET REST writes by that user are refused outside Nexe Pressley's abilities, so nothing changes without a copy and a log entry. |
 | **A copy before every write** | Taken at the data layer, kept for a retention you choose, and used by Undo. |
 | **A log you can read** | "Lunch menu price updated", with the text before and after, who asked, and through which channel. |
 | **Owner's limits, enforced in WordPress** | Areas, locked pages, staging-first for structural changes, a rate limit, and approval mode — checked again at approval time, not only when the change was proposed. |
 | **HTML that cannot bite** | New markup goes through WordPress's own filter; scripts, event handlers and `javascript:` links are refused, while code already on the page is preserved. |
-| **Other plugins' abilities** | WooCommerce, Elementor, ACF and Yoast register their own abilities. Pressley judges them: anything returning personal data is refused, writes that duplicate a Pressley tool are refused by name, and the rest fall under the owner's permissions. |
+| **Other plugins' abilities** | WooCommerce, Elementor, ACF and Yoast register their own abilities. Nexe Pressley judges them: anything returning personal data is refused, writes that duplicate a Nexe Pressley tool are refused by name, and the rest fall under the owner's permissions. |
 
 The full model is in §5 of the [design document](docs/superpowers/specs/2026-11-25-pressley-design.md)
 and chapter 9 of the guide.
@@ -243,7 +243,7 @@ The plugin is **free and GPL-2.0-or-later**. Not free-with-an-asterisk:
 
 - **No metered calls.** Several plugins in this category cap the assistant at 100 or
   150 actions a day on the free plan, or route every call through the vendor's own
-  server. Pressley talks to nobody but your site.
+  server. Nexe Pressley talks to nobody but your site.
 - **No locked safety.** Permissions, the copy before every write, the change log, Undo,
   approval mode, locked pages and revoking access are the product, not the upsell.
   They will never move behind a price.
@@ -262,13 +262,13 @@ with a dry run and one Undo, signed exports, white label, a hub for many client
 sites, a site check after every update,
 and three jobs a business recognises: the menu from a photo, opening hours in one
 place, and prices from a spreadsheet. It attaches through hooks the free plugin offers
-to any add-on, and it can only make Pressley stricter. Nothing in the free plugin moves
+to any add-on, and it can only make Nexe Pressley stricter. Nothing in the free plugin moves
 into it, ever.
 
 ## Install
 
 **On a site.** Upload the plugin zip in Plugins → Add New → Upload, activate it, and
-open Pressley → Connection. The site needs WordPress 6.9+, PHP 8.1+, HTTPS and pretty
+open Nexe Pressley → Connection. The site needs WordPress 6.9+, PHP 8.1+, HTTPS and pretty
 permalinks.
 
 **Updating.** Upload the new zip and choose *Replace current with uploaded*. Never
@@ -297,7 +297,7 @@ npm test --prefix apps/portal
 npm run i18n             # extract strings and compile the translations
 npm run screenshots      # regenerate docs/guide/screenshots from the real product
 npm run guide            # rebuild the four PDF guides (add -- ca for one language)
-npm run release          # build release/pressley-<version>.zip
+npm run release          # build release/nexe-pressley-<version>.zip
 ```
 
 The Playground site is rebuilt from

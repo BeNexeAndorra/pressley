@@ -509,7 +509,7 @@ final class Elementor_Tools extends Tools {
 				'object_title' => Guard::title( $post ),
 				'before'       => '',
 				/* translators: %d: number of elements. */
-				'after'        => sprintf( __( 'Page rebuilt (%d elements)', 'pressley' ), $nodes ),
+				'after'        => sprintf( __( 'Page rebuilt (%d elements)', 'nexe-pressley' ), $nodes ),
 				'fields'       => array_merge( self::FIELDS, array( 'meta:_elementor_edit_mode' ) ),
 				'module'       => 'elementor',
 			)
@@ -537,7 +537,7 @@ final class Elementor_Tools extends Tools {
 			array(
 				'object_type'  => 'system',
 				'object_title' => 'Elementor',
-				'summary'      => __( 'Elementor CSS regenerated', 'pressley' ),
+				'summary'      => __( 'Elementor CSS regenerated', 'nexe-pressley' ),
 			)
 		);
 		return array( 'regenerated' => true );
@@ -962,10 +962,10 @@ final class Elementor_Tools extends Tools {
 		if ( $custom_code && $new !== $old && '' !== trim( $new ) ) {
 			// Element and page "Custom CSS" (and any custom code field) is code for
 			// the whole page, not content: the assistant may clear it, never write it.
-			return new WP_Error( 'pressley_custom_code', __( 'This change writes custom CSS or code, which the assistant is not allowed to do. Nothing was changed. The site owner can add it in Elementor.', 'pressley' ), array( 'status' => 400 ) );
+			return new WP_Error( 'pressley_custom_code', __( 'This change writes custom CSS or code, which the assistant is not allowed to do. Nothing was changed. The site owner can add it in Elementor.', 'nexe-pressley' ), array( 'status' => 400 ) );
 		}
 		if ( Html_Guard::needed() && $is_css && $new !== $old && self::css_adds_unsafe( $old, $new ) ) {
-			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds CSS the assistant is not allowed to write (scripts, imports or a closing style tag). Nothing was changed.', 'pressley' ), array( 'status' => 400 ) );
+			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds CSS the assistant is not allowed to write (scripts, imports or a closing style tag). Nothing was changed.', 'nexe-pressley' ), array( 'status' => 400 ) );
 		}
 		if ( $is_url || $in_attributes ) {
 			$valid = Html_Guard::validate_url( $new );
@@ -977,10 +977,10 @@ final class Elementor_Tools extends Tools {
 		$handler = preg_match( '/(^|[\s,|])on[a-z]+\s*\|/i', $new )
 			|| ( in_array( 'key', array_map( 'strtolower', array_map( 'strval', $path ) ), true ) && preg_match( '/^on[a-z]+$/i', trim( $new ) ) );
 		if ( Html_Guard::needed() && $in_attributes && $handler ) {
-			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds an event handler, which the assistant is not allowed to write. Nothing was changed.', 'pressley' ), array( 'status' => 400 ) );
+			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds an event handler, which the assistant is not allowed to write. Nothing was changed.', 'nexe-pressley' ), array( 'status' => 400 ) );
 		}
 		if ( Html_Guard::needed() && $in_attributes && $new !== $old && ! self::safe_atomic_attribute( $path, $new ) ) {
-			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds an attribute the assistant is not allowed to write (an event handler, a script-like name, or a value that breaks out of its quotes). Nothing was changed.', 'pressley' ), array( 'status' => 400 ) );
+			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds an attribute the assistant is not allowed to write (an event handler, a script-like name, or a value that breaks out of its quotes). Nothing was changed.', 'nexe-pressley' ), array( 'status' => 400 ) );
 		}
 		return true;
 	}

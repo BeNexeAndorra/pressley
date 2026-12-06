@@ -874,11 +874,11 @@ final class Seo_Tools extends Tools {
 	 */
 	private static function labels(): array {
 		return array(
-			'title'           => __( 'SEO title', 'pressley' ),
-			'description'     => __( 'Meta description', 'pressley' ),
-			'focus_keyphrase' => __( 'Focus keyphrase', 'pressley' ),
-			'canonical'       => __( 'Canonical URL', 'pressley' ),
-			'noindex'         => __( 'Hidden from search engines', 'pressley' ),
+			'title'           => __( 'SEO title', 'nexe-pressley' ),
+			'description'     => __( 'Meta description', 'nexe-pressley' ),
+			'focus_keyphrase' => __( 'Focus keyphrase', 'nexe-pressley' ),
+			'canonical'       => __( 'Canonical URL', 'nexe-pressley' ),
+			'noindex'         => __( 'Hidden from search engines', 'nexe-pressley' ),
 		);
 	}
 
@@ -890,10 +890,10 @@ final class Seo_Tools extends Tools {
 	 */
 	private static function display( string $field, $value ): string {
 		if ( 'noindex' === $field ) {
-			return $value ? __( 'Yes', 'pressley' ) : __( 'No', 'pressley' );
+			return $value ? __( 'Yes', 'nexe-pressley' ) : __( 'No', 'nexe-pressley' );
 		}
 		$value = (string) $value;
-		return '' === $value ? __( '(empty)', 'pressley' ) : Differ::clip( $value, 300 );
+		return '' === $value ? __( '(empty)', 'nexe-pressley' ) : Differ::clip( $value, 300 );
 	}
 
 	/**

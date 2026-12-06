@@ -3,8 +3,8 @@ Contributors: rasklat
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Requires Plugins: pressley
-Stable tag: 0.5.1
+Requires Plugins: nexe-pressley
+Stable tag: 0.5.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ The record agencies answer for: who approved each AI change, with which role, an
 
 == Description ==
 
-Pressley Pro is an add-on for the free Pressley plugin. It does not unlock anything in
+Pressley Pro is an add-on for the free Nexe Pressley plugin. It does not unlock anything in
 Pressley — every safety feature stays in the free plugin — and it adds what an agency
 needs to answer for the AI changes it makes on clients' sites.
 
@@ -70,7 +70,7 @@ it waits for approval too.
 = Site design =
 
 Changes to the whole site's design are not part of the free plugin, which works on
-content only. Pro adds them as a Design area on Pressley → Permissions (off until you
+content only. Pro adds them as a Design area on Nexe Pressley → Permissions (off until you
 switch it on), with the same copy before every change, approval mode, change log and
 Undo as every other tool. Changes marked structural are held back on the live site
 unless you allow them.
@@ -94,7 +94,7 @@ Pro is active and licensed.
 = Licence =
 
 Paste the licence key you received after buying (PRSLY-XXXX-XXXX-XXXX-XXXX) in
-Pressley → Pro and press Activate. The same screen shows the plan, expiry date and
+Nexe Pressley → Pro and press Activate. The same screen shows the plan, expiry date and
 how many sites use the licence, and lets you check it again or deactivate it on this
 site to free the place for another one.
 
@@ -113,6 +113,9 @@ Pro stops adding new behaviour. What it recorded stays in Pressley's change log,
 can be exported for 30 more days. Pressley's own protections are not affected.
 
 == Changelog ==
+
+= 0.5.2 =
+* Design tools (theme options, widgets, custom CSS, global styles) are now part of Pro. Requires the free Nexe Pressley plugin.
 
 = 0.5.1 =
 * Licence keys from Nexe: paste the key, see the plan, sites used and expiry, check or deactivate per site. Automatic updates from Nexe's server for sites with an active licence.

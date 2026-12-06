@@ -141,7 +141,7 @@ final class Change_Tools extends Tools {
 				'object_type'  => 'post',
 				'object_id'    => $post->ID,
 				'object_title' => Guard::title( $post ),
-				'summary'      => __( 'Copy saved', 'pressley' ),
+				'summary'      => __( 'Copy saved', 'nexe-pressley' ),
 			)
 		);
 		return array( 'id' => $post->ID );
@@ -161,7 +161,7 @@ final class Change_Tools extends Tools {
 				'object_title' => sanitize_text_field( (string) ( $input['where'] ?? '' ) ),
 				'before'       => sanitize_textarea_field( (string) ( $input['before'] ?? '' ) ),
 				'after'        => sanitize_textarea_field( (string) ( $input['after'] ?? '' ) ),
-				'summary'      => __( 'Note', 'pressley' ),
+				'summary'      => __( 'Note', 'nexe-pressley' ),
 			)
 		);
 		return array( 'logged' => true );

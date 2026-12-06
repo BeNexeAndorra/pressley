@@ -21,7 +21,7 @@
 		{ "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "seo-by-rank-math" }, "options": { "activate": false } },
 		{ "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "advanced-custom-fields" }, "options": { "activate": true } },
 		{ "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "polylang" }, "options": { "activate": true } },
-		{ "step": "activatePlugin", "pluginPath": "pressley/pressley.php" },
+		{ "step": "activatePlugin", "pluginPath": "nexe-pressley/nexe-pressley.php" },
 		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require '/pressley-tools/seed.php'; foreach ( glob( '/pressley-tools/integrations/*.php' ) ?: array() as $pressley_seed ) { require $pressley_seed; }" }
 	]
 }

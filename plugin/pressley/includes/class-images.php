@@ -53,7 +53,7 @@ final class Images {
 		$providers = array();
 		if ( self::core_client_available() ) {
 			$providers['wordpress'] = array(
-				'label'         => __( 'WordPress AI (the service connected in Settings)', 'pressley' ),
+				'label'         => __( 'WordPress AI (the service connected in Settings)', 'nexe-pressley' ),
 				'default_model' => '',
 				'endpoint'      => '',
 				'key_url'       => '',
@@ -161,14 +161,14 @@ final class Images {
 		if ( isset( $input['provider'] ) ) {
 			$provider = sanitize_key( (string) $input['provider'] );
 			if ( '' !== $provider && ! isset( $providers[ $provider ] ) ) {
-				return new WP_Error( 'pressley_bad_provider', __( 'That image provider is not available.', 'pressley' ), array( 'status' => 400 ) );
+				return new WP_Error( 'pressley_bad_provider', __( 'That image provider is not available.', 'nexe-pressley' ), array( 'status' => 400 ) );
 			}
 			$stored['provider'] = $provider;
 		}
 		if ( isset( $input['model'] ) ) {
 			$model = trim( (string) $input['model'] );
 			if ( '' !== $model && ! preg_match( '#^[A-Za-z0-9._:/-]{1,120}$#', $model ) ) {
-				return new WP_Error( 'pressley_bad_model', __( 'That model name is not valid.', 'pressley' ), array( 'status' => 400 ) );
+				return new WP_Error( 'pressley_bad_model', __( 'That model name is not valid.', 'nexe-pressley' ), array( 'status' => 400 ) );
 			}
 			$stored['model'] = $model;
 		}
@@ -177,7 +177,7 @@ final class Images {
 			if ( '' !== $url ) {
 				$url = esc_url_raw( $url, array( 'https' ) );
 				if ( '' === $url || ! self::endpoint_allowed( $url ) ) {
-					return new WP_Error( 'pressley_bad_url', __( 'The API address must be a public https:// address.', 'pressley' ), array( 'status' => 400 ) );
+					return new WP_Error( 'pressley_bad_url', __( 'The API address must be a public https:// address.', 'nexe-pressley' ), array( 'status' => 400 ) );
 				}
 			}
 			$stored['base_url'] = $url;
@@ -245,20 +245,20 @@ final class Images {
 	 */
 	public static function generate( array $args ) {
 		if ( ! self::ready() ) {
-			return new WP_Error( 'pressley_images_not_set_up', __( 'Image generation is not set up on this site. The site owner can add an API key in Pressley → Images.', 'pressley' ), array( 'status' => 409 ) );
+			return new WP_Error( 'pressley_images_not_set_up', __( 'Image generation is not set up on this site. The site owner can add an API key in Nexe Pressley → Images.', 'nexe-pressley' ), array( 'status' => 409 ) );
 		}
 		$settings = self::settings();
 		if ( $settings['monthly_limit'] > 0 && self::used_this_month() >= $settings['monthly_limit'] ) {
 			return new WP_Error(
 				'pressley_images_limit',
 				/* translators: %d: number of images. */
-				sprintf( __( 'This site has reached its limit of %d generated images this month. The site owner can raise it in Pressley → Images.', 'pressley' ), $settings['monthly_limit'] ),
+				sprintf( __( 'This site has reached its limit of %d generated images this month. The site owner can raise it in Nexe Pressley → Images.', 'nexe-pressley' ), $settings['monthly_limit'] ),
 				array( 'status' => 429 )
 			);
 		}
 		$prompt = trim( sanitize_textarea_field( (string) ( $args['prompt'] ?? '' ) ) );
 		if ( strlen( $prompt ) < 3 ) {
-			return new WP_Error( 'pressley_bad_prompt', __( 'Describe the image you want in a few words.', 'pressley' ), array( 'status' => 400 ) );
+			return new WP_Error( 'pressley_bad_prompt', __( 'Describe the image you want in a few words.', 'nexe-pressley' ), array( 'status' => 400 ) );
 		}
 		$prompt = Differ::clip( $prompt, 2000 );
 		$aspect = (string) ( $args['aspect'] ?? 'landscape' );
@@ -271,7 +271,7 @@ final class Images {
 		}
 		$bytes = (string) ( $result['bytes'] ?? '' );
 		if ( '' === $bytes || strlen( $bytes ) > self::MAX_BYTES ) {
-			return new WP_Error( 'pressley_images_bad_response', __( 'The image service did not return a usable image.', 'pressley' ), array( 'status' => 502 ) );
+			return new WP_Error( 'pressley_images_bad_response', __( 'The image service did not return a usable image.', 'nexe-pressley' ), array( 'status' => 502 ) );
 		}
 
 		$title = sanitize_text_field( (string) ( $args['title'] ?? '' ) );
@@ -317,7 +317,7 @@ final class Images {
 	public static function call_wordpress( string $prompt, int $width, int $height, array $settings, string $key ) {
 		unset( $settings, $key );
 		if ( ! self::core_client_available() ) {
-			return new WP_Error( 'pressley_images_not_set_up', __( 'This WordPress has no AI client. Choose another image service in Pressley → Images.', 'pressley' ), array( 'status' => 409 ) );
+			return new WP_Error( 'pressley_images_not_set_up', __( 'This WordPress has no AI client. Choose another image service in Nexe Pressley → Images.', 'nexe-pressley' ), array( 'status' => 409 ) );
 		}
 		$builder = wp_ai_client_prompt( $prompt );
 		if ( $width === $height ) {
@@ -328,7 +328,7 @@ final class Images {
 			$builder = $builder->as_output_media_orientation( \WordPress\AiClient\Files\Enums\MediaOrientationEnum::portrait() );
 		}
 		if ( ! $builder->is_supported_for_image_generation() ) {
-			return new WP_Error( 'pressley_images_not_set_up', __( 'No image service is connected to WordPress. Connect one in the WordPress AI settings, or choose another image service in Pressley → Images.', 'pressley' ), array( 'status' => 409 ) );
+			return new WP_Error( 'pressley_images_not_set_up', __( 'No image service is connected to WordPress. Connect one in the WordPress AI settings, or choose another image service in Nexe Pressley → Images.', 'nexe-pressley' ), array( 'status' => 409 ) );
 		}
 		$file = $builder->generate_image();
 		if ( is_wp_error( $file ) ) {
@@ -368,7 +368,7 @@ final class Images {
 	public static function call_huggingface( string $prompt, int $width, int $height, array $settings, string $key ) {
 		$model = '' !== $settings['model'] ? $settings['model'] : (string) $settings['default_model'];
 		if ( ! preg_match( '#^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$#', $model ) ) {
-			return new WP_Error( 'pressley_bad_model', __( 'The Hugging Face model must look like “owner/model”.', 'pressley' ), array( 'status' => 400 ) );
+			return new WP_Error( 'pressley_bad_model', __( 'The Hugging Face model must look like “owner/model”.', 'nexe-pressley' ), array( 'status' => 400 ) );
 		}
 		$response = wp_safe_remote_post(
 			$settings['endpoint'] . $model,
@@ -413,7 +413,7 @@ final class Images {
 			$base     = untrailingslashit( (string) $settings['base_url'] );
 			$endpoint = str_ends_with( $base, '/images/generations' ) ? $base : $base . '/images/generations';
 			if ( ! self::endpoint_allowed( $endpoint ) ) {
-				return new WP_Error( 'pressley_bad_url', __( 'The API address must be a public https:// address.', 'pressley' ), array( 'status' => 400 ) );
+				return new WP_Error( 'pressley_bad_url', __( 'The API address must be a public https:// address.', 'nexe-pressley' ), array( 'status' => 400 ) );
 			}
 		}
 		$body = array(
@@ -490,7 +490,7 @@ final class Images {
 	 */
 	private static function seal( string $key ) {
 		if ( ! function_exists( 'sodium_crypto_secretbox' ) ) {
-			return new WP_Error( 'pressley_no_encryption', __( 'This server cannot encrypt the key. Define PRESSLEY_IMAGE_API_KEY in wp-config.php instead.', 'pressley' ), array( 'status' => 500 ) );
+			return new WP_Error( 'pressley_no_encryption', __( 'This server cannot encrypt the key. Define PRESSLEY_IMAGE_API_KEY in wp-config.php instead.', 'nexe-pressley' ), array( 'status' => 500 ) );
 		}
 		$nonce = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
 		return base64_encode( $nonce . sodium_crypto_secretbox( $key, $nonce, self::secret() ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- encoding ciphertext for storage.
@@ -531,7 +531,7 @@ final class Images {
 	 */
 	private static function failure( $response ): ?WP_Error {
 		if ( is_wp_error( $response ) ) {
-			return new WP_Error( 'pressley_images_unreachable', __( 'The image service could not be reached. Try again in a moment.', 'pressley' ), array( 'status' => 502 ) );
+			return new WP_Error( 'pressley_images_unreachable', __( 'The image service could not be reached. Try again in a moment.', 'nexe-pressley' ), array( 'status' => 502 ) );
 		}
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( $code >= 200 && $code < 300 ) {
@@ -545,12 +545,12 @@ final class Images {
 		}
 		$detail = Differ::clip( sanitize_text_field( $detail ), 200 );
 		if ( 401 === $code || 403 === $code ) {
-			$message = __( 'The image service rejected the API key. The site owner can check it in Pressley → Images.', 'pressley' );
+			$message = __( 'The image service rejected the API key. The site owner can check it in Nexe Pressley → Images.', 'nexe-pressley' );
 		} elseif ( 429 === $code ) {
-			$message = __( 'The image service is busy or the account has run out of credit. Try again later.', 'pressley' );
+			$message = __( 'The image service is busy or the account has run out of credit. Try again later.', 'nexe-pressley' );
 		} else {
 			/* translators: %d: HTTP status code. */
-			$message = sprintf( __( 'The image service returned an error (%d).', 'pressley' ), $code );
+			$message = sprintf( __( 'The image service returned an error (%d).', 'nexe-pressley' ), $code );
 		}
 		return new WP_Error( 'pressley_images_failed', '' !== $detail ? $message . ' ' . $detail : $message, array( 'status' => 502 ) );
 	}
@@ -559,6 +559,6 @@ final class Images {
 	 * Error for a response that carried no image.
 	 */
 	private static function bad_response(): WP_Error {
-		return new WP_Error( 'pressley_images_bad_response', __( 'The image service did not return a usable image.', 'pressley' ), array( 'status' => 502 ) );
+		return new WP_Error( 'pressley_images_bad_response', __( 'The image service did not return a usable image.', 'nexe-pressley' ), array( 'status' => 502 ) );
 	}
 }

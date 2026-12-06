@@ -191,7 +191,7 @@ final class Admin_Controller {
 	public function change( WP_REST_Request $request ) {
 		$row = Changes::get( (int) $request['id'] );
 		if ( ! $row ) {
-			return new WP_Error( 'pressley_not_found', __( 'That change does not exist.', 'pressley' ), array( 'status' => 404 ) );
+			return new WP_Error( 'pressley_not_found', __( 'That change does not exist.', 'nexe-pressley' ), array( 'status' => 404 ) );
 		}
 		return Changes::present( $row, true );
 	}
@@ -336,7 +336,7 @@ final class Admin_Controller {
 	 */
 	public function revoke_connector( WP_REST_Request $request ) {
 		if ( ! OAuth::revoke_grant( (string) $request['id'] ) ) {
-			return new WP_Error( 'pressley_not_found', __( 'That app is no longer connected.', 'pressley' ), array( 'status' => 404 ) );
+			return new WP_Error( 'pressley_not_found', __( 'That app is no longer connected.', 'nexe-pressley' ), array( 'status' => 404 ) );
 		}
 		return $this->status();
 	}
@@ -403,7 +403,7 @@ final class Admin_Controller {
 	 */
 	public function generate_image( WP_REST_Request $request ) {
 		if ( ! current_user_can( 'upload_files' ) ) {
-			return new WP_Error( 'pressley_forbidden', __( 'You are not allowed to add images.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'You are not allowed to add images.', 'nexe-pressley' ), array( 'status' => 403 ) );
 		}
 		$body  = (array) $request->get_json_params();
 		$media = Images::generate( array_intersect_key( $body, array_flip( array( 'prompt', 'aspect', 'alt', 'title' ) ) ) );

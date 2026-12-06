@@ -19,7 +19,7 @@ export interface Connection {
 export function parseConnectionCode( input: string ): Connection {
 	const code = String( input ?? '' ).trim();
 	if ( ! code.startsWith( CONNECTION_PREFIX ) ) {
-		throw new ToolError( 'connection_code_prefix', 'This is not a Pressley connection code: it must start with "pressley1.". Copy it again from Pressley → Connection in the WordPress dashboard.' );
+		throw new ToolError( 'connection_code_prefix', 'This is not a Pressley connection code: it must start with "pressley1.". Copy it again from Nexe Pressley → Connection in the WordPress dashboard.' );
 	}
 	const payload = code.slice( CONNECTION_PREFIX.length );
 	if ( ! /^[A-Za-z0-9_-]+$/.test( payload ) ) {
@@ -36,7 +36,7 @@ export function parseConnectionCode( input: string ): Connection {
 	}
 	const { u, n, p } = data as Record<string, unknown>;
 	if ( typeof u !== 'string' || typeof n !== 'string' || typeof p !== 'string' || ! u || ! n || ! p ) {
-		throw new ToolError( 'connection_code_malformed', 'The connection code is incomplete (site, user or key missing). Generate a new one in Pressley → Connection.' );
+		throw new ToolError( 'connection_code_malformed', 'The connection code is incomplete (site, user or key missing). Generate a new one in Nexe Pressley → Connection.' );
 	}
 	return { url: normalizeSiteUrl( u ), username: n, password: p };
 }

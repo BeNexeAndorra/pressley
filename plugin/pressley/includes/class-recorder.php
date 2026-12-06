@@ -190,7 +190,7 @@ final class Recorder {
 			)
 		);
 		if ( ! $id ) {
-			return new WP_Error( 'pressley_log_failed', __( 'The change log is not available, so nothing was changed.', 'pressley' ), array( 'status' => 500 ) );
+			return new WP_Error( 'pressley_log_failed', __( 'The change log is not available, so nothing was changed.', 'nexe-pressley' ), array( 'status' => 500 ) );
 		}
 
 		$change       = new Change( $id );
@@ -209,7 +209,7 @@ final class Recorder {
 				// Development sites only: say what broke.
 				$data['debug'] = sprintf( '%s in %s:%d', $error->getMessage(), basename( $error->getFile() ), $error->getLine() );
 			}
-			$result = new WP_Error( 'pressley_tool_failed', __( 'The change could not be completed. Anything already modified was put back.', 'pressley' ), $data );
+			$result = new WP_Error( 'pressley_tool_failed', __( 'The change could not be completed. Anything already modified was put back.', 'nexe-pressley' ), $data );
 		} finally {
 			self::$active = null;
 			if ( $approval ) {
@@ -259,7 +259,7 @@ final class Recorder {
 					'status'   => 'pending',
 					'live'     => false,
 					'undoable' => false,
-					'note'     => 'NOT LIVE YET. On this site the owner reviews every change before it goes live, so this one was saved for their approval and the site still shows the previous version. The owner approves or rejects it in Pressley → Change log. Tell the person it is waiting for approval. Do not repeat it, and do not change the same item again until the owner has decided: further changes to it are refused meanwhile.',
+					'note'     => 'NOT LIVE YET. On this site the owner reviews every change before it goes live, so this one was saved for their approval and the site still shows the previous version. The owner approves or rejects it in Nexe Pressley → Change log. Tell the person it is waiting for approval. Do not repeat it, and do not change the same item again until the owner has decided: further changes to it are refused meanwhile.',
 				);
 			} else {
 				$result['change'] = array(
@@ -268,7 +268,7 @@ final class Recorder {
 					'status'   => 'applied',
 					'undoable' => $row['undoable'],
 					'note'     => $row['undoable']
-						? 'Logged. The site owner can undo it from Pressley → Change log, or you can with pressley/change-undo.'
+						? 'Logged. The site owner can undo it from Nexe Pressley → Change log, or you can with pressley/change-undo.'
 						: 'Logged. This kind of change has no copy to restore.',
 				);
 				if ( $unreviewed ) {
@@ -306,7 +306,7 @@ final class Recorder {
 		if ( 'media' === $policy ) {
 			return new WP_Error(
 				'pressley_approval_required',
-				__( 'On this site the owner reviews every change before it goes live, and a file added to the media library is public as soon as it is stored, so it cannot wait for review. Nothing was added. Ask the site owner to add the file in Media → Add New, then use its media ID.', 'pressley' ),
+				__( 'On this site the owner reviews every change before it goes live, and a file added to the media library is public as soon as it is stored, so it cannot wait for review. Nothing was added. Ask the site owner to add the file in Media → Add New, then use its media ID.', 'nexe-pressley' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -315,7 +315,7 @@ final class Recorder {
 				'pressley_approval_required',
 				sprintf(
 					/* translators: %s: tool name, e.g. "pressley/language-set". */
-					__( 'On this site the owner reviews every change before it goes live, and changes made with %s cannot be held back for review, so it was not run and nothing was changed. Ask the site owner to make this change in the dashboard.', 'pressley' ),
+					__( 'On this site the owner reviews every change before it goes live, and changes made with %s cannot be held back for review, so it was not run and nothing was changed. Ask the site owner to make this change in the dashboard.', 'nexe-pressley' ),
 					'pressley/' . (string) $tool['name']
 				),
 				array( 'status' => 403 )
@@ -413,7 +413,7 @@ final class Recorder {
 					// WordPress serves an uploaded file publicly the moment it is stored.
 					return new WP_Error(
 						'pressley_approval_required',
-						__( 'On this site the owner reviews every change before it goes live, and a file added to the media library is public as soon as it is stored, so it cannot wait for review. Nothing was added. Ask the site owner to add the file in Media → Add New, then use its media ID.', 'pressley' ),
+						__( 'On this site the owner reviews every change before it goes live, and a file added to the media library is public as soon as it is stored, so it cannot wait for review. Nothing was added. Ask the site owner to add the file in Media → Add New, then use its media ID.', 'nexe-pressley' ),
 						array( 'status' => 403 )
 					);
 				}
@@ -578,7 +578,7 @@ final class Recorder {
 				'pressley_approval_required',
 				sprintf(
 					/* translators: %s: ability name, e.g. "elementor/update-element". */
-					__( 'On this site the owner reviews every change before it goes live, and changes made with %s cannot be held back for review, so it was not run and nothing was changed. Use the Pressley tools for this instead.', 'pressley' ),
+					__( 'On this site the owner reviews every change before it goes live, and changes made with %s cannot be held back for review, so it was not run and nothing was changed. Use the Pressley tools for this instead.', 'nexe-pressley' ),
 					$name
 				),
 				array( 'status' => 403 )
@@ -645,7 +645,7 @@ final class Recorder {
 			}
 		}
 		/* translators: %s: tool name, e.g. "elementor/update-element". */
-		$label = $foreign ? sprintf( __( 'Changed with %s', 'pressley' ), $foreign['name'] ) : __( 'Changed outside Pressley tools', 'pressley' );
+		$label = $foreign ? sprintf( __( 'Changed with %s', 'nexe-pressley' ), $foreign['name'] ) : __( 'Changed outside Pressley tools', 'nexe-pressley' );
 		$held  = false;
 		if ( Guard::requires_approval() ) {
 			// Only direct post writes get here (other abilities are refused in approval mode): hold them back like a tool's.

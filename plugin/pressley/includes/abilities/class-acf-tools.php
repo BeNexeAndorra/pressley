@@ -132,9 +132,9 @@ final class Acf_Tools extends Tools {
 		} elseif ( $locked ) {
 			$result['note'] = 'The site owner locked this page: its fields can be read but never changed by the assistant.';
 		} elseif ( $content_off ) {
-			$result['note'] = 'The site owner has switched off "Content" for the assistant, so these fields can be read but not changed. It can be turned on in Pressley → Permissions.';
+			$result['note'] = 'The site owner has switched off "Content" for the assistant, so these fields can be read but not changed. It can be turned on in Nexe Pressley → Permissions.';
 		} elseif ( $store_off ) {
-			$result['note'] = 'The site owner has switched off "Store" for the assistant, so the fields of this product can be read but not changed. It can be turned on in Pressley → Permissions.';
+			$result['note'] = 'The site owner has switched off "Store" for the assistant, so the fields of this product can be read but not changed. It can be turned on in Nexe Pressley → Permissions.';
 		}
 		return $result;
 	}
@@ -156,7 +156,7 @@ final class Acf_Tools extends Tools {
 				'pressley_area_disabled',
 				sprintf(
 					/* translators: %s: area name, e.g. "Store". */
-					__( 'The site owner has switched off “%s” for the assistant. It can be turned on in Pressley → Permissions.', 'pressley' ),
+					__( 'The site owner has switched off “%s” for the assistant. It can be turned on in Nexe Pressley → Permissions.', 'nexe-pressley' ),
 					Guard::area_label( 'store' )
 				),
 				array( 'status' => 403 )
@@ -915,7 +915,7 @@ final class Acf_Tools extends Tools {
 			if ( null === $raw || '' === $raw || false === $raw ) {
 				return '—';
 			}
-			return ! empty( $raw ) ? __( 'Yes', 'pressley' ) : __( 'No', 'pressley' );
+			return ! empty( $raw ) ? __( 'Yes', 'nexe-pressley' ) : __( 'No', 'nexe-pressley' );
 		}
 		if ( null === $raw || false === $raw || '' === $raw || array() === $raw ) {
 			return '—';
@@ -937,7 +937,7 @@ final class Acf_Tools extends Tools {
 				$id    = is_numeric( $raw ) ? (int) $raw : 0;
 				$title = $id ? trim( wp_strip_all_tags( get_the_title( $id ) ) ) : '';
 				/* translators: %d: media ID. */
-				return '' !== $title ? $title : sprintf( __( 'Media #%d', 'pressley' ), $id );
+				return '' !== $title ? $title : sprintf( __( 'Media #%d', 'nexe-pressley' ), $id );
 			case 'date_picker':
 				$value = self::model_value( $field, $raw );
 				return is_string( $value ) ? $value : '—';
@@ -958,7 +958,7 @@ final class Acf_Tools extends Tools {
 	 */
 	private static function line( string $label, string $before, string $after ): string {
 		/* translators: 1: custom field label, 2: value before, 3: value after. */
-		return sprintf( __( '%1$s: %2$s → %3$s', 'pressley' ), $label, $before, $after );
+		return sprintf( __( '%1$s: %2$s → %3$s', 'nexe-pressley' ), $label, $before, $after );
 	}
 
 	/**

@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name:       Pressley
+ * Plugin Name:       Nexe Pressley
  * Description:       The butler for your website. Connect an AI assistant to WordPress safely: you decide what it may touch, every change is logged and can be undone.
- * Version:           0.5.1
+ * Version:           0.5.2
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Nexe
  * Author URI:        https://nexe.ad
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       pressley
+ * Text Domain:       nexe-pressley
  * Domain Path:       /languages
  *
  * @package Pressley
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PRESSLEY_VERSION', '0.5.1' );
+define( 'PRESSLEY_VERSION', '0.5.2' );
 
 /*
  * Contract with add-ons (Pressley Pro). It moves only when a hook, filter or
@@ -42,11 +42,11 @@ define( 'PRESSLEY_MIN_WP', '6.9' );
 function pressley_requirements_problem(): string {
 	if ( version_compare( PHP_VERSION, PRESSLEY_MIN_PHP, '<' ) ) {
 		/* translators: 1: required PHP version, 2: current PHP version. */
-		return sprintf( __( 'Pressley needs PHP %1$s or newer. This site runs PHP %2$s.', 'pressley' ), PRESSLEY_MIN_PHP, PHP_VERSION );
+		return sprintf( __( 'Pressley needs PHP %1$s or newer. This site runs PHP %2$s.', 'nexe-pressley' ), PRESSLEY_MIN_PHP, PHP_VERSION );
 	}
 	if ( ! function_exists( 'wp_register_ability' ) ) {
 		/* translators: %s: required WordPress version. */
-		return sprintf( __( 'Pressley needs WordPress %s or newer.', 'pressley' ), PRESSLEY_MIN_WP );
+		return sprintf( __( 'Pressley needs WordPress %s or newer.', 'nexe-pressley' ), PRESSLEY_MIN_WP );
 	}
 	return '';
 }

@@ -179,7 +179,7 @@ final class Media_Tools extends Tools {
 	 */
 	public function upload( array $input, Change $change ) {
 		if ( ! current_user_can( 'upload_files' ) ) {
-			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to upload files.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to upload files.', 'nexe-pressley' ), array( 'status' => 403 ) );
 		}
 		$bytes = base64_decode( (string) $input['data'], true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- file transport, validated below.
 		if ( false === $bytes || '' === $bytes ) {

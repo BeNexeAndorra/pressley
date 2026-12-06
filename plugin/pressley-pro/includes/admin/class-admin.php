@@ -16,7 +16,7 @@ use Pressley\Pro\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Pressley → Pro: licence, dossier export, client report and report settings.
+ * Nexe Pressley → Pro: licence, dossier export, client report and report settings.
  * Plain WordPress admin markup, no build step.
  */
 final class Admin {
@@ -34,7 +34,7 @@ final class Admin {
 	}
 
 	/**
-	 * Adds Pressley → Pro.
+	 * Adds Nexe Pressley → Pro.
 	 */
 	public static function menu(): void {
 		add_submenu_page( 'pressley', 'Pressley Pro', 'Pro', 'manage_options', self::SLUG, array( __CLASS__, 'render' ) );

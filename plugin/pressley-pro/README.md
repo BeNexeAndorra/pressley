@@ -1,6 +1,6 @@
 # Pressley Pro (add-on)
 
-Paid add-on for the free Pressley plugin. GPL-2.0-or-later, like everything that runs
+Paid add-on for the free Nexe Pressley plugin (slug `nexe-pressley`). GPL-2.0-or-later, like everything that runs
 inside WordPress. Sold and updated outside WordPress.org (Freemius); it never replaces
 the free plugin and it is never registered on the directory.
 
@@ -40,7 +40,7 @@ Freemius, then a Nexe licence key stored on the site, then wp-config.php.
   `config/freemius-sample.php`) are both present. Plan names in the Freemius dashboard:
   Solo, Studio, Agency, Agency 200.
 - **Nexe licence key** (`License\Portal_Adapter`, client in `License\Portal`) — when a
-  key (`PRSLY-XXXX-XXXX-XXXX-XXXX`) is stored. The owner pastes it in Pressley → Pro →
+  key (`PRSLY-XXXX-XXXX-XXXX-XXXX`) is stored. The owner pastes it in Nexe Pressley → Pro →
   Licence and presses Activate; the screen then shows the plan, status, expiry, sites
   used, last check, and the *Check now* and *Deactivate on this site* buttons.
   - Server: `PRESSLEY_PRO_LICENSE_SERVER` if defined in wp-config.php, otherwise

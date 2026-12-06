@@ -60,9 +60,9 @@ export function friendlyDate( iso ) {
 	);
 	let day;
 	if ( days === 0 ) {
-		day = __( 'Today', 'pressley' );
+		day = __( 'Today', 'nexe-pressley' );
 	} else if ( days === 1 ) {
-		day = __( 'Yesterday', 'pressley' );
+		day = __( 'Yesterday', 'nexe-pressley' );
 	} else if ( days > 1 && days < 7 ) {
 		day = capitalize(
 			new Intl.DateTimeFormat( locale, { weekday: 'long' } ).format( date )
@@ -78,7 +78,7 @@ export function friendlyDate( iso ) {
 		} ).format( date );
 	}
 	/* translators: 1: day, e.g. "Today". 2: time, e.g. "10:42". */
-	return sprintf( __( '%1$s, %2$s', 'pressley' ), day, time );
+	return sprintf( __( '%1$s, %2$s', 'nexe-pressley' ), day, time );
 }
 
 /**
@@ -104,7 +104,7 @@ export function timeAgo( iso ) {
 			return format.format( Math.round( seconds / size ), unit );
 		}
 	}
-	return __( 'just now', 'pressley' );
+	return __( 'just now', 'nexe-pressley' );
 }
 
 /** Assistants offered by the connection wizard. */
@@ -112,27 +112,27 @@ export const assistants = () => [
 	{
 		id: 'claude',
 		name: 'Claude',
-		hint: __( 'Desktop, web or mobile', 'pressley' ),
+		hint: __( 'Desktop, web or mobile', 'nexe-pressley' ),
 	},
 	{
 		id: 'chatgpt',
 		name: 'ChatGPT',
-		hint: __( 'With connectors enabled', 'pressley' ),
+		hint: __( 'With connectors enabled', 'nexe-pressley' ),
 	},
 	{
 		id: 'gemini',
 		name: 'Gemini',
-		hint: __( 'With your own API key', 'pressley' ),
+		hint: __( 'With your own API key', 'nexe-pressley' ),
 	},
 	{
 		id: 'local',
-		name: __( 'Local model', 'pressley' ),
-		hint: __( 'Ollama or LM Studio, on your computer', 'pressley' ),
+		name: __( 'Local model', 'nexe-pressley' ),
+		hint: __( 'Ollama or LM Studio, on your computer', 'nexe-pressley' ),
 	},
 	{
 		id: 'other',
-		name: __( 'Another MCP client', 'pressley' ),
-		hint: __( 'Cursor, Claude Code and others', 'pressley' ),
+		name: __( 'Another MCP client', 'nexe-pressley' ),
+		hint: __( 'Cursor, Claude Code and others', 'nexe-pressley' ),
 	},
 ];
 
@@ -144,7 +144,7 @@ export const assistants = () => [
  */
 export function assistantName( id ) {
 	const found = assistants().find( ( item ) => item.id === id );
-	return found ? found.name : __( 'Assistant', 'pressley' );
+	return found ? found.name : __( 'Assistant', 'nexe-pressley' );
 }
 
 /**
@@ -157,17 +157,17 @@ export function assistantName( id ) {
 export function originLabel( change ) {
 	switch ( change.channel ) {
 		case 'email':
-			return __( 'Email', 'pressley' );
+			return __( 'Email', 'nexe-pressley' );
 		case 'whatsapp':
 			return 'WhatsApp';
 		case 'form':
-			return __( 'Form', 'pressley' );
+			return __( 'Form', 'nexe-pressley' );
 		case 'portal':
-			return __( 'Portal', 'pressley' );
+			return __( 'Portal', 'nexe-pressley' );
 		case 'admin':
-			return __( 'Dashboard', 'pressley' );
+			return __( 'Dashboard', 'nexe-pressley' );
 		default:
-			return change.origin || __( 'Assistant', 'pressley' );
+			return change.origin || __( 'Assistant', 'nexe-pressley' );
 	}
 }
 
@@ -180,15 +180,15 @@ export function originLabel( change ) {
 export function statusInfo( status ) {
 	switch ( status ) {
 		case 'pending':
-			return { label: __( 'Waiting for approval', 'pressley' ), tone: 'gold' };
+			return { label: __( 'Waiting for approval', 'nexe-pressley' ), tone: 'gold' };
 		case 'rejected':
-			return { label: __( 'Rejected', 'pressley' ), tone: 'neutral' };
+			return { label: __( 'Rejected', 'nexe-pressley' ), tone: 'neutral' };
 		case 'expired':
-			return { label: __( 'Expired', 'pressley' ), tone: 'neutral' };
+			return { label: __( 'Expired', 'nexe-pressley' ), tone: 'neutral' };
 		case 'undone':
-			return { label: __( 'Undone', 'pressley' ), tone: 'neutral' };
+			return { label: __( 'Undone', 'nexe-pressley' ), tone: 'neutral' };
 		default:
-			return { label: __( 'Applied', 'pressley' ), tone: 'success' };
+			return { label: __( 'Applied', 'nexe-pressley' ), tone: 'success' };
 	}
 }
 
@@ -203,23 +203,23 @@ export function toastMessage( action ) {
 	switch ( action ) {
 		case 'undo':
 			return {
-				title: __( 'Change undone.', 'pressley' ),
-				text: __( 'The site shows the earlier version again.', 'pressley' ),
+				title: __( 'Change undone.', 'nexe-pressley' ),
+				text: __( 'The site shows the earlier version again.', 'nexe-pressley' ),
 			};
 		case 'redo':
 			return {
-				title: __( 'Change applied again.', 'pressley' ),
-				text: __( 'It is live again, and can still be undone from here.', 'pressley' ),
+				title: __( 'Change applied again.', 'nexe-pressley' ),
+				text: __( 'It is live again, and can still be undone from here.', 'nexe-pressley' ),
 			};
 		case 'approve':
 			return {
-				title: __( 'Change approved.', 'pressley' ),
-				text: __( 'It is live now, and can still be undone from here.', 'pressley' ),
+				title: __( 'Change approved.', 'nexe-pressley' ),
+				text: __( 'It is live now, and can still be undone from here.', 'nexe-pressley' ),
 			};
 		case 'reject':
 			return {
-				title: __( 'Change rejected.', 'pressley' ),
-				text: __( 'The site keeps the version from before.', 'pressley' ),
+				title: __( 'Change rejected.', 'nexe-pressley' ),
+				text: __( 'The site keeps the version from before.', 'nexe-pressley' ),
 			};
 		default:
 			return null;
@@ -236,29 +236,29 @@ export const areas = ( available ) =>
 	[
 		{
 			id: 'content',
-			name: __( 'Content', 'pressley' ),
-			hint: __( 'Texts, pages, posts, images and menus', 'pressley' ),
+			name: __( 'Content', 'nexe-pressley' ),
+			hint: __( 'Texts, pages, posts, images and menus', 'nexe-pressley' ),
 		},
 		{
 			id: 'design',
-			name: __( 'Design', 'pressley' ),
+			name: __( 'Design', 'nexe-pressley' ),
 			hint: __(
 				'Templates, header, footer, colours and fonts. Tried on staging first.',
-				'pressley'
+				'nexe-pressley'
 			),
 		},
 		{
 			id: 'store',
-			name: __( 'Store', 'pressley' ),
+			name: __( 'Store', 'nexe-pressley' ),
 			hint: __(
 				'Products, prices and stock. Orders can only be consulted.',
-				'pressley'
+				'nexe-pressley'
 			),
 		},
 		{
 			id: 'system',
-			name: __( 'System', 'pressley' ),
-			hint: __( 'Clearing caches, and tools other plugins add', 'pressley' ),
+			name: __( 'System', 'nexe-pressley' ),
+			hint: __( 'Clearing caches, and tools other plugins add', 'nexe-pressley' ),
 		},
 	].filter( ( area ) => ! available || available.includes( area.id ) );
 

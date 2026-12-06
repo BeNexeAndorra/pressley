@@ -1,6 +1,6 @@
 # Security policy
 
-Pressley creates a WordPress user, issues OAuth tokens and changes site content, so
+Nexe Pressley creates a WordPress user, issues OAuth tokens and changes site content, so
 security reports are the most important issues we receive. Thank you for taking the
 time.
 

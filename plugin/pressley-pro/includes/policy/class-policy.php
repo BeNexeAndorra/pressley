@@ -65,7 +65,7 @@ final class Policy {
 				'pressley_pro_expired',
 				sprintf(
 					/* translators: %s: date and time the access ended. */
-					__( 'The site owner gave this connection access until %s, and that time has passed. Nothing was done. Ask the site owner to extend it in Pressley → Pro → Policy.', 'pressley-pro' ),
+					__( 'The site owner gave this connection access until %s, and that time has passed. Nothing was done. Ask the site owner to extend it in Nexe Pressley → Pro → Policy.', 'pressley-pro' ),
 					wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $rule['expires'] )
 				),
 				array( 'status' => 403 )
@@ -110,7 +110,7 @@ final class Policy {
 				'pressley_pro_budget',
 				sprintf(
 					/* translators: %d: number of changes. */
-					__( 'This connection may make %d changes a day and has used them all. Nothing was changed. It can continue tomorrow, or the site owner can raise the limit in Pressley → Pro → Policy.', 'pressley-pro' ),
+					__( 'This connection may make %d changes a day and has used them all. Nothing was changed. It can continue tomorrow, or the site owner can raise the limit in Nexe Pressley → Pro → Policy.', 'pressley-pro' ),
 					$rule['budget']
 				),
 				array( 'status' => 429 )

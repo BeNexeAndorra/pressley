@@ -4,7 +4,7 @@ The MCP server of **Pressley** (by Nexe, Andorra). It lets an AI assistant —
 Claude Desktop, Claude Code, Cursor, LM Studio or any MCP client — work on one
 or many WordPress sites safely:
 
-- With the **Pressley plugin** on the site, every plugin tool (a WordPress
+- With the **Nexe Pressley plugin** on the site, every plugin tool (a WordPress
   *ability* such as `pressley/content-update`) becomes an MCP tool. The plugin
   enforces the owner's permissions, keeps a copy before every write, logs the
   change with a readable before/after and lets anyone undo it.
@@ -21,7 +21,7 @@ MIT licence. Node.js 22.13 or newer. Runtime dependencies: the MCP SDK and zod.
 
 ### 1. One site, from a connection code (what the plugin's wizard gives you)
 
-In WordPress: **Pressley → Connection** generates a code that starts with
+In WordPress: **Nexe Pressley → Connection** generates a code that starts with
 `pressley1.`. That is all the server needs:
 
 ```sh

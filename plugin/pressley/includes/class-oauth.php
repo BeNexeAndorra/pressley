@@ -134,7 +134,7 @@ final class OAuth {
 			'authorization_servers'    => array( self::issuer() ),
 			'bearer_methods_supported' => array( 'header' ),
 			'scopes_supported'         => array( 'pressley' ),
-			'resource_name'            => 'Pressley · ' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+			'resource_name'            => 'Nexe Pressley · ' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 		);
 	}
 
@@ -397,8 +397,8 @@ final class OAuth {
 		// First of all: nobody but an administrator is ever shown or sent anywhere.
 		if ( ! current_user_can( 'manage_options' ) || Assistant_User::is_current() ) {
 			self::render_message(
-				__( 'Only an administrator can connect an assistant', 'pressley' ),
-				__( 'Sign in with an administrator account of this site and try again.', 'pressley' )
+				__( 'Only an administrator can connect an assistant', 'nexe-pressley' ),
+				__( 'Sign in with an administrator account of this site and try again.', 'nexe-pressley' )
 			);
 		}
 		$params = self::authorize_params();
@@ -415,7 +415,7 @@ final class OAuth {
 	public static function authorize_decision(): void {
 		check_admin_referer( self::DECISION_ACTION );
 		if ( ! current_user_can( 'manage_options' ) || Assistant_User::is_current() ) {
-			wp_die( esc_html__( 'Only an administrator can connect an assistant.', 'pressley' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'Only an administrator can connect an assistant.', 'nexe-pressley' ), '', array( 'response' => 403 ) );
 		}
 		$params = self::authorize_params( 'post' );
 		$check  = self::check_authorize_request( $params );
@@ -428,7 +428,7 @@ final class OAuth {
 
 		$activated = Assistant_User::activate_for_connector( self::assistant_id( $check['name'] ) );
 		if ( is_wp_error( $activated ) ) {
-			self::render_message( __( 'The assistant could not be connected', 'pressley' ), $activated->get_error_message() );
+			self::render_message( __( 'The assistant could not be connected', 'nexe-pressley' ), $activated->get_error_message() );
 		}
 
 		$code = self::random( 32 );
@@ -495,14 +495,14 @@ final class OAuth {
 	 */
 	private static function check_authorize_request( array $params ) {
 		if ( ! self::available() ) {
-			return new WP_Error( 'temporarily_unavailable', __( 'This site cannot offer the connector because it does not use HTTPS.', 'pressley' ) );
+			return new WP_Error( 'temporarily_unavailable', __( 'This site cannot offer the connector because it does not use HTTPS.', 'nexe-pressley' ) );
 		}
 		$client = self::clients()[ $params['client_id'] ] ?? null;
 		if ( ! $client ) {
-			return new WP_Error( 'invalid_client', __( 'This app is not registered with this site. Remove the connector in the app and add it again.', 'pressley' ) );
+			return new WP_Error( 'invalid_client', __( 'This app is not registered with this site. Remove the connector in the app and add it again.', 'nexe-pressley' ) );
 		}
 		if ( ! in_array( $params['redirect_uri'], (array) $client['redirect_uris'], true ) ) {
-			return new WP_Error( 'invalid_request', __( 'The app sent an unexpected return address. Remove the connector in the app and add it again.', 'pressley' ) );
+			return new WP_Error( 'invalid_request', __( 'The app sent an unexpected return address. Remove the connector in the app and add it again.', 'nexe-pressley' ) );
 		}
 		if ( 'code' !== $params['response_type'] ) {
 			return new WP_Error( 'unsupported_response_type', 'Only response_type=code is supported.', array( 'redirect' => true ) );
@@ -535,7 +535,7 @@ final class OAuth {
 				$params['state']
 			);
 		}
-		self::render_message( __( 'The connection could not start', 'pressley' ), $error->get_error_message() );
+		self::render_message( __( 'The connection could not start', 'nexe-pressley' ), $error->get_error_message() );
 	}
 
 	/**
@@ -1164,33 +1164,33 @@ final class OAuth {
 			<h1>
 				<?php
 				/* translators: 1: app name, e.g. "Claude". 2: site name. */
-				echo esc_html( sprintf( __( '%1$s wants to connect to %2$s', 'pressley' ), $client['name'], $site ) );
+				echo esc_html( sprintf( __( '%1$s wants to connect to %2$s', 'nexe-pressley' ), $client['name'], $site ) );
 				?>
 			</h1>
-			<p><?php esc_html_e( 'It will be able to read the site and make changes within the limits you set in Pressley → Permissions. Every change is copied first, logged and can be undone.', 'pressley' ); ?></p>
+			<p><?php esc_html_e( 'It will be able to read the site and make changes within the limits you set in Nexe Pressley → Permissions. Every change is copied first, logged and can be undone.', 'nexe-pressley' ); ?></p>
 			<ul>
-				<li><?php esc_html_e( 'It works as the Pressley assistant, not with your account.', 'pressley' ); ?></li>
+				<li><?php esc_html_e( 'It works as the Pressley assistant, not with your account.', 'nexe-pressley' ); ?></li>
 				<?php if ( ! $active ) : ?>
-					<li><?php esc_html_e( 'It gets every Pressley tool. What it may actually touch is what you allow in Permissions.', 'pressley' ); ?></li>
+					<li><?php esc_html_e( 'It gets every Pressley tool. What it may actually touch is what you allow in Permissions.', 'nexe-pressley' ); ?></li>
 				<?php endif; ?>
-				<li><?php esc_html_e( 'You can disconnect it at any time in Pressley.', 'pressley' ); ?></li>
+				<li><?php esc_html_e( 'You can disconnect it at any time in Pressley.', 'nexe-pressley' ); ?></li>
 				<?php if ( $active ) : ?>
-					<li><?php esc_html_e( 'Apps that are already connected keep working.', 'pressley' ); ?></li>
+					<li><?php esc_html_e( 'Apps that are already connected keep working.', 'nexe-pressley' ); ?></li>
 				<?php endif; ?>
 			</ul>
 			<p class="pressley-auth__meta">
 				<?php
 				/* translators: 1: user name. 2: web address the app returns to, e.g. "claude.ai". */
-				echo esc_html( sprintf( __( 'Signed in as %1$s · you will return to %2$s', 'pressley' ), $user->display_name, $host ) );
+				echo esc_html( sprintf( __( 'Signed in as %1$s · you will return to %2$s', 'nexe-pressley' ), $user->display_name, $host ) );
 				?>
 			</p>
 			<div class="pressley-auth__actions">
-				<button type="submit" name="cancel" value="1" class="pressley-auth__secondary"><?php esc_html_e( 'Cancel', 'pressley' ); ?></button>
-				<button type="submit" name="approve" value="1" class="pressley-auth__primary"><?php esc_html_e( 'Authorize', 'pressley' ); ?></button>
+				<button type="submit" name="cancel" value="1" class="pressley-auth__secondary"><?php esc_html_e( 'Cancel', 'nexe-pressley' ); ?></button>
+				<button type="submit" name="approve" value="1" class="pressley-auth__primary"><?php esc_html_e( 'Authorize', 'nexe-pressley' ); ?></button>
 			</div>
 		</form>
 		<?php
-		self::render_page( __( 'Connect an assistant', 'pressley' ), (string) ob_get_clean() );
+		self::render_page( __( 'Connect an assistant', 'nexe-pressley' ), (string) ob_get_clean() );
 	}
 
 	/**
@@ -1265,7 +1265,7 @@ final class OAuth {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title><?php echo esc_html( $title . ' · Pressley' ); ?></title>
+<title><?php echo esc_html( $title . ' · Nexe Pressley' ); ?></title>
 <style>
 	body { margin: 0; background: #FAF7F0; color: #0E1A2B; font: 16px/1.55 Inter, -apple-system, "Segoe UI", Roboto, sans-serif; }
 	main { max-width: 520px; margin: 8vh auto; padding: 0 20px; }
@@ -1291,7 +1291,7 @@ final class OAuth {
 			echo file_get_contents( $logo ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- the plugin's own SVG.
 		}
 		?>
-		<span>Pressley</span>
+		<span>Nexe Pressley</span>
 	</div>
 	<div class="pressley-auth__card">
 		<?php echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the callers. ?>

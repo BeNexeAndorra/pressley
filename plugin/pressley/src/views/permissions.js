@@ -27,10 +27,10 @@ export default function Permissions( { status, setStatus } ) {
 				setStatus( next );
 				setRetention( String( next.settings.retention_days ) );
 				setLimit( String( next.settings.write_limit ) );
-				setMessage( { status: 'success', text: __( 'Saved.', 'pressley' ) } );
+				setMessage( { status: 'success', text: __( 'Saved.', 'nexe-pressley' ) } );
 			} )
 			.catch( ( reason ) =>
-				setMessage( { status: 'error', text: errorMessage( reason, __( 'That could not be saved. Try again.', 'pressley' ) ) } )
+				setMessage( { status: 'error', text: errorMessage( reason, __( 'That could not be saved. Try again.', 'nexe-pressley' ) ) } )
 			)
 			.finally( () => setBusy( false ) );
 	};
@@ -43,15 +43,15 @@ export default function Permissions( { status, setStatus } ) {
 	return (
 		<>
 			<PageHeader
-				title={ __( 'Permissions', 'pressley' ) }
-				lead={ __( 'You decide what the assistant may change. These limits apply however it connects.', 'pressley' ) }
+				title={ __( 'Permissions', 'nexe-pressley' ) }
+				lead={ __( 'You decide what the assistant may change. These limits apply however it connects.', 'nexe-pressley' ) }
 			/>
 
 			<PermissionsCard status={ status } setStatus={ setStatus } />
 
 			<Card
-				title={ __( 'Advanced', 'pressley' ) }
-				hint={ __( 'Safety rules. The defaults suit most sites.', 'pressley' ) }
+				title={ __( 'Advanced', 'nexe-pressley' ) }
+				hint={ __( 'Safety rules. The defaults suit most sites.', 'nexe-pressley' ) }
 			>
 				{ message && (
 					<Notice status={ message.status } isDismissible onRemove={ () => setMessage( null ) }>
@@ -61,17 +61,17 @@ export default function Permissions( { status, setStatus } ) {
 
 				<div className="pressley-area">
 					<label className="pressley-area__text" htmlFor="pressley-approval">
-						<span className="pressley-area__name">{ __( 'Review changes before they go live', 'pressley' ) }</span>
+						<span className="pressley-area__name">{ __( 'Review changes before they go live', 'nexe-pressley' ) }</span>
 						<span className="pressley-muted">
 							{ __(
 								'The assistant’s changes wait in the change log until you approve them. Your own changes are not affected.',
-								'pressley'
+								'nexe-pressley'
 							) }
 						</span>
 						<span className="pressley-muted">
 							{ __(
 								'While this is on, the assistant cannot add files to the media library, because uploaded files are public at once.',
-								'pressley'
+								'nexe-pressley'
 							) }
 						</span>
 					</label>
@@ -86,14 +86,14 @@ export default function Permissions( { status, setStatus } ) {
 				{ hasDesign && (
 					<div className="pressley-area">
 						<label className="pressley-area__text" htmlFor="pressley-structural">
-							<span className="pressley-area__name">{ __( 'Allow structural changes on the live site', 'pressley' ) }</span>
+							<span className="pressley-area__name">{ __( 'Allow structural changes on the live site', 'nexe-pressley' ) }</span>
 							<span className="pressley-muted">
 								{ live
 									? __(
 											'Off: templates, global styles and theme options are refused here and should be tried on a staging copy first.',
-											'pressley'
+											'nexe-pressley'
 									  )
-									: __( 'This site is not marked as live, so structural changes are already allowed here.', 'pressley' ) }
+									: __( 'This site is not marked as live, so structural changes are already allowed here.', 'nexe-pressley' ) }
 							</span>
 						</label>
 						<FormToggle
@@ -109,19 +109,19 @@ export default function Permissions( { status, setStatus } ) {
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Type of site', 'pressley' ) }
-						help={ __( 'Detected from the site settings unless you say otherwise.', 'pressley' ) }
+						label={ __( 'Type of site', 'nexe-pressley' ) }
+						help={ __( 'Detected from the site settings unless you say otherwise.', 'nexe-pressley' ) }
 						value={ settings.environment }
 						disabled={ busy }
 						options={ [
 							{
 								value: '',
 								label: live
-									? __( 'Detected automatically (live)', 'pressley' )
-									: __( 'Detected automatically (staging or test)', 'pressley' ),
+									? __( 'Detected automatically (live)', 'nexe-pressley' )
+									: __( 'Detected automatically (staging or test)', 'nexe-pressley' ),
 							},
-							{ value: 'production', label: __( 'The live site', 'pressley' ) },
-							{ value: 'staging', label: __( 'A staging or test copy', 'pressley' ) },
+							{ value: 'production', label: __( 'The live site', 'nexe-pressley' ) },
+							{ value: 'staging', label: __( 'A staging or test copy', 'nexe-pressley' ) },
 						] }
 						onChange={ ( environment ) => save( { environment } ) }
 					/>
@@ -131,8 +131,8 @@ export default function Permissions( { status, setStatus } ) {
 						type="number"
 						min={ 1 }
 						max={ settings.max_retention || 3650 }
-						label={ __( 'Keep copies for (days)', 'pressley' ) }
-						help={ __( 'After this, a change can no longer be undone.', 'pressley' ) }
+						label={ __( 'Keep copies for (days)', 'nexe-pressley' ) }
+						help={ __( 'After this, a change can no longer be undone.', 'nexe-pressley' ) }
 						value={ retention }
 						onChange={ setRetention }
 					/>
@@ -142,8 +142,8 @@ export default function Permissions( { status, setStatus } ) {
 						type="number"
 						min={ 1 }
 						max={ 1000 }
-						label={ __( 'Changes allowed every 10 minutes', 'pressley' ) }
-						help={ __( 'Stops an assistant that gets stuck repeating itself.', 'pressley' ) }
+						label={ __( 'Changes allowed every 10 minutes', 'nexe-pressley' ) }
+						help={ __( 'Stops an assistant that gets stuck repeating itself.', 'nexe-pressley' ) }
 						value={ limit }
 						onChange={ setLimit }
 					/>
@@ -154,7 +154,7 @@ export default function Permissions( { status, setStatus } ) {
 						disabled={ busy }
 						onClick={ () => save( { retention_days: Number( retention ), write_limit: Number( limit ) } ) }
 					>
-						{ __( 'Save', 'pressley' ) }
+						{ __( 'Save', 'nexe-pressley' ) }
 					</Primary>
 				</div>
 			</Card>

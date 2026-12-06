@@ -11,10 +11,10 @@ import { api, errorMessage } from '../api';
 import { Card, PageHeader, Primary, Secondary } from '../components/ui';
 
 const aspectLabels = () => ( {
-	landscape: __( 'Landscape (3:2)', 'pressley' ),
-	square: __( 'Square', 'pressley' ),
-	portrait: __( 'Portrait (2:3)', 'pressley' ),
-	wide: __( 'Wide banner (16:9)', 'pressley' ),
+	landscape: __( 'Landscape (3:2)', 'nexe-pressley' ),
+	square: __( 'Square', 'nexe-pressley' ),
+	portrait: __( 'Portrait (2:3)', 'nexe-pressley' ),
+	wide: __( 'Wide banner (16:9)', 'nexe-pressley' ),
 } );
 
 export default function Images( { status, setStatus } ) {
@@ -54,10 +54,10 @@ export default function Images( { status, setStatus } ) {
 			.then( ( next ) => {
 				apply( next );
 				setApiKey( '' );
-				setMessage( { status: 'success', text: __( 'Saved.', 'pressley' ) } );
+				setMessage( { status: 'success', text: __( 'Saved.', 'nexe-pressley' ) } );
 			} )
 			.catch( ( reason ) =>
-				setMessage( { status: 'error', text: errorMessage( reason, __( 'That could not be saved. Try again.', 'pressley' ) ) } )
+				setMessage( { status: 'error', text: errorMessage( reason, __( 'That could not be saved. Try again.', 'nexe-pressley' ) ) } )
 			)
 			.finally( () => setSaving( false ) );
 	};
@@ -72,7 +72,7 @@ export default function Images( { status, setStatus } ) {
 				apply( media.state );
 			} )
 			.catch( ( reason ) =>
-				setGenerateError( errorMessage( reason, __( 'The image could not be created. Try again.', 'pressley' ) ) )
+				setGenerateError( errorMessage( reason, __( 'The image could not be created. Try again.', 'nexe-pressley' ) ) )
 			)
 			.finally( () => setGenerating( false ) );
 	};
@@ -80,24 +80,24 @@ export default function Images( { status, setStatus } ) {
 	return (
 		<>
 			<PageHeader
-				title={ __( 'Images', 'pressley' ) }
+				title={ __( 'Images', 'nexe-pressley' ) }
 				lead={ __(
 					'Create images from a description and save them to your media library. Your assistant can do it for you too.',
-					'pressley'
+					'nexe-pressley'
 				) }
 			/>
 
 			<Card
-				title={ __( 'Create an image', 'pressley' ) }
+				title={ __( 'Create an image', 'nexe-pressley' ) }
 				hint={
 					images.ready
 						? sprintf(
 								/* translators: 1: images created this month. 2: monthly limit. */
-								__( '%1$d of %2$d images used this month.', 'pressley' ),
+								__( '%1$d of %2$d images used this month.', 'nexe-pressley' ),
 								images.used,
 								images.monthly_limit
 						  )
-						: __( 'Connect an image service below to start.', 'pressley' )
+						: __( 'Connect an image service below to start.', 'nexe-pressley' )
 				}
 			>
 				{ generateError && (
@@ -107,9 +107,9 @@ export default function Images( { status, setStatus } ) {
 				) }
 				<TextareaControl
 					__nextHasNoMarginBottom
-					label={ __( 'What should the image show?', 'pressley' ) }
-					help={ __( 'Describe the subject, the place and the style. English usually gives the best results.', 'pressley' ) }
-					placeholder={ __( 'For example: a cosy mountain restaurant dining room decorated for Christmas, warm light, photo', 'pressley' ) }
+					label={ __( 'What should the image show?', 'nexe-pressley' ) }
+					help={ __( 'Describe the subject, the place and the style. English usually gives the best results.', 'nexe-pressley' ) }
+					placeholder={ __( 'For example: a cosy mountain restaurant dining room decorated for Christmas, warm light, photo', 'nexe-pressley' ) }
 					rows={ 3 }
 					value={ prompt }
 					disabled={ ! images.ready || generating }
@@ -119,7 +119,7 @@ export default function Images( { status, setStatus } ) {
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Shape', 'pressley' ) }
+						label={ __( 'Shape', 'nexe-pressley' ) }
 						value={ aspect }
 						disabled={ ! images.ready || generating }
 						options={ images.aspects.map( ( id ) => ( { value: id, label: aspectLabels()[ id ] || id } ) ) }
@@ -128,8 +128,8 @@ export default function Images( { status, setStatus } ) {
 					<TextControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Alternative text', 'pressley' ) }
-						help={ __( 'What the image shows, for people who cannot see it.', 'pressley' ) }
+						label={ __( 'Alternative text', 'nexe-pressley' ) }
+						help={ __( 'What the image shows, for people who cannot see it.', 'nexe-pressley' ) }
 						value={ alt }
 						disabled={ ! images.ready || generating }
 						onChange={ setAlt }
@@ -141,23 +141,23 @@ export default function Images( { status, setStatus } ) {
 						disabled={ ! images.ready || generating || prompt.trim().length < 3 }
 						onClick={ generate }
 					>
-						{ generating ? __( 'Creating… this can take a minute', 'pressley' ) : __( 'Create the image', 'pressley' ) }
+						{ generating ? __( 'Creating… this can take a minute', 'nexe-pressley' ) : __( 'Create the image', 'nexe-pressley' ) }
 					</Primary>
 				</div>
 				{ result && (
 					<figure className="pressley-result">
 						<img src={ result.url } alt={ result.alt } />
 						<figcaption>
-							<span role="status">{ __( 'Saved to your media library.', 'pressley' ) }</span>
-							<Secondary href={ result.edit_url }>{ __( 'Open it in the media library', 'pressley' ) }</Secondary>
+							<span role="status">{ __( 'Saved to your media library.', 'nexe-pressley' ) }</span>
+							<Secondary href={ result.edit_url }>{ __( 'Open it in the media library', 'nexe-pressley' ) }</Secondary>
 						</figcaption>
 					</figure>
 				) }
 			</Card>
 
 			<Card
-				title={ __( 'Image service', 'pressley' ) }
-				hint={ __( 'You use your own account with the service, and pay it directly for what you create.', 'pressley' ) }
+				title={ __( 'Image service', 'nexe-pressley' ) }
+				hint={ __( 'You use your own account with the service, and pay it directly for what you create.', 'nexe-pressley' ) }
 			>
 				{ message && (
 					<Notice status={ message.status } isDismissible onRemove={ () => setMessage( null ) }>
@@ -168,10 +168,10 @@ export default function Images( { status, setStatus } ) {
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Service', 'pressley' ) }
+						label={ __( 'Service', 'nexe-pressley' ) }
 						value={ provider }
 						options={ [
-							{ value: '', label: __( 'None (image creation off)', 'pressley' ) },
+							{ value: '', label: __( 'None (image creation off)', 'nexe-pressley' ) },
 							...images.providers.map( ( item ) => ( { value: item.id, label: item.label } ) ),
 						] }
 						onChange={ ( next ) => {
@@ -183,7 +183,7 @@ export default function Images( { status, setStatus } ) {
 						<p className="pressley-muted">
 							{ __(
 								'Images are created by the AI service connected to WordPress itself, with the account set up there.',
-								'pressley'
+								'nexe-pressley'
 							) }
 						</p>
 					) }
@@ -191,15 +191,15 @@ export default function Images( { status, setStatus } ) {
 						<TextControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
-							label={ __( 'Model', 'pressley' ) }
+							label={ __( 'Model', 'nexe-pressley' ) }
 							help={
 								current.default_model
 									? sprintf(
 											/* translators: %s: model name. */
-											__( 'Leave empty to use %s.', 'pressley' ),
+											__( 'Leave empty to use %s.', 'nexe-pressley' ),
 											current.default_model
 									  )
-									: __( 'The model name your service expects.', 'pressley' )
+									: __( 'The model name your service expects.', 'nexe-pressley' )
 							}
 							value={ model }
 							onChange={ setModel }
@@ -210,8 +210,8 @@ export default function Images( { status, setStatus } ) {
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
 							type="url"
-							label={ __( 'API address', 'pressley' ) }
-							help={ __( 'The https:// address of an OpenAI-compatible images API, e.g. https://api.example.com/v1', 'pressley' ) }
+							label={ __( 'API address', 'nexe-pressley' ) }
+							help={ __( 'The https:// address of an OpenAI-compatible images API, e.g. https://api.example.com/v1', 'nexe-pressley' ) }
 							value={ baseUrl }
 							onChange={ setBaseUrl }
 						/>
@@ -222,22 +222,22 @@ export default function Images( { status, setStatus } ) {
 							__nextHasNoMarginBottom
 							type="password"
 							autoComplete="off"
-							label={ __( 'API key', 'pressley' ) }
+							label={ __( 'API key', 'nexe-pressley' ) }
 							disabled={ images.key_in_file }
 							help={ ( () => {
 								if ( images.key_in_file ) {
-									return __( 'Set in wp-config.php (PRESSLEY_IMAGE_API_KEY).', 'pressley' );
+									return __( 'Set in wp-config.php (PRESSLEY_IMAGE_API_KEY).', 'nexe-pressley' );
 								}
 								if ( images.has_key ) {
-									return __( 'A key is saved. Type a new one to replace it. It is stored encrypted and never shown again.', 'pressley' );
+									return __( 'A key is saved. Type a new one to replace it. It is stored encrypted and never shown again.', 'nexe-pressley' );
 								}
 								return current.key_url
 									? createInterpolateElement(
-											__( 'Paste the key from <a>your account with the service</a>. It is stored encrypted and never shown again.', 'pressley' ),
+											__( 'Paste the key from <a>your account with the service</a>. It is stored encrypted and never shown again.', 'nexe-pressley' ),
 											// eslint-disable-next-line jsx-a11y/anchor-has-content -- content comes from the translation.
 											{ a: <a href={ current.key_url } target="_blank" rel="noreferrer" /> }
 									  )
-									: __( 'It is stored encrypted and never shown again.', 'pressley' );
+									: __( 'It is stored encrypted and never shown again.', 'nexe-pressley' );
 							} )() }
 							value={ apiKey }
 							onChange={ setApiKey }
@@ -249,8 +249,8 @@ export default function Images( { status, setStatus } ) {
 						type="number"
 						min={ 0 }
 						max={ 10000 }
-						label={ __( 'Images allowed per month', 'pressley' ) }
-						help={ __( 'A ceiling on what you and the assistant can create, to keep the cost under control. 0 means no limit.', 'pressley' ) }
+						label={ __( 'Images allowed per month', 'nexe-pressley' ) }
+						help={ __( 'A ceiling on what you and the assistant can create, to keep the cost under control. 0 means no limit.', 'nexe-pressley' ) }
 						value={ limit }
 						onChange={ setLimit }
 					/>
@@ -258,16 +258,16 @@ export default function Images( { status, setStatus } ) {
 				<p className="pressley-muted">
 					{ __(
 						'When an image is created, its description is sent to the service you chose. Nothing else from your site is shared.',
-						'pressley'
+						'nexe-pressley'
 					) }
 				</p>
 				<div className="pressley-actions">
 					<Primary isBusy={ saving } disabled={ saving } onClick={ () => save() }>
-						{ __( 'Save', 'pressley' ) }
+						{ __( 'Save', 'nexe-pressley' ) }
 					</Primary>
 					{ images.has_key && ! images.key_in_file && (
 						<Secondary disabled={ saving } onClick={ () => save( { api_key: '' } ) }>
-							{ __( 'Remove the saved key', 'pressley' ) }
+							{ __( 'Remove the saved key', 'nexe-pressley' ) }
 						</Secondary>
 					) }
 				</div>

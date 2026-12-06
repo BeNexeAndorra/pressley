@@ -10,8 +10,8 @@ export default function Brand() {
 				<path d="M29 12 L20 16.5 L20 19.5 L29 24 Z" fill="#E3C47E" />
 				<rect x="15.5" y="15" width="5" height="6" rx="1.5" fill="#C9A24A" />
 			</svg>
-			<span className="pressley-brand__name">Pressley</span>
-			<span className="pressley-brand__tagline">{ __( 'The butler for your website', 'pressley' ) }</span>
+			<span className="pressley-brand__name">Nexe Pressley</span>
+			<span className="pressley-brand__tagline">{ __( 'The butler for your website', 'nexe-pressley' ) }</span>
 		</div>
 	);
 }

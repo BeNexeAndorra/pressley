@@ -97,7 +97,7 @@ jobs:
         run: node tools/release/build-zip.mjs --keep-folder
       - uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: release/pressley
+          build-dir: release/nexe-pressley
           categories: plugin_repo
 
   pro-e2e:

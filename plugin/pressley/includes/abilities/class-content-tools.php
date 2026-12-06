@@ -332,7 +332,7 @@ final class Content_Tools extends Tools {
 		}
 		$object = get_post_type_object( $type );
 		if ( ! $object || ! current_user_can( $object->cap->create_posts ) ) {
-			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to create this kind of content.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to create this kind of content.', 'nexe-pressley' ), array( 'status' => 403 ) );
 		}
 		$status = (string) ( $input['status'] ?? 'draft' );
 		if ( 'publish' === $status && ! current_user_can( $object->cap->publish_posts ) ) {
@@ -442,7 +442,7 @@ final class Content_Tools extends Tools {
 		if ( isset( $input['status'] ) && $input['status'] !== $post->post_status ) {
 			$status = (string) $input['status'];
 			if ( 'publish' === $status && ! current_user_can( 'publish_post', $post->ID ) ) {
-				return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to publish this item.', 'pressley' ), array( 'status' => 403 ) );
+				return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to publish this item.', 'nexe-pressley' ), array( 'status' => 403 ) );
 			}
 			$data['post_status'] = $status;
 			$fields[]            = 'post_status';
@@ -526,7 +526,7 @@ final class Content_Tools extends Tools {
 			return new WP_Error( 'pressley_nothing_to_do', 'This item is already in the bin.', array( 'status' => 409 ) );
 		}
 		if ( (int) get_option( 'page_on_front' ) === $post->ID || (int) get_option( 'page_for_posts' ) === $post->ID ) {
-			return new WP_Error( 'pressley_forbidden', __( 'This is the home page or the blog page of the site, so it cannot be moved to the bin.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'This is the home page or the blog page of the site, so it cannot be moved to the bin.', 'nexe-pressley' ), array( 'status' => 403 ) );
 		}
 		$protected = $change->protect( 'post', $post->ID );
 		if ( is_wp_error( $protected ) ) {

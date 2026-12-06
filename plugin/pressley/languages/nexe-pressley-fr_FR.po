@@ -1,450 +1,450 @@
-# Copyright (C) 2026 Nexe
-# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Pressley 0.5.1\n"
+"Project-Id-Version: Nexe Pressley 0.5.1\n"
 "Report-Msgid-Bugs-To: https://github.com/BeNexeAndorra/pressley/issues\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"POT-Creation-Date: 2026-12-06 09:30+0000\n"
+"PO-Revision-Date: 2026-12-06 09:30+0000\n"
+"Last-Translator: Pressley\n"
+"Language-Team: French (France)\n"
+"Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06 08:40+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Pressley tools/i18n/build.mjs\n"
-"X-Domain: pressley\n"
+"X-Domain: nexe-pressley\n"
 
-#: pressley.php
+#: nexe-pressley.php
 #. Plugin Name of the plugin
-msgid "Pressley"
-msgstr ""
+msgid "Nexe Pressley"
+msgstr "Nexe Pressley"
 
-#: pressley.php
+#: nexe-pressley.php
 #. Description of the plugin
 msgid "The butler for your website. Connect an AI assistant to WordPress safely: you decide what it may touch, every change is logged and can be undone."
-msgstr ""
+msgstr "Le majordome de votre site. Connectez un assistant IA à WordPress en toute sécurité : vous décidez de ce qu'il peut toucher, et chaque modification est enregistrée et peut être annulée."
 
-#: pressley.php:45
+#: nexe-pressley.php:45
 #. translators: 1: required PHP version, 2: current PHP version.
 #, php-format
 msgid "Pressley needs PHP %1$s or newer. This site runs PHP %2$s."
-msgstr ""
+msgstr "Pressley nécessite PHP %1$s ou une version plus récente. Ce site utilise PHP %2$s."
 
-#: pressley.php:49
+#: nexe-pressley.php:49
 #. translators: %s: required WordPress version.
 #, php-format
 msgid "Pressley needs WordPress %s or newer."
-msgstr ""
+msgstr "Pressley nécessite WordPress %s ou une version plus récente."
 
 #: includes/abilities/class-acf-tools.php:159
 #: includes/class-guard.php:71
 #. translators: %s: area name, e.g. "Store".
 #. translators: %s: area name, e.g. "Design".
 #, php-format
-msgid "The site owner has switched off “%s” for the assistant. It can be turned on in Pressley → Permissions."
-msgstr ""
+msgid "The site owner has switched off “%s” for the assistant. It can be turned on in Nexe Pressley → Permissions."
+msgstr "Le propriétaire du site a désactivé « %s » pour l'assistant. Cela peut être réactivé dans Nexe Pressley → Autorisations."
 
 #: includes/abilities/class-acf-tools.php:918
 #: includes/abilities/class-seo-tools.php:893
 #: includes/class-changes.php:688
 msgid "Yes"
-msgstr ""
+msgstr "Oui"
 
 #: includes/abilities/class-acf-tools.php:918
 #: includes/abilities/class-seo-tools.php:893
 #: includes/class-changes.php:688
 msgid "No"
-msgstr ""
+msgstr "Non"
 
 #: includes/abilities/class-acf-tools.php:940
 #. translators: %d: media ID.
 #, php-format
 msgid "Media #%d"
-msgstr ""
+msgstr "Média #%d"
 
 #: includes/abilities/class-acf-tools.php:961
 #. translators: 1: custom field label, 2: value before, 3: value after.
 #, php-format
 msgid "%1$s: %2$s → %3$s"
-msgstr ""
+msgstr "%1$s : %2$s → %3$s"
 
 #: includes/abilities/class-change-tools.php:144
 msgid "Copy saved"
-msgstr ""
+msgstr "Copie enregistrée"
 
 #: includes/abilities/class-change-tools.php:164
 msgid "Note"
-msgstr ""
+msgstr "Note"
 
 #: includes/abilities/class-content-tools.php:335
 #: includes/abilities/class-translation-tools.php:369
 msgid "The assistant is not allowed to create this kind of content."
-msgstr ""
+msgstr "L'assistant n'est pas autorisé à créer ce type de contenu."
 
 #: includes/abilities/class-content-tools.php:445
 msgid "The assistant is not allowed to publish this item."
-msgstr ""
+msgstr "L'assistant n'est pas autorisé à publier cet élément."
 
 #: includes/abilities/class-content-tools.php:529
 msgid "This is the home page or the blog page of the site, so it cannot be moved to the bin."
-msgstr ""
+msgstr "Il s'agit de la page d'accueil ou de la page du blog du site, elle ne peut donc pas être mise à la corbeille."
 
 #: includes/abilities/class-elementor-tools.php:512
 #. translators: %d: number of elements.
 #, php-format
 msgid "Page rebuilt (%d elements)"
-msgstr ""
+msgstr "Page reconstruite (%d éléments)"
 
 #: includes/abilities/class-elementor-tools.php:540
 msgid "Elementor CSS regenerated"
-msgstr ""
+msgstr "CSS d'Elementor régénéré"
 
 #: includes/abilities/class-elementor-tools.php:965
 msgid "This change writes custom CSS or code, which the assistant is not allowed to do. Nothing was changed. The site owner can add it in Elementor."
-msgstr ""
+msgstr "Cette modification écrit du CSS personnalisé ou du code, ce que l'assistant n'a pas le droit de faire. Rien n'a été modifié. Le propriétaire du site peut l'ajouter dans Elementor."
 
 #: includes/abilities/class-elementor-tools.php:968
 msgid "This change adds CSS the assistant is not allowed to write (scripts, imports or a closing style tag). Nothing was changed."
-msgstr ""
+msgstr "Cette modification ajoute du CSS que l'assistant n'est pas autorisé à écrire (scripts, imports ou balise de fermeture de style). Rien n'a été modifié."
 
 #: includes/abilities/class-elementor-tools.php:980
 msgid "This change adds an event handler, which the assistant is not allowed to write. Nothing was changed."
-msgstr ""
+msgstr "Cette modification ajoute un gestionnaire d'événements, ce que l'assistant n'est pas autorisé à écrire. Rien n'a été modifié."
 
 #: includes/abilities/class-elementor-tools.php:983
 msgid "This change adds an attribute the assistant is not allowed to write (an event handler, a script-like name, or a value that breaks out of its quotes). Nothing was changed."
-msgstr ""
+msgstr "Cette modification ajoute un attribut que l'assistant n'est pas autorisé à écrire (un gestionnaire d'événement, un nom ressemblant à un script ou une valeur qui sort de ses guillemets). Rien n'a été modifié."
 
 #: includes/abilities/class-image-tools.php:53
 msgid "The assistant is not allowed to add images."
-msgstr ""
+msgstr "L'assistant n'est pas autorisé à ajouter des images."
 
 #: includes/abilities/class-image-tools.php:64
 msgid "Media library"
-msgstr ""
+msgstr "Médiathèque"
 
 #: includes/abilities/class-media-tools.php:182
 msgid "The assistant is not allowed to upload files."
-msgstr ""
+msgstr "L'assistant n'est pas autorisé à téléverser des fichiers."
 
 #: includes/abilities/class-menu-tools.php:171
 #: includes/abilities/class-menu-tools.php:272
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
 #: includes/abilities/class-menu-tools.php:192
 #: includes/abilities/class-menu-tools.php:306
 msgid "The assistant is not allowed to edit menus."
-msgstr ""
+msgstr "L'assistant n'est pas autorisé à modifier les menus."
 
 #: includes/abilities/class-seo-tools.php:877
 msgid "SEO title"
-msgstr ""
+msgstr "Titre SEO"
 
 #: includes/abilities/class-seo-tools.php:878
 msgid "Meta description"
-msgstr ""
+msgstr "Méta-description"
 
 #: includes/abilities/class-seo-tools.php:879
 msgid "Focus keyphrase"
-msgstr ""
+msgstr "Requête cible"
 
 #: includes/abilities/class-seo-tools.php:880
 msgid "Canonical URL"
-msgstr ""
+msgstr "URL canonique"
 
 #: includes/abilities/class-seo-tools.php:881
 msgid "Hidden from search engines"
-msgstr ""
+msgstr "Masqué des moteurs de recherche"
 
 #: includes/abilities/class-seo-tools.php:896
 msgid "(empty)"
-msgstr ""
+msgstr "(vide)"
 
 #: includes/abilities/class-system-tools.php:83
 msgid "Cache"
-msgstr ""
+msgstr "Cache"
 
 #: includes/abilities/class-system-tools.php:85
 msgid "Cache cleared"
-msgstr ""
+msgstr "Cache vidé"
 
 #: includes/abilities/class-translation-tools.php:477
 #. translators: 1: language name, e.g. "English"; 2: title of the original page.
 #, php-format
 msgid "%1$s translation of “%2$s” created"
-msgstr ""
+msgstr "Traduction en %1$s de « %2$s » créée"
 
 #: includes/abilities/class-translation-tools.php:537
 #. translators: 1: language name, e.g. "Català"; 2: page title.
 #, php-format
 msgid "Language set to %1$s: %2$s"
-msgstr ""
+msgstr "Langue définie sur %1$s : %2$s"
 
 #: includes/abilities/class-translation-tools.php:541
 msgid "No language"
-msgstr ""
+msgstr "Aucune langue"
 
 #: includes/abilities/class-woo-tools.php:167
 msgid "This product is locked: the assistant can never modify it."
-msgstr ""
+msgstr "Ce produit est verrouillé : l'assistant ne peut jamais le modifier."
 
 #: includes/abilities/class-woo-tools.php:170
 msgid "The assistant is not allowed to change this product."
-msgstr ""
+msgstr "L'assistant n'est pas autorisé à modifier ce produit."
 
 #: includes/abilities/class-woo-tools.php:333
 #: includes/class-changes.php:576
 msgid "Name"
-msgstr ""
+msgstr "Nom"
 
 #: includes/abilities/class-woo-tools.php:334
 #: includes/class-changes.php:580
 msgid "Price"
-msgstr ""
+msgstr "Prix"
 
 #: includes/abilities/class-woo-tools.php:335
 #: includes/class-changes.php:581
 msgid "Sale price"
-msgstr ""
+msgstr "Prix promo"
 
 #: includes/abilities/class-woo-tools.php:336
 #: includes/class-changes.php:582
 msgid "Stock"
-msgstr ""
+msgstr "Stock"
 
 #: includes/abilities/class-woo-tools.php:337
 #: includes/class-changes.php:583
 msgid "Stock status"
-msgstr ""
+msgstr "État du stock"
 
 #: includes/abilities/class-woo-tools.php:338
 #: includes/class-changes.php:560
 #: includes/class-changes.php:577
 msgid "Status"
-msgstr ""
+msgstr "État"
 
 #: includes/admin/class-admin.php:35
 msgid "Home"
-msgstr ""
+msgstr "Accueil"
 
 #: includes/admin/class-admin.php:39
 #: src/views/home.js:93
 msgid "Connection"
-msgstr ""
+msgstr "Connexion"
 
 #: includes/admin/class-admin.php:43
 #: src/views/changes.js:513
 msgid "Change log"
-msgstr ""
+msgstr "Journal des modifications"
 
 #: includes/admin/class-admin.php:47
 #: src/views/permissions.js:46
 msgid "Permissions"
-msgstr ""
+msgstr "Autorisations"
 
 #: includes/admin/class-admin.php:51
 #: src/views/images.js:83
 msgid "Images"
-msgstr ""
+msgstr "Images"
 
 #: includes/admin/class-admin.php:87
 msgid "Pressley needs JavaScript to show this screen."
-msgstr ""
+msgstr "Pressley a besoin de JavaScript pour afficher cet écran."
 
 #: includes/admin/class-admin.php:106
 msgid "Pressley is missing its built files. Install the plugin from a release package, or run “npm run build” in the plugin folder."
-msgstr ""
+msgstr "Il manque à Pressley ses fichiers compilés. Installez l'extension à partir d'un paquet publié, ou lancez « npm run build » dans le dossier de l'extension."
 
 #: includes/admin/class-admin.php:143
 #: includes/class-oauth.php:1193
 #: src/views/changes.js:580
 #: src/views/home.js:86
 msgid "Connect an assistant"
-msgstr ""
+msgstr "Connecter un assistant"
 
 #: includes/class-assistant-user.php:252
 msgid "This site cannot create secure access keys yet. They need HTTPS. Ask your hosting provider to enable it, then try again."
-msgstr ""
+msgstr "Ce site ne peut pas encore créer de clés d'accès sécurisées, car elles nécessitent HTTPS. Demandez à votre hébergeur de l'activer, puis réessayez."
 
 #: includes/class-assistant-user.php:486
 msgid "This account is reserved for the AI assistant and cannot sign in here."
-msgstr ""
+msgstr "Ce compte est réservé à l'assistant IA et ne peut pas se connecter ici."
 
 #: includes/class-assistant-user.php:518
 #: includes/class-guard.php:49
 msgid "Access for the assistant has been revoked on this site."
-msgstr ""
+msgstr "L'accès de l'assistant à ce site a été révoqué."
 
 #: includes/class-assistant-user.php:536
 msgid "The assistant can only change this site through Pressley tools, so that every change is copied first and can be undone."
-msgstr ""
+msgstr "L'assistant ne peut modifier ce site qu'avec les outils de Pressley, afin que chaque modification soit d'abord copiée et puisse être annulée."
 
 #: includes/class-assistant-user.php:555
 #. translators: %s: user name.
 #, php-format
 msgid "A user called “%s” already exists and was not created by Pressley. Rename or remove it, then try again."
-msgstr ""
+msgstr "Un utilisateur nommé « %s » existe déjà et n'a pas été créé par Pressley. Renommez-le ou supprimez-le, puis réessayez."
 
 #: includes/class-assistant-user.php:572
 msgid "Account used by the AI assistant connected with Pressley. It cannot sign in to the dashboard."
-msgstr ""
+msgstr "Compte utilisé par l'assistant IA connecté avec Pressley. Il ne peut pas se connecter au tableau de bord."
 
 #: includes/class-change.php:130
 #. translators: 1: page or item title. 2: change ID.
 #, php-format
 msgid "“%1$s” already has a change waiting for the site owner’s approval (change #%2$d), so nothing was changed. Further changes to it are refused until the owner approves or rejects that one, so that approving it cannot overwrite newer work."
-msgstr ""
+msgstr "« %1$s » a déjà une modification en attente de l'approbation du propriétaire du site (modification #%2$d), donc rien n'a été modifié. Les autres modifications sont refusées tant que le propriétaire ne l'a pas approuvée ou rejetée, afin que son approbation n'écrase pas un travail plus récent."
 
 #: includes/class-changes.php:264
 #: includes/class-changes.php:353
 msgid "This item"
-msgstr ""
+msgstr "Cet élément"
 
 #: includes/class-changes.php:276
 msgid "This change is already live."
-msgstr ""
+msgstr "Cette modification est déjà en ligne."
 
 #: includes/class-changes.php:278
 msgid "This change was applied and later undone."
-msgstr ""
+msgstr "Cette modification a été appliquée puis annulée."
 
 #: includes/class-changes.php:280
 msgid "This change was rejected, so it never went live."
-msgstr ""
+msgstr "Cette modification a été rejetée, elle n'a donc jamais été mise en ligne."
 
 #: includes/class-changes.php:282
 msgid "This proposal expired before anyone approved it, so it never went live."
-msgstr ""
+msgstr "Cette proposition a expiré avant d'être approuvée, elle n'a donc jamais été mise en ligne."
 
 #: includes/class-changes.php:284
 msgid "This change is not waiting for approval."
-msgstr ""
+msgstr "Cette modification n'est pas en attente d'approbation."
 
 #: includes/class-changes.php:315
 msgid "The proposed version is no longer stored, so this change cannot be approved. Reject it and ask the assistant again."
-msgstr ""
+msgstr "La version proposée n'est plus conservée, cette modification ne peut donc pas être approuvée. Rejetez-la et redemandez-la à l'assistant."
 
 #: includes/class-changes.php:325
 msgid "What this change created has been deleted in the meantime, so it cannot be approved. Reject it and ask the assistant again."
-msgstr ""
+msgstr "Ce que cette modification avait créé a été supprimé entre-temps, elle ne peut donc pas être approuvée. Rejetez-la et redemandez-la à l'assistant."
 
 #: includes/class-changes.php:332
 #. translators: %s: page or item title.
 #, php-format
 msgid "“%s” was edited after this change was proposed, so approving it would overwrite the newer version. Your version is kept as it is; reject the proposal to close it."
-msgstr ""
+msgstr "« %s » a été modifié après la proposition de cette modification, l'approuver écraserait donc la version la plus récente. Votre version est conservée telle quelle ; rejetez la proposition pour la clore."
 
 #: includes/class-changes.php:345
 msgid "The item this change was made to no longer exists, so it cannot be approved."
-msgstr ""
+msgstr "L'élément concerné par cette modification n'existe plus, elle ne peut donc pas être approuvée."
 
 #: includes/class-changes.php:352
 #. translators: %s: page or item title.
 #, php-format
 msgid "“%s” was edited after this change was proposed, so approving it would overwrite the newer version. Reject it and ask the assistant again."
-msgstr ""
+msgstr "« %s » a été modifié après la proposition de cette modification, l'approuver écraserait donc la version la plus récente. Rejetez-la et redemandez-la à l'assistant."
 
 #: includes/class-changes.php:498
 msgid "Value"
-msgstr ""
+msgstr "Valeur"
 
 #: includes/class-changes.php:547
 #. translators: %s: setting name, e.g. "theme_mods_twentytwentyfive".
 #, php-format
 msgid "Setting “%s”"
-msgstr ""
+msgstr "Réglage « %s »"
 
 #: includes/class-changes.php:557
 msgid "Title"
-msgstr ""
+msgstr "Titre"
 
 #: includes/class-changes.php:558
 msgid "Content (markup)"
-msgstr ""
+msgstr "Contenu (balisage)"
 
 #: includes/class-changes.php:559
 msgid "Excerpt"
-msgstr ""
+msgstr "Extrait"
 
 #: includes/class-changes.php:561
 msgid "Address (slug)"
-msgstr ""
+msgstr "Adresse (slug)"
 
 #: includes/class-changes.php:562
 msgid "Parent page"
-msgstr ""
+msgstr "Page parente"
 
 #: includes/class-changes.php:563
 msgid "Order"
-msgstr ""
+msgstr "Ordre"
 
 #: includes/class-changes.php:564
 msgid "Comments"
-msgstr ""
+msgstr "Commentaires"
 
 #: includes/class-changes.php:578
 msgid "Description"
-msgstr ""
+msgstr "Description"
 
 #: includes/class-changes.php:579
 msgid "Short description"
-msgstr ""
+msgstr "Description courte"
 
 #: includes/class-changes.php:584
 msgid "Manage stock"
-msgstr ""
+msgstr "Gestion du stock"
 
 #: includes/class-changes.php:585
 msgid "SKU"
-msgstr ""
+msgstr "UGS"
 
 #: includes/class-changes.php:586
 msgid "Catalog visibility"
-msgstr ""
+msgstr "Visibilité dans le catalogue"
 
 #: includes/class-changes.php:587
 msgid "Featured"
-msgstr ""
+msgstr "Mis en avant"
 
 #: includes/class-changes.php:599
 msgid "Elementor content and settings"
-msgstr ""
+msgstr "Contenu et réglages Elementor"
 
 #: includes/class-changes.php:600
 msgid "Elementor page settings"
-msgstr ""
+msgstr "Réglages de la page Elementor"
 
 #: includes/class-changes.php:601
 msgid "Template"
-msgstr ""
+msgstr "Modèle"
 
 #: includes/class-changes.php:602
 msgid "Featured image"
-msgstr ""
+msgstr "Image mise en avant"
 
 #: includes/class-changes.php:603
 #: src/views/images.js:131
 msgid "Alternative text"
-msgstr ""
+msgstr "Texte alternatif"
 
 #: includes/class-changes.php:604
 msgid "Menu link address"
-msgstr ""
+msgstr "Adresse du lien de menu"
 
 #: includes/class-changes.php:605
 msgid "Menu link target"
-msgstr ""
+msgstr "Cible du lien de menu"
 
 #: includes/class-changes.php:606
 msgid "Menu link opens in"
-msgstr ""
+msgstr "Le lien de menu s'ouvre dans"
 
 #: includes/class-changes.php:612
 #. translators: %s: field name, e.g. "_yoast_wpseo_title".
 #, php-format
 msgid "Field “%s”"
-msgstr ""
+msgstr "Champ « %s »"
 
 #: includes/class-changes.php:903
 #: includes/class-changes.php:988
@@ -452,260 +452,260 @@ msgstr ""
 #: includes/class-changes.php:1289
 #: includes/rest/class-admin-controller.php:194
 msgid "That change does not exist."
-msgstr ""
+msgstr "Cette modification n'existe pas."
 
 #: includes/class-changes.php:1203
 msgid "This change is waiting for approval and is not live, so there is nothing to undo. Approve or reject it instead."
-msgstr ""
+msgstr "Cette modification est en attente d'approbation et n'est pas en ligne, il n'y a donc rien à annuler. Approuvez-la ou rejetez-la."
 
 #: includes/class-changes.php:1207
 msgid "This change is already undone."
-msgstr ""
+msgstr "Cette modification est déjà annulée."
 
 #: includes/class-changes.php:1213
 msgid "This kind of change has nothing to restore."
-msgstr ""
+msgstr "Ce type de modification n'a rien à restaurer."
 
 #: includes/class-changes.php:1214
 msgid "The copy of the previous version has expired."
-msgstr ""
+msgstr "La copie de la version précédente a expiré."
 
 #: includes/class-changes.php:1292
 msgid "This change is already applied."
-msgstr ""
+msgstr "Cette modification est déjà appliquée."
 
 #: includes/class-changes.php:1294
-msgid "This change is waiting for approval. Only the site owner can put it live, by approving it in Pressley → Change log."
-msgstr ""
+msgid "This change is waiting for approval. Only the site owner can put it live, by approving it in Nexe Pressley → Change log."
+msgstr "Cette modification est en attente d'approbation. Seul le propriétaire du site peut la mettre en ligne, en l'approuvant dans Nexe Pressley → Journal des modifications."
 
 #: includes/class-changes.php:1309
 msgid "This change created something that was removed when it was undone, so it cannot be applied again. Ask for it again instead."
-msgstr ""
+msgstr "Cette modification a créé un élément qui a été supprimé lors de son annulation ; elle ne peut donc pas être réappliquée. Demandez-la plutôt à nouveau."
 
 #: includes/class-changes.php:1415
-msgid "The site owner reviews changes before they go live on this site, so undoing or re-applying a change is done by the owner from Pressley → Change log. Nothing was changed."
-msgstr ""
+msgid "The site owner reviews changes before they go live on this site, so undoing or re-applying a change is done by the owner from Nexe Pressley → Change log. Nothing was changed."
+msgstr "Sur ce site, le propriétaire relit les modifications avant leur mise en ligne ; annuler ou réappliquer une modification se fait donc par le propriétaire depuis Nexe Pressley → Journal des modifications. Rien n'a été modifié."
 
 #: includes/class-guard.php:56
 #. translators: %s: area name, e.g. "Design".
 #, php-format
 msgid "Pressley works on content. “%s” is not something the assistant can change on this site; the site owner makes these changes in the dashboard."
-msgstr ""
+msgstr "Pressley travaille sur le contenu. « %s » n'est pas quelque chose que l'assistant peut modifier sur ce site ; le propriétaire du site fait ces modifications depuis le tableau de bord."
 
 #: includes/class-guard.php:83
-msgid "This is a structural change (templates, header, footer or global styles). On the live site these are made on staging first. The site owner can allow them in Pressley → Permissions."
-msgstr ""
+msgid "This is a structural change (templates, header, footer or global styles). On the live site these are made on staging first. The site owner can allow them in Nexe Pressley → Permissions."
+msgstr "Il s'agit d'une modification structurelle (modèles, en-tête, pied de page ou styles globaux). Sur le site en ligne, ces modifications se font d'abord sur une copie de test. Le propriétaire du site peut les autoriser dans Nexe Pressley → Autorisations."
 
 #: includes/class-guard.php:100
 #: includes/class-snapshots.php:224
 #: includes/class-snapshots.php:421
 msgid "That item does not exist."
-msgstr ""
+msgstr "Cet élément n'existe pas."
 
 #: includes/class-guard.php:104
 msgid "The assistant is not allowed to read this item."
-msgstr ""
+msgstr "L'assistant n'est pas autorisé à lire cet élément."
 
 #: includes/class-guard.php:113
 #. translators: %s: page title.
 #, php-format
-msgid "“%s” is a locked page: the assistant can never modify it. The site owner can unlock it in Pressley → Permissions."
-msgstr ""
+msgid "“%s” is a locked page: the assistant can never modify it. The site owner can unlock it in Nexe Pressley → Permissions."
+msgstr "« %s » est une page verrouillée : l'assistant ne peut jamais la modifier. Le propriétaire du site peut la déverrouiller dans Nexe Pressley → Autorisations."
 
 #: includes/class-guard.php:126
 msgid "The assistant is not allowed to change this item."
-msgstr ""
+msgstr "L'assistant n'est pas autorisé à modifier cet élément."
 
 #: includes/class-guard.php:155
 #: includes/class-guard.php:195
 #. translators: %s: area name, e.g. "Design".
 #, php-format
-msgid "“%s” has been switched off for the assistant since this change was proposed, so it cannot be approved. Switch it on in Pressley → Permissions first, or reject the change."
-msgstr ""
+msgid "“%s” has been switched off for the assistant since this change was proposed, so it cannot be approved. Switch it on in Nexe Pressley → Permissions first, or reject the change."
+msgstr "« %s » a été désactivé pour l'assistant depuis la proposition de cette modification, elle ne peut donc pas être approuvée. Activez-le d'abord dans Nexe Pressley → Autorisations, ou rejetez la modification."
 
 #: includes/class-guard.php:164
-msgid "This is a structural change (templates, header, footer or global styles) and structural changes are not allowed on the live site, so it cannot be approved here. Allow them in Pressley → Permissions first, or reject the change."
-msgstr ""
+msgid "This is a structural change (templates, header, footer or global styles) and structural changes are not allowed on the live site, so it cannot be approved here. Allow them in Nexe Pressley → Permissions first, or reject the change."
+msgstr "Il s'agit d'une modification structurelle (modèles, en-tête, pied de page ou styles globaux) et celles-ci ne sont pas autorisées sur le site en production ; elle ne peut donc pas être approuvée ici. Autorisez-les d'abord dans Nexe Pressley → Autorisations, ou rejetez la modification."
 
 #: includes/class-guard.php:184
 #. translators: %s: page title.
 #, php-format
-msgid "“%s” has been locked since this change was proposed, so it cannot be approved. Unlock it in Pressley → Permissions first, or reject the change."
-msgstr ""
+msgid "“%s” has been locked since this change was proposed, so it cannot be approved. Unlock it in Nexe Pressley → Permissions first, or reject the change."
+msgstr "« %s » a été verrouillée depuis la proposition de cette modification, elle ne peut donc pas être approuvée. Déverrouillez-la d'abord dans Nexe Pressley → Autorisations, ou rejetez la modification."
 
 #: includes/class-guard.php:212
 #: src/utils.js:239
 msgid "Content"
-msgstr ""
+msgstr "Contenu"
 
 #: includes/class-guard.php:213
 #: src/utils.js:244
 msgid "Design"
-msgstr ""
+msgstr "Design"
 
 #: includes/class-guard.php:214
 #: src/utils.js:252
 msgid "Store"
-msgstr ""
+msgstr "Boutique"
 
 #: includes/class-guard.php:215
 #: src/utils.js:260
 msgid "System"
-msgstr ""
+msgstr "Système"
 
 #: includes/class-guard.php:228
 #. translators: %d: post ID.
 #, php-format
 msgid "Untitled (#%d)"
-msgstr ""
+msgstr "Sans titre (n° %d)"
 
 #: includes/class-guard.php:259
 msgid "Too many changes in a short time. Wait a few minutes and try again."
-msgstr ""
+msgstr "Trop de modifications en peu de temps. Patientez quelques minutes et réessayez."
 
 #: includes/class-html-guard.php:198
 #. translators: %s: HTML tag or URL scheme, e.g. "script".
 #, php-format
 msgid "This change adds code the assistant is not allowed to write (%s). Nothing was changed. Embedded code such as scripts, iframes and event handlers has to be added by the site owner."
-msgstr ""
+msgstr "Cette modification ajoute du code que l'assistant n'est pas autorisé à écrire (%s). Rien n'a été modifié. Le code intégré, comme les scripts, les iframes et les gestionnaires d'événements, doit être ajouté par le propriétaire du site."
 
 #: includes/class-html-guard.php:199
 msgid "This change contains unfinished HTML. Nothing was changed."
-msgstr ""
+msgstr "Cette modification contient du HTML incomplet. Rien n'a été modifié."
 
 #: includes/class-images.php:56
 msgid "WordPress AI (the service connected in Settings)"
-msgstr ""
+msgstr "IA de WordPress (le service connecté dans Réglages)"
 
 #: includes/class-images.php:164
 msgid "That image provider is not available."
-msgstr ""
+msgstr "Ce fournisseur d'images n'est pas disponible."
 
 #: includes/class-images.php:171
 msgid "That model name is not valid."
-msgstr ""
+msgstr "Ce nom de modèle n'est pas valide."
 
 #: includes/class-images.php:180
 #: includes/class-images.php:416
 msgid "The API address must be a public https:// address."
-msgstr ""
+msgstr "L'adresse de l'API doit être une adresse https:// publique."
 
 #: includes/class-images.php:248
-msgid "Image generation is not set up on this site. The site owner can add an API key in Pressley → Images."
-msgstr ""
+msgid "Image generation is not set up on this site. The site owner can add an API key in Nexe Pressley → Images."
+msgstr "La création d'images n'est pas configurée sur ce site. Le propriétaire du site peut ajouter une clé d'API dans Nexe Pressley → Images."
 
 #: includes/class-images.php:255
 #. translators: %d: number of images.
 #, php-format
-msgid "This site has reached its limit of %d generated images this month. The site owner can raise it in Pressley → Images."
-msgstr ""
+msgid "This site has reached its limit of %d generated images this month. The site owner can raise it in Nexe Pressley → Images."
+msgstr "Ce site a atteint sa limite de %d images créées ce mois-ci. Le propriétaire du site peut l'augmenter dans Nexe Pressley → Images."
 
 #: includes/class-images.php:261
 msgid "Describe the image you want in a few words."
-msgstr ""
+msgstr "Décrivez en quelques mots l'image souhaitée."
 
 #: includes/class-images.php:274
 #: includes/class-images.php:562
 msgid "The image service did not return a usable image."
-msgstr ""
+msgstr "Le service d'images n'a renvoyé aucune image utilisable."
 
 #: includes/class-images.php:320
-msgid "This WordPress has no AI client. Choose another image service in Pressley → Images."
-msgstr ""
+msgid "This WordPress has no AI client. Choose another image service in Nexe Pressley → Images."
+msgstr "Ce WordPress n'a pas de client d'IA. Choisissez un autre service d'images dans Nexe Pressley → Images."
 
 #: includes/class-images.php:331
-msgid "No image service is connected to WordPress. Connect one in the WordPress AI settings, or choose another image service in Pressley → Images."
-msgstr ""
+msgid "No image service is connected to WordPress. Connect one in the WordPress AI settings, or choose another image service in Nexe Pressley → Images."
+msgstr "Aucun service d'images n'est connecté à WordPress. Connectez-en un dans les réglages d'IA de WordPress, ou choisissez un autre service d'images dans Nexe Pressley → Images."
 
 #: includes/class-images.php:371
 msgid "The Hugging Face model must look like “owner/model”."
-msgstr ""
+msgstr "Le modèle Hugging Face doit être de la forme « propriétaire/modèle »."
 
 #: includes/class-images.php:493
 msgid "This server cannot encrypt the key. Define PRESSLEY_IMAGE_API_KEY in wp-config.php instead."
-msgstr ""
+msgstr "Ce serveur ne peut pas chiffrer la clé. Définissez plutôt PRESSLEY_IMAGE_API_KEY dans wp-config.php."
 
 #: includes/class-images.php:534
 msgid "The image service could not be reached. Try again in a moment."
-msgstr ""
+msgstr "Impossible de joindre le service d'images. Réessayez dans un instant."
 
 #: includes/class-images.php:548
-msgid "The image service rejected the API key. The site owner can check it in Pressley → Images."
-msgstr ""
+msgid "The image service rejected the API key. The site owner can check it in Nexe Pressley → Images."
+msgstr "Le service d'images a refusé la clé d'API. Le propriétaire du site peut la vérifier dans Nexe Pressley → Images."
 
 #: includes/class-images.php:550
 msgid "The image service is busy or the account has run out of credit. Try again later."
-msgstr ""
+msgstr "Le service d'images est saturé ou le compte n'a plus de crédit. Réessayez plus tard."
 
 #: includes/class-images.php:553
 #. translators: %d: HTTP status code.
 #, php-format
 msgid "The image service returned an error (%d)."
-msgstr ""
+msgstr "Le service d'images a renvoyé une erreur (%d)."
 
 #: includes/class-oauth.php:400
 msgid "Only an administrator can connect an assistant"
-msgstr ""
+msgstr "Seul un administrateur peut connecter un assistant"
 
 #: includes/class-oauth.php:401
 msgid "Sign in with an administrator account of this site and try again."
-msgstr ""
+msgstr "Connectez-vous avec un compte administrateur de ce site et réessayez."
 
 #: includes/class-oauth.php:418
 msgid "Only an administrator can connect an assistant."
-msgstr ""
+msgstr "Seul un administrateur peut connecter un assistant."
 
 #: includes/class-oauth.php:431
 msgid "The assistant could not be connected"
-msgstr ""
+msgstr "L'assistant n'a pas pu être connecté"
 
 #: includes/class-oauth.php:498
 msgid "This site cannot offer the connector because it does not use HTTPS."
-msgstr ""
+msgstr "Ce site ne peut pas proposer le connecteur, car il n'utilise pas HTTPS."
 
 #: includes/class-oauth.php:502
 msgid "This app is not registered with this site. Remove the connector in the app and add it again."
-msgstr ""
+msgstr "Cette application n'est pas enregistrée sur ce site. Supprimez le connecteur dans l'application et ajoutez-le à nouveau."
 
 #: includes/class-oauth.php:505
 msgid "The app sent an unexpected return address. Remove the connector in the app and add it again."
-msgstr ""
+msgstr "L'application a envoyé une adresse de retour inattendue. Supprimez le connecteur dans l'application et ajoutez-le à nouveau."
 
 #: includes/class-oauth.php:538
 msgid "The connection could not start"
-msgstr ""
+msgstr "La connexion n'a pas pu démarrer"
 
 #: includes/class-oauth.php:1167
 #. translators: 1: app name, e.g. "Claude". 2: site name.
 #, php-format
 msgid "%1$s wants to connect to %2$s"
-msgstr ""
+msgstr "%1$s souhaite se connecter à %2$s"
 
 #: includes/class-oauth.php:1170
-msgid "It will be able to read the site and make changes within the limits you set in Pressley → Permissions. Every change is copied first, logged and can be undone."
-msgstr ""
+msgid "It will be able to read the site and make changes within the limits you set in Nexe Pressley → Permissions. Every change is copied first, logged and can be undone."
+msgstr "Il pourra lire le site et le modifier dans les limites que vous définissez dans Nexe Pressley → Autorisations. Chaque modification est copiée au préalable, journalisée et peut être annulée."
 
 #: includes/class-oauth.php:1172
 msgid "It works as the Pressley assistant, not with your account."
-msgstr ""
+msgstr "Il agit en tant qu'assistant Pressley, pas avec votre compte."
 
 #: includes/class-oauth.php:1174
 msgid "It gets every Pressley tool. What it may actually touch is what you allow in Permissions."
-msgstr ""
+msgstr "Il dispose de tous les outils Pressley. Ce qu'il peut réellement modifier est ce que vous autorisez dans Autorisations."
 
 #: includes/class-oauth.php:1176
 msgid "You can disconnect it at any time in Pressley."
-msgstr ""
+msgstr "Vous pouvez le déconnecter à tout moment dans Pressley."
 
 #: includes/class-oauth.php:1178
 msgid "Apps that are already connected keep working."
-msgstr ""
+msgstr "Les applications déjà connectées continuent de fonctionner."
 
 #: includes/class-oauth.php:1184
 #. translators: 1: user name. 2: web address the app returns to, e.g. "claude.ai".
 #, php-format
 msgid "Signed in as %1$s · you will return to %2$s"
-msgstr ""
+msgstr "Connecté en tant que %1$s · vous reviendrez sur %2$s"
 
 #: includes/class-oauth.php:1188
 #: src/components/permissions-card.js:156
@@ -713,1142 +713,1141 @@ msgstr ""
 #: src/views/changes.js:178
 #: src/views/changes.js:380
 msgid "Cancel"
-msgstr ""
+msgstr "Annuler"
 
 #: includes/class-oauth.php:1189
 msgid "Authorize"
-msgstr ""
+msgstr "Autoriser"
 
 #: includes/class-recorder.php:193
 msgid "The change log is not available, so nothing was changed."
-msgstr ""
+msgstr "Le journal des modifications n'est pas disponible, rien n'a donc été modifié."
 
 #: includes/class-recorder.php:212
 msgid "The change could not be completed. Anything already modified was put back."
-msgstr ""
+msgstr "La modification n'a pas pu être menée à bien. Tout ce qui avait déjà été modifié a été remis en l'état."
 
 #: includes/class-recorder.php:309
 #: includes/class-recorder.php:416
 msgid "On this site the owner reviews every change before it goes live, and a file added to the media library is public as soon as it is stored, so it cannot wait for review. Nothing was added. Ask the site owner to add the file in Media → Add New, then use its media ID."
-msgstr ""
+msgstr "Sur ce site, le propriétaire relit chaque modification avant sa mise en ligne, et un fichier ajouté à la médiathèque est public dès son enregistrement ; il ne peut donc pas attendre la relecture. Rien n'a été ajouté. Demandez au propriétaire du site d'ajouter le fichier dans Médias → Ajouter, puis utilisez son identifiant."
 
 #: includes/class-recorder.php:318
 #. translators: %s: tool name, e.g. "pressley/language-set".
 #, php-format
 msgid "On this site the owner reviews every change before it goes live, and changes made with %s cannot be held back for review, so it was not run and nothing was changed. Ask the site owner to make this change in the dashboard."
-msgstr ""
+msgstr "Sur ce site, le propriétaire relit chaque modification avant sa mise en ligne, et celles faites avec %s ne peuvent pas être retenues pour relecture ; l'outil n'a donc pas été exécuté et rien n'a été modifié. Demandez au propriétaire du site de faire cette modification dans le tableau de bord."
 
 #: includes/class-recorder.php:581
 #. translators: %s: ability name, e.g. "elementor/update-element".
 #, php-format
 msgid "On this site the owner reviews every change before it goes live, and changes made with %s cannot be held back for review, so it was not run and nothing was changed. Use the Pressley tools for this instead."
-msgstr ""
+msgstr "Sur ce site, le propriétaire relit chaque modification avant sa mise en ligne, et celles faites avec %s ne peuvent pas être retenues pour relecture ; l'outil n'a donc pas été exécuté et rien n'a été modifié. Utilisez plutôt les outils Pressley."
 
 #: includes/class-recorder.php:648
 #. translators: %s: tool name, e.g. "elementor/update-element".
 #, php-format
 msgid "Changed with %s"
-msgstr ""
+msgstr "Modifié avec %s"
 
 #: includes/class-recorder.php:648
 msgid "Changed outside Pressley tools"
-msgstr ""
+msgstr "Modifié en dehors des outils de Pressley"
 
 #: includes/class-snapshots.php:93
 msgid "This kind of item cannot be copied."
-msgstr ""
+msgstr "Ce type d'élément ne peut pas être copié."
 
 #: includes/class-snapshots.php:110
 #: includes/class-snapshots.php:127
 msgid "A copy could not be saved, so nothing was changed."
-msgstr ""
+msgstr "Impossible d'enregistrer une copie, rien n'a donc été modifié."
 
 #: includes/class-snapshots.php:209
 msgid "This kind of item cannot be restored."
-msgstr ""
+msgstr "Ce type d'élément ne peut pas être restauré."
 
 #: includes/class-snapshots.php:262
 #: includes/class-snapshots.php:445
 msgid "This item was deleted permanently and cannot be restored from here."
-msgstr ""
+msgstr "Cet élément a été supprimé définitivement et ne peut pas être restauré d'ici."
 
 #: includes/class-snapshots.php:328
 msgid "That product does not exist."
-msgstr ""
+msgstr "Ce produit n'existe pas."
 
 #: includes/class-snapshots.php:351
 msgid "This product no longer exists and cannot be restored from here."
-msgstr ""
+msgstr "Ce produit n'existe plus et ne peut pas être restauré d'ici."
 
 #: includes/class-snapshots.php:380
 msgid "This setting cannot be copied safely, so it was not changed."
-msgstr ""
+msgstr "Ce réglage ne peut pas être copié en toute sécurité, il n'a donc pas été modifié."
 
 #: includes/class-snapshots.php:427
 msgid "This field cannot be copied safely, so it was not changed."
-msgstr ""
+msgstr "Ce champ ne peut pas être copié en toute sécurité, il n'a donc pas été modifié."
 
 #: includes/rest/class-admin-controller.php:339
 msgid "That app is no longer connected."
-msgstr ""
+msgstr "Cette application n'est plus connectée."
 
 #: includes/rest/class-admin-controller.php:406
 msgid "You are not allowed to add images."
-msgstr ""
+msgstr "Vous n'êtes pas autorisé à ajouter des images."
 
 #: src/app.js:43
 msgid "Pressley could not load. Reload the page to try again."
-msgstr ""
+msgstr "Pressley n'a pas pu se charger. Rechargez la page pour réessayer."
 
 #: src/app.js:67
 #: src/views/changes.js:570
 msgid "Loading…"
-msgstr ""
+msgstr "Chargement…"
 
 #: src/components/brand.js:14
 msgid "The butler for your website"
-msgstr ""
+msgstr "Le majordome de votre site"
 
 #: src/components/permissions-card.js:31
 #: src/views/images.js:60
 #: src/views/permissions.js:33
 msgid "That could not be saved. Try again."
-msgstr ""
+msgstr "L'enregistrement a échoué. Réessayez."
 
 #: src/components/permissions-card.js:67
 msgid "What the assistant may touch"
-msgstr ""
+msgstr "Ce que l'assistant peut toucher"
 
 #: src/components/permissions-card.js:68
 msgid "Changes that are switched off are refused, and the assistant explains why."
-msgstr ""
+msgstr "Les modifications désactivées sont refusées, et l'assistant vous explique pourquoi."
 
 #: src/components/permissions-card.js:77
 msgid "This connection is in Light mode: only Content is available. Create a new access key in Full mode to use the other areas."
-msgstr ""
+msgstr "Cette connexion est en mode Léger : seul Contenu est disponible. Créez une nouvelle clé d'accès en mode Complet pour utiliser les autres zones."
 
 #: src/components/permissions-card.js:107
 msgid "Locked pages"
-msgstr ""
+msgstr "Pages verrouillées"
 
 #: src/components/permissions-card.js:108
 msgid "The assistant can never modify them."
-msgstr ""
+msgstr "L'assistant ne peut jamais les modifier."
 
 #: src/components/permissions-card.js:119
 #. translators: %s: page title.
 #, javascript-format
 msgid "Unlock “%s”"
-msgstr ""
+msgstr "Déverrouiller « %s »"
 
 #: src/components/permissions-card.js:134
 msgid "Add a page"
-msgstr ""
+msgstr "Ajouter une page"
 
 #: src/components/permissions-card.js:144
 msgid "Page to lock"
-msgstr ""
+msgstr "Page à verrouiller"
 
 #: src/components/revoke-card.js:25
 msgid "Connected apps"
-msgstr ""
+msgstr "Applications connectées"
 
 #: src/components/revoke-card.js:34
 #. translators: %s: relative time, e.g. "3 minutes ago".
 #, javascript-format
 msgid "last used %s"
-msgstr ""
+msgstr "dernière utilisation %s"
 
 #: src/components/revoke-card.js:39
 #. translators: %s: relative time, e.g. "3 minutes ago".
 #, javascript-format
 msgid "connected %s"
-msgstr ""
+msgstr "connectée %s"
 
 #: src/components/revoke-card.js:45
 msgid "Disconnect"
-msgstr ""
+msgstr "Déconnecter"
 
 #: src/components/revoke-card.js:69
 msgid "Access"
-msgstr ""
+msgstr "Accès"
 
 #: src/components/revoke-card.js:72
 msgid "Revoke access"
-msgstr ""
+msgstr "Révoquer l'accès"
 
 #: src/components/revoke-card.js:74
 msgid "The assistant stops seeing the site at once. The change log is kept."
-msgstr ""
+msgstr "L'assistant cesse immédiatement de voir le site. Le journal des modifications est conservé."
 
 #: src/components/revoke-card.js:77
 msgid "Revoke"
-msgstr ""
+msgstr "Révoquer"
 
 #: src/components/revoke-card.js:82
 msgid "Revoke the assistant’s access?"
-msgstr ""
+msgstr "Révoquer l'accès de l'assistant ?"
 
 #: src/components/revoke-card.js:87
 msgid "Its access key is deleted and every connected app is cut off now. To connect it again, go to Connection."
-msgstr ""
+msgstr "Sa clé d'accès est supprimée et toutes les applications connectées sont coupées immédiatement. Pour le reconnecter, allez dans Connexion."
 
 #: src/components/revoke-card.js:95
 msgid "Yes, revoke it"
-msgstr ""
+msgstr "Oui, le révoquer"
 
 #: src/components/ui.js:89
 msgid "Copied"
-msgstr ""
+msgstr "Copié"
 
 #: src/components/ui.js:89
 msgid "Copy"
-msgstr ""
+msgstr "Copier"
 
 #: src/components/ui.js:93
 msgid "Copied to the clipboard."
-msgstr ""
+msgstr "Copié dans le presse-papiers."
 
 #: src/utils.js:63
 #: src/views/changes.js:16
 msgid "Today"
-msgstr ""
+msgstr "Aujourd'hui"
 
 #: src/utils.js:65
 msgid "Yesterday"
-msgstr ""
+msgstr "Hier"
 
 #: src/utils.js:81
 #. translators: 1: day, e.g. "Today". 2: time, e.g. "10:42".
 #, javascript-format
 msgid "%1$s, %2$s"
-msgstr ""
+msgstr "%1$s, %2$s"
 
 #: src/utils.js:107
 msgid "just now"
-msgstr ""
+msgstr "à l'instant"
 
 #: src/utils.js:115
 msgid "Desktop, web or mobile"
-msgstr ""
+msgstr "Ordinateur, web ou mobile"
 
 #: src/utils.js:120
 msgid "With connectors enabled"
-msgstr ""
+msgstr "Avec les connecteurs activés"
 
 #: src/utils.js:125
 msgid "With your own API key"
-msgstr ""
+msgstr "Avec votre propre clé d'API"
 
 #: src/utils.js:129
 msgid "Local model"
-msgstr ""
+msgstr "Modèle local"
 
 #: src/utils.js:130
 msgid "Ollama or LM Studio, on your computer"
-msgstr ""
+msgstr "Ollama ou LM Studio, sur votre ordinateur"
 
 #: src/utils.js:134
 msgid "Another MCP client"
-msgstr ""
+msgstr "Un autre client MCP"
 
 #: src/utils.js:135
 msgid "Cursor, Claude Code and others"
-msgstr ""
+msgstr "Cursor, Claude Code et d'autres"
 
 #: src/utils.js:147
 #: src/utils.js:170
 msgid "Assistant"
-msgstr ""
+msgstr "Assistant"
 
 #: src/utils.js:160
 msgid "Email"
-msgstr ""
+msgstr "E-mail"
 
 #: src/utils.js:164
 msgid "Form"
-msgstr ""
+msgstr "Formulaire"
 
 #: src/utils.js:166
 msgid "Portal"
-msgstr ""
+msgstr "Portail"
 
 #: src/utils.js:168
 msgid "Dashboard"
-msgstr ""
+msgstr "Tableau de bord"
 
 #: src/utils.js:183
 msgid "Waiting for approval"
-msgstr ""
+msgstr "En attente d'approbation"
 
 #: src/utils.js:185
 msgid "Rejected"
-msgstr ""
+msgstr "Rejetée"
 
 #: src/utils.js:187
 msgid "Expired"
-msgstr ""
+msgstr "Expirée"
 
 #: src/utils.js:189
 msgid "Undone"
-msgstr ""
+msgstr "Annulée"
 
 #: src/utils.js:191
 msgid "Applied"
-msgstr ""
+msgstr "Appliquée"
 
 #: src/utils.js:206
 msgid "Change undone."
-msgstr ""
+msgstr "Modification annulée."
 
 #: src/utils.js:207
 msgid "The site shows the earlier version again."
-msgstr ""
+msgstr "Le site affiche de nouveau la version précédente."
 
 #: src/utils.js:211
 msgid "Change applied again."
-msgstr ""
+msgstr "Modification réappliquée."
 
 #: src/utils.js:212
 msgid "It is live again, and can still be undone from here."
-msgstr ""
+msgstr "Elle est de nouveau en ligne et peut toujours être annulée d'ici."
 
 #: src/utils.js:216
 msgid "Change approved."
-msgstr ""
+msgstr "Modification approuvée."
 
 #: src/utils.js:217
 msgid "It is live now, and can still be undone from here."
-msgstr ""
+msgstr "Elle est maintenant en ligne et peut toujours être annulée d'ici."
 
 #: src/utils.js:221
 msgid "Change rejected."
-msgstr ""
+msgstr "Modification rejetée."
 
 #: src/utils.js:222
 msgid "The site keeps the version from before."
-msgstr ""
+msgstr "Le site conserve la version précédente."
 
 #: src/utils.js:240
 msgid "Texts, pages, posts, images and menus"
-msgstr ""
+msgstr "Textes, pages, articles, images et menus"
 
 #: src/utils.js:245
 msgid "Templates, header, footer, colours and fonts. Tried on staging first."
-msgstr ""
+msgstr "Modèles, en-tête, pied de page, couleurs et polices. Testés d'abord sur une copie de test."
 
 #: src/utils.js:253
 msgid "Products, prices and stock. Orders can only be consulted."
-msgstr ""
+msgstr "Produits, prix et stock. Les commandes peuvent seulement être consultées."
 
 #: src/utils.js:261
 msgid "Clearing caches, and tools other plugins add"
-msgstr ""
+msgstr "Vider le cache, et les outils ajoutés par d'autres extensions"
 
 #: src/views/changes.js:15
 msgid "All"
-msgstr ""
+msgstr "Toutes"
 
 #: src/views/changes.js:17
 msgid "This week"
-msgstr ""
+msgstr "Cette semaine"
 
 #: src/views/changes.js:38
 msgid "Now"
-msgstr ""
+msgstr "Maintenant"
 
 #: src/views/changes.js:42
 #: src/views/changes.js:284
 msgid "Proposed"
-msgstr ""
+msgstr "Proposé"
 
 #: src/views/changes.js:51
 #. translators: %d: number of other places that change.
 #, javascript-format
 msgid "And %d more place in this field."
 msgid_plural "And %d more places in this field."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Et %d autre endroit dans ce champ."
+msgstr[1] "Et %d autres endroits dans ce champ."
 
 #: src/views/changes.js:70
 #: src/views/changes.js:71
 msgid "What approving changes"
-msgstr ""
+msgstr "Ce que l'approbation change"
 
 #: src/views/changes.js:74
 msgid "The visible text stays the same: only the markup, links or settings change. Check them below before you approve."
-msgstr ""
+msgstr "Le texte visible reste le même : seuls le balisage, les liens ou les réglages changent. Vérifiez-les ci-dessous avant d'approuver."
 
 #: src/views/changes.js:82
 msgid "New or changed links"
-msgstr ""
+msgstr "Liens nouveaux ou modifiés"
 
 #: src/views/changes.js:94
 msgid "Links that disappear"
-msgstr ""
+msgstr "Liens qui disparaissent"
 
 #: src/views/changes.js:111
 msgid "New"
-msgstr ""
+msgstr "Nouveau"
 
 #: src/views/changes.js:136
 msgid "Waiting for your approval. The site still shows the version from before."
-msgstr ""
+msgstr "En attente de votre approbation. Le site affiche encore la version précédente."
 
 #: src/views/changes.js:147
 msgid "Approve and publish"
-msgstr ""
+msgstr "Approuver et publier"
 
 #: src/views/changes.js:150
 msgid "Reject"
-msgstr ""
+msgstr "Rejeter"
 
 #: src/views/changes.js:154
 msgid "View the live page"
-msgstr ""
+msgstr "Voir la page en ligne"
 
 #: src/views/changes.js:161
 msgid "Confirm rejection"
-msgstr ""
+msgstr "Confirmer le rejet"
 
 #: src/views/changes.js:163
 msgid "Reject this change? It will never go live, and anything it created (a draft page, a menu item) is removed, unless you have edited it since."
-msgstr ""
+msgstr "Rejeter cette modification ? Elle ne sera jamais mise en ligne et tout ce qu'elle a créé (un brouillon de page, un élément de menu) sera supprimé, sauf si vous l'avez modifié depuis."
 
 #: src/views/changes.js:175
 msgid "Yes, reject it"
-msgstr ""
+msgstr "Oui, la rejeter"
 
 #: src/views/changes.js:201
 msgid "This change could not be loaded."
-msgstr ""
+msgstr "Impossible de charger cette modification."
 
 #: src/views/changes.js:217
 #: src/views/changes.js:494
 msgid "That did not work. Try again."
-msgstr ""
+msgstr "Cela n'a pas fonctionné. Réessayez."
 
 #: src/views/changes.js:226
 #: src/views/changes.js:258
 msgid "Change details"
-msgstr ""
+msgstr "Détails de la modification"
 
 #: src/views/changes.js:238
 msgid "Not needed for this kind of change"
-msgstr ""
+msgstr "Inutile pour ce type de modification"
 
 #: src/views/changes.js:243
 #. translators: %s: date, e.g. "3 December, 10:42".
 #, javascript-format
 msgid "The proposal is kept until %s"
-msgstr ""
+msgstr "La proposition est conservée jusqu'au %s"
 
 #: src/views/changes.js:246
 msgid "The proposal is kept until you decide"
-msgstr ""
+msgstr "La proposition est conservée jusqu'à votre décision"
 
 #: src/views/changes.js:248
 msgid "Not kept: this change never went live"
-msgstr ""
+msgstr "Non conservée : cette modification n'a jamais été mise en ligne"
 
 #: src/views/changes.js:252
 #. translators: %d: number of days.
 #, javascript-format
 msgid "Kept for %d day"
 msgid_plural "Kept for %d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Conservée %d jour"
+msgstr[1] "Conservée %d jours"
 
 #: src/views/changes.js:266
 msgid "Title written by the assistant. Check what really changes below."
-msgstr ""
+msgstr "Titre rédigé par l'assistant. Vérifiez ci-dessous ce qui change réellement."
 
 #: src/views/changes.js:279
 msgid "Before"
-msgstr ""
+msgstr "Avant"
 
 #: src/views/changes.js:284
 msgid "After"
-msgstr ""
+msgstr "Après"
 
 #: src/views/changes.js:296
 msgid "Where"
-msgstr ""
+msgstr "Où"
 
 #: src/views/changes.js:302
 msgid "Asked by"
-msgstr ""
+msgstr "Demandé par"
 
 #: src/views/changes.js:308
 msgid "Review"
-msgstr ""
+msgstr "Relire"
 
 #: src/views/changes.js:309
 msgid "Went live without review: this kind of change cannot be held back."
-msgstr ""
+msgstr "Mise en ligne sans relecture : ce type de modification ne peut pas être retenu."
 
 #: src/views/changes.js:314
 msgid "Kept"
-msgstr ""
+msgstr "Conservé"
 
 #: src/views/changes.js:316
 msgid "What this proposal created was kept, because it was edited or used after it was proposed."
-msgstr ""
+msgstr "Ce que cette proposition avait créé a été conservé, car cela a été modifié ou utilisé après la proposition."
 
 #: src/views/changes.js:323
 msgid "Approved"
-msgstr ""
+msgstr "Approuvée"
 
 #: src/views/changes.js:323
 msgid "Decided"
-msgstr ""
+msgstr "Décidée"
 
 #: src/views/changes.js:343
 msgid "This change was rejected. The site keeps the version from before."
-msgstr ""
+msgstr "Cette modification a été rejetée. Le site conserve la version précédente."
 
 #: src/views/changes.js:344
 msgid "Nobody approved this change in time, so it expired. The site keeps the version from before."
-msgstr ""
+msgstr "Personne n'a approuvé cette modification à temps, elle a donc expiré. Le site conserve la version précédente."
 
 #: src/views/changes.js:350
 msgid "Undo this change"
-msgstr ""
+msgstr "Annuler cette modification"
 
 #: src/views/changes.js:353
 msgid "View the page"
-msgstr ""
+msgstr "Voir la page"
 
 #: src/views/changes.js:360
 msgid "Confirm undo"
-msgstr ""
+msgstr "Confirmer l'annulation"
 
 #: src/views/changes.js:363
 msgid "The version from before this change will be restored. Later changes are not touched."
-msgstr ""
+msgstr "La version d'avant cette modification sera restaurée. Les modifications ultérieures ne sont pas touchées."
 
 #: src/views/changes.js:366
 #. translators: %d: number of later changes.
 #, javascript-format
 msgid "The version from before this change will be restored. %d later change to the same place will be undone too."
 msgid_plural "The version from before this change will be restored. %d later changes to the same place will be undone too."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "La version d'avant cette modification sera restaurée. %d modification ultérieure au même endroit sera aussi annulée."
+msgstr[1] "La version d'avant cette modification sera restaurée. %d modifications ultérieures au même endroit seront aussi annulées."
 
 #: src/views/changes.js:377
 msgid "Yes, undo it"
-msgstr ""
+msgstr "Oui, l'annuler"
 
 #: src/views/changes.js:391
 msgid "This change is undone. The site shows the earlier version."
-msgstr ""
+msgstr "Cette modification est annulée. Le site affiche la version précédente."
 
 #: src/views/changes.js:395
 #: src/views/changes.js:415
 msgid "Apply it again"
-msgstr ""
+msgstr "La réappliquer"
 
 #: src/views/changes.js:460
 msgid "The change log could not be loaded."
-msgstr ""
+msgstr "Impossible de charger le journal des modifications."
 
 #: src/views/changes.js:499
 msgid "No changes yet"
-msgstr ""
+msgstr "Aucune modification pour l'instant"
 
 #: src/views/changes.js:500
 msgid "When your assistant changes something on the site, it will appear here with the version from before."
-msgstr ""
+msgstr "Quand votre assistant modifiera quelque chose sur le site, cela apparaîtra ici avec la version d'avant."
 
 #: src/views/changes.js:503
 msgid "Nothing is waiting for approval"
-msgstr ""
+msgstr "Rien n'attend d'approbation"
 
 #: src/views/changes.js:504
 msgid "Changes the assistant proposes wait here until you approve or reject them."
-msgstr ""
+msgstr "Les modifications proposées par l'assistant attendent ici que vous les approuviez ou les rejetiez."
 
 #: src/views/changes.js:506
 msgid "Nothing matches"
-msgstr ""
+msgstr "Aucun résultat"
 
 #: src/views/changes.js:507
 msgid "Try another period or a different word."
-msgstr ""
+msgstr "Essayez une autre période ou un autre mot."
 
 #: src/views/changes.js:514
 msgid "Everything the assistant has changed, with a copy of each earlier version."
-msgstr ""
+msgstr "Tout ce que l'assistant a modifié, avec une copie de chaque version précédente."
 
 #: src/views/changes.js:517
 msgid "Period"
-msgstr ""
+msgstr "Période"
 
 #: src/views/changes.js:539
 #. translators: %d: number of changes waiting for approval.
 #, javascript-format
 msgid "%d waiting for approval"
 msgid_plural "%d waiting for approval"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d en attente d'approbation"
+msgstr[1] "%d en attente d'approbation"
 
 #: src/views/changes.js:545
 msgid "Search the change log"
-msgstr ""
+msgstr "Rechercher dans le journal des modifications"
 
 #: src/views/changes.js:551
 msgid "Search for a change or a page"
-msgstr ""
+msgstr "Rechercher une modification ou une page"
 
 #: src/views/changes.js:588
 msgid "Changes"
-msgstr ""
+msgstr "Modifications"
 
 #: src/views/changes.js:609
 msgid "Show older changes"
-msgstr ""
+msgstr "Afficher les modifications plus anciennes"
 
 #: src/views/connect.js:34
 #: src/views/connect.js:35
 msgid "Choose the assistant"
-msgstr ""
+msgstr "Choisir l'assistant"
 
 #: src/views/connect.js:34
 #: src/views/connect.js:314
 msgid "Create an access key"
-msgstr ""
+msgstr "Créer une clé d'accès"
 
 #: src/views/connect.js:34
 #: src/views/connect.js:35
 msgid "Connect"
-msgstr ""
+msgstr "Connecter"
 
 #: src/views/connect.js:77
 msgid "Test the connection"
-msgstr ""
+msgstr "Tester la connexion"
 
 #: src/views/connect.js:80
 msgid "Check that the assistant can see the site before you start."
-msgstr ""
+msgstr "Vérifiez que l'assistant voit bien le site avant de commencer."
 
 #: src/views/connect.js:83
 msgid "Connected. Try asking it: “Change the lunch menu price to 16 €”."
-msgstr ""
+msgstr "Connecté. Essayez de lui demander : « Passe le prix du menu du midi à 16 € »."
 
 #: src/views/connect.js:90
 #. translators: %s: assistant name.
 #, javascript-format
 msgid "%s has not reached the site yet. Finish the step above, ask it to “detect my site”, then test again."
-msgstr ""
+msgstr "%s n'a pas encore atteint le site. Terminez l'étape précédente, demandez-lui « détecte mon site », puis testez de nouveau."
 
 #: src/views/connect.js:153
 msgid "This site’s server removes the sign-in header (Authorization) before it reaches WordPress, so the assistant will not be able to stay connected. Ask your hosting provider to pass it on."
-msgstr ""
+msgstr "Le serveur de ce site supprime l'en-tête de connexion (Authorization) avant qu'il n'atteigne WordPress ; l'assistant ne pourra donc pas rester connecté. Demandez à votre hébergeur de le transmettre."
 
 #: src/views/connect.js:157
 msgid "Something on this site (the server or a security plugin) blocks the addresses the assistant needs: /.well-known/ and /wp-json/pressley/. Ask your hosting provider to allow them, or the connection will fail."
-msgstr ""
+msgstr "Quelque chose sur ce site (le serveur ou une extension de sécurité) bloque les adresses dont l'assistant a besoin : /.well-known/ et /wp-json/pressley/. Demandez à votre hébergeur de les autoriser, sinon la connexion échouera."
 
 #: src/views/connect.js:177
 msgid "In ChatGPT, open Settings → Apps and turn on developer mode in the advanced settings."
-msgstr ""
+msgstr "Dans ChatGPT, ouvrez Paramètres → Applications et activez le mode développeur dans les paramètres avancés."
 
 #: src/views/connect.js:178
 msgid "Create an app, name it Pressley and paste the address."
-msgstr ""
+msgstr "Créez une application, nommez-la Pressley et collez l'adresse."
 
 #: src/views/connect.js:179
 msgid "Connect it. A WordPress window opens: check that it is your site and click Authorize."
-msgstr ""
+msgstr "Connectez-la. Une fenêtre WordPress s'ouvre : vérifiez qu'il s'agit de votre site et cliquez sur Autoriser."
 
 #: src/views/connect.js:183
 msgid "In Claude, open Settings → Connectors."
-msgstr ""
+msgstr "Dans Claude, ouvrez Paramètres → Connecteurs."
 
 #: src/views/connect.js:184
 msgid "Choose “Add custom connector”, name it Pressley and paste the address."
-msgstr ""
+msgstr "Choisissez « Ajouter un connecteur personnalisé », nommez-le Pressley et collez l'adresse."
 
 #: src/views/connect.js:185
 msgid "Click Connect. A WordPress window opens: check that it is your site and click Authorize."
-msgstr ""
+msgstr "Cliquez sur Connecter. Une fenêtre WordPress s'ouvre : vérifiez qu'il s'agit de votre site et cliquez sur Autoriser."
 
 #: src/views/connect.js:216
 msgid "The access could not be created. Try again."
-msgstr ""
+msgstr "Impossible de créer l'accès. Réessayez."
 
 #: src/views/connect.js:232
 #: src/views/home.js:30
 msgid "Connect your AI assistant"
-msgstr ""
+msgstr "Connectez votre assistant IA"
 
 #: src/views/connect.js:233
 msgid "Pressley connects your assistant to the site in a few steps. Every change is logged and can be undone."
-msgstr ""
+msgstr "Pressley connecte votre assistant au site en quelques étapes. Chaque modification est journalisée et peut être annulée."
 
 #: src/views/connect.js:250
 msgid "Which assistant do you use?"
-msgstr ""
+msgstr "Quel assistant utilisez-vous ?"
 
 #: src/views/connect.js:252
 msgid "It works with your own key or with a model on your computer."
-msgstr ""
+msgstr "Cela fonctionne avec votre propre clé ou avec un modèle sur votre ordinateur."
 
 #: src/views/connect.js:275
 #: src/views/connect.js:381
 #. translators: %s: assistant name, e.g. "Claude".
 #, javascript-format
 msgid "Connect it to %s"
-msgstr ""
+msgstr "Le connecter à %s"
 
 #: src/views/connect.js:282
 #. translators: %s: assistant name, e.g. "Claude".
 #, javascript-format
 msgid "Copy this address and add it to %s as a connector. It works on the web, the desktop app and mobile, and there is no code to paste."
-msgstr ""
+msgstr "Copiez cette adresse et ajoutez-la à %s comme connecteur. Cela fonctionne sur le web, dans l'application de bureau et sur mobile, sans aucun code à coller."
 
 #: src/views/connect.js:292
 #: src/views/connect.js:441
 msgid "Connector address"
-msgstr ""
+msgstr "Adresse du connecteur"
 
 #: src/views/connect.js:305
 msgid "Use an access key instead (Claude Code, Cursor, local models)"
-msgstr ""
+msgstr "Utiliser une clé d'accès à la place (Claude Code, Cursor, modèles locaux)"
 
 #: src/views/connect.js:319
 #. translators: %s: what was detected, e.g. "Elementor and WooCommerce".
 #, javascript-format
 msgid "We detected <strong>%s</strong> on this site."
-msgstr ""
+msgstr "Nous avons détecté <strong>%s</strong> sur ce site."
 
 #: src/views/connect.js:328
 msgid "Full (recommended)"
-msgstr ""
+msgstr "Complet (recommandé)"
 
 #: src/views/connect.js:329
 msgid "Every tool, including the store when you allow it. Uses this plugin, which you already have installed."
-msgstr ""
+msgstr "Tous les outils, y compris la boutique quand vous l'autorisez. Utilise cette extension, déjà installée."
 
 #: src/views/connect.js:337
 #: src/views/home.js:100
 msgid "Light"
-msgstr ""
+msgstr "Léger"
 
 #: src/views/connect.js:338
 msgid "Only content, media and menus. It cannot edit the store."
-msgstr ""
+msgstr "Uniquement le contenu, les médias et les menus. Il ne peut pas modifier la boutique."
 
 #: src/views/connect.js:348
 msgid "An assistant is already connected. A new access key replaces the current one, which stops working at once."
-msgstr ""
+msgstr "Un assistant est déjà connecté. Une nouvelle clé d'accès remplace l'actuelle, qui cesse aussitôt de fonctionner."
 
 #: src/views/connect.js:356
 msgid "This site cannot create secure access keys because it does not use HTTPS. Ask your hosting provider to enable it."
-msgstr ""
+msgstr "Ce site ne peut pas créer de clés d'accès sécurisées, car il n'utilise pas HTTPS. Demandez à votre hébergeur de l'activer."
 
 #: src/views/connect.js:364
 msgid "You can limit what the assistant may touch in <a>Permissions</a>. Access can be revoked at any time."
-msgstr ""
+msgstr "Vous pouvez limiter ce que l'assistant peut toucher dans <a>Autorisations</a>. L'accès peut être révoqué à tout moment."
 
 #: src/views/connect.js:386
 msgid "Choose whichever suits you. There is no file to edit by hand."
-msgstr ""
+msgstr "Choisissez ce qui vous convient. Aucun fichier à modifier à la main."
 
 #: src/views/connect.js:391
 msgid "The connection code below works like a password and is shown only this once. Keep this page open until you have finished."
-msgstr ""
+msgstr "Le code de connexion ci-dessous fonctionne comme un mot de passe et n'est affiché que cette fois-ci. Gardez cette page ouverte jusqu'à ce que vous ayez terminé."
 
 #: src/views/connect.js:400
 msgid "On your computer"
-msgstr ""
+msgstr "Sur votre ordinateur"
 
 #: src/views/connect.js:402
 msgid "Add this configuration to your assistant. The access is already inside it."
-msgstr ""
+msgstr "Ajoutez cette configuration à votre assistant. L'accès y est déjà inclus."
 
 #: src/views/connect.js:407
 msgid "Connection code"
-msgstr ""
+msgstr "Code de connexion"
 
 #: src/views/connect.js:413
 msgid "Download the configuration file"
-msgstr ""
+msgstr "Télécharger le fichier de configuration"
 
 #: src/views/connect.js:419
 msgid "Command for Claude Code"
-msgstr ""
+msgstr "Commande pour Claude Code"
 
 #: src/views/connect.js:428
 msgid "In the browser or on mobile"
-msgstr ""
+msgstr "Dans le navigateur ou sur mobile"
 
 #: src/views/connect.js:431
 msgid "Simpler: add this address as a connector. It needs no code."
-msgstr ""
+msgstr "Plus simple : ajoutez cette adresse comme connecteur. Aucun code n'est nécessaire."
 
 #: src/views/connect.js:432
 msgid "Needs a connector address, which comes with the managed service. Ask Nexe to enable it for this site."
-msgstr ""
+msgstr "Nécessite une adresse de connecteur, fournie avec le service géré. Demandez à Nexe de l'activer pour ce site."
 
 #: src/views/connect.js:456
 msgid "Back"
-msgstr ""
+msgstr "Retour"
 
 #: src/views/connect.js:461
 msgid "Continue"
-msgstr ""
+msgstr "Continuer"
 
 #: src/views/connect.js:464
 msgid "Create the access key"
-msgstr ""
+msgstr "Créer la clé d'accès"
 
 #: src/views/connect.js:467
 msgid "Done — see the change log"
-msgstr ""
+msgstr "Terminé ! Voir le journal des modifications"
 
 #: src/views/home.js:31
 msgid "Three steps and your assistant can update this site for you. Every change is logged and can be undone."
-msgstr ""
+msgstr "En trois étapes, votre assistant pourra mettre à jour ce site pour vous. Chaque modification est enregistrée et peut être annulée."
 
 #: src/views/home.js:36
 msgid "All in order"
-msgstr ""
+msgstr "Tout est en ordre"
 
 #: src/views/home.js:37
 msgid "The assistant is connected and works within the limits you set here."
-msgstr ""
+msgstr "L'assistant est connecté et travaille dans les limites que vous fixez ici."
 
 #: src/views/home.js:39
 msgid "Access revoked"
-msgstr ""
+msgstr "Accès révoqué"
 
 #: src/views/home.js:40
 msgid "The assistant cannot see this site. You can connect it again whenever you like."
-msgstr ""
+msgstr "L'assistant ne peut pas voir ce site. Vous pouvez le reconnecter quand vous le souhaitez."
 
 #: src/views/home.js:43
 msgid "Not connected"
-msgstr ""
+msgstr "Non connecté"
 
 #: src/views/home.js:44
 msgid "No assistant has access"
-msgstr ""
+msgstr "Aucun assistant n'a accès"
 
 #: src/views/home.js:46
 msgid "Active"
-msgstr ""
+msgstr "Active"
 
 #: src/views/home.js:49
 #. translators: 1: assistant name, e.g. "Claude". 2: relative time, e.g. "3 days ago".
 #, javascript-format
 msgid "%1$s, connected %2$s"
-msgstr ""
+msgstr "%1$s, connecté %2$s"
 
 #: src/views/home.js:54
 msgid "Revoked"
-msgstr ""
+msgstr "Révoquée"
 
 #: src/views/home.js:63
 #. translators: 1: number of undone changes. 2: relative time of the last change, e.g. "12 minutes ago".
 #, javascript-format
 msgid "%1$d undone · last change %2$s"
 msgid_plural "%1$d undone · last change %2$s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1$d annulée · dernière modification %2$s"
+msgstr[1] "%1$d annulées · dernière modification %2$s"
 
 #: src/views/home.js:67
 msgid "Nothing yet"
-msgstr ""
+msgstr "Rien pour l'instant"
 
 #: src/views/home.js:71
 #. translators: %d: number of changes waiting for the owner's approval.
 #, javascript-format
 msgid "%d waiting for your approval"
 msgid_plural "%d waiting for your approval"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d en attente de votre approbation"
+msgstr[1] "%d en attente de votre approbation"
 
 #: src/views/home.js:84
 msgid "See the change log"
-msgstr ""
+msgstr "Voir le journal des modifications"
 
 #: src/views/home.js:99
 msgid "Mode"
-msgstr ""
+msgstr "Mode"
 
 #: src/views/home.js:100
 msgid "Full"
-msgstr ""
+msgstr "Complet"
 
 #: src/views/home.js:103
 msgid "Content, media and menus only"
-msgstr ""
+msgstr "Contenu, médias et menus uniquement"
 
 #: src/views/home.js:104
 msgid "All tools available"
-msgstr ""
+msgstr "Tous les outils disponibles"
 
 #: src/views/home.js:108
 msgid "Builder detected"
-msgstr ""
+msgstr "Constructeur détecté"
 
 #: src/views/home.js:110
 msgid "with WooCommerce"
-msgstr ""
+msgstr "avec WooCommerce"
 
 #: src/views/home.js:113
 msgid "This month"
-msgstr ""
+msgstr "Ce mois-ci"
 
 #: src/views/home.js:116
 #. translators: %d: number of changes.
 #, javascript-format
 msgid "%d change"
 msgid_plural "%d changes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d modification"
+msgstr[1] "%d modifications"
 
 #: src/views/images.js:14
 msgid "Landscape (3:2)"
-msgstr ""
+msgstr "Paysage (3:2)"
 
 #: src/views/images.js:15
 msgid "Square"
-msgstr ""
+msgstr "Carré"
 
 #: src/views/images.js:16
 msgid "Portrait (2:3)"
-msgstr ""
+msgstr "Portrait (2:3)"
 
 #: src/views/images.js:17
 msgid "Wide banner (16:9)"
-msgstr ""
+msgstr "Bannière large (16:9)"
 
 #: src/views/images.js:57
 #: src/views/permissions.js:30
 msgid "Saved."
-msgstr ""
+msgstr "Enregistré."
 
 #: src/views/images.js:75
 msgid "The image could not be created. Try again."
-msgstr ""
+msgstr "Impossible de créer l'image. Réessayez."
 
 #: src/views/images.js:84
 msgid "Create images from a description and save them to your media library. Your assistant can do it for you too."
-msgstr ""
+msgstr "Créez des images à partir d'une description et enregistrez-les dans votre médiathèque. Votre assistant peut aussi le faire pour vous."
 
 #: src/views/images.js:91
 msgid "Create an image"
-msgstr ""
+msgstr "Créer une image"
 
 #: src/views/images.js:96
 #. translators: 1: images created this month. 2: monthly limit.
 #, javascript-format
 msgid "%1$d of %2$d images used this month."
-msgstr ""
+msgstr "%1$d images utilisées sur %2$d ce mois-ci."
 
 #: src/views/images.js:100
 msgid "Connect an image service below to start."
-msgstr ""
+msgstr "Pour commencer, connectez un service d'images ci-dessous."
 
 #: src/views/images.js:110
 msgid "What should the image show?"
-msgstr ""
+msgstr "Que doit montrer l'image ?"
 
 #: src/views/images.js:111
 msgid "Describe the subject, the place and the style. English usually gives the best results."
-msgstr ""
+msgstr "Décrivez le sujet, le lieu et le style. L'anglais donne généralement les meilleurs résultats."
 
 #: src/views/images.js:112
 msgid "For example: a cosy mountain restaurant dining room decorated for Christmas, warm light, photo"
-msgstr ""
+msgstr "Par exemple : la salle chaleureuse d'un restaurant de montagne décorée pour Noël, lumière chaude, photo"
 
 #: src/views/images.js:122
 msgid "Shape"
-msgstr ""
+msgstr "Format"
 
 #: src/views/images.js:132
 msgid "What the image shows, for people who cannot see it."
-msgstr ""
+msgstr "Ce que montre l'image, pour les personnes qui ne peuvent pas la voir."
 
 #: src/views/images.js:144
 msgid "Creating… this can take a minute"
-msgstr ""
+msgstr "Création en cours… cela peut prendre une minute"
 
 #: src/views/images.js:144
 msgid "Create the image"
-msgstr ""
+msgstr "Créer l'image"
 
 #: src/views/images.js:151
 msgid "Saved to your media library."
-msgstr ""
+msgstr "Enregistrée dans votre médiathèque."
 
 #: src/views/images.js:152
 msgid "Open it in the media library"
-msgstr ""
+msgstr "L'ouvrir dans la médiathèque"
 
 #: src/views/images.js:159
 msgid "Image service"
-msgstr ""
+msgstr "Service d'images"
 
 #: src/views/images.js:160
 msgid "You use your own account with the service, and pay it directly for what you create."
-msgstr ""
+msgstr "Vous utilisez votre propre compte auprès du service et vous le payez directement pour ce que vous créez."
 
 #: src/views/images.js:171
 msgid "Service"
-msgstr ""
+msgstr "Service"
 
 #: src/views/images.js:174
 msgid "None (image creation off)"
-msgstr ""
+msgstr "Aucun (création d'images désactivée)"
 
 #: src/views/images.js:184
 msgid "Images are created by the AI service connected to WordPress itself, with the account set up there."
-msgstr ""
+msgstr "Les images sont créées par le service d'IA connecté à WordPress lui-même, avec le compte configuré là-bas."
 
 #: src/views/images.js:194
 msgid "Model"
-msgstr ""
+msgstr "Modèle"
 
 #: src/views/images.js:199
 #. translators: %s: model name.
 #, javascript-format
 msgid "Leave empty to use %s."
-msgstr ""
+msgstr "Laissez vide pour utiliser %s."
 
 #: src/views/images.js:202
 msgid "The model name your service expects."
-msgstr ""
+msgstr "Le nom du modèle attendu par votre service."
 
 #: src/views/images.js:213
 msgid "API address"
-msgstr ""
+msgstr "Adresse de l'API"
 
 #: src/views/images.js:214
 msgid "The https:// address of an OpenAI-compatible images API, e.g. https://api.example.com/v1"
-msgstr ""
+msgstr "L'adresse https:// d'une API d'images compatible avec OpenAI, par ex. https://api.example.com/v1"
 
 #: src/views/images.js:225
 msgid "API key"
-msgstr ""
+msgstr "Clé d'API"
 
 #: src/views/images.js:229
 msgid "Set in wp-config.php (PRESSLEY_IMAGE_API_KEY)."
-msgstr ""
+msgstr "Définie dans wp-config.php (PRESSLEY_IMAGE_API_KEY)."
 
 #: src/views/images.js:232
 msgid "A key is saved. Type a new one to replace it. It is stored encrypted and never shown again."
-msgstr ""
+msgstr "Une clé est enregistrée. Saisissez-en une nouvelle pour la remplacer. Elle est stockée chiffrée et ne sera plus jamais affichée."
 
 #: src/views/images.js:236
 msgid "Paste the key from <a>your account with the service</a>. It is stored encrypted and never shown again."
-msgstr ""
+msgstr "Collez la clé de <a>votre compte auprès du service</a>. Elle est stockée chiffrée et ne sera plus jamais affichée."
 
 #: src/views/images.js:240
 msgid "It is stored encrypted and never shown again."
-msgstr ""
+msgstr "Elle est stockée chiffrée et ne sera plus jamais affichée."
 
 #: src/views/images.js:252
 msgid "Images allowed per month"
-msgstr ""
+msgstr "Images autorisées par mois"
 
 #: src/views/images.js:253
 msgid "A ceiling on what you and the assistant can create, to keep the cost under control. 0 means no limit."
-msgstr ""
+msgstr "Un plafond pour ce que vous et l'assistant pouvez créer, afin de maîtriser le coût. 0 signifie aucune limite."
 
 #: src/views/images.js:259
 msgid "When an image is created, its description is sent to the service you chose. Nothing else from your site is shared."
-msgstr ""
+msgstr "Quand une image est créée, sa description est envoyée au service que vous avez choisi. Rien d'autre de votre site n'est partagé."
 
 #: src/views/images.js:266
 #: src/views/permissions.js:157
 msgid "Save"
-msgstr ""
+msgstr "Enregistrer"
 
 #: src/views/images.js:270
 msgid "Remove the saved key"
-msgstr ""
+msgstr "Supprimer la clé enregistrée"
 
 #: src/views/permissions.js:47
 msgid "You decide what the assistant may change. These limits apply however it connects."
-msgstr ""
+msgstr "C'est vous qui décidez de ce que l'assistant peut modifier. Ces limites s'appliquent quelle que soit sa façon de se connecter."
 
 #: src/views/permissions.js:53
 msgid "Advanced"
-msgstr ""
+msgstr "Avancé"
 
 #: src/views/permissions.js:54
 msgid "Safety rules. The defaults suit most sites."
-msgstr ""
+msgstr "Règles de sécurité. Les valeurs par défaut conviennent à la plupart des sites."
 
 #: src/views/permissions.js:64
 msgid "Review changes before they go live"
-msgstr ""
+msgstr "Relire les modifications avant leur mise en ligne"
 
 #: src/views/permissions.js:66
 msgid "The assistant’s changes wait in the change log until you approve them. Your own changes are not affected."
-msgstr ""
+msgstr "Les modifications de l'assistant attendent dans le journal des modifications jusqu'à votre approbation. Vos propres modifications ne sont pas concernées."
 
 #: src/views/permissions.js:72
 msgid "While this is on, the assistant cannot add files to the media library, because uploaded files are public at once."
-msgstr ""
+msgstr "Tant que cette option est activée, l'assistant ne peut pas ajouter de fichiers à la médiathèque, car les fichiers téléversés sont publics immédiatement."
 
 #: src/views/permissions.js:89
 msgid "Allow structural changes on the live site"
-msgstr ""
+msgstr "Autoriser les modifications structurelles sur le site en ligne"
 
 #: src/views/permissions.js:92
 msgid "Off: templates, global styles and theme options are refused here and should be tried on a staging copy first."
-msgstr ""
+msgstr "Désactivé : les modèles, les styles globaux et les options du thème sont refusés ici et doivent d'abord être testés sur une copie de test."
 
 #: src/views/permissions.js:96
 msgid "This site is not marked as live, so structural changes are already allowed here."
-msgstr ""
+msgstr "Ce site n'est pas marqué comme site en ligne : les modifications structurelles y sont donc déjà autorisées."
 
 #: src/views/permissions.js:112
 msgid "Type of site"
-msgstr ""
+msgstr "Type de site"
 
 #: src/views/permissions.js:113
 msgid "Detected from the site settings unless you say otherwise."
-msgstr ""
+msgstr "Détecté à partir des réglages du site, sauf indication contraire de votre part."
 
 #: src/views/permissions.js:120
 msgid "Detected automatically (live)"
-msgstr ""
+msgstr "Détecté automatiquement (en ligne)"
 
 #: src/views/permissions.js:121
 msgid "Detected automatically (staging or test)"
-msgstr ""
+msgstr "Détecté automatiquement (copie de test)"
 
 #: src/views/permissions.js:123
 msgid "The live site"
-msgstr ""
+msgstr "Le site en ligne"
 
 #: src/views/permissions.js:124
 msgid "A staging or test copy"
-msgstr ""
+msgstr "Une copie de test"
 
 #: src/views/permissions.js:134
 msgid "Keep copies for (days)"
-msgstr ""
+msgstr "Conserver les copies pendant (jours)"
 
 #: src/views/permissions.js:135
 msgid "After this, a change can no longer be undone."
-msgstr ""
+msgstr "Passé ce délai, une modification ne peut plus être annulée."
 
 #: src/views/permissions.js:145
 msgid "Changes allowed every 10 minutes"
-msgstr ""
+msgstr "Modifications autorisées toutes les 10 minutes"
 
 #: src/views/permissions.js:146
 msgid "Stops an assistant that gets stuck repeating itself."
-msgstr ""
+msgstr "Arrête un assistant qui tourne en boucle en se répétant."
 
 #: src/views/changes.js:328
 msgctxt "noun: the saved earlier version"
 msgid "Copy"
-msgstr ""
-
+msgstr "Copie"

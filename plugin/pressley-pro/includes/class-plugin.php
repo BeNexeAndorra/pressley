@@ -26,11 +26,11 @@ final class Plugin {
 	 */
 	public static function compatibility_problem(): string {
 		if ( ! defined( 'PRESSLEY_VERSION' ) ) {
-			return __( 'Pressley Pro needs the free Pressley plugin. Install and activate it from Plugins → Add New.', 'pressley-pro' );
+			return __( 'Pressley Pro needs the free Nexe Pressley plugin. Install and activate it from Plugins → Add New.', 'pressley-pro' );
 		}
 		if ( ! defined( 'PRESSLEY_API_VERSION' ) || (int) PRESSLEY_API_VERSION < PRESSLEY_PRO_REQUIRED_API ) {
 			/* translators: %s: version of the free plugin that is installed. */
-			return sprintf( __( 'Pressley Pro needs Pressley 0.5 or newer, and this site has %s. Update Pressley; until then the Pro features stay off and nothing else changes.', 'pressley-pro' ), (string) PRESSLEY_VERSION );
+			return sprintf( __( 'Pressley Pro needs Nexe Pressley 0.5 or newer, and this site has %s. Update Nexe Pressley; until then the Pro features stay off and nothing else changes.', 'pressley-pro' ), (string) PRESSLEY_VERSION );
 		}
 		return '';
 	}

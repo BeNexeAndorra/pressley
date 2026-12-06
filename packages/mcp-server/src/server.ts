@@ -319,7 +319,7 @@ export class PressleyServer {
 
 	private requirePluginSite( handle: SiteHandle ): void {
 		if ( handle.summary.mode === 'light' ) {
-			throw new ToolError( 'plugin_required', `Site "${ handle.summary.id }" is connected in light mode (no Pressley plugin), so ability tools are not available there. Use site_detect, content_find, content_get and content_update instead.` );
+			throw new ToolError( 'plugin_required', `Site "${ handle.summary.id }" is connected in light mode (no Nexe Pressley plugin), so ability tools are not available there. Use site_detect, content_find, content_get and content_update instead.` );
 		}
 	}
 

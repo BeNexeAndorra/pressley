@@ -353,7 +353,7 @@ key never appears in the audit trail or in the logs.
 **The licence email** goes out in the language chosen for the licence. It
 holds the plan and its site limit, the expiry date, who the licence belongs
 to (name and full email), the key in a monospace box, the activation steps
-(*WordPress → Pressley → Pro → Licence → paste the key → Activate*), and a
+(*WordPress → Nexe Pressley → Pro → Licence → paste the key → Activate*), and a
 **Download Pressley Pro** button: a signed link to the current release, valid
 7 days (or `https://www.ne-xe.com` when no release has been published yet).
 

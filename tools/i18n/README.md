@@ -1,6 +1,6 @@
-# Pressley translations
+# Nexe Pressley translations
 
-Bundled translations of the WordPress plugin (`plugin/pressley`, text domain `pressley`) into
+Bundled translations of the WordPress plugin (`plugin/pressley`, text domain `nexe-pressley`) into
 Catalan (`ca`), Spanish of Spain (`es_ES`) and French of France (`fr_FR`).
 
 There is no PHP or WP-CLI needed: `build.mjs` replaces `wp i18n make-pot` and `wp i18n make-json`.
@@ -19,9 +19,9 @@ the root `npm install`.
 
 ## What is extracted
 
-- PHP: `pressley.php`, `uninstall.php`, `includes/**/*.php`, with calls to `__`, `_e`, `_x`, `_ex`, `_n`,
+- PHP: `nexe-pressley.php`, `uninstall.php`, `includes/**/*.php`, with calls to `__`, `_e`, `_x`, `_ex`, `_n`,
   `_nx`, `_n_noop`, `_nx_noop`, `esc_html__`, `esc_html_e`, `esc_html_x`, `esc_attr__`, `esc_attr_e`,
-  `esc_attr_x` that use the `'pressley'` domain. The plugin header's *Plugin Name* and *Description* are
+  `esc_attr_x` that use the `'nexe-pressley'` domain. The plugin header's *Plugin Name* and *Description* are
   extracted too.
 - JS: `src/**/*.js`, with calls to `__`, `_x`, `_n` and `_nx` from `@wordpress/i18n`.
 - A `/* translators: … */` comment just before the call (or before the `sprintf(` that wraps it, in the
@@ -34,19 +34,19 @@ the root `npm install`.
 
 | File | Used by |
 | --- | --- |
-| `pressley.pot` | Template for translators (Poedit, translate.wordpress.org). |
-| `pressley-{locale}.po` / `.mo` | PHP strings, loaded by `load_plugin_textdomain()`. |
-| `pressley-{locale}-dfbff627e6c248bcb3b61d7d06da9ca9.json` | Dashboard strings, loaded by `wp_set_script_translations( 'pressley-admin', 'pressley', …/languages )`. The hash is `md5( "build/index.js" )`, the script path relative to the plugin folder, which is what `load_script_textdomain()` looks for. The file has only the strings found in `src/`. |
+| `nexe-pressley.pot` | Template for translators (Poedit, translate.wordpress.org). |
+| `nexe-pressley-{locale}.po` / `.mo` | PHP strings, loaded by `load_plugin_textdomain()`. |
+| `nexe-pressley-{locale}-dfbff627e6c248bcb3b61d7d06da9ca9.json` | Dashboard strings, loaded by `wp_set_script_translations( 'pressley-admin', 'nexe-pressley', …/languages )`. The hash is `md5( "build/index.js" )`, the script path relative to the plugin folder, which is what `load_script_textdomain()` looks for. The file has only the strings found in `src/`. |
 
 When nothing but the date would change, the files are left untouched, so running the build twice does not
 create a diff.
 
 ## Adding or changing a string
 
-1. Write the string in the source with the `'pressley'` domain. Add a `/* translators: */` comment when
+1. Write the string in the source with the `'nexe-pressley'` domain. Add a `/* translators: */` comment when
    it has placeholders. Use numbered placeholders (`%1$s`, `%2$s`) when there is more than one.
    If one English word needs two meanings (for example "Copy" as a button and "Copy" as a noun), use
-   `_x( 'Copy', 'noun', 'pressley' )` so each meaning gets its own entry.
+   `_x( 'Copy', 'noun', 'nexe-pressley' )` so each meaning gets its own entry.
 2. Run `node tools/i18n/build.mjs --report-missing` to see what needs translating.
 3. Add each entry to the three files in `tools/i18n/translations/` (format below).
 4. Run `npm run i18n`. It must end with exit code 0. Then run `npm run build --prefix plugin/pressley`

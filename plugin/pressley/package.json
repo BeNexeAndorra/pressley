@@ -2,7 +2,7 @@
 	"name": "pressley-plugin",
 	"version": "0.1.0",
 	"private": true,
-	"description": "Dashboard screens of the Pressley WordPress plugin.",
+	"description": "Dashboard screens of the Nexe Pressley WordPress plugin.",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
 		"build": "wp-scripts build src/index.js --output-path=build",

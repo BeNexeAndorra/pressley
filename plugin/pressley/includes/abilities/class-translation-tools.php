@@ -366,7 +366,7 @@ final class Translation_Tools extends Tools {
 
 		$object = get_post_type_object( $source->post_type );
 		if ( ! $object || ! current_user_can( $object->cap->create_posts ) ) {
-			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to create this kind of content.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to create this kind of content.', 'nexe-pressley' ), array( 'status' => 403 ) );
 		}
 		$title = sanitize_text_field( (string) $input['title'] );
 		if ( '' === $title ) {
@@ -474,7 +474,7 @@ final class Translation_Tools extends Tools {
 				'object_title' => Guard::title( $post ),
 				'summary'      => sprintf(
 					/* translators: 1: language name, e.g. "English"; 2: title of the original page. */
-					__( '%1$s translation of “%2$s” created', 'pressley' ),
+					__( '%1$s translation of “%2$s” created', 'nexe-pressley' ),
 					$this->language_name( $target ),
 					Guard::title( $source )
 				),
@@ -534,11 +534,11 @@ final class Translation_Tools extends Tools {
 			'object_title' => Guard::title( $post ),
 			'summary'      => sprintf(
 				/* translators: 1: language name, e.g. "Català"; 2: page title. */
-				__( 'Language set to %1$s: %2$s', 'pressley' ),
+				__( 'Language set to %1$s: %2$s', 'nexe-pressley' ),
 				$this->language_name( $code ),
 				Guard::title( $post )
 			),
-			'before'       => __( 'No language', 'pressley' ),
+			'before'       => __( 'No language', 'nexe-pressley' ),
 			'after'        => $this->language_name( $code ),
 		);
 
@@ -615,7 +615,7 @@ final class Translation_Tools extends Tools {
 				}
 				return new WP_Error(
 					'pressley_page_locked',
-					sprintf( 'Nothing was created: %1$s. Linking a new translation to "%2$s" would change which pages that locked page links to (its language switcher and the alternate-language links search engines read), and the assistant can never modify a locked page. Tell the person: the site owner can unlock it in Pressley → Permissions, or create the translation themselves.', $which, Guard::title( $source ) ),
+					sprintf( 'Nothing was created: %1$s. Linking a new translation to "%2$s" would change which pages that locked page links to (its language switcher and the alternate-language links search engines read), and the assistant can never modify a locked page. Tell the person: the site owner can unlock it in Nexe Pressley → Permissions, or create the translation themselves.', $which, Guard::title( $source ) ),
 					array( 'status' => 403 )
 				);
 			}

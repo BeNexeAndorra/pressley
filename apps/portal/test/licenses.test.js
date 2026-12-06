@@ -160,7 +160,7 @@ test('staff create a licence: the key is shown once, stored hashed and emailed',
 	assert.match(mail.text, /Pla: Studio, per a un màxim de 25 webs\./);
 	assert.match(mail.text, /Vàlida fins al 25 de novembre del 2027\./);
 	assert.match(mail.text, /Llicència a nom de Marta Vila \(marta@client\.com\)\./);
-	assert.match(mail.text, /Pressley → Pro → Llicència/);
+	assert.match(mail.text, /Nexe Pressley → Pro → Llicència/);
 	assert.match(String(mail.html), /font-family:ui-monospace/, 'the key sits in a monospace box');
 	assert.match(String(mail.html), /href="https:\/\/www\.ne-xe\.com"/);
 

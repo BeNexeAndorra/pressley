@@ -29,7 +29,7 @@ import { assertSshSettings } from './wpcli.js';
 
 const HELP = `pressley-mcp ${ SERVER_VERSION } — connect AI assistants to WordPress safely.
 
-Single site (what the Pressley plugin's wizard sets up):
+Single site (what the Nexe Pressley plugin's wizard sets up):
   PRESSLEY_CONNECTION=<connection code> pressley-mcp
 
 Operator, many sites (registry in ${ dataPaths().root }):

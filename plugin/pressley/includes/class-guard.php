@@ -46,14 +46,14 @@ final class Guard {
 	 */
 	public static function authorize( string $area, bool $write, bool $structural = false ) {
 		if ( ! self::can_use_tools() ) {
-			return new WP_Error( 'pressley_revoked', __( 'Access for the assistant has been revoked on this site.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_revoked', __( 'Access for the assistant has been revoked on this site.', 'nexe-pressley' ), array( 'status' => 403 ) );
 		}
 		if ( ! Settings::area_available( $area ) ) {
 			return new WP_Error(
 				'pressley_area_unavailable',
 				sprintf(
 					/* translators: %s: area name, e.g. "Design". */
-					__( 'Pressley works on content. “%s” is not something the assistant can change on this site; the site owner makes these changes in the dashboard.', 'pressley' ),
+					__( 'Pressley works on content. “%s” is not something the assistant can change on this site; the site owner makes these changes in the dashboard.', 'nexe-pressley' ),
 					self::area_label( $area )
 				),
 				array( 'status' => 403 )
@@ -68,7 +68,7 @@ final class Guard {
 				'pressley_area_disabled',
 				sprintf(
 					/* translators: %s: area name, e.g. "Design". */
-					__( 'The site owner has switched off “%s” for the assistant. It can be turned on in Pressley → Permissions.', 'pressley' ),
+					__( 'The site owner has switched off “%s” for the assistant. It can be turned on in Nexe Pressley → Permissions.', 'nexe-pressley' ),
 					self::area_label( $area )
 				),
 				array( 'status' => 403 )
@@ -80,7 +80,7 @@ final class Guard {
 		if ( $structural && Settings::is_live() && ! Settings::get( 'allow_structural_on_live' ) ) {
 			return new WP_Error(
 				'pressley_staging_first',
-				__( 'This is a structural change (templates, header, footer or global styles). On the live site these are made on staging first. The site owner can allow them in Pressley → Permissions.', 'pressley' ),
+				__( 'This is a structural change (templates, header, footer or global styles). On the live site these are made on staging first. The site owner can allow them in Nexe Pressley → Permissions.', 'nexe-pressley' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -97,11 +97,11 @@ final class Guard {
 	public static function authorize_post( int $post_id, string $cap = 'edit_post' ) {
 		$post = $post_id > 0 ? get_post( $post_id ) : null;
 		if ( ! $post instanceof WP_Post ) {
-			return new WP_Error( 'pressley_not_found', __( 'That item does not exist.', 'pressley' ), array( 'status' => 404 ) );
+			return new WP_Error( 'pressley_not_found', __( 'That item does not exist.', 'nexe-pressley' ), array( 'status' => 404 ) );
 		}
 		if ( 'read_post' === $cap ) {
 			if ( ! current_user_can( 'read_post', $post->ID ) ) {
-				return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to read this item.', 'pressley' ), array( 'status' => 403 ) );
+				return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to read this item.', 'nexe-pressley' ), array( 'status' => 403 ) );
 			}
 			return $post;
 		}
@@ -110,7 +110,7 @@ final class Guard {
 				'pressley_page_locked',
 				sprintf(
 					/* translators: %s: page title. */
-					__( '“%s” is a locked page: the assistant can never modify it. The site owner can unlock it in Pressley → Permissions.', 'pressley' ),
+					__( '“%s” is a locked page: the assistant can never modify it. The site owner can unlock it in Nexe Pressley → Permissions.', 'nexe-pressley' ),
 					self::title( $post )
 				),
 				array( 'status' => 403 )
@@ -123,7 +123,7 @@ final class Guard {
 			}
 		}
 		if ( ! current_user_can( $cap, $post->ID ) ) {
-			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to change this item.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to change this item.', 'nexe-pressley' ), array( 'status' => 403 ) );
 		}
 		return $post;
 	}
@@ -152,7 +152,7 @@ final class Guard {
 				'pressley_area_disabled',
 				sprintf(
 					/* translators: %s: area name, e.g. "Design". */
-					__( '“%s” has been switched off for the assistant since this change was proposed, so it cannot be approved. Switch it on in Pressley → Permissions first, or reject the change.', 'pressley' ),
+					__( '“%s” has been switched off for the assistant since this change was proposed, so it cannot be approved. Switch it on in Nexe Pressley → Permissions first, or reject the change.', 'nexe-pressley' ),
 					self::area_label( $area )
 				),
 				array( 'status' => 403 )
@@ -161,7 +161,7 @@ final class Guard {
 		if ( ! empty( $row['meta']['structural'] ) && Settings::is_live() && ! Settings::get( 'allow_structural_on_live' ) ) {
 			return new WP_Error(
 				'pressley_staging_first',
-				__( 'This is a structural change (templates, header, footer or global styles) and structural changes are not allowed on the live site, so it cannot be approved here. Allow them in Pressley → Permissions first, or reject the change.', 'pressley' ),
+				__( 'This is a structural change (templates, header, footer or global styles) and structural changes are not allowed on the live site, so it cannot be approved here. Allow them in Nexe Pressley → Permissions first, or reject the change.', 'nexe-pressley' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -181,7 +181,7 @@ final class Guard {
 					'pressley_page_locked',
 					sprintf(
 						/* translators: %s: page title. */
-						__( '“%s” has been locked since this change was proposed, so it cannot be approved. Unlock it in Pressley → Permissions first, or reject the change.', 'pressley' ),
+						__( '“%s” has been locked since this change was proposed, so it cannot be approved. Unlock it in Nexe Pressley → Permissions first, or reject the change.', 'nexe-pressley' ),
 						self::title( $post )
 					),
 					array( 'status' => 403 )
@@ -192,7 +192,7 @@ final class Guard {
 					'pressley_area_disabled',
 					sprintf(
 						/* translators: %s: area name, e.g. "Design". */
-						__( '“%s” has been switched off for the assistant since this change was proposed, so it cannot be approved. Switch it on in Pressley → Permissions first, or reject the change.', 'pressley' ),
+						__( '“%s” has been switched off for the assistant since this change was proposed, so it cannot be approved. Switch it on in Nexe Pressley → Permissions first, or reject the change.', 'nexe-pressley' ),
 						self::area_label( 'design' )
 					),
 					array( 'status' => 403 )
@@ -209,10 +209,10 @@ final class Guard {
 	 */
 	public static function area_label( string $area ): string {
 		$labels = array(
-			'content' => __( 'Content', 'pressley' ),
-			'design'  => __( 'Design', 'pressley' ),
-			'store'   => __( 'Store', 'pressley' ),
-			'system'  => __( 'System', 'pressley' ),
+			'content' => __( 'Content', 'nexe-pressley' ),
+			'design'  => __( 'Design', 'nexe-pressley' ),
+			'store'   => __( 'Store', 'nexe-pressley' ),
+			'system'  => __( 'System', 'nexe-pressley' ),
 		);
 		return $labels[ $area ] ?? $area;
 	}
@@ -225,7 +225,7 @@ final class Guard {
 	public static function title( WP_Post $post ): string {
 		$title = trim( wp_strip_all_tags( $post->post_title ) );
 		/* translators: %d: post ID. */
-		return '' !== $title ? $title : sprintf( __( 'Untitled (#%d)', 'pressley' ), $post->ID );
+		return '' !== $title ? $title : sprintf( __( 'Untitled (#%d)', 'nexe-pressley' ), $post->ID );
 	}
 
 	/**
@@ -256,7 +256,7 @@ final class Guard {
 			);
 		}
 		if ( (int) $state['count'] >= $limit ) {
-			return new WP_Error( 'pressley_rate_limited', __( 'Too many changes in a short time. Wait a few minutes and try again.', 'pressley' ), array( 'status' => 429 ) );
+			return new WP_Error( 'pressley_rate_limited', __( 'Too many changes in a short time. Wait a few minutes and try again.', 'nexe-pressley' ), array( 'status' => 429 ) );
 		}
 		++$state['count'];
 		set_transient( $key, $state, self::RATE_WINDOW );

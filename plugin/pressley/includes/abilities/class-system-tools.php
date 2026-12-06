@@ -80,9 +80,9 @@ final class System_Tools extends Tools {
 		$change->describe(
 			array(
 				'object_type'  => 'system',
-				'object_title' => __( 'Cache', 'pressley' ),
+				'object_title' => __( 'Cache', 'nexe-pressley' ),
 				'after'        => implode( ', ', $cleared ),
-				'summary'      => __( 'Cache cleared', 'pressley' ),
+				'summary'      => __( 'Cache cleared', 'nexe-pressley' ),
 			)
 		);
 		return array( 'cleared' => $cleared );

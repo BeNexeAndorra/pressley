@@ -45,7 +45,7 @@ export function pluginToolName( abilityName: string ): string {
 }
 
 function unavailable(): ToolError {
-	return new ToolError( 'abilities_unavailable', 'This site does not expose the WordPress Abilities API (it needs WordPress 6.9 or newer; the full tool set needs the Pressley plugin). Only the basic content tools are available here.', 404 );
+	return new ToolError( 'abilities_unavailable', 'This site does not expose the WordPress Abilities API (it needs WordPress 6.9 or newer; the full tool set needs the Nexe Pressley plugin). Only the basic content tools are available here.', 404 );
 }
 
 export class AbilitiesDriver {

@@ -7,7 +7,7 @@
  *   npm run release:pro
  *
  * Checks the headers that make the two plugins work together: Requires
- * Plugins: pressley, an Update URI of our own, and the same MAJOR.MINOR as
+ * Plugins: nexe-pressley, an Update URI of our own, and the same MAJOR.MINOR as
  * the free plugin. vendor/ (the Freemius SDK) and config/freemius.php are
  * included when present.
  */
@@ -22,7 +22,7 @@ const out = path.join( root, 'release' );
 const stage = path.join( out, 'pressley-pro' );
 
 const main = readFileSync( path.join( source, 'pressley-pro.php' ), 'utf8' );
-const free = readFileSync( path.join( root, 'plugin', 'pressley', 'pressley.php' ), 'utf8' );
+const free = readFileSync( path.join( root, 'plugin', 'pressley', 'nexe-pressley.php' ), 'utf8' );
 const version = /^\s*\*\s*Version:\s*([0-9.]+)/m.exec( main )[ 1 ];
 const constant = /define\(\s*'PRESSLEY_PRO_VERSION',\s*'([0-9.]+)'/.exec( main )[ 1 ];
 const freeVersion = /^\s*\*\s*Version:\s*([0-9.]+)/m.exec( free )[ 1 ];
@@ -33,10 +33,10 @@ if ( version !== constant ) {
 	problems.push( `Versions differ: header ${ version }, PRESSLEY_PRO_VERSION ${ constant }.` );
 }
 if ( minor( version ) !== minor( freeVersion ) ) {
-	problems.push( `Pro ${ version } and Pressley ${ freeVersion } must share MAJOR.MINOR.` );
+	problems.push( `Pro ${ version } and Nexe Pressley ${ freeVersion } must share MAJOR.MINOR.` );
 }
-if ( ! /^\s*\*\s*Requires Plugins:\s*pressley\s*$/m.test( main ) ) {
-	problems.push( 'pressley-pro.php must declare "Requires Plugins: pressley".' );
+if ( ! /^\s*\*\s*Requires Plugins:\s*nexe-pressley\s*$/m.test( main ) ) {
+	problems.push( 'pressley-pro.php must declare "Requires Plugins: nexe-pressley".' );
 }
 if ( ! /^\s*\*\s*Update URI:\s*https:\/\/updates\.ne-xe\.com\/pressley-pro\s*$/m.test( main ) ) {
 	problems.push( 'pressley-pro.php must declare its own Update URI, so WordPress.org never updates it.' );

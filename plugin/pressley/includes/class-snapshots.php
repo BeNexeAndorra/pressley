@@ -90,7 +90,7 @@ final class Snapshots {
 			case 'meta':
 				return self::capture_meta( $object_id );
 		}
-		return new WP_Error( 'pressley_snapshot_type', __( 'This kind of item cannot be copied.', 'pressley' ), array( 'status' => 500 ) );
+		return new WP_Error( 'pressley_snapshot_type', __( 'This kind of item cannot be copied.', 'nexe-pressley' ), array( 'status' => 500 ) );
 	}
 
 	/**
@@ -107,7 +107,7 @@ final class Snapshots {
 		global $wpdb;
 		$json = wp_json_encode( $payload );
 		if ( false === $json ) {
-			return new WP_Error( 'pressley_snapshot_failed', __( 'A copy could not be saved, so nothing was changed.', 'pressley' ), array( 'status' => 500 ) );
+			return new WP_Error( 'pressley_snapshot_failed', __( 'A copy could not be saved, so nothing was changed.', 'nexe-pressley' ), array( 'status' => 500 ) );
 		}
 		$days = Settings::retention_days();
 		$ok   = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- custom table.
@@ -124,7 +124,7 @@ final class Snapshots {
 			array( '%d', '%s', '%s', '%s', '%s', '%s', '%s' )
 		);
 		if ( ! $ok ) {
-			return new WP_Error( 'pressley_snapshot_failed', __( 'A copy could not be saved, so nothing was changed.', 'pressley' ), array( 'status' => 500 ) );
+			return new WP_Error( 'pressley_snapshot_failed', __( 'A copy could not be saved, so nothing was changed.', 'nexe-pressley' ), array( 'status' => 500 ) );
 		}
 		return (int) $wpdb->insert_id;
 	}
@@ -206,7 +206,7 @@ final class Snapshots {
 				case 'meta':
 					return self::restore_meta( $object_id, $payload );
 			}
-			return new WP_Error( 'pressley_snapshot_type', __( 'This kind of item cannot be restored.', 'pressley' ), array( 'status' => 500 ) );
+			return new WP_Error( 'pressley_snapshot_type', __( 'This kind of item cannot be restored.', 'nexe-pressley' ), array( 'status' => 500 ) );
 		} finally {
 			self::$restoring = $was;
 		}
@@ -221,7 +221,7 @@ final class Snapshots {
 	private static function capture_post( int $post_id ) {
 		$post = get_post( $post_id );
 		if ( ! $post ) {
-			return new WP_Error( 'pressley_not_found', __( 'That item does not exist.', 'pressley' ), array( 'status' => 404 ) );
+			return new WP_Error( 'pressley_not_found', __( 'That item does not exist.', 'nexe-pressley' ), array( 'status' => 404 ) );
 		}
 		$fields = array();
 		foreach ( self::POST_FIELDS as $field ) {
@@ -259,7 +259,7 @@ final class Snapshots {
 	private static function restore_post( int $post_id, array $payload, ?array $only ) {
 		$post = get_post( $post_id );
 		if ( ! $post ) {
-			return new WP_Error( 'pressley_gone', __( 'This item was deleted permanently and cannot be restored from here.', 'pressley' ), array( 'status' => 410 ) );
+			return new WP_Error( 'pressley_gone', __( 'This item was deleted permanently and cannot be restored from here.', 'nexe-pressley' ), array( 'status' => 410 ) );
 		}
 		$wanted = static function ( string $field ) use ( $only ): bool {
 			return null === $only || in_array( $field, $only, true );
@@ -325,7 +325,7 @@ final class Snapshots {
 	private static function capture_product( int $product_id ) {
 		$product = function_exists( 'wc_get_product' ) ? wc_get_product( $product_id ) : null;
 		if ( ! $product ) {
-			return new WP_Error( 'pressley_not_found', __( 'That product does not exist.', 'pressley' ), array( 'status' => 404 ) );
+			return new WP_Error( 'pressley_not_found', __( 'That product does not exist.', 'nexe-pressley' ), array( 'status' => 404 ) );
 		}
 		$props = array();
 		foreach ( self::PRODUCT_PROPS as $prop ) {
@@ -348,7 +348,7 @@ final class Snapshots {
 	private static function restore_product( int $product_id, array $payload, ?array $only ) {
 		$product = function_exists( 'wc_get_product' ) ? wc_get_product( $product_id ) : null;
 		if ( ! $product ) {
-			return new WP_Error( 'pressley_gone', __( 'This product no longer exists and cannot be restored from here.', 'pressley' ), array( 'status' => 410 ) );
+			return new WP_Error( 'pressley_gone', __( 'This product no longer exists and cannot be restored from here.', 'nexe-pressley' ), array( 'status' => 410 ) );
 		}
 		foreach ( (array) ( $payload['props'] ?? array() ) as $prop => $value ) {
 			$setter = 'set_' . $prop;
@@ -377,7 +377,7 @@ final class Snapshots {
 		$json = wp_json_encode( $value );
 		// phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- value equality is what matters after decoding.
 		if ( false === $json || json_decode( $json, true ) != $value ) {
-			return new WP_Error( 'pressley_snapshot_failed', __( 'This setting cannot be copied safely, so it was not changed.', 'pressley' ), array( 'status' => 500 ) );
+			return new WP_Error( 'pressley_snapshot_failed', __( 'This setting cannot be copied safely, so it was not changed.', 'nexe-pressley' ), array( 'status' => 500 ) );
 		}
 		return array(
 			'exists' => true,
@@ -418,13 +418,13 @@ final class Snapshots {
 	private static function capture_meta( string $object_id ) {
 		$parsed = self::parse_meta_id( $object_id );
 		if ( ! $parsed || ! get_post( $parsed[0] ) ) {
-			return new WP_Error( 'pressley_not_found', __( 'That item does not exist.', 'pressley' ), array( 'status' => 404 ) );
+			return new WP_Error( 'pressley_not_found', __( 'That item does not exist.', 'nexe-pressley' ), array( 'status' => 404 ) );
 		}
 		$values = get_post_meta( $parsed[0], $parsed[1], false );
 		$json   = wp_json_encode( $values );
 		// phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- value equality is what matters after decoding.
 		if ( false === $json || json_decode( $json, true ) != $values ) {
-			return new WP_Error( 'pressley_snapshot_failed', __( 'This field cannot be copied safely, so it was not changed.', 'pressley' ), array( 'status' => 500 ) );
+			return new WP_Error( 'pressley_snapshot_failed', __( 'This field cannot be copied safely, so it was not changed.', 'nexe-pressley' ), array( 'status' => 500 ) );
 		}
 		return array(
 			'exists' => metadata_exists( 'post', $parsed[0], $parsed[1] ),
@@ -442,7 +442,7 @@ final class Snapshots {
 	private static function restore_meta( string $object_id, array $payload ) {
 		$parsed = self::parse_meta_id( $object_id );
 		if ( ! $parsed || ! get_post( $parsed[0] ) ) {
-			return new WP_Error( 'pressley_gone', __( 'This item was deleted permanently and cannot be restored from here.', 'pressley' ), array( 'status' => 410 ) );
+			return new WP_Error( 'pressley_gone', __( 'This item was deleted permanently and cannot be restored from here.', 'nexe-pressley' ), array( 'status' => 410 ) );
 		}
 		delete_post_meta( $parsed[0], $parsed[1] );
 		if ( ! empty( $payload['exists'] ) ) {

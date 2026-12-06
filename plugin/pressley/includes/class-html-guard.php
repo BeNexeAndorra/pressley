@@ -195,8 +195,8 @@ final class Html_Guard {
 	private static function refusal( string $what ): WP_Error {
 		$message = '' !== $what
 			/* translators: %s: HTML tag or URL scheme, e.g. "script". */
-			? sprintf( __( 'This change adds code the assistant is not allowed to write (%s). Nothing was changed. Embedded code such as scripts, iframes and event handlers has to be added by the site owner.', 'pressley' ), $what )
-			: __( 'This change contains unfinished HTML. Nothing was changed.', 'pressley' );
+			? sprintf( __( 'This change adds code the assistant is not allowed to write (%s). Nothing was changed. Embedded code such as scripts, iframes and event handlers has to be added by the site owner.', 'nexe-pressley' ), $what )
+			: __( 'This change contains unfinished HTML. Nothing was changed.', 'nexe-pressley' );
 		return new WP_Error( 'pressley_unsafe_html', $message, array( 'status' => 400 ) );
 	}
 }

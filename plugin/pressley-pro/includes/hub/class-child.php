@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * A site that an agency's hub may read and act on. The owner creates a hub
- * key in Pressley → Pro → Hub; the key is shown once and stored only as a
+ * key in Nexe Pressley → Pro → Hub; the key is shown once and stored only as a
  * hash, tied to the administrator who created it. With it the hub can read a
  * summary (waiting changes, this month's figures, site check), approve or
  * reject waiting changes as that administrator, and apply a policy template.

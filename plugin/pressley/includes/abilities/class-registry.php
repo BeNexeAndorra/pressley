@@ -36,7 +36,7 @@ final class Registry {
 		wp_register_ability_category(
 			self::CATEGORY,
 			array(
-				'label'       => 'Pressley',
+				'label'       => 'Nexe Pressley',
 				'description' => 'Safe site maintenance: every change is copied first, logged and can be undone.',
 			)
 		);

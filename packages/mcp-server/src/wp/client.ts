@@ -124,7 +124,7 @@ export function wpError( status: number, data: unknown ): ToolError {
 		return new ToolError( code, body.message, status );
 	}
 	if ( status === 401 ) {
-		return new ToolError( 'unauthorized', 'The site refused the credentials (HTTP 401). The access key may have been revoked: generate a new connection in Pressley → Connection.', status );
+		return new ToolError( 'unauthorized', 'The site refused the credentials (HTTP 401). The access key may have been revoked: generate a new connection in Nexe Pressley → Connection.', status );
 	}
 	if ( status === 404 ) {
 		return new ToolError( 'not_found', 'The site answered 404 Not Found for this REST route.', status );

@@ -32,23 +32,23 @@ final class Admin {
 		return array(
 			self::SLUG                  => array(
 				'view'  => 'home',
-				'label' => __( 'Home', 'pressley' ),
+				'label' => __( 'Home', 'nexe-pressley' ),
 			),
 			self::SLUG . '-connect'     => array(
 				'view'  => 'connect',
-				'label' => __( 'Connection', 'pressley' ),
+				'label' => __( 'Connection', 'nexe-pressley' ),
 			),
 			self::SLUG . '-changes'     => array(
 				'view'  => 'changes',
-				'label' => __( 'Change log', 'pressley' ),
+				'label' => __( 'Change log', 'nexe-pressley' ),
 			),
 			self::SLUG . '-permissions' => array(
 				'view'  => 'permissions',
-				'label' => __( 'Permissions', 'pressley' ),
+				'label' => __( 'Permissions', 'nexe-pressley' ),
 			),
 			self::SLUG . '-images'      => array(
 				'view'  => 'images',
-				'label' => __( 'Images', 'pressley' ),
+				'label' => __( 'Images', 'nexe-pressley' ),
 			),
 		);
 	}
@@ -67,9 +67,9 @@ final class Admin {
 	 */
 	public function menu(): void {
 		$icon = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="black" d="M2 5.5 8.6 8.8v2.4L2 14.5zM18 5.5l-6.6 3.3v2.4L18 14.5z"/><rect fill="black" x="8.2" y="7.8" width="3.6" height="4.4" rx="1"/></svg>' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- inline menu icon.
-		$this->hooks[] = (string) add_menu_page( 'Pressley', 'Pressley', 'manage_options', self::SLUG, array( $this, 'render' ), $icon, 59 );
+		$this->hooks[] = (string) add_menu_page( 'Nexe Pressley', 'Nexe Pressley', 'manage_options', self::SLUG, array( $this, 'render' ), $icon, 59 );
 		foreach ( self::screens() as $slug => $screen ) {
-			$this->hooks[] = (string) add_submenu_page( self::SLUG, 'Pressley — ' . $screen['label'], $screen['label'], 'manage_options', $slug, array( $this, 'render' ) );
+			$this->hooks[] = (string) add_submenu_page( self::SLUG, 'Nexe Pressley — ' . $screen['label'], $screen['label'], 'manage_options', $slug, array( $this, 'render' ) );
 		}
 		$this->hooks = array_values( array_filter( array_unique( $this->hooks ) ) );
 	}
@@ -82,9 +82,9 @@ final class Admin {
 		$screens = self::screens();
 		$view    = $screens[ $page ]['view'] ?? 'home';
 		printf(
-			'<div class="wrap pressley-wrap"><h1 class="screen-reader-text">Pressley</h1><div id="pressley-root" data-view="%s"><noscript>%s</noscript></div></div>',
+			'<div class="wrap pressley-wrap"><h1 class="screen-reader-text">Nexe Pressley</h1><div id="pressley-root" data-view="%s"><noscript>%s</noscript></div></div>',
 			esc_attr( $view ),
-			esc_html__( 'Pressley needs JavaScript to show this screen.', 'pressley' )
+			esc_html__( 'Pressley needs JavaScript to show this screen.', 'nexe-pressley' )
 		);
 	}
 
@@ -103,7 +103,7 @@ final class Admin {
 			add_action(
 				'admin_notices',
 				static function (): void {
-					printf( '<div class="notice notice-error"><p>%s</p></div>', esc_html__( 'Pressley is missing its built files. Install the plugin from a release package, or run “npm run build” in the plugin folder.', 'pressley' ) );
+					printf( '<div class="notice notice-error"><p>%s</p></div>', esc_html__( 'Pressley is missing its built files. Install the plugin from a release package, or run “npm run build” in the plugin folder.', 'nexe-pressley' ) );
 				}
 			);
 			return;
@@ -113,7 +113,7 @@ final class Admin {
 		wp_enqueue_style( 'pressley-fonts', PRESSLEY_URL . 'assets/fonts/fonts.css', array(), PRESSLEY_VERSION );
 		wp_enqueue_style( 'pressley-admin', PRESSLEY_URL . 'build/index.css', array( 'wp-components', 'pressley-fonts' ), $asset['version'] );
 		wp_enqueue_script( 'pressley-admin', PRESSLEY_URL . 'build/index.js', $asset['dependencies'], $asset['version'], true );
-		wp_set_script_translations( 'pressley-admin', 'pressley', PRESSLEY_DIR . 'languages' );
+		wp_set_script_translations( 'pressley-admin', 'nexe-pressley', PRESSLEY_DIR . 'languages' );
 
 		$urls = array();
 		foreach ( self::screens() as $slug => $screen ) {
@@ -140,7 +140,7 @@ final class Admin {
 	 * @return string[]
 	 */
 	public function action_links( $links ): array {
-		array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'admin.php?page=' . self::SLUG . '-connect' ) ), esc_html__( 'Connect an assistant', 'pressley' ) ) );
+		array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'admin.php?page=' . self::SLUG . '-connect' ) ), esc_html__( 'Connect an assistant', 'nexe-pressley' ) ) );
 		return (array) $links;
 	}
 }

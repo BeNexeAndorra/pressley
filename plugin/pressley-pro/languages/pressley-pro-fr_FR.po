@@ -1028,50 +1028,51 @@ msgstr "Supprimer la clé"
 
 #: includes/class-plugin.php:29
 msgid ""
-"Pressley Pro needs the free Pressley plugin. Install and activate it from "
-"Plugins → Add New."
+"Pressley Pro needs the free Nexe Pressley plugin. Install and activate it "
+"from Plugins → Add New."
 msgstr ""
-"Pressley Pro a besoin de l’extension gratuite Pressley. Installez-la et "
-"activez-la depuis Extensions → Ajouter."
+"Pressley Pro a besoin de l’extension gratuite Nexe Pressley. Installez-la "
+"et activez-la depuis Extensions → Ajouter."
 
 #: includes/class-plugin.php:33
 msgid ""
-"Pressley Pro needs Pressley 0.5 or newer, and this site has %s. Update "
-"Pressley; until then the Pro features stay off and nothing else changes."
+"Pressley Pro needs Nexe Pressley 0.5 or newer, and this site has %s. Update "
+"Nexe Pressley; until then the Pro features stay off and nothing else "
+"changes."
 msgstr ""
-"Pressley Pro nécessite Pressley 0.5 ou plus récent, et ce site a la %s. "
-"Mettez Pressley à jour ; en attendant, les fonctions Pro restent "
+"Pressley Pro nécessite Nexe Pressley 0.5 ou plus récent, et ce site a la "
+"%s. Mettez Nexe Pressley à jour ; en attendant, les fonctions Pro restent "
 "désactivées et rien d’autre ne change."
 
-#: includes/design/class-theme-tools.php:231
+#: includes/design/class-theme-tools.php:235
 msgid "The assistant is not allowed to change theme options."
 msgstr "L'assistant n'est pas autorisé à modifier les options du thème."
 
-#: includes/design/class-theme-tools.php:271
+#: includes/design/class-theme-tools.php:275
 msgid "Theme options"
 msgstr "Options du thème"
 
-#: includes/design/class-theme-tools.php:327
+#: includes/design/class-theme-tools.php:331
 msgid "The assistant is not allowed to edit widgets."
 msgstr "L'assistant n'est pas autorisé à modifier les widgets."
 
-#: includes/design/class-theme-tools.php:378
+#: includes/design/class-theme-tools.php:382
 msgid "Widgets"
 msgstr "Widgets"
 
-#: includes/design/class-theme-tools.php:398
+#: includes/design/class-theme-tools.php:402
 msgid "The assistant is not allowed to change the CSS."
 msgstr "L'assistant n'est pas autorisé à modifier le CSS."
 
-#: includes/design/class-theme-tools.php:424
+#: includes/design/class-theme-tools.php:428
 msgid "Additional CSS"
 msgstr "CSS additionnel"
 
-#: includes/design/class-theme-tools.php:465
+#: includes/design/class-theme-tools.php:469
 msgid "The assistant is not allowed to change global styles."
 msgstr "L'assistant n'est pas autorisé à modifier les styles globaux."
 
-#: includes/design/class-theme-tools.php:501
+#: includes/design/class-theme-tools.php:505
 msgid "Global styles"
 msgstr "Styles globaux"
 
@@ -1395,12 +1396,12 @@ msgstr "Clé d’accès (Claude Code, Cursor, modèles locaux)"
 #: includes/policy/class-policy.php:68
 msgid ""
 "The site owner gave this connection access until %s, and that time has "
-"passed. Nothing was done. Ask the site owner to extend it in Pressley → Pro "
-"→ Policy."
+"passed. Nothing was done. Ask the site owner to extend it in Nexe Pressley "
+"→ Pro → Policy."
 msgstr ""
 "Le propriétaire du site a donné accès à cette connexion jusqu’au %s, et ce "
 "moment est passé. Rien n’a été fait. Demandez au propriétaire de le "
-"prolonger dans Pressley → Pro → Règles."
+"prolonger dans Nexe Pressley → Pro → Règles."
 
 #: includes/policy/class-policy.php:79
 msgid ""
@@ -1442,11 +1443,11 @@ msgstr ""
 msgid ""
 "This connection may make %d changes a day and has used them all. Nothing "
 "was changed. It can continue tomorrow, or the site owner can raise the "
-"limit in Pressley → Pro → Policy."
+"limit in Nexe Pressley → Pro → Policy."
 msgstr ""
 "Cette connexion peut faire %d modifications par jour et les a toutes "
 "utilisées. Rien n’a été modifié. Elle peut continuer demain, ou le "
-"propriétaire peut augmenter la limite dans Pressley → Pro → Règles."
+"propriétaire peut augmenter la limite dans Nexe Pressley → Pro → Règles."
 
 #: includes/policy/class-policy.php:171
 msgid ""
@@ -1476,12 +1477,12 @@ msgstr "Pressley Pro a vérifié les pages clés du site et a trouvé un problè
 
 #: includes/reliability/class-watch.php:116
 msgid ""
-"Open Pressley → Pro → Site check to see the details. Changes made by the "
-"assistant can be undone from the change log."
+"Open Nexe Pressley → Pro → Site check to see the details. Changes made by "
+"the assistant can be undone from the change log."
 msgstr ""
-"Ouvrez Pressley → Pro → Vérification du site pour voir les détails. Les "
-"modifications de l’assistant peuvent être annulées depuis le journal des "
-"modifications."
+"Ouvrez Nexe Pressley → Pro → Vérification du site pour voir les détails. "
+"Les modifications de l’assistant peuvent être annulées depuis le journal "
+"des modifications."
 
 #: includes/reliability/class-watch.php:182
 msgid "The page did not answer."

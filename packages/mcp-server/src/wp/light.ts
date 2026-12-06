@@ -1,5 +1,5 @@
 /**
- * Light driver: sites without the Pressley plugin, reached with the
+ * Light driver: sites without the Nexe Pressley plugin, reached with the
  * application password of a dedicated user over the core REST API (wp/v2).
  * The server enforces the safety rules itself: a local copy before every
  * write, a change list with undo, and no scripts from model output.
@@ -135,7 +135,7 @@ export class LightDriver {
 			throw new ToolError( 'post_type_unknown', `The content type "${ clip( postType, 40 ) }" is not available over the REST API on this site. Use "page" or "post".`, 404 );
 		}
 		if ( [ 'attachment', 'wp_block', 'wp_template', 'wp_template_part', 'wp_global_styles', 'wp_navigation', 'wp_font_family', 'wp_font_face' ].includes( type.slug ) ) {
-			throw new ToolError( 'post_type_unsupported', `Light mode only edits regular content (pages, posts and similar types), not "${ type.slug }". Install the Pressley plugin for more.`, 400 );
+			throw new ToolError( 'post_type_unsupported', `Light mode only edits regular content (pages, posts and similar types), not "${ type.slug }". Install the Nexe Pressley plugin for more.`, 400 );
 		}
 		return type.rest_base;
 	}
@@ -180,9 +180,9 @@ export class LightDriver {
 		} catch {
 			settings = null; // Needs manage_options; a dedicated editor user normally cannot read it.
 		}
-		const notes: string[] = [ 'Light mode: no Pressley plugin. This server keeps a copy of every field before it changes it (changes_list / change_undo).' ];
+		const notes: string[] = [ 'Light mode: no Nexe Pressley plugin. This server keeps a copy of every field before it changes it (changes_list / change_undo).' ];
 		if ( namespaces.includes( 'pressley/v1' ) ) {
-			notes.push( 'The Pressley plugin is installed on this site: register it in plugin mode for the full, safer tool set.' );
+			notes.push( 'The Nexe Pressley plugin is installed on this site: register it in plugin mode for the full, safer tool set.' );
 		}
 		if ( namespaces.includes( 'elementor/v1' ) ) {
 			notes.push( 'Elementor is active. Elementor pages keep their real content in Elementor data, which light mode cannot edit; edit only block or classic pages.' );

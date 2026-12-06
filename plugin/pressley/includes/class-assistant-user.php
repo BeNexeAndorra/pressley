@@ -249,7 +249,7 @@ final class Assistant_User {
 			self::save_connection( array( 'status' => 'none' ) );
 			return new WP_Error(
 				'pressley_app_passwords_unavailable',
-				__( 'This site cannot create secure access keys yet. They need HTTPS. Ask your hosting provider to enable it, then try again.', 'pressley' ),
+				__( 'This site cannot create secure access keys yet. They need HTTPS. Ask your hosting provider to enable it, then try again.', 'nexe-pressley' ),
 				array( 'status' => 409 )
 			);
 		}
@@ -483,7 +483,7 @@ final class Assistant_User {
 	 */
 	public static function block_interactive_login( $user ) {
 		if ( $user instanceof WP_User && self::is_assistant( (int) $user->ID ) ) {
-			return new WP_Error( 'pressley_assistant_login', __( 'This account is reserved for the AI assistant and cannot sign in here.', 'pressley' ) );
+			return new WP_Error( 'pressley_assistant_login', __( 'This account is reserved for the AI assistant and cannot sign in here.', 'nexe-pressley' ) );
 		}
 		return $user;
 	}
@@ -515,7 +515,7 @@ final class Assistant_User {
 			return $result;
 		}
 		if ( ! self::is_active() ) {
-			return new WP_Error( 'pressley_revoked', __( 'Access for the assistant has been revoked on this site.', 'pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_revoked', __( 'Access for the assistant has been revoked on this site.', 'nexe-pressley' ), array( 'status' => 403 ) );
 		}
 		if ( in_array( $request->get_method(), array( 'GET', 'HEAD', 'OPTIONS' ), true ) ) {
 			return $result;
@@ -533,7 +533,7 @@ final class Assistant_User {
 		}
 		return new WP_Error(
 			'pressley_use_tools',
-			__( 'The assistant can only change this site through Pressley tools, so that every change is copied first and can be undone.', 'pressley' ),
+			__( 'The assistant can only change this site through Pressley tools, so that every change is copied first and can be undone.', 'nexe-pressley' ),
 			array( 'status' => 403 )
 		);
 	}
@@ -552,7 +552,7 @@ final class Assistant_User {
 			return new WP_Error(
 				'pressley_login_taken',
 				/* translators: %s: user name. */
-				sprintf( __( 'A user called “%s” already exists and was not created by Pressley. Rename or remove it, then try again.', 'pressley' ), self::LOGIN ),
+				sprintf( __( 'A user called “%s” already exists and was not created by Pressley. Rename or remove it, then try again.', 'nexe-pressley' ), self::LOGIN ),
 				array( 'status' => 409 )
 			);
 		}
@@ -569,7 +569,7 @@ final class Assistant_User {
 				'display_name'         => 'Pressley Assistant',
 				'role'                 => self::ROLE,
 				'show_admin_bar_front' => 'false',
-				'description'          => __( 'Account used by the AI assistant connected with Pressley. It cannot sign in to the dashboard.', 'pressley' ),
+				'description'          => __( 'Account used by the AI assistant connected with Pressley. It cannot sign in to the dashboard.', 'nexe-pressley' ),
 			)
 		);
 		if ( is_wp_error( $user_id ) ) {

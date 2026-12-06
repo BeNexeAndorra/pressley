@@ -24,7 +24,7 @@ async function adminGet( path ) {
 	return { status: response.status, text: await response.text(), type: response.headers.get( 'content-type' ) || '' };
 }
 
-/** Nonce of a form on the Pressley → Pro screen. */
+/** Nonce of a form on the Nexe Pressley → Pro screen. */
 async function proNonce( action ) {
 	const screen = await adminGet( '/wp-admin/admin.php?page=pressley-pro' );
 	assert.equal( screen.status, 200 );

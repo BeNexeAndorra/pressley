@@ -1,10 +1,10 @@
-=== Pressley ===
+=== Nexe Pressley ===
 Contributors: rasklat
 Tags: ai, mcp, claude, chatgpt, undo
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.5.1
+Stable tag: 0.5.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,22 +16,22 @@ A client asks for the lunch menu to go up to 16 €. With an AI assistant that t
 thirty seconds — and today it usually means handing the assistant an administrator
 account, with nothing copied, nothing logged, and nobody sure what it touched.
 
-Pressley closes that gap. You, the site owner, choose an AI client (Claude, ChatGPT or
-another assistant that speaks MCP) and delegate content editing to it. Pressley gives
+Nexe Pressley closes that gap. You, the site owner, choose an AI client (Claude, ChatGPT or
+another assistant that speaks MCP) and delegate content editing to it. Nexe Pressley gives
 it its own WordPress user with at most an Editor's permissions (and the same rights
 over WooCommerce products, if you allow the store), which you authorise and can
 revoke at any time; it can only act through the tools you switch on, and
 every change it makes leaves a copy and a line in a change log written for you, not
 for a developer.
 
-Pressley works on content only: pages and posts, blocks, media, menus, SEO fields,
+Nexe Pressley works on content only: pages and posts, blocks, media, menus, SEO fields,
 custom fields, translations, Elementor page content and WooCommerce products. It
 cannot change theme options, site settings, plugins, themes, users or code, and it
 never writes scripts or custom CSS.
 
 = Connect with one address =
 
-The plugin is its own connector. Pressley → Connection shows an address; paste it into
+The plugin is its own connector. Nexe Pressley → Connection shows an address; paste it into
 Claude (Settings → Connectors → Add custom connector) or ChatGPT, and WordPress asks
 you once to authorize it. No code, no configuration file, no extension. It works in
 the web, desktop and mobile apps.
@@ -64,8 +64,8 @@ editor and its patterns, Elementor page content, SEO (Yoast, Rank Math), custom 
 customer data. Every change is made by the assistant's own logged-in WordPress user,
 so WordPress's own permission checks apply to it as to any Editor.
 
-Abilities registered by other plugins are judged by Pressley's own policy: anything
-that returns personal data is refused, and writes that duplicate a Pressley tool are
+Abilities registered by other plugins are judged by Nexe Pressley's own policy: anything
+that returns personal data is refused, and writes that duplicate a Nexe Pressley tool are
 refused by name.
 
 = Free, with no asterisk =
@@ -88,14 +88,14 @@ English, Catalan, Spanish and French, interface and documentation.
 
 == External services ==
 
-Pressley does not contact any service on its own: activating it, using the
+Nexe Pressley does not contact any service on its own: activating it, using the
 dashboard and the change log make no outgoing requests. Only image generation
 reaches outside your site, and only after you have set it up yourself.
 
 = Image generation =
 
-The "Generate an image" tool and the Pressley → Images screen send a description to
-the image service **you** choose in Pressley → Images. Nothing is sent until you
+The "Generate an image" tool and the Nexe Pressley → Images screen send a description to
+the image service **you** choose in Nexe Pressley → Images. Nothing is sent until you
 have chosen a service (and, for the services below that need one, entered **your
 own** API key), and an image is only requested when you, or the assistant you
 connected, ask for one. What is sent, each time: the description of the image, the
@@ -106,7 +106,7 @@ image that comes back is saved to your media library.
 The services you can choose are:
 
 * **WordPress AI** (WordPress 7.0 or newer): the AI service you connected to
-  WordPress itself. Pressley hands the description to WordPress's own AI client,
+  WordPress itself. Nexe Pressley hands the description to WordPress's own AI client,
   which sends it to that service with the credentials stored in WordPress; that
   service's terms and privacy policy apply.
 * **Hugging Face Inference Providers** — router.huggingface.co, and the image file
@@ -130,7 +130,7 @@ this plugin, so whatever it reads passes through its maker's service under your 
 agreement with them — Anthropic (https://www.anthropic.com/legal/consumer-terms,
 https://www.anthropic.com/legal/privacy) or OpenAI (https://openai.com/policies/terms-of-use,
 https://openai.com/policies/privacy-policy). The plugin does not send them anything
-by itself, and revoking access in Pressley stops it immediately.
+by itself, and revoking access in Nexe Pressley stops it immediately.
 
 == Source code ==
 
@@ -142,8 +142,8 @@ human-readable sources are included in this plugin: `src/` (JavaScript and SCSS)
 == Installation ==
 
 1. Plugins → Add New → Upload Plugin, choose the zip, install and activate.
-2. Open Pressley → Connection and follow the three steps.
-3. Set what the assistant may touch in Pressley → Permissions.
+2. Open Nexe Pressley → Connection and follow the three steps.
+3. Set what the assistant may touch in Nexe Pressley → Permissions.
 
 Your site needs WordPress 6.9 or newer, PHP 8.1 or newer, HTTPS and pretty permalinks.
 
@@ -158,7 +158,7 @@ permissions, the change log and the connections.
 Only what you ask the assistant to read, and only while you are talking to it: your
 assistant connects to your site, not the other way round. What that assistant does
 with the text is governed by your agreement with its maker, such as Anthropic or
-OpenAI. Pressley itself sends nothing of your content anywhere; image generation, if
+OpenAI. Nexe Pressley itself sends nothing of your content anywhere; image generation, if
 you set it up, sends only the description of the image (see External services).
 
 = Can the assistant break my site? =
@@ -188,7 +188,7 @@ and has no limits, trials or locked settings.
 
 = How do I report a security issue? =
 
-Privately, please, not in the support forum. Pressley takes part in Patchstack's
+Privately, please, not in the support forum. Nexe Pressley takes part in Patchstack's
 vulnerability disclosure programme: report it at
 https://patchstack.com/database/vdp/pressley and it is acknowledged within five
 working days. Researchers are credited, and a CVE is assigned when one applies.
@@ -212,6 +212,13 @@ connector.
 
 == Changelog ==
 
+= 0.5.2 =
+* Changed: renamed to Nexe Pressley (slug nexe-pressley).
+* Changed: works on content only — theme options, widgets, custom CSS and global styles are no longer part of the plugin.
+* Changed: change log retention can be set up to 3,650 days.
+* Added: WordPress AI client for image generation when available.
+* Fixed: input sanitization in the connector, database index length on older MySQL, activation checks.
+
 = 0.5.1 =
 * Fixed: WordPress.org review checks — no mb_chr(), table names passed to queries with the %i placeholder, third-party hook names (WPML, Rank Math) documented.
 
@@ -219,11 +226,11 @@ connector.
 * Added: the pressley_tool_result filter, so an add-on can mask personal data in what the assistant reads.
 
 = 0.4.0 =
-* Added: more extension points for add-ons — the pressley_tool_groups, pressley_authorize_tool and pressley_before_approve filters, the pressley_foreign_ability_ran action, and the connection a call came from. Like the others, they can only make Pressley stricter.
+* Added: more extension points for add-ons — the pressley_tool_groups, pressley_authorize_tool and pressley_before_approve filters, the pressley_foreign_ability_ran action, and the connection a call came from. Like the others, they can only make Nexe Pressley stricter.
 * Changed: a tool that ends up changing nothing (a dry run, or an item already as asked) no longer leaves an empty line in the change log.
 
 = 0.3.0 =
-* Added: extension points for add-ons — the PRESSLEY_API_VERSION constant, the pressley_booted action, and the pressley_requires_approval and pressley_retention_days filters. Add-ons may only make Pressley stricter or keep copies longer, never the opposite.
+* Added: extension points for add-ons — the PRESSLEY_API_VERSION constant, the pressley_booted action, and the pressley_requires_approval and pressley_retention_days filters. Add-ons may only make Nexe Pressley stricter or keep copies longer, never the opposite.
 * Changed: the Claude Desktop extension (.mcpb) is no longer bundled in the plugin. The connector address replaces it; Claude Desktop can still use the access key.
 * Changed: tested with WordPress 7.1.
 
@@ -234,7 +241,7 @@ connector.
 * Added: user guide in English, Catalan, Spanish and French.
 * Changed: the access key is now the secondary path, for Claude Code, Cursor and local models.
 * Changed: every remaining message is translated into Catalan, Spanish and French.
-* Changed: Pressley's policy for other plugins' abilities is enforced on the connector and on the Abilities REST API, since WordPress 6.9 does not fire the filters it relied on.
+* Changed: Nexe Pressley's policy for other plugins' abilities is enforced on the connector and on the Abilities REST API, since WordPress 6.9 does not fire the filters it relied on.
 * Security: the authorization screen names an app by the address it returns to; client registration is rate-limited; revoking access voids every token and code issued before it; refresh tokens have a one-minute grace period and a reused token closes the connection.
 
 = 0.1.0 =
@@ -243,13 +250,13 @@ connector.
 == Upgrade Notice ==
 
 = 0.5.0 =
-One more extension point for add-ons; nothing changes in how Pressley works.
+One more extension point for add-ons; nothing changes in how Nexe Pressley works.
 
 = 0.4.0 =
-Prepares Pressley for add-ons; nothing changes in how it works. Upload the new zip and choose "Replace current with uploaded" — do not delete the plugin to update it.
+Prepares Nexe Pressley for add-ons; nothing changes in how it works. Upload the new zip and choose "Replace current with uploaded" — do not delete the plugin to update it.
 
 = 0.3.0 =
-Prepares Pressley for add-ons; nothing changes in how it works. Upload the new zip and choose "Replace current with uploaded" — do not delete the plugin to update it.
+Prepares Nexe Pressley for add-ons; nothing changes in how it works. Upload the new zip and choose "Replace current with uploaded" — do not delete the plugin to update it.
 
 = 0.2.2 =
 Connect Claude or ChatGPT with one address and one click. Upload the new zip and choose "Replace current with uploaded" — do not delete the plugin to update it.
