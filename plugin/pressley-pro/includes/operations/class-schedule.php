@@ -44,7 +44,7 @@ final class Schedule {
 		$schedules                      = (array) $schedules;
 		$schedules['pressley_pro_5min'] = array(
 			'interval' => 5 * MINUTE_IN_SECONDS,
-			'display'  => 'Every five minutes (Pressley Pro)',
+			'display'  => 'Every five minutes (Nexe Pressley Pro)',
 		);
 		return $schedules;
 	}
@@ -132,7 +132,7 @@ final class Schedule {
 		}
 		check_admin_referer( self::ACTION );
 		if ( ! Features::enabled( 'scheduled_approval' ) ) {
-			wp_die( esc_html__( 'This needs an active Pressley Pro licence.', 'pressley-pro' ), 403 );
+			wp_die( esc_html__( 'This needs an active Nexe Pressley Pro licence.', 'pressley-pro' ), 403 );
 		}
 		$id   = isset( $_POST['change'] ) ? absint( $_POST['change'] ) : 0;
 		$when = isset( $_POST['at'] ) ? sanitize_text_field( wp_unslash( $_POST['at'] ) ) : '';

@@ -120,7 +120,7 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: Start WordPress with Pressley Pro
+      - name: Start WordPress with Nexe Pressley Pro
         run: |
           node tools/playground/start.mjs --port 9430 --blueprint tools/playground/blueprint-pro.json --with-pro > playground.log 2>&1 &
           for i in $(seq 1 60); do

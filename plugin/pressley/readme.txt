@@ -182,7 +182,7 @@ without customer details.
 
 = Is there a paid version? =
 
-There is an optional add-on for agencies, Pressley Pro, sold separately on our own
+There is an optional add-on for agencies, Nexe Pressley Pro, sold separately on our own
 site. It does not unlock anything in this plugin, which works completely without it
 and has no limits, trials or locked settings.
 

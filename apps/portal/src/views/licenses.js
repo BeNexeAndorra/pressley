@@ -1,4 +1,4 @@
-// Staff screens for Pressley Pro licences: list, new licence, licence detail.
+// Staff screens for Nexe Pressley Pro licences: list, new licence, licence detail.
 import { LOCALES } from '../config.js';
 import { formatDate } from '../dates.js';
 import { html, safe } from '../html.js';

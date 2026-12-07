@@ -155,7 +155,7 @@ test('staff create a licence: the key is shown once, stored hashed and emailed',
 	assert.equal(ctx.mails.length, 1);
 	const mail = ctx.mails[0];
 	assert.equal(mail.to, 'marta@client.com');
-	assert.equal(mail.subject, 'La teva clau de llicència de Pressley Pro', 'written in the licence language');
+	assert.equal(mail.subject, 'La teva clau de llicència de Nexe Pressley Pro', 'written in the licence language');
 	assert.ok(mail.text.includes(key) && String(mail.html).includes(key));
 	assert.match(mail.text, /Pla: Studio, per a un màxim de 25 webs\./);
 	assert.match(mail.text, /Vàlida fins al 25 de novembre del 2027\./);
@@ -336,7 +336,7 @@ test('regenerating the key invalidates the old one, shows the new one once and c
 
 	await new Promise((resolve) => setImmediate(resolve));
 	assert.equal(ctx.mails.length, 1);
-	assert.equal(ctx.mails[0].subject, 'Your new Pressley Pro licence key');
+	assert.equal(ctx.mails[0].subject, 'Your new Nexe Pressley Pro licence key');
 	assert.ok(ctx.mails[0].text.includes(newKey));
 	assert.match(ctx.mails[0].text, /replaces the previous one/);
 });

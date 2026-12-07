@@ -1,4 +1,4 @@
-// Buying Pressley Pro: the public order form and order page (in the ne-xe.com
+// Buying Nexe Pressley Pro: the public order form and order page (in the ne-xe.com
 // look: dark hero band, selectable plan cards, summary beside the form), and
 // the staff list and detail of orders.
 import { formatDateTime as formatDate } from '../dates.js';
@@ -94,7 +94,7 @@ export function buyPage(v, { form, offers, methods, error = '' }) {
 
 	const hero = html`<section class="buy-hero">
 <div class="buy-wrap">
-<p class="buy-kicker">Pressley Pro</p>
+<p class="buy-kicker">Nexe Pressley Pro</p>
 <h1 class="buy-hero__title">${t('buy.heading')}</h1>
 <p class="buy-hero__lead">${t('buy.intro')}</p>
 <ul class="buy-trust" role="list">

@@ -1,4 +1,4 @@
-# Pressley Pro: preus v2
+# Nexe Pressley Pro: preus v2
 
 Data de la recerca: 5 de desembre de 2026. Preus sense IVA, en la moneda que publica cada venedor (majoritàriament USD, sense convertir). Substitueix la taula de preus de `2026-12-pro-plan.md` §5; la resta d'aquell document continua vigent.
 
@@ -6,7 +6,7 @@ Data de la recerca: 5 de desembre de 2026. Preus sense IVA, en la moneda que pub
 
 - L'escala actual (99 / 249 / 599 / 1.190 €) és cara contra el mercat d'avui: Solo costa més que Royal MCP per 3 llocs (89 USD) i més del doble que GripMCP o EMCP; Studio costa més que MainWP Pro amb llocs il·limitats (149 USD).
 - Els preus de la categoria MCP baixen: GripMCP ha passat de 59/149/349 USD (novembre) a 39/149/249 USD (desembre) [7][17].
-- Proposta: **49 / 119 / 249 / 349 € l'any** per a 5 / 25 / 100 / 200 llocs. A igual nombre de llocs, Pressley Pro queda per sota de tots els competidors directes llevat de GripMCP Creator i EMCP Business/Agency.
+- Proposta: **49 / 119 / 249 / 349 € l'any** per a 5 / 25 / 100 / 200 llocs. A igual nombre de llocs, Nexe Pressley Pro queda per sota de tots els competidors directes llevat de GripMCP Creator i EMCP Business/Agency.
 - Preu baix vol dir que cal unes tres vegades més llicències per ingressar el mateix. Només té sentit si l'objectiu de l'any u és l'adopció i la captació de clients per als plans de manteniment de Nexe, no els ingressos del plugin.
 - Cobrament: Freemius des del primer dia. Res de Stripe, perquè no opera a Andorra [16]. Les claus manuals, només per a una beta tancada.
 
@@ -37,7 +37,7 @@ No s'ha pogut verificar: el preu actual de Novamira (la pàgina de preus retorna
 | InfiniteWP | Starter 147 · Developer 247 · Freelancer 347 · Agency 447 · Enterprise 647 USD/any | 10 · 20 · 50 · il·limitat · il·limitat | Anual | La pàgina mostra dos jocs de preus; no tinc clar quin és el vigent | [13] |
 | WPMU DEV (inclou The Hub) | Basic 50 · Standard 75 · Plus 100 USD/any; Premium Pro (agència) 990 USD/any (495 el primer any) | 1 · 3 · 10 · il·limitats | Anual | Dubtós: la mateixa pàgina també mostra 250 USD per a Premium Pro | [14] |
 
-Lectura: l'agència ja paga 150–450 USD l'any per gestionar llocs il·limitats. Pressley Pro és un complement d'aquestes eines, no un substitut, i per tant el pla Agency s'ha de quedar per sota de MainWP Pro a preu normal (199 USD).
+Lectura: l'agència ja paga 150–450 USD l'any per gestionar llocs il·limitats. Nexe Pressley Pro és un complement d'aquestes eines, no un substitut, i per tant el pla Agency s'ha de quedar per sota de MainWP Pro a preu normal (199 USD).
 
 ## 4. Nova escala proposada
 

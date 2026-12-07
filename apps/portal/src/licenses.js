@@ -1,4 +1,4 @@
-// Pressley Pro licences: the plan table, key generation and hashing, and the
+// Nexe Pressley Pro licences: the plan table, key generation and hashing, and the
 // operations shared by the staff screens and the public licence API. Issuing a
 // licence goes through `issueLicense` so that anything else that sells one
 // later (for example a payment webhook) creates it the same way.
@@ -42,7 +42,7 @@ export function isLicensePlan(id) {
 
 export const LICENSE_STATUSES = /** @type {const} */ (['active', 'expired', 'revoked']);
 
-/** Where the customer downloads Pressley Pro. */
+/** Where the customer downloads Nexe Pressley Pro. */
 export const DOWNLOAD_URL = 'https://www.ne-xe.com';
 
 /** Crockford base32: no I, L, O or U. */

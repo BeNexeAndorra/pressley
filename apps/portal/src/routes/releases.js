@@ -1,4 +1,4 @@
-// Pressley Pro releases: the staff upload screen, the update check that
+// Nexe Pressley Pro releases: the staff upload screen, the update check that
 // licensed WordPress sites call, and the signed download.
 import { createReadStream, statSync } from 'node:fs';
 
@@ -119,7 +119,7 @@ export const releaseApiRoutes = [
 			ctx.db.run('UPDATE license_activations SET last_seen_at = ?, plugin_version = ? WHERE id = ?', ctx.now, version || activation.plugin_version, activation.id);
 
 			const release = currentRelease(ctx.db);
-			if (!release) return ctx.apiError(404, 'no_release', 'No Pressley Pro release has been published yet.');
+			if (!release) return ctx.apiError(404, 'no_release', 'No Nexe Pressley Pro release has been published yet.');
 			// Expired or revoked: sites still learn about the update, but get no file.
 			const active = licenseStatus(license, ctx.now, ctx.config.timeZone) === 'active';
 			ctx.json(200, {

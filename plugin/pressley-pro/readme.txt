@@ -1,10 +1,10 @@
-=== Pressley Pro ===
+=== Nexe Pressley Pro ===
 Contributors: rasklat
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: nexe-pressley
-Stable tag: 0.5.2
+Stable tag: 0.5.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ The record agencies answer for: who approved each AI change, with which role, an
 
 == Description ==
 
-Pressley Pro is an add-on for the free Nexe Pressley plugin. It does not unlock anything in
+Nexe Pressley Pro is an add-on for the free Nexe Pressley plugin. It does not unlock anything in
 Pressley — every safety feature stays in the free plugin — and it adds what an agency
 needs to answer for the AI changes it makes on clients' sites.
 
@@ -100,10 +100,10 @@ site to free the place for another one.
 
 The key is checked with Nexe's licence server (portal.ne-xe.com) when you activate,
 check or deactivate it, and once a day. Only the key, this site's address and name,
-and the WordPress and Pressley Pro versions are sent. If the server cannot be reached,
+and the WordPress and Nexe Pressley Pro versions are sent. If the server cannot be reached,
 the licence keeps its last known state.
 
-Updates of Pressley Pro come from the same server and appear in Dashboard → Updates
+Updates of Nexe Pressley Pro come from the same server and appear in Dashboard → Updates
 like any other plugin. Without an active licence you still see that a new version
 exists, but it can only be installed after renewing.
 
@@ -113,6 +113,9 @@ Pro stops adding new behaviour. What it recorded stays in Pressley's change log,
 can be exported for 30 more days. Pressley's own protections are not affected.
 
 == Changelog ==
+
+= 0.5.3 =
+* Renamed to Nexe Pressley Pro, to match the free Nexe Pressley plugin. Folder, licences and updates are unchanged.
 
 = 0.5.2 =
 * Design tools (theme options, widgets, custom CSS, global styles) are now part of Pro. Requires the free Nexe Pressley plugin.

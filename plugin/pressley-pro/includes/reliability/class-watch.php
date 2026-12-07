@@ -113,7 +113,7 @@ final class Watch {
 				(string) get_option( 'admin_email' ),
 				/* translators: %s: site name. */
 				sprintf( __( '[%s] A page looks broken after an update', 'pressley-pro' ), get_bloginfo( 'name' ) ),
-				__( 'Pressley Pro checked the key pages of the site and found a problem:', 'pressley-pro' ) . "\n\n" . implode( "\n", $alerts ) . "\n\n" . __( 'Open Nexe Pressley → Pro → Site check to see the details. Changes made by the assistant can be undone from the change log.', 'pressley-pro' ) . "\n" . admin_url( 'admin.php?page=pressley-pro&tab=watch' )
+				__( 'Nexe Pressley Pro checked the key pages of the site and found a problem:', 'pressley-pro' ) . "\n\n" . implode( "\n", $alerts ) . "\n\n" . __( 'Open Nexe Pressley → Pro → Site check to see the details. Changes made by the assistant can be undone from the change log.', 'pressley-pro' ) . "\n" . admin_url( 'admin.php?page=pressley-pro&tab=watch' )
 			);
 		}
 		return $state;
@@ -214,7 +214,7 @@ final class Watch {
 			'<div class="notice notice-error"><p>%s <a href="%s">%s</a></p></div>',
 			esc_html(
 				/* translators: %d: number of pages. */
-				sprintf( __( 'Pressley Pro: %d key pages look broken since the last update.', 'pressley-pro' ), count( $broken ) )
+				sprintf( __( 'Nexe Pressley Pro: %d key pages look broken since the last update.', 'pressley-pro' ), count( $broken ) )
 			),
 			esc_url( admin_url( 'admin.php?page=pressley-pro&tab=watch' ) ),
 			esc_html__( 'See the site check', 'pressley-pro' )

@@ -1,8 +1,12 @@
 # Changelog
 
 Notable changes to the Nexe Pressley WordPress plugin. The plugin is free and
-GPL-2.0-or-later. Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
+GPL-2.0-or-later. Nexe Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
 in the free plugin is limited because of it.
+
+## Pro 0.5.3 — 7 December 2026
+
+- Renamed to **Nexe Pressley Pro** (display name only; folder `pressley-pro`, licences and updates unchanged). Portal, emails and order pages use the new name.
 
 ## 0.5.2 — 6 December 2026
 
@@ -12,7 +16,7 @@ in the free plugin is limited because of it.
   are now `nexe-pressley/nexe-pressley.php` and the text domain is `nexe-pressley`.
   Options, tables, the `pressley/v1` REST namespace, `pressley/*` abilities, hooks and
   the admin page slug are unchanged, so a site keeps its data when it moves from the
-  old `pressley/` folder to the new one. Pressley Pro now declares
+  old `pressley/` folder to the new one. Nexe Pressley Pro now declares
   `Requires Plugins: nexe-pressley`.
 - **Content only.** The site design tools (`theme-mods-get`, `theme-mods-update`,
   `widgets-list`, `widget-update`, `custom-css-get`, `custom-css-update`,
@@ -36,7 +40,7 @@ in the free plugin is limited because of it.
 - The WordPress.org zip includes the dashboard sources (`src/`, `package.json`) and
   leaves translations to translate.wordpress.org.
 
-### Pressley Pro
+### Nexe Pressley Pro
 
 - Site design tools: theme options, widgets, additional CSS and global styles, with
   the Design area, moved here from the free plugin with the same names, schemas,
@@ -45,7 +49,7 @@ in the free plugin is limited because of it.
 
 ### Portal
 
-- **Orders:** customers buy Pressley Pro at `/buy` (yearly or founder licence, bank
+- **Orders:** customers buy Nexe Pressley Pro at `/buy` (yearly or founder licence, bank
   transfer or PayPal), get a reference and payment instructions by email, and the
   owner gets a notice with a link to the order. "Payment received" in Staff → Orders
   issues the licence and emails the key.
@@ -61,7 +65,7 @@ in the free plugin is limited because of it.
   table names passed to queries with the `%i` placeholder, third-party hook names
   (WPML, Rank Math) documented, no mention of a private core function.
 
-### Pressley Pro 0.5.1
+### Nexe Pressley Pro 0.5.1
 
 - **Licence keys from Nexe:** paste the key in Nexe Pressley → Pro → Licence; the screen
   shows who it is licensed to, the plan, sites used and the expiry, with "Check now"
@@ -83,7 +87,7 @@ in the free plugin is limited because of it.
 - The `pressley_tool_result` filter (API version 3), so an add-on can mask personal
   data in what the assistant reads.
 
-### Pressley Pro 0.5.0
+### Nexe Pressley Pro 0.5.0
 
 Closes the gaps with the paid tiers of Royal MCP Pro, miniOrange, WPVibe Agency and
 MainWP:
@@ -101,7 +105,7 @@ MainWP:
 - **Signed export:** every line chained to the one before and the whole signed with
   the site's Ed25519 key, with a check in the dashboard; redaction of e-mails and
   phones in exports; legal hold.
-- **White label:** the agency's name in the menu, and Pressley Pro hidden from the
+- **White label:** the agency's name in the menu, and Nexe Pressley Pro hidden from the
   client's administrators (the change log, permissions and connection stay visible).
 
 ## 0.4.0 — 4 December 2026
@@ -117,7 +121,7 @@ MainWP:
 - A tool that ends up changing nothing (a dry run, or an item already as asked) no
   longer leaves an empty entry in the change log.
 
-### Pressley Pro 0.4.0
+### Nexe Pressley Pro 0.4.0
 
 - **Policy:** per connection, read-only / every change for review / usual access, an
   end date (24 hours, 7 or 30 days) and a daily limit of changes; quiet hours; changes
@@ -154,7 +158,7 @@ Ready for WordPress.org, and ready for add-ons.
   `.wordpress-org/` (`npm run wporg:assets` re-renders them), a security policy with a
   private reporting channel, Plugin Check in CI on the exact folder that is published,
   and a deploy workflow that publishes a `v*` tag to the plugin's SVN.
-- **Pressley Pro 0.3.0**, the first version of the add-on: the dossier (who approved
+- **Nexe Pressley Pro 0.3.0**, the first version of the add-on: the dossier (who approved
   each change and with which role, AI edits after approval), the approval lock,
   90-day retention, CSV export and a monthly client report in four languages.
 

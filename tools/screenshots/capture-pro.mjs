@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Captures the screenshots of the Pressley Pro guide, from the real product.
+ * Captures the screenshots of the Nexe Pressley Pro guide, from the real product.
  *
  *   node tools/playground/start.mjs --port 9430 --blueprint tools/playground/blueprint-pro-agency.json --with-pro
  *   PRESSLEY_E2E_URL=http://127.0.0.1:9430 node tools/screenshots/capture-pro.mjs
@@ -116,7 +116,7 @@ async function tab( page, key ) {
 }
 
 const carta = process.argv.includes( '--no-seed' ) ? { link: `${ BASE }/our-menu/` } : ( await seed() ).carta;
-console.log( 'Pressley Pro' );
+console.log( 'Nexe Pressley Pro' );
 const { browser, context, page } = await openDashboard( { width: 1280, height: 900 } );
 try {
 	await tab( page, 'dossier' );

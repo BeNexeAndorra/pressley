@@ -1,4 +1,4 @@
-// Pressley Pro orders. A visitor picks a plan on /buy and gets a reference
+// Nexe Pressley Pro orders. A visitor picks a plan on /buy and gets a reference
 // (PRS-XXXXXX) with payment instructions: bank transfer or PayPal. When the
 // money arrives, staff mark the order paid; that issues the licence through
 // `issueLicense` and emails the key. Nothing here talks to a bank or to PayPal.

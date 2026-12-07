@@ -1,4 +1,4 @@
-// Publish a Pressley Pro release from the command line (for deploy scripts).
+// Publish a Nexe Pressley Pro release from the command line (for deploy scripts).
 //
 //   node scripts/release.js path/to/pressley-pro-1.2.0.zip --changelog="- Fixed this" [--not-current] [--json]
 //   node scripts/release.js path/to/zip --changelog-file CHANGELOG.txt
@@ -54,7 +54,7 @@ const db = openDatabase(config.dataDir);
 try {
 	const release = publishRelease(db, config.dataDir, { zip, changelog, makeCurrent: !args['not-current'] }, { now: Date.now(), actor: 'cli:release' });
 	const out = { version: release.version, requires: release.requires, tested: release.tested, requires_php: release.requires_php, current: release.is_current === 1, sha256: release.sha256 };
-	console.log(args.json ? JSON.stringify(out) : `Published Pressley Pro ${out.version}${out.current ? ' (current)' : ''}. sha256 ${out.sha256}`);
+	console.log(args.json ? JSON.stringify(out) : `Published Nexe Pressley Pro ${out.version}${out.current ? ' (current)' : ''}. sha256 ${out.sha256}`);
 } catch (error) {
 	if (error instanceof ReleaseError) {
 		console.error(error.message);

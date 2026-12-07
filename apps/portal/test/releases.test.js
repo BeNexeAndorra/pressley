@@ -79,7 +79,7 @@ test('zip reader and plugin header', () => {
 	assert.equal(code(makeZip({ 'pressley-pro/readme.txt': 'x' })), 'no_main_file');
 	assert.equal(code(makeZip({ 'pressley-pro/pressley-pro.php': '<?php // Version: 1.0', 'other/evil.php': 'x' })), 'wrong_folder');
 	assert.equal(code(makeZip({ 'pressley-pro/../../evil.php': 'x', 'pressley-pro/pressley-pro.php': 'x' })), 'wrong_folder');
-	assert.equal(code(makeZip({ 'pressley-pro/pressley-pro.php': '<?php\n/* Plugin Name: Pressley Pro */' })), 'no_version');
+	assert.equal(code(makeZip({ 'pressley-pro/pressley-pro.php': '<?php\n/* Plugin Name: Nexe Pressley Pro */' })), 'no_version');
 	assert.equal(code(makeZip({ 'pressley-pro/pressley-pro.php': '<?php\n/* Version: <script> */' })), 'no_version');
 
 	const damaged = Buffer.from(zip);

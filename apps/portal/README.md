@@ -12,7 +12,7 @@ The request portal for Pressley, the WordPress maintenance service by Nexe.
 - **Machines** talk to it over a small signed JSON API: the n8n workflow posts
   requests that arrive by email, WhatsApp or a form; the MCP server posts every
   change it makes (and every undo), which feeds the plan usage and the report.
-- **Pressley Pro** licences are issued by staff here; WordPress sites activate
+- **Nexe Pressley Pro** licences are issued by staff here; WordPress sites activate
   and check them, and get Pro updates, through the licence API (see
   *Licences* and *Pro releases and updates*).
 
@@ -81,12 +81,12 @@ Everything comes from environment variables. `npm start`, `npm run dev` and
 | `MAIL_FROM` | `Pressley <no-reply@localhost>` | Required in production. |
 | `PORTAL_INTAKE_SECRET` | empty | HMAC secret for `POST /api/v1/intake` (shared with n8n). |
 | `PORTAL_EVENTS_SECRET` | empty | HMAC secret for `POST /api/v1/events` (shared with the MCP server). |
-| `PORTAL_DOWNLOAD_SECRET` | empty | HMAC secret for the Pressley Pro download links (update checks, licence emails). Without it, outside production, `download_url` is empty. |
+| `PORTAL_DOWNLOAD_SECRET` | empty | HMAC secret for the Nexe Pressley Pro download links (update checks, licence emails). Without it, outside production, `download_url` is empty. |
 | `CONTACT_WHATSAPP` | empty | Shown in "You can also ask by". Empty hides the row. |
 | `CONTACT_EMAIL` | empty | Same. |
 | `DEFAULT_LOCALE` | `ca` | `en`, `ca`, `es` or `fr`. |
 | `TIME_ZONE` | `Europe/Andorra` | Optional. Decides what "today" and "this month" mean. |
-| `PAYMENT_IBAN` | empty | Bank account shown on Pressley Pro orders. Empty turns bank transfer off. |
+| `PAYMENT_IBAN` | empty | Bank account shown on Nexe Pressley Pro orders. Empty turns bank transfer off. |
 | `PAYMENT_HOLDER` | empty | Account holder shown next to the IBAN. |
 | `PAYMENT_PAYPAL` | empty | PayPal email or `https://paypal.me/<name>` link. Empty turns PayPal off. With both payment settings empty, `/buy` says orders are closed. |
 | `ORDERS_EMAIL` | `CONTACT_EMAIL` | Who is emailed about each new order (with a link to manage it). |
@@ -259,9 +259,9 @@ Response: `{ "id": "chg_01HZX", "status": "applied", "request_id": 42 }`.
 
 ## Licences
 
-Pressley Pro is a paid add-on for the WordPress plugin. Nexe staff issue the
+Nexe Pressley Pro is a paid add-on for the WordPress plugin. Nexe staff issue the
 licences here by hand once the customer has been invoiced; WordPress sites
-running Pressley Pro activate and check them through a small public JSON API.
+running Nexe Pressley Pro activate and check them through a small public JSON API.
 Customers can also order one themselves (see *Orders* below). `issueLicense()`
 in `src/licenses.js` creates a licence and writes the audit row, and
 `sendLicenseEmail()` sends the key; orders and any future payment webhook use
@@ -354,7 +354,7 @@ key never appears in the audit trail or in the logs.
 holds the plan and its site limit, the expiry date, who the licence belongs
 to (name and full email), the key in a monospace box, the activation steps
 (*WordPress → Nexe Pressley → Pro → Licence → paste the key → Activate*), and a
-**Download Pressley Pro** button: a signed link to the current release, valid
+**Download Nexe Pressley Pro** button: a signed link to the current release, valid
 7 days (or `https://www.ne-xe.com` when no release has been published yet).
 
 ### API for WordPress sites
@@ -429,7 +429,7 @@ free at once.
 
 ## Pro releases and updates
 
-Pressley Pro is not on WordPress.org: the portal keeps the plugin zip and
+Nexe Pressley Pro is not on WordPress.org: the portal keeps the plugin zip and
 hands it only to licensed sites, through links signed with
 `PORTAL_DOWNLOAD_SECRET`.
 
@@ -633,7 +633,7 @@ test/                node --test suites
 ## Intentionally not included
 
 - **Billing and invoicing.** Plans are assigned by Nexe; usage over the quota
-  is displayed, not charged or blocked. Pressley Pro orders record what the
+  is displayed, not charged or blocked. Nexe Pressley Pro orders record what the
   customer owes; checking the bank or PayPal and sending the invoice is done
   by hand.
 - **Sign-up.** There is no public registration. Staff create sites and give

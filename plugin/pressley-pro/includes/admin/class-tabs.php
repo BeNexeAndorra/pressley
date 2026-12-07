@@ -159,7 +159,7 @@ final class Tabs {
 		$plan = Features::minimum( $feature );
 		echo '<p><em>' . esc_html(
 			'solo' === $plan
-				? __( 'Available with an active Pressley Pro licence.', 'pressley-pro' )
+				? __( 'Available with an active Nexe Pressley Pro licence.', 'pressley-pro' )
 				: ( 'agency' === $plan ? __( 'Part of the Agency plans.', 'pressley-pro' ) : __( 'Part of the Studio and Agency plans.', 'pressley-pro' ) )
 		) . '</em></p>';
 		return true;
@@ -545,7 +545,7 @@ final class Tabs {
 	 */
 	private static function hub(): void {
 		?>
-		<p><?php esc_html_e( 'For agencies: see every client site’s waiting changes, this month’s figures and the site check in one screen, and approve or reject from here. Install Pressley Pro on the agency’s own site and on each client site, create a hub key on each client site, and add the sites below.', 'pressley-pro' ); ?></p>
+		<p><?php esc_html_e( 'For agencies: see every client site’s waiting changes, this month’s figures and the site check in one screen, and approve or reject from here. Install Nexe Pressley Pro on the agency’s own site and on each client site, create a hub key on each client site, and add the sites below.', 'pressley-pro' ); ?></p>
 		<?php
 		if ( self::locked( 'hub' ) ) {
 			return;

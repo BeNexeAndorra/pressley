@@ -1,4 +1,4 @@
-// Staff screen for Pressley Pro releases: the list and the upload form.
+// Staff screen for Nexe Pressley Pro releases: the list and the upload form.
 import { html } from '../html.js';
 import { when } from './dashboard.js';
 import { csrfField, layout, notice } from './layout.js';

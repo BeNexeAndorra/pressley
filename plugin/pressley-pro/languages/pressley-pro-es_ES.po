@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Pressley Pro\n"
+"Project-Id-Version: Nexe Pressley Pro\n"
 "Report-Msgid-Bugs-To: https://github.com/BeNexeAndorra/pressley\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -72,8 +72,8 @@ msgid "Open the report"
 msgstr "Abrir el informe"
 
 #: includes/admin/class-admin.php:177 includes/admin/class-admin.php:193 includes/admin/class-tabs.php:162
-msgid "Available with an active Pressley Pro licence."
-msgstr "Disponible con una licencia activa de Pressley Pro."
+msgid "Available with an active Nexe Pressley Pro licence."
+msgstr "Disponible con una licencia activa de Nexe Pressley Pro."
 
 #: includes/admin/class-admin.php:180
 msgid "Export the dossier"
@@ -183,8 +183,8 @@ msgid "Your agency’s name in the menu"
 msgstr "Nombre de tu agencia en el menú"
 
 #: includes/admin/class-admin.php:262
-msgid "Hide Pressley Pro from the other administrators of this site"
-msgstr "Ocultar Pressley Pro a los demás administradores de esta web"
+msgid "Hide Nexe Pressley Pro from the other administrators of this site"
+msgstr "Ocultar Nexe Pressley Pro a los demás administradores de esta web"
 
 #: includes/admin/class-admin.php:263
 msgid ""
@@ -275,12 +275,12 @@ msgstr "Gestionar la licencia"
 
 #: includes/admin/class-admin.php:376
 msgid ""
-"The licence server has not answered since %s. Pressley Pro keeps the "
+"The licence server has not answered since %s. Nexe Pressley Pro keeps the "
 "licence as it was then; check that this site can make outgoing connections."
 msgstr ""
-"El servidor de licencias no responde desde el %s. Pressley Pro mantiene la "
-"licencia tal como estaba entonces; comprueba que esta web pueda hacer "
-"conexiones salientes."
+"El servidor de licencias no responde desde el %s. Nexe Pressley Pro "
+"mantiene la licencia tal como estaba entonces; comprueba que esta web pueda "
+"hacer conexiones salientes."
 
 #: includes/admin/class-admin.php:383
 msgid "Active"
@@ -355,8 +355,10 @@ msgid "Remove the key from this site"
 msgstr "Quitar la clave de esta web"
 
 #: includes/admin/class-admin.php:453
-msgid "Paste the key you received by e-mail after buying Pressley Pro."
-msgstr "Pega la clave que recibiste por correo electrónico al comprar Pressley Pro."
+msgid "Paste the key you received by e-mail after buying Nexe Pressley Pro."
+msgstr ""
+"Pega la clave que recibiste por correo electrónico al comprar Nexe Pressley "
+"Pro."
 
 #: includes/admin/class-admin.php:458
 msgid "No key yet?"
@@ -394,11 +396,11 @@ msgstr ""
 
 #: includes/admin/class-admin.php:490
 msgid ""
-"That is not a Pressley Pro licence key. Keys look like "
+"That is not a Nexe Pressley Pro licence key. Keys look like "
 "PRSLY-XXXX-XXXX-XXXX-XXXX."
 msgstr ""
-"Esto no es una clave de licencia de Pressley Pro. Las claves tienen esta "
-"forma: PRSLY-XXXX-XXXX-XXXX-XXXX."
+"Esto no es una clave de licencia de Nexe Pressley Pro. Las claves tienen "
+"esta forma: PRSLY-XXXX-XXXX-XXXX-XXXX."
 
 #: includes/admin/class-admin.php:493
 msgid "The licence server could not read the request. Check the key and try again."
@@ -920,14 +922,14 @@ msgstr "Se publica el %s. Borra la hora y guarda para cancelarlo."
 msgid ""
 "For agencies: see every client site’s waiting changes, this month’s figures "
 "and the site check in one screen, and approve or reject from here. Install "
-"Pressley Pro on the agency’s own site and on each client site, create a hub "
-"key on each client site, and add the sites below."
+"Nexe Pressley Pro on the agency’s own site and on each client site, create "
+"a hub key on each client site, and add the sites below."
 msgstr ""
 "Para agencias: ve en una sola pantalla los cambios pendientes de cada web "
 "de cliente, las cifras del mes y la revisión de la web, y aprueba o rechaza "
-"desde aquí. Instala Pressley Pro en la web de la agencia y en cada web de "
-"cliente, crea una clave de centro en cada web de cliente y añade las webs "
-"aquí abajo."
+"desde aquí. Instala Nexe Pressley Pro en la web de la agencia y en cada web "
+"de cliente, crea una clave de centro en cada web de cliente y añade las "
+"webs aquí abajo."
 
 #: includes/admin/class-tabs.php:561
 msgid "Client sites"
@@ -1024,20 +1026,20 @@ msgstr "Eliminar la clave"
 
 #: includes/class-plugin.php:29
 msgid ""
-"Pressley Pro needs the free Nexe Pressley plugin. Install and activate it "
-"from Plugins → Add New."
+"Nexe Pressley Pro needs the free Nexe Pressley plugin. Install and activate "
+"it from Plugins → Add New."
 msgstr ""
-"Pressley Pro necesita el plugin gratuito Nexe Pressley. Instálalo y "
+"Nexe Pressley Pro necesita el plugin gratuito Nexe Pressley. Instálalo y "
 "actívalo desde Plugins → Añadir nuevo."
 
 #: includes/class-plugin.php:33
 msgid ""
-"Pressley Pro needs Nexe Pressley 0.5 or newer, and this site has %s. Update "
-"Nexe Pressley; until then the Pro features stay off and nothing else "
+"Nexe Pressley Pro needs Nexe Pressley 0.5 or newer, and this site has %s. "
+"Update Nexe Pressley; until then the Pro features stay off and nothing else "
 "changes."
 msgstr ""
-"Pressley Pro necesita Nexe Pressley 0.5 o posterior, y esta web tiene la "
-"%s. Actualiza Nexe Pressley; mientras tanto las funciones Pro quedan "
+"Nexe Pressley Pro necesita Nexe Pressley 0.5 o posterior, y esta web tiene "
+"la %s. Actualiza Nexe Pressley; mientras tanto las funciones Pro quedan "
 "desactivadas y no cambia nada más."
 
 #: includes/design/class-theme-tools.php:235
@@ -1099,8 +1101,8 @@ msgid "Intact, but signed by another site or an earlier key."
 msgstr "Intacto, pero firmado por otra web o con una clave anterior."
 
 #: includes/dossier/class-export.php:400 includes/hub/class-panel.php:116 includes/operations/class-restore-points.php:144 includes/operations/class-schedule.php:135
-msgid "This needs an active Pressley Pro licence."
-msgstr "Esto necesita una licencia activa de Pressley Pro."
+msgid "This needs an active Nexe Pressley Pro licence."
+msgstr "Esto necesita una licencia activa de Nexe Pressley Pro."
 
 #: includes/dossier/class-report.php:36
 msgid "January"
@@ -1468,10 +1470,10 @@ msgid "[%s] A page looks broken after an update"
 msgstr "[%s] Una página parece rota después de una actualización"
 
 #: includes/reliability/class-watch.php:116
-msgid "Pressley Pro checked the key pages of the site and found a problem:"
+msgid "Nexe Pressley Pro checked the key pages of the site and found a problem:"
 msgstr ""
-"Pressley Pro ha revisado las páginas clave de la web y ha encontrado un "
-"problema:"
+"Nexe Pressley Pro ha revisado las páginas clave de la web y ha encontrado "
+"un problema:"
 
 #: includes/reliability/class-watch.php:116
 msgid ""
@@ -1498,8 +1500,10 @@ msgid "The page lost more than half of its text."
 msgstr "La página ha perdido más de la mitad del texto."
 
 #: includes/reliability/class-watch.php:217
-msgid "Pressley Pro: %d key pages look broken since the last update."
-msgstr "Pressley Pro: %d páginas clave parecen rotas desde la última actualización."
+msgid "Nexe Pressley Pro: %d key pages look broken since the last update."
+msgstr ""
+"Nexe Pressley Pro: %d páginas clave parecen rotas desde la última "
+"actualización."
 
 #: includes/reliability/class-watch.php:220
 msgid "See the site check"

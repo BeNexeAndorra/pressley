@@ -5,7 +5,7 @@
  *   node tools/playground/start.mjs --port 9430 --blueprint tools/playground/blueprint-pro.json --with-pro
  *   PRESSLEY_E2E_URL=http://127.0.0.1:9430 node --test tools/e2e/pro.test.mjs
  *
- * The blueprint activates Pressley Pro with PRESSLEY_PRO_PLAN = "studio".
+ * The blueprint activates Nexe Pressley Pro with PRESSLEY_PRO_PLAN = "studio".
  */
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';

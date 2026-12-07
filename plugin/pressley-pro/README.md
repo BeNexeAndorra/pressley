@@ -1,4 +1,4 @@
-# Pressley Pro (add-on)
+# Nexe Pressley Pro (add-on)
 
 Paid add-on for the free Nexe Pressley plugin (slug `nexe-pressley`). GPL-2.0-or-later, like everything that runs
 inside WordPress. Sold and updated outside WordPress.org (Freemius); it never replaces

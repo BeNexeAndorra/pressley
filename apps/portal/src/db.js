@@ -113,7 +113,7 @@ const MIGRATIONS = [
 	) STRICT;
 	CREATE INDEX audit_at ON audit (at);
 	`,
-	// 2: Pressley Pro licences. The plan is checked in src/licenses.js (not here) so
+	// 2: Nexe Pressley Pro licences. The plan is checked in src/licenses.js (not here) so
 	// the plan table can change without a migration. Only the key's hash is stored.
 	`
 	CREATE TABLE licenses (
@@ -150,7 +150,7 @@ const MIGRATIONS = [
 	-- One active seat per site address and licence.
 	CREATE UNIQUE INDEX license_activations_active_site ON license_activations (license_id, site_url) WHERE deactivated_at IS NULL;
 	`,
-	// 3: Pressley Pro releases. The zip lives in DATA_DIR/releases/<file_name>.
+	// 3: Nexe Pressley Pro releases. The zip lives in DATA_DIR/releases/<file_name>.
 	`
 	CREATE TABLE releases (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -169,7 +169,7 @@ const MIGRATIONS = [
 	-- At most one release is offered to sites.
 	CREATE UNIQUE INDEX releases_current ON releases (is_current) WHERE is_current = 1;
 	`,
-	// 4: Pressley Pro orders paid by bank transfer or PayPal. Staff mark an order
+	// 4: Nexe Pressley Pro orders paid by bank transfer or PayPal. Staff mark an order
 	// paid by hand; that issues the licence. Plan and term are checked in src/orders.js.
 	`
 	CREATE TABLE orders (

@@ -27,7 +27,7 @@ export class ConfigError extends Error {
  * @property {string} mailFrom
  * @property {string} intakeSecret
  * @property {string} eventsSecret
- * @property {string} downloadSecret  signs Pressley Pro download links
+ * @property {string} downloadSecret  signs Nexe Pressley Pro download links
  * @property {string} contactWhatsapp
  * @property {string} contactEmail
  * @property {string} defaultLocale

@@ -37,7 +37,7 @@ final class Admin {
 	 * Adds Nexe Pressley → Pro.
 	 */
 	public static function menu(): void {
-		add_submenu_page( 'pressley', 'Pressley Pro', 'Pro', 'manage_options', self::SLUG, array( __CLASS__, 'render' ) );
+		add_submenu_page( 'pressley', 'Nexe Pressley Pro', 'Pro', 'manage_options', self::SLUG, array( __CLASS__, 'render' ) );
 	}
 
 	/**
@@ -131,7 +131,7 @@ final class Admin {
 		$tab  = isset( $tabs[ $tab ] ) ? $tab : 'dossier';
 		?>
 		<div class="wrap">
-			<h1>Pressley Pro</h1>
+			<h1>Nexe Pressley Pro</h1>
 			<?php if ( isset( $_GET['updated'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only. ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'pressley-pro' ); ?></p></div>
 			<?php endif; ?>
@@ -174,7 +174,7 @@ final class Admin {
 					<?php submit_button( __( 'Open the report', 'pressley-pro' ), 'primary', '', false ); ?>
 				</form>
 			<?php else : ?>
-				<p><em><?php esc_html_e( 'Available with an active Pressley Pro licence.', 'pressley-pro' ); ?></em></p>
+				<p><em><?php esc_html_e( 'Available with an active Nexe Pressley Pro licence.', 'pressley-pro' ); ?></em></p>
 			<?php endif; ?>
 
 			<h2><?php esc_html_e( 'Export the dossier', 'pressley-pro' ); ?></h2>
@@ -190,7 +190,7 @@ final class Admin {
 					<?php submit_button( __( 'Download CSV', 'pressley-pro' ), 'secondary', '', false ); ?>
 				</form>
 			<?php else : ?>
-				<p><em><?php esc_html_e( 'Available with an active Pressley Pro licence.', 'pressley-pro' ); ?></em></p>
+				<p><em><?php esc_html_e( 'Available with an active Nexe Pressley Pro licence.', 'pressley-pro' ); ?></em></p>
 			<?php endif; ?>
 
 			<h2><?php esc_html_e( 'Signed export', 'pressley-pro' ); ?></h2>
@@ -259,7 +259,7 @@ final class Admin {
 						<th scope="row"><label for="pressley-pro-brand"><?php esc_html_e( 'Your agency’s name in the menu', 'pressley-pro' ); ?></label></th>
 						<td>
 							<input id="pressley-pro-brand" class="regular-text" type="text" name="brand_name" value="<?php echo esc_attr( $settings['brand_name'] ); ?>" placeholder="Pressley" <?php disabled( ! Features::enabled( 'white_label' ) ); ?>>
-							<p><label><input type="checkbox" name="brand_hide_pro" value="1" <?php checked( $settings['brand_hide_pro'] ); ?> <?php disabled( ! Features::enabled( 'white_label' ) ); ?>> <?php esc_html_e( 'Hide Pressley Pro from the other administrators of this site', 'pressley-pro' ); ?></label></p>
+							<p><label><input type="checkbox" name="brand_hide_pro" value="1" <?php checked( $settings['brand_hide_pro'] ); ?> <?php disabled( ! Features::enabled( 'white_label' ) ); ?>> <?php esc_html_e( 'Hide Nexe Pressley Pro from the other administrators of this site', 'pressley-pro' ); ?></label></p>
 							<p class="description"><?php esc_html_e( 'The change log, permissions and connection stay visible to every administrator: the site’s owner always sees what the assistant does.', 'pressley-pro' ); ?></p>
 						</td>
 					</tr>
@@ -373,7 +373,7 @@ final class Admin {
 						esc_html(
 							sprintf(
 								/* translators: %s: date of the last answer from the licence server. */
-								__( 'The licence server has not answered since %s. Pressley Pro keeps the licence as it was then; check that this site can make outgoing connections.', 'pressley-pro' ),
+								__( 'The licence server has not answered since %s. Nexe Pressley Pro keeps the licence as it was then; check that this site can make outgoing connections.', 'pressley-pro' ),
 								wp_date( $date_format, (int) $data['last_checked'] )
 							)
 						)
@@ -450,7 +450,7 @@ final class Admin {
 						<button type="submit" class="button" name="license_action" value="deactivate"><?php esc_html_e( 'Remove the key from this site', 'pressley-pro' ); ?></button>
 					<?php endif; ?>
 				</p>
-				<p class="description"><?php esc_html_e( 'Paste the key you received by e-mail after buying Pressley Pro.', 'pressley-pro' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Paste the key you received by e-mail after buying Nexe Pressley Pro.', 'pressley-pro' ); ?></p>
 				<?php
 				$pressley_pro_lang = substr( determine_locale(), 0, 2 );
 				$pressley_pro_buy  = add_query_arg( 'lang', in_array( $pressley_pro_lang, array( 'ca', 'es', 'fr', 'en' ), true ) ? $pressley_pro_lang : 'en', License\Portal::server() . '/buy' );
@@ -487,7 +487,7 @@ final class Admin {
 				$text = __( 'The key was removed from this site, but the licence server could not be reached, so it may still count this site. Remove the site from your account if you need the place.', 'pressley-pro' );
 				break;
 			case 'invalid_key':
-				$text = __( 'That is not a Pressley Pro licence key. Keys look like PRSLY-XXXX-XXXX-XXXX-XXXX.', 'pressley-pro' );
+				$text = __( 'That is not a Nexe Pressley Pro licence key. Keys look like PRSLY-XXXX-XXXX-XXXX-XXXX.', 'pressley-pro' );
 				break;
 			case 'invalid_request':
 				$text = __( 'The licence server could not read the request. Check the key and try again.', 'pressley-pro' );

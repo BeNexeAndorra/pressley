@@ -1,4 +1,4 @@
-// Buying Pressley Pro: the public order form and order page, and the staff
+// Buying Nexe Pressley Pro: the public order form and order page, and the staff
 // screens that mark an order paid (which issues and emails the licence) or
 // cancel it.
 import { normaliseEmail } from '../auth.js';

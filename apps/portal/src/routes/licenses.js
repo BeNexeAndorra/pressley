@@ -1,4 +1,4 @@
-// Pressley Pro licences: the staff screens (issue, renew, change plan, revoke,
+// Nexe Pressley Pro licences: the staff screens (issue, renew, change plan, revoke,
 // new key, free a seat) and the public JSON API that WordPress sites call to
 // activate, check and deactivate a licence. The key is the API credential: no
 // cookies, no signature.

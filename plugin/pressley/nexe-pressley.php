@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 define( 'PRESSLEY_VERSION', '0.5.2' );
 
 /*
- * Contract with add-ons (Pressley Pro). It moves only when a hook, filter or
+ * Contract with add-ons (Nexe Pressley Pro). It moves only when a hook, filter or
  * public method that add-ons rely on changes, not on every release.
  */
 define( 'PRESSLEY_API_VERSION', 3 );

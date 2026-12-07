@@ -113,7 +113,7 @@ final class Panel {
 		}
 		check_admin_referer( $action );
 		if ( ! Features::enabled( 'hub' ) ) {
-			wp_die( esc_html__( 'This needs an active Pressley Pro licence.', 'pressley-pro' ), 403 );
+			wp_die( esc_html__( 'This needs an active Nexe Pressley Pro licence.', 'pressley-pro' ), 403 );
 		}
 		$field   = static function ( string $key ): string {
 			return isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked above.

@@ -251,7 +251,7 @@ The plugin is **free and GPL-2.0-or-later**. Not free-with-an-asterisk:
   own assistant subscription is the only thing you pay for, to Anthropic or OpenAI.
 - **Your own keys.** Image generation uses your provider and your monthly cap.
 
-**Pressley Pro** is a separate, paid add-on for agencies (`plugin/pressley-pro`): the
+**Nexe Pressley Pro** is a separate, paid add-on for agencies (`plugin/pressley-pro`): the
 record of who approved each AI change and with which role, monthly client reports in
 four languages, rules per connection (read-only, review, end date, daily limit, quiet
 hours, two approvers for key pages, protection against instructions hidden in

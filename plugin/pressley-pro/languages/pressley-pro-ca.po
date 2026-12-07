@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Pressley Pro\n"
+"Project-Id-Version: Nexe Pressley Pro\n"
 "Report-Msgid-Bugs-To: https://github.com/BeNexeAndorra/pressley\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -72,8 +72,8 @@ msgid "Open the report"
 msgstr "Obre l'informe"
 
 #: includes/admin/class-admin.php:177 includes/admin/class-admin.php:193 includes/admin/class-tabs.php:162
-msgid "Available with an active Pressley Pro licence."
-msgstr "Disponible amb una llicència activa de Pressley Pro."
+msgid "Available with an active Nexe Pressley Pro licence."
+msgstr "Disponible amb una llicència activa de Nexe Pressley Pro."
 
 #: includes/admin/class-admin.php:180
 msgid "Export the dossier"
@@ -183,8 +183,8 @@ msgid "Your agency’s name in the menu"
 msgstr "Nom de la teva agència al menú"
 
 #: includes/admin/class-admin.php:262
-msgid "Hide Pressley Pro from the other administrators of this site"
-msgstr "Amaga Pressley Pro als altres administradors d'aquest web"
+msgid "Hide Nexe Pressley Pro from the other administrators of this site"
+msgstr "Amaga Nexe Pressley Pro als altres administradors d'aquest web"
 
 #: includes/admin/class-admin.php:263
 msgid ""
@@ -275,10 +275,10 @@ msgstr "Gestiona la llicència"
 
 #: includes/admin/class-admin.php:376
 msgid ""
-"The licence server has not answered since %s. Pressley Pro keeps the "
+"The licence server has not answered since %s. Nexe Pressley Pro keeps the "
 "licence as it was then; check that this site can make outgoing connections."
 msgstr ""
-"El servidor de llicències no respon des del %s. Pressley Pro manté la "
+"El servidor de llicències no respon des del %s. Nexe Pressley Pro manté la "
 "llicència tal com estava llavors; comprova que aquest web pugui fer "
 "connexions de sortida."
 
@@ -355,8 +355,10 @@ msgid "Remove the key from this site"
 msgstr "Treu la clau d'aquest web"
 
 #: includes/admin/class-admin.php:453
-msgid "Paste the key you received by e-mail after buying Pressley Pro."
-msgstr "Enganxa la clau que vas rebre per correu electrònic en comprar Pressley Pro."
+msgid "Paste the key you received by e-mail after buying Nexe Pressley Pro."
+msgstr ""
+"Enganxa la clau que vas rebre per correu electrònic en comprar Nexe "
+"Pressley Pro."
 
 #: includes/admin/class-admin.php:458
 msgid "No key yet?"
@@ -394,11 +396,11 @@ msgstr ""
 
 #: includes/admin/class-admin.php:490
 msgid ""
-"That is not a Pressley Pro licence key. Keys look like "
+"That is not a Nexe Pressley Pro licence key. Keys look like "
 "PRSLY-XXXX-XXXX-XXXX-XXXX."
 msgstr ""
-"Això no és una clau de llicència de Pressley Pro. Les claus tenen aquesta "
-"forma: PRSLY-XXXX-XXXX-XXXX-XXXX."
+"Això no és una clau de llicència de Nexe Pressley Pro. Les claus tenen "
+"aquesta forma: PRSLY-XXXX-XXXX-XXXX-XXXX."
 
 #: includes/admin/class-admin.php:493
 msgid "The licence server could not read the request. Check the key and try again."
@@ -923,13 +925,14 @@ msgstr "Es publica el %s. Esborra l'hora i desa per cancel·lar-ho."
 msgid ""
 "For agencies: see every client site’s waiting changes, this month’s figures "
 "and the site check in one screen, and approve or reject from here. Install "
-"Pressley Pro on the agency’s own site and on each client site, create a hub "
-"key on each client site, and add the sites below."
+"Nexe Pressley Pro on the agency’s own site and on each client site, create "
+"a hub key on each client site, and add the sites below."
 msgstr ""
 "Per a agències: veu en una sola pantalla els canvis pendents de cada web de "
 "client, les xifres del mes i la revisió del web, i aprova o rebutja des "
-"d'aquí. Instal·la Pressley Pro al web de l'agència i a cada web de client, "
-"crea una clau de centre a cada web de client i afegeix els webs aquí sota."
+"d'aquí. Instal·la Nexe Pressley Pro al web de l'agència i a cada web de "
+"client, crea una clau de centre a cada web de client i afegeix els webs "
+"aquí sota."
 
 #: includes/admin/class-tabs.php:561
 msgid "Client sites"
@@ -1026,20 +1029,20 @@ msgstr "Elimina la clau"
 
 #: includes/class-plugin.php:29
 msgid ""
-"Pressley Pro needs the free Nexe Pressley plugin. Install and activate it "
-"from Plugins → Add New."
+"Nexe Pressley Pro needs the free Nexe Pressley plugin. Install and activate "
+"it from Plugins → Add New."
 msgstr ""
-"Pressley Pro necessita l'extensió gratuïta Nexe Pressley. Instal·la-la i "
-"activa-la des d'Extensions → Afegeix-ne una."
+"Nexe Pressley Pro necessita l'extensió gratuïta Nexe Pressley. Instal·la-la "
+"i activa-la des d'Extensions → Afegeix-ne una."
 
 #: includes/class-plugin.php:33
 msgid ""
-"Pressley Pro needs Nexe Pressley 0.5 or newer, and this site has %s. Update "
-"Nexe Pressley; until then the Pro features stay off and nothing else "
+"Nexe Pressley Pro needs Nexe Pressley 0.5 or newer, and this site has %s. "
+"Update Nexe Pressley; until then the Pro features stay off and nothing else "
 "changes."
 msgstr ""
-"Pressley Pro necessita Nexe Pressley 0.5 o posterior, i aquest web té la "
-"%s. Actualitza Nexe Pressley; mentrestant les funcions Pro queden "
+"Nexe Pressley Pro necessita Nexe Pressley 0.5 o posterior, i aquest web té "
+"la %s. Actualitza Nexe Pressley; mentrestant les funcions Pro queden "
 "desactivades i no canvia res més."
 
 #: includes/design/class-theme-tools.php:235
@@ -1099,8 +1102,8 @@ msgid "Intact, but signed by another site or an earlier key."
 msgstr "Intacte, però signat per un altre web o amb una clau anterior."
 
 #: includes/dossier/class-export.php:400 includes/hub/class-panel.php:116 includes/operations/class-restore-points.php:144 includes/operations/class-schedule.php:135
-msgid "This needs an active Pressley Pro licence."
-msgstr "Això necessita una llicència activa de Pressley Pro."
+msgid "This needs an active Nexe Pressley Pro licence."
+msgstr "Això necessita una llicència activa de Nexe Pressley Pro."
 
 #: includes/dossier/class-report.php:36
 msgid "January"
@@ -1469,8 +1472,10 @@ msgid "[%s] A page looks broken after an update"
 msgstr "[%s] Una pàgina sembla trencada després d'una actualització"
 
 #: includes/reliability/class-watch.php:116
-msgid "Pressley Pro checked the key pages of the site and found a problem:"
-msgstr "Pressley Pro ha revisat les pàgines clau del web i ha trobat un problema:"
+msgid "Nexe Pressley Pro checked the key pages of the site and found a problem:"
+msgstr ""
+"Nexe Pressley Pro ha revisat les pàgines clau del web i ha trobat un "
+"problema:"
 
 #: includes/reliability/class-watch.php:116
 msgid ""
@@ -1497,9 +1502,9 @@ msgid "The page lost more than half of its text."
 msgstr "La pàgina ha perdut més de la meitat del text."
 
 #: includes/reliability/class-watch.php:217
-msgid "Pressley Pro: %d key pages look broken since the last update."
+msgid "Nexe Pressley Pro: %d key pages look broken since the last update."
 msgstr ""
-"Pressley Pro: %d pàgines clau semblen trencades des de l'última "
+"Nexe Pressley Pro: %d pàgines clau semblen trencades des de l'última "
 "actualització."
 
 #: includes/reliability/class-watch.php:220

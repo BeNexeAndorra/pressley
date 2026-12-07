@@ -10,7 +10,7 @@ namespace Pressley\Pro\License;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Pressley Pro is not on WordPress.org, so its updates come from the licence
+ * Nexe Pressley Pro is not on WordPress.org, so its updates come from the licence
  * server (POST /api/v1/updates/check). Only sites with a stored licence key
  * ask; the answer is cached for CACHE_HOURS, and the server is only called
  * while WordPress itself checks for updates, never on a normal page load.
@@ -127,7 +127,7 @@ final class Updater {
 			return $result;
 		}
 		return (object) array(
-			'name'          => 'Pressley Pro',
+			'name'          => 'Nexe Pressley Pro',
 			'slug'          => self::SLUG,
 			'version'       => $info['version'],
 			'author'        => '<a href="https://nexe.ad">Nexe</a>',

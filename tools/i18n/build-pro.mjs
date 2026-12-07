@@ -95,7 +95,7 @@ function table( translations ) {
 }
 
 const header = ( extra = {} ) => ( {
-	'Project-Id-Version': 'Pressley Pro',
+	'Project-Id-Version': 'Nexe Pressley Pro',
 	'Report-Msgid-Bugs-To': 'https://github.com/BeNexeAndorra/pressley',
 	'MIME-Version': '1.0',
 	'Content-Type': 'text/plain; charset=UTF-8',

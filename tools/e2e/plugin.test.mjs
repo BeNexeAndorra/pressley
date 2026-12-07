@@ -201,7 +201,7 @@ test( 'switched-off areas are refused in plain words', async () => {
 test( 'the free plugin has no site design tools and no Design area', async () => {
 	for ( const name of [ 'theme-mods-update', 'widget-update', 'custom-css-update', 'global-styles-update', 'custom-css-get' ] ) {
 		const call = await assistant.run( `pressley/${ name }`, {} );
-		assert.equal( call.status, 404, `${ name } must not exist without Pressley Pro` );
+		assert.equal( call.status, 404, `${ name } must not exist without Nexe Pressley Pro` );
 	}
 	const saved = await admin.call( 'POST', '/pressley/v1/settings', { areas: { design: true } } );
 	assert.equal( saved.status, 200 );
