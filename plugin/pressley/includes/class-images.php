@@ -16,22 +16,22 @@ defined( 'ABSPATH' ) || exit;
  * Generates an image with the provider the site owner configured and stores
  * it in the media library.
  *
- * Where WordPress has its own AI client (7.0+) and the owner has connected an
- * image-capable service to it, that is the first choice: the request then
- * goes through WordPress, with the credentials the owner set up there. The
- * direct Hugging Face, OpenAI and OpenAI-compatible providers remain for older
- * WordPress versions and for owners who prefer them.
+ * The plugin itself only uses WordPress's own AI client (7.0+): the image
+ * service the owner connected to WordPress, with the credentials stored
+ * there. It integrates with no AI provider directly. Image generation is off
+ * until the owner picks a service, and stays unavailable when WordPress has
+ * no AI client.
  *
- * The API key belongs to the site owner. It is encrypted at rest, only an
- * administrator can set it, and it is never returned by any endpoint or tool:
- * the assistant asks for an image and gets a media item back, nothing else.
+ * Add-ons may offer other services through the `pressley_image_providers`
+ * filter. When one needs an API key, the key belongs to the site owner: it is
+ * encrypted at rest, only an administrator can set it, and it is never
+ * returned by any endpoint or tool.
  */
 final class Images {
 
 	public const OPTION = 'pressley_images';
 
 	private const USAGE_OPTION = 'pressley_images_usage';
-	private const TIMEOUT      = 120;
 	private const MAX_BYTES    = 12 * MB_IN_BYTES;
 
 	/**
@@ -62,36 +62,12 @@ final class Images {
 				'callback'      => array( __CLASS__, 'call_wordpress' ),
 			);
 		}
-		$providers += array(
-			'huggingface' => array(
-				'label'         => 'Hugging Face',
-				'default_model' => 'black-forest-labs/FLUX.1-schnell',
-				'endpoint'      => 'https://router.huggingface.co/hf-inference/models/',
-				'key_url'       => 'https://huggingface.co/settings/tokens',
-				'custom_url'    => false,
-				'callback'      => array( __CLASS__, 'call_huggingface' ),
-			),
-			'openai'      => array(
-				'label'         => 'OpenAI',
-				'default_model' => 'gpt-image-1',
-				'endpoint'      => 'https://api.openai.com/v1/images/generations',
-				'key_url'       => 'https://platform.openai.com/api-keys',
-				'custom_url'    => false,
-				'callback'      => array( __CLASS__, 'call_openai_compatible' ),
-			),
-			'custom'      => array(
-				'label'         => 'OpenAI-compatible API',
-				'default_model' => '',
-				'endpoint'      => '',
-				'key_url'       => '',
-				'custom_url'    => true,
-				'callback'      => array( __CLASS__, 'call_openai_compatible' ),
-			),
-		);
 		/**
-		 * Filters the image providers. Add one with a `callback` that receives
+		 * Filters the image providers. An add-on adds one with a `label`, a
+		 * `callback` that receives
 		 * ( string $prompt, int $width, int $height, array $settings, string $key )
-		 * and returns array{bytes:string} or a WP_Error.
+		 * and returns array{bytes:string} or a WP_Error, and optionally
+		 * `default_model`, `endpoint`, `key_url`, `custom_url` and `needs_key`.
 		 *
 		 * @param array<string,array<string,mixed>> $providers Providers by ID.
 		 */
@@ -207,7 +183,7 @@ final class Images {
 	public static function ready(): bool {
 		$settings = self::settings();
 		$provider = self::providers()[ $settings['provider'] ] ?? null;
-		if ( ! $provider || ( self::needs_key( $provider ) && '' === self::api_key() ) ) {
+		if ( ! $provider || ! is_callable( $provider['callback'] ?? null ) || ( self::needs_key( $provider ) && '' === self::api_key() ) ) {
 			return false;
 		}
 		return empty( $provider['custom_url'] ) || '' !== $settings['base_url'];
@@ -245,7 +221,7 @@ final class Images {
 	 */
 	public static function generate( array $args ) {
 		if ( ! self::ready() ) {
-			return new WP_Error( 'pressley_images_not_set_up', __( 'Image generation is not set up on this site. The site owner can add an API key in Nexe Pressley → Images.', 'nexe-pressley' ), array( 'status' => 409 ) );
+			return new WP_Error( 'pressley_images_not_set_up', __( 'Image generation is not set up on this site. The site owner can choose an image service in Nexe Pressley → Images.', 'nexe-pressley' ), array( 'status' => 409 ) );
 		}
 		$settings = self::settings();
 		if ( $settings['monthly_limit'] > 0 && self::used_this_month() >= $settings['monthly_limit'] ) {
@@ -317,7 +293,7 @@ final class Images {
 	public static function call_wordpress( string $prompt, int $width, int $height, array $settings, string $key ) {
 		unset( $settings, $key );
 		if ( ! self::core_client_available() ) {
-			return new WP_Error( 'pressley_images_not_set_up', __( 'This WordPress has no AI client. Choose another image service in Nexe Pressley → Images.', 'nexe-pressley' ), array( 'status' => 409 ) );
+			return new WP_Error( 'pressley_images_not_set_up', __( 'This WordPress has no AI client, so images cannot be created here.', 'nexe-pressley' ), array( 'status' => 409 ) );
 		}
 		$builder = wp_ai_client_prompt( $prompt );
 		if ( $width === $height ) {
@@ -328,7 +304,7 @@ final class Images {
 			$builder = $builder->as_output_media_orientation( \WordPress\AiClient\Files\Enums\MediaOrientationEnum::portrait() );
 		}
 		if ( ! $builder->is_supported_for_image_generation() ) {
-			return new WP_Error( 'pressley_images_not_set_up', __( 'No image service is connected to WordPress. Connect one in the WordPress AI settings, or choose another image service in Nexe Pressley → Images.', 'nexe-pressley' ), array( 'status' => 409 ) );
+			return new WP_Error( 'pressley_images_not_set_up', __( 'No image service is connected to WordPress. Connect one in the WordPress AI settings.', 'nexe-pressley' ), array( 'status' => 409 ) );
 		}
 		$file = $builder->generate_image();
 		if ( is_wp_error( $file ) ) {
@@ -343,112 +319,6 @@ final class Images {
 		if ( '' !== $url && self::endpoint_allowed( $url ) ) {
 			$image = wp_safe_remote_get(
 				$url,
-				array(
-					'timeout'             => 60,
-					'limit_response_size' => self::MAX_BYTES,
-				)
-			);
-			if ( ! is_wp_error( $image ) && 200 === wp_remote_retrieve_response_code( $image ) ) {
-				return array( 'bytes' => (string) wp_remote_retrieve_body( $image ) );
-			}
-		}
-		return self::bad_response();
-	}
-
-	/**
-	 * Hugging Face Inference Providers: the response body is the image.
-	 *
-	 * @param string              $prompt   Prompt.
-	 * @param int                 $width    Width.
-	 * @param int                 $height   Height.
-	 * @param array<string,mixed> $settings Provider definition merged with settings.
-	 * @param string              $key      API key.
-	 * @return array{bytes:string}|WP_Error
-	 */
-	public static function call_huggingface( string $prompt, int $width, int $height, array $settings, string $key ) {
-		$model = '' !== $settings['model'] ? $settings['model'] : (string) $settings['default_model'];
-		if ( ! preg_match( '#^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$#', $model ) ) {
-			return new WP_Error( 'pressley_bad_model', __( 'The Hugging Face model must look like “owner/model”.', 'nexe-pressley' ), array( 'status' => 400 ) );
-		}
-		$response = wp_safe_remote_post(
-			$settings['endpoint'] . $model,
-			array(
-				'timeout' => self::TIMEOUT,
-				'headers' => array(
-					'Authorization' => 'Bearer ' . $key,
-					'Content-Type'  => 'application/json',
-					'Accept'        => 'image/png',
-				),
-				'body'    => (string) wp_json_encode(
-					array(
-						'inputs'     => $prompt,
-						'parameters' => array(
-							'width'  => $width,
-							'height' => $height,
-						),
-					)
-				),
-			)
-		);
-		$failure  = self::failure( $response );
-		if ( $failure ) {
-			return $failure;
-		}
-		return array( 'bytes' => (string) wp_remote_retrieve_body( $response ) );
-	}
-
-	/**
-	 * OpenAI Images API and compatible services: JSON with base64 or a URL.
-	 *
-	 * @param string              $prompt   Prompt.
-	 * @param int                 $width    Width.
-	 * @param int                 $height   Height.
-	 * @param array<string,mixed> $settings Provider definition merged with settings.
-	 * @param string              $key      API key.
-	 * @return array{bytes:string}|WP_Error
-	 */
-	public static function call_openai_compatible( string $prompt, int $width, int $height, array $settings, string $key ) {
-		$endpoint = (string) $settings['endpoint'];
-		if ( ! empty( $settings['custom_url'] ) ) {
-			$base     = untrailingslashit( (string) $settings['base_url'] );
-			$endpoint = str_ends_with( $base, '/images/generations' ) ? $base : $base . '/images/generations';
-			if ( ! self::endpoint_allowed( $endpoint ) ) {
-				return new WP_Error( 'pressley_bad_url', __( 'The API address must be a public https:// address.', 'nexe-pressley' ), array( 'status' => 400 ) );
-			}
-		}
-		$body = array(
-			'prompt' => $prompt,
-			'size'   => $width . 'x' . $height,
-			'n'      => 1,
-		);
-		$model = '' !== $settings['model'] ? $settings['model'] : (string) $settings['default_model'];
-		if ( '' !== $model ) {
-			$body['model'] = $model;
-		}
-		$response = wp_safe_remote_post(
-			$endpoint,
-			array(
-				'timeout' => self::TIMEOUT,
-				'headers' => array(
-					'Authorization' => 'Bearer ' . $key,
-					'Content-Type'  => 'application/json',
-				),
-				'body'    => (string) wp_json_encode( $body ),
-			)
-		);
-		$failure  = self::failure( $response );
-		if ( $failure ) {
-			return $failure;
-		}
-		$data  = json_decode( (string) wp_remote_retrieve_body( $response ), true );
-		$first = is_array( $data ) && isset( $data['data'][0] ) && is_array( $data['data'][0] ) ? $data['data'][0] : array();
-		if ( ! empty( $first['b64_json'] ) ) {
-			$bytes = base64_decode( (string) $first['b64_json'], true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- image transport, type-checked before it is stored.
-			return false === $bytes ? self::bad_response() : array( 'bytes' => $bytes );
-		}
-		if ( ! empty( $first['url'] ) && self::endpoint_allowed( (string) $first['url'] ) ) {
-			$image = wp_safe_remote_get(
-				(string) $first['url'],
 				array(
 					'timeout'             => 60,
 					'limit_response_size' => self::MAX_BYTES,
@@ -521,38 +391,6 @@ final class Images {
 			return true;
 		}
 		return str_starts_with( strtolower( $url ), 'https://' ) && false !== wp_http_validate_url( $url );
-	}
-
-	/**
-	 * Turns a failed HTTP response into an error a person can act on, without
-	 * echoing headers or the key.
-	 *
-	 * @param array<string,mixed>|WP_Error $response HTTP response.
-	 */
-	private static function failure( $response ): ?WP_Error {
-		if ( is_wp_error( $response ) ) {
-			return new WP_Error( 'pressley_images_unreachable', __( 'The image service could not be reached. Try again in a moment.', 'nexe-pressley' ), array( 'status' => 502 ) );
-		}
-		$code = (int) wp_remote_retrieve_response_code( $response );
-		if ( $code >= 200 && $code < 300 ) {
-			return null;
-		}
-		$body   = json_decode( (string) wp_remote_retrieve_body( $response ), true );
-		$detail = '';
-		if ( is_array( $body ) ) {
-			$error  = $body['error'] ?? '';
-			$detail = is_array( $error ) ? (string) ( $error['message'] ?? '' ) : (string) $error;
-		}
-		$detail = Differ::clip( sanitize_text_field( $detail ), 200 );
-		if ( 401 === $code || 403 === $code ) {
-			$message = __( 'The image service rejected the API key. The site owner can check it in Nexe Pressley → Images.', 'nexe-pressley' );
-		} elseif ( 429 === $code ) {
-			$message = __( 'The image service is busy or the account has run out of credit. Try again later.', 'nexe-pressley' );
-		} else {
-			/* translators: %d: HTTP status code. */
-			$message = sprintf( __( 'The image service returned an error (%d).', 'nexe-pressley' ), $code );
-		}
-		return new WP_Error( 'pressley_images_failed', '' !== $detail ? $message . ' ' . $detail : $message, array( 'status' => 502 ) );
 	}
 
 	/**

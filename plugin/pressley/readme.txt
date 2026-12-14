@@ -78,7 +78,8 @@ refused by name.
   pages and revoking access are the product, not the upsell.
 * No account with us, nothing phoning home, nothing to unlock. The only subscription
   you pay for is your own assistant's, to Anthropic or OpenAI.
-* Image generation uses your own provider and your own monthly cap.
+* Image generation is optional and goes through WordPress's own AI client, with
+  the service you connected to WordPress and your own monthly cap.
 
 Nothing that makes the assistant safe to use will ever move behind a price.
 
@@ -94,30 +95,15 @@ reaches outside your site, and only after you have set it up yourself.
 
 = Image generation =
 
-The "Generate an image" tool and the Nexe Pressley → Images screen send a description to
-the image service **you** choose in Nexe Pressley → Images. Nothing is sent until you
-have chosen a service (and, for the services below that need one, entered **your
-own** API key), and an image is only requested when you, or the assistant you
-connected, ask for one. What is sent, each time: the description of the image, the
-requested size or shape, the model name if you set one, and your API key to
-authenticate. No page content, no visitor data and no personal data are sent. The
-image that comes back is saved to your media library.
-
-The services you can choose are:
-
-* **WordPress AI** (WordPress 7.0 or newer): the AI service you connected to
-  WordPress itself. Nexe Pressley hands the description to WordPress's own AI client,
-  which sends it to that service with the credentials stored in WordPress; that
-  service's terms and privacy policy apply.
-* **Hugging Face Inference Providers** — router.huggingface.co, and the image file
-  from the same service. Terms of service: https://huggingface.co/terms-of-service ·
-  Privacy policy: https://huggingface.co/privacy
-* **OpenAI Images API** — api.openai.com (if OpenAI answers with a link instead of
-  the image, the image is downloaded from that link, on OpenAI's servers). Terms of
-  use: https://openai.com/policies/business-terms · Privacy policy:
-  https://openai.com/policies/privacy-policy
-* **An OpenAI-compatible service of your own**, at an https:// address you enter
-  yourself. Its own terms and privacy policy apply.
+Image generation is optional and off until you turn it on. Nexe Pressley does not
+integrate with any AI provider directly: it uses WordPress's own AI client
+(WordPress 7.0 or newer). If you have connected an image-capable AI service to
+WordPress and choose "WordPress AI" in Nexe Pressley → Images, the "Generate an image"
+tool and the Images screen hand a description to WordPress's AI client, which sends
+it to that service with the credentials stored in WordPress; that service's terms
+and privacy policy apply. What is sent, each time: the description of the image and
+its shape. No page content, no visitor data and no personal data are sent. The image
+that comes back is saved to your media library.
 
 Leave the image service set to "None" and the plugin makes no outgoing request at all.
 
@@ -215,6 +201,7 @@ connector.
 = 0.5.3 =
 * Changed: the tools never write scripts, event handlers or other code, whoever runs them — also for users with the unfiltered_html capability.
 * Fixed: the connector's resource check compares the whole origin (scheme, host and port) and the path; the token endpoint checks the resource too.
+* Changed: image generation only uses WordPress's own AI client; the plugin no longer calls any AI provider directly. Other image services are available in a separate add-on.
 * Fixed: activation only does local work and can no longer print output or stop half-way; if the tables cannot be created, it retries every few minutes instead of on every request and says so on the dashboard.
 
 = 0.5.2 =

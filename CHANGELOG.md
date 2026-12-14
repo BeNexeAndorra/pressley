@@ -16,6 +16,13 @@ in the free plugin is limited because of it.
   (RFC 8707), so another origin on the same host can no longer pass; the token
   endpoint also refuses a `resource` that is not this connector or differs from the
   one authorized.
+- **Image generation through WordPress only.** The free plugin no longer calls any
+  AI provider directly: it creates images with WordPress's own AI client, and the
+  feature stays off until the owner chooses it. The Hugging Face, OpenAI and
+  OpenAI-compatible services move to Pro 0.5.4 (feature `image_providers`, Solo plan
+  and up), added through the existing `pressley_image_providers` filter. Settings and
+  the encrypted key are untouched, so a site that used one keeps working once Pro is
+  active; without Pro the Images screen shows only WordPress AI.
 - **Activation.** Local work only, wrapped so it cannot print or stop half-way. If
   the tables cannot be created, the next attempt waits 10 minutes instead of running
   on every request, and administrators see a notice.

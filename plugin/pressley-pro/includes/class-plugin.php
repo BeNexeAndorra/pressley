@@ -52,6 +52,7 @@ final class Plugin {
 		Jobs\Hours::register();
 		Jobs\Tools::register();
 		Design\Theme_Tools::register();
+		Images\Providers::register();
 		Reliability\Watch::register();
 		Operations\Approval_Links::register();
 		Hub\Child::register();

@@ -4,7 +4,7 @@ Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: nexe-pressley
-Stable tag: 0.5.3
+Stable tag: 0.5.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,16 @@ unless you allow them.
   script-like values).
 * global-styles-get, global-styles-update: colours, fonts and styles of a block theme.
 
+= More image services =
+
+The free plugin creates images only through WordPress's own AI client. Pro adds
+Hugging Face, OpenAI and any OpenAI-compatible images API as choices in Nexe Pressley →
+Images, with your own API key (stored encrypted by the free plugin) and the same
+monthly cap. Only the description of the image, its size, the model name and your
+key are sent, and only when an image is asked for. Hugging Face:
+https://huggingface.co/terms-of-service, https://huggingface.co/privacy. OpenAI:
+https://openai.com/policies/business-terms, https://openai.com/policies/privacy-policy.
+
 For these, the assistant's role also gets the edit_theme_options capability while
 Pro is active and licensed.
 
@@ -113,6 +123,9 @@ Pro stops adding new behaviour. What it recorded stays in Pressley's change log,
 can be exported for 30 more days. Pressley's own protections are not affected.
 
 == Changelog ==
+
+= 0.5.4 =
+* Image services other than WordPress's AI client (Hugging Face, OpenAI, OpenAI-compatible) move from the free plugin to Pro. A site that already used one keeps its settings and key.
 
 = 0.5.3 =
 * Renamed to Nexe Pressley Pro, to match the free Nexe Pressley plugin. Folder, licences and updates are unchanged.

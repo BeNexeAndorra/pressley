@@ -179,6 +179,14 @@ export default function Images( { status, setStatus } ) {
 							setModel( '' );
 						} }
 					/>
+					{ images.providers.length === 0 && (
+						<p className="pressley-muted">
+							{ __(
+								'Images are created with the AI service you connect to WordPress itself (WordPress 7.0 or newer). Connect one in the WordPress AI settings and it appears here.',
+								'nexe-pressley'
+							) }
+						</p>
+					) }
 					{ current && ! ownKey && (
 						<p className="pressley-muted">
 							{ __(
@@ -211,7 +219,7 @@ export default function Images( { status, setStatus } ) {
 							__nextHasNoMarginBottom
 							type="url"
 							label={ __( 'API address', 'nexe-pressley' ) }
-							help={ __( 'The https:// address of an OpenAI-compatible images API, e.g. https://api.example.com/v1', 'nexe-pressley' ) }
+							help={ __( 'The https:// address of the image service API, e.g. https://api.example.com/v1', 'nexe-pressley' ) }
 							value={ baseUrl }
 							onChange={ setBaseUrl }
 						/>

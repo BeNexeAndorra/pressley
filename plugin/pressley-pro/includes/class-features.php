@@ -55,6 +55,8 @@ final class Features {
 		'price_import'        => 'studio', // Product prices from a spreadsheet, with a dry run.
 		// Site design, kept out of the free plugin because it changes the whole site.
 		'design_tools'        => 'solo',   // Theme options, widgets, additional CSS and global styles.
+		// Image services other than WordPress's own AI client.
+		'image_providers'     => 'solo',   // Hugging Face, OpenAI and OpenAI-compatible APIs in Nexe Pressley → Images.
 	);
 
 	/**
