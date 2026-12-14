@@ -17,13 +17,31 @@ final class Installer {
 	public const CRON_HOOK = 'pressley_daily';
 
 	/**
+	 * Set after an install that could not create the tables, so the next
+	 * attempt waits instead of running on every request.
+	 */
+	private const RETRY_TRANSIENT = 'pressley_install_retry';
+	private const RETRY_DELAY     = 10 * MINUTE_IN_SECONDS;
+
+	/**
 	 * Runs on plugin activation.
 	 */
 	public static function activate(): void {
 		if ( '' !== pressley_requirements_problem() ) {
 			return;
 		}
-		self::install();
+		// Activation does local work only (two tables, a role, an option): no
+		// remote requests, no rewrite flush, no redirect. It must never print
+		// or stop WordPress half-way; anything that goes wrong is retried on a
+		// later request by maybe_upgrade() and reported on the dashboard.
+		ob_start();
+		try {
+			self::install();
+		} catch ( \Throwable ) {
+			set_transient( self::RETRY_TRANSIENT, 1, self::RETRY_DELAY );
+		} finally {
+			ob_end_clean();
+		}
 	}
 
 	/**
@@ -37,8 +55,11 @@ final class Installer {
 	 * Brings an existing install up to the current schema after an update.
 	 */
 	public static function maybe_upgrade(): void {
-		if ( get_option( 'pressley_db_version' ) !== PRESSLEY_DB_VERSION ) {
+		if ( get_option( 'pressley_db_version' ) !== PRESSLEY_DB_VERSION && false === get_transient( self::RETRY_TRANSIENT ) ) {
 			self::install();
+		}
+		if ( get_option( 'pressley_db_version' ) !== PRESSLEY_DB_VERSION ) {
+			add_action( 'admin_notices', array( self::class, 'tables_notice' ) );
 		}
 		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', self::CRON_HOOK );
@@ -58,7 +79,23 @@ final class Installer {
 		}
 		if ( self::tables_exist() ) {
 			update_option( 'pressley_db_version', PRESSLEY_DB_VERSION, false );
+			delete_transient( self::RETRY_TRANSIENT );
+		} else {
+			set_transient( self::RETRY_TRANSIENT, 1, self::RETRY_DELAY );
 		}
+	}
+
+	/**
+	 * Tells administrators that the tables could not be created yet.
+	 */
+	public static function tables_notice(): void {
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-error"><p>%s</p></div>',
+			esc_html__( 'Nexe Pressley could not create its database tables, so changes are not recorded yet. It tries again every few minutes; if this message stays, check that the database user may create tables.', 'nexe-pressley' )
+		);
 	}
 
 	/**

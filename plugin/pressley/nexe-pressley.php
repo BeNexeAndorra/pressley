@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Nexe Pressley
  * Description:       The butler for your website. Connect an AI assistant to WordPress safely: you decide what it may touch, every change is logged and can be undone.
- * Version:           0.5.2
+ * Version:           0.5.3
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Nexe
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PRESSLEY_VERSION', '0.5.2' );
+define( 'PRESSLEY_VERSION', '0.5.3' );
 
 /*
  * Contract with add-ons (Nexe Pressley Pro). It moves only when a hook, filter or

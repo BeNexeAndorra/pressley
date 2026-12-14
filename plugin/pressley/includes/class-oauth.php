@@ -621,6 +621,15 @@ final class OAuth {
 		if ( isset( $params['redirect_uri'] ) && (string) $params['redirect_uri'] !== $data['redirect_uri'] ) {
 			return self::error( 'invalid_grant', 'redirect_uri does not match the authorization request.' );
 		}
+		// RFC 8707: a resource named here must be this connector and, when the
+		// authorization request named one, that same resource.
+		$resource = (string) ( $params['resource'] ?? '' );
+		if ( '' !== $resource ) {
+			$authorized = (string) ( $data['resource'] ?? '' );
+			if ( ! self::same_resource( $resource ) || ( '' !== $authorized && self::normalize_resource( $resource ) !== self::normalize_resource( $authorized ) ) ) {
+				return self::error( 'invalid_target', 'The resource must be this site\'s Nexe Pressley connector address.' );
+			}
+		}
 		$verifier = (string) ( $params['code_verifier'] ?? '' );
 		if ( ! preg_match( '/^[A-Za-z0-9\-._~]{43,128}$/', $verifier ) || ! hash_equals( $data['code_challenge'], self::base64url( hash( 'sha256', $verifier, true ) ) ) ) {
 			return self::error( 'invalid_grant', 'code_verifier does not match the code challenge.' );
@@ -1028,20 +1037,46 @@ final class OAuth {
 	}
 
 	/**
-	 * Whether a requested resource is this connector (trailing slash and case of the host ignored).
+	 * Whether a requested resource is this connector: the same origin (scheme,
+	 * host and port) and the same path. Only the case of the scheme and host,
+	 * a default port written out (443 for https, 80 for http) and a trailing
+	 * slash are ignored. Addresses with credentials or a fragment never match.
 	 *
 	 * @param string $resource Requested resource.
 	 */
 	private static function same_resource( string $resource ): bool {
-		$normalize = static function ( string $url ): string {
-			$parts = wp_parse_url( $url );
-			if ( ! is_array( $parts ) || empty( $parts['host'] ) ) {
-				return '';
+		$wanted = self::normalize_resource( $resource );
+		if ( '' === $wanted ) {
+			return false;
+		}
+		foreach ( array( self::resource(), home_url( '/' ) ) as $own ) {
+			$own = self::normalize_resource( $own );
+			if ( '' !== $own && hash_equals( $own, $wanted ) ) {
+				return true;
 			}
-			return strtolower( $parts['host'] ) . untrailingslashit( $parts['path'] ?? '' ) . ( isset( $parts['query'] ) ? '?' . $parts['query'] : '' );
-		};
-		$wanted = $normalize( $resource );
-		return '' !== $wanted && in_array( $wanted, array( $normalize( self::resource() ), $normalize( home_url( '/' ) ) ), true );
+		}
+		return false;
+	}
+
+	/**
+	 * Canonical form of an absolute http(s) address used as an OAuth resource
+	 * indicator (RFC 8707), or '' when it is not one.
+	 *
+	 * @param string $url Address.
+	 */
+	private static function normalize_resource( string $url ): string {
+		$parts = wp_parse_url( trim( $url ) );
+		if ( ! is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) || isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['fragment'] ) ) {
+			return '';
+		}
+		$scheme = strtolower( $parts['scheme'] );
+		if ( ! in_array( $scheme, array( 'https', 'http' ), true ) ) {
+			return '';
+		}
+		$port = isset( $parts['port'] ) ? (int) $parts['port'] : ( 'https' === $scheme ? 443 : 80 );
+		return $scheme . '://' . strtolower( $parts['host'] ) . ':' . $port
+			. untrailingslashit( $parts['path'] ?? '' )
+			. ( isset( $parts['query'] ) ? '?' . $parts['query'] : '' );
 	}
 
 	/**

@@ -31,10 +31,15 @@ final class Html_Guard {
 	private const TEXT_ELEMENTS = array( 'SCRIPT', 'STYLE', 'TEXTAREA', 'TITLE' );
 
 	/**
-	 * Whether the current user's output needs checking.
+	 * Whether output written through the tools needs checking.
+	 *
+	 * Always: no tool writes scripts, event handlers or other code, whoever
+	 * runs it. Holding `unfiltered_html` (an administrator calling an ability
+	 * directly, or any other user given that capability) does not lift the
+	 * check; code has to be added by a person in the WordPress editor.
 	 */
 	public static function needed(): bool {
-		return ! current_user_can( 'unfiltered_html' );
+		return true;
 	}
 
 	/**
@@ -45,7 +50,7 @@ final class Html_Guard {
 	 * @return true|WP_Error
 	 */
 	public static function validate_change( string $old, string $new ) {
-		if ( $old === $new || ! self::needed() || ! str_contains( $new, '<' ) ) {
+		if ( $old === $new || ! str_contains( $new, '<' ) ) {
 			return true;
 		}
 
@@ -81,9 +86,6 @@ final class Html_Guard {
 	 * @return true|WP_Error
 	 */
 	public static function validate_url( string $url ) {
-		if ( ! self::needed() ) {
-			return true;
-		}
 		$probe = strtolower( preg_replace( '/[\x00-\x20\x7f]+/', '', $url ) ?? '' );
 		foreach ( array( 'javascript:', 'vbscript:', 'data:', 'file:' ) as $scheme ) {
 			if ( str_starts_with( $probe, $scheme ) ) {

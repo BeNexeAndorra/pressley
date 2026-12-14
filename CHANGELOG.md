@@ -4,6 +4,22 @@ Notable changes to the Nexe Pressley WordPress plugin. The plugin is free and
 GPL-2.0-or-later. Nexe Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
 in the free plugin is limited because of it.
 
+## 0.5.3 — 14 December 2026
+
+### Free plugin (WordPress.org review, round 2)
+
+- **No code through the tools, for anyone.** `Html_Guard` now checks every write,
+  not only those of users without `unfiltered_html`: an administrator running
+  `content-create` (or any other tool) can no longer add scripts, event handlers or
+  `javascript:` links through it. Code is added by a person in the WordPress editor.
+- **OAuth resource check.** `same_resource()` compares scheme, host, port and path
+  (RFC 8707), so another origin on the same host can no longer pass; the token
+  endpoint also refuses a `resource` that is not this connector or differs from the
+  one authorized.
+- **Activation.** Local work only, wrapped so it cannot print or stop half-way. If
+  the tables cannot be created, the next attempt waits 10 minutes instead of running
+  on every request, and administrators see a notice.
+
 ## Pro 0.5.3 — 7 December 2026
 
 - Renamed to **Nexe Pressley Pro** (display name only; folder `pressley-pro`, licences and updates unchanged). Portal, emails and order pages use the new name.

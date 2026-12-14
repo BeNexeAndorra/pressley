@@ -4,7 +4,7 @@ Tags: ai, mcp, claude, chatgpt, undo
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.5.2
+Stable tag: 0.5.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,7 +167,7 @@ It can change the content you allow it to change, and anything it changes can be
 undone. Its WordPress role is based on Editor and never has more: it cannot change
 theme options, site settings, plugins, themes or users, and it cannot run or add
 code. New HTML goes through WordPress's own filter, so scripts, event handlers and
-custom CSS are refused.
+custom CSS are refused, even when the tools are run by an administrator.
 
 = What happens if I revoke access? =
 
@@ -211,6 +211,11 @@ connector.
 6. Permissions: areas and locked pages.
 
 == Changelog ==
+
+= 0.5.3 =
+* Changed: the tools never write scripts, event handlers or other code, whoever runs them — also for users with the unfiltered_html capability.
+* Fixed: the connector's resource check compares the whole origin (scheme, host and port) and the path; the token endpoint checks the resource too.
+* Fixed: activation only does local work and can no longer print output or stop half-way; if the tables cannot be created, it retries every few minutes instead of on every request and says so on the dashboard.
 
 = 0.5.2 =
 * Changed: renamed to Nexe Pressley (slug nexe-pressley).
