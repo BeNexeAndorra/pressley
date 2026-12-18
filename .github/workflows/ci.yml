@@ -111,15 +111,15 @@ jobs:
           node-version: 22
       - name: Install root tools
         run: npm ci
-      - name: Translations are complete
-        run: |
-          node tools/i18n/build.mjs --check
-          node tools/i18n/build-pro.mjs --check
       - name: Build the dashboard
         working-directory: plugin/pressley
         run: |
           npm ci
           npm run build
+      - name: Translations are complete
+        run: |
+          node tools/i18n/build.mjs --check
+          node tools/i18n/build-pro.mjs --check
       - name: Start WordPress with BeNexe Pressley Pro
         run: |
           node tools/playground/start.mjs --port 9430 --blueprint tools/playground/blueprint-pro.json --with-pro > playground.log 2>&1 &
