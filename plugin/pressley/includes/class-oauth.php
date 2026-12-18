@@ -158,7 +158,7 @@ final class OAuth {
 			'revocation_endpoint_auth_methods_supported' => array( 'none', 'client_secret_post', 'client_secret_basic' ),
 			'scopes_supported'                      => array( 'pressley' ),
 			'authorization_response_iss_parameter_supported' => true,
-			'service_documentation'                 => 'https://nexe.ad',
+			'service_documentation'                 => 'https://www.ne-xe.com',
 		);
 	}
 

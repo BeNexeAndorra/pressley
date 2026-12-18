@@ -29,7 +29,7 @@ form submission id) makes retries idempotent on the portal side.
 
    | Name | Value |
    |------|-------|
-   | `PRESSLEY_PORTAL_URL` | Portal origin, e.g. `https://portal.nexe.ad` (https; no path) |
+   | `PRESSLEY_PORTAL_URL` | Portal origin, e.g. `https://portal.ne-xe.com` (https; no path) |
    | `PRESSLEY_PORTAL_INTAKE_SECRET` | The portal's `PORTAL_INTAKE_SECRET` (≥ 32 characters) |
    | `PRESSLEY_SITE_MAP` | Optional JSON: sender → site key, e.g. `{"anna@elroure.example":"el-roure","@elroure.example":"el-roure","376000000":"el-roure"}` |
    | `PRESSLEY_REPLY_FROM` | Sender address for email acknowledgements |

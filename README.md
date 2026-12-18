@@ -312,6 +312,6 @@ small restaurant website with demo pages.
 [Market and pricing study](docs/market/2026-11-competition-and-pricing.md) ·
 [Licences](LICENSE.md)
 
-Made by [Nexe](https://nexe.ad) in Andorra.
+Made by [Nexe](https://www.ne-xe.com) in Andorra.
 
 </div>

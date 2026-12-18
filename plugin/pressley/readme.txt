@@ -4,7 +4,7 @@ Tags: ai, mcp, claude, chatgpt, undo
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.5.3
+Stable tag: 0.5.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -197,6 +197,9 @@ connector.
 6. Permissions: areas and locked pages.
 
 == Changelog ==
+
+= 0.5.4 =
+* Fixed: the author address in the plugin header and the connector's documentation link point to the right website, www.ne-xe.com.
 
 = 0.5.3 =
 * Changed: the tools never write scripts, event handlers or other code, whoever runs them — also for users with the unfiltered_html capability.

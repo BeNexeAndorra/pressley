@@ -4,6 +4,14 @@ Notable changes to the Nexe Pressley WordPress plugin. The plugin is free and
 GPL-2.0-or-later. Nexe Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
 in the free plugin is limited because of it.
 
+## 0.5.4 — 18 December 2026
+
+### Free plugin (WordPress.org ownership check)
+
+- **Right website.** `Author URI` and the connector's `service_documentation` pointed to
+  nexe.ad, which is not our domain. They now point to www.ne-xe.com, as do Pro, the
+  Claude Desktop extension and the examples in the docs.
+
 ## 0.5.3 — 14 December 2026
 
 ### Free plugin (WordPress.org review, round 2)

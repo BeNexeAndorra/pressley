@@ -57,7 +57,7 @@ Other commands:
 |---------|--------------|
 | `npm run dev` | Start with `node --watch`. |
 | `npm test` | Run the test suite (`node --test`, loopback only, no network). |
-| `npm run seed -- --staff you@nexe.ad --name "Your name"` | Create (or promote) a staff user and print a sign-in URL. This is how the first staff account is made. |
+| `npm run seed -- --staff you@ne-xe.com --name "Your name"` | Create (or promote) a staff user and print a sign-in URL. This is how the first staff account is made. |
 | `npm run fonts` | Re-copy the woff2 files and `OFL.txt` from the `@fontsource` dev dependencies into `public/fonts/` (only needed when upgrading the fonts). |
 
 Without `SMTP_URL`, outside production, sign-in emails are printed to stdout

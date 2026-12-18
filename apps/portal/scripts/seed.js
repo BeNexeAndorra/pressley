@@ -2,7 +2,7 @@
 //
 //   npm run seed -- --demo                 demo from the approved mockup + one-time sign-in URLs
 //   npm run seed -- --demo --json          same, machine-readable (for the screenshot script)
-//   npm run seed -- --staff you@nexe.ad --name "Your name"
+//   npm run seed -- --staff you@ne-xe.com --name "Your name"
 //                                          create (or promote) a staff user and print a sign-in URL
 //
 // The URLs are single use and valid for 15 minutes, like every sign-in link.

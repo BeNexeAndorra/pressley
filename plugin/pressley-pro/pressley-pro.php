@@ -7,7 +7,7 @@
  * Requires PHP:      8.1
  * Requires Plugins:  nexe-pressley
  * Author:            Nexe
- * Author URI:        https://nexe.ad
+ * Author URI:        https://www.ne-xe.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       pressley-pro

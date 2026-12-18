@@ -130,7 +130,7 @@ final class Updater {
 			'name'          => 'Nexe Pressley Pro',
 			'slug'          => self::SLUG,
 			'version'       => $info['version'],
-			'author'        => '<a href="https://nexe.ad">Nexe</a>',
+			'author'        => '<a href="https://www.ne-xe.com">Nexe</a>',
 			'homepage'      => Portal::server(),
 			'requires'      => $info['requires'],
 			'requires_php'  => $info['requires_php'],
