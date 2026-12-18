@@ -10,7 +10,7 @@ namespace Pressley\Pro\License;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Used when no licensing SDK is installed: development, staging, and Nexe's own sites.
+ * Used when no licensing SDK is installed: development, staging, and BeNexe's own sites.
  *
  * Example, in wp-config.php:
  *

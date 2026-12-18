@@ -240,11 +240,11 @@ export function makeZip(files) {
 }
 
 /**
- * A Nexe Pressley Pro plugin zip with the usual header.
+ * A BeNexe Pressley Pro plugin zip with the usual header.
  * @param {string} version
  * @param {Record<string, string>} [extra]
  */
 export function proZip(version, extra = {}) {
-	const main = `<?php\n/**\n * Plugin Name: Nexe Pressley Pro\n * Version: ${version}\n * Requires at least: 6.4\n * Tested up to: 6.7\n * Requires PHP: 8.1\n */\n`;
-	return makeZip({ 'pressley-pro/pressley-pro.php': main, 'pressley-pro/readme.txt': 'Nexe Pressley Pro', ...extra });
+	const main = `<?php\n/**\n * Plugin Name: BeNexe Pressley Pro\n * Version: ${version}\n * Requires at least: 6.4\n * Tested up to: 6.7\n * Requires PHP: 8.1\n */\n`;
+	return makeZip({ 'pressley-pro/pressley-pro.php': main, 'pressley-pro/readme.txt': 'BeNexe Pressley Pro', ...extra });
 }

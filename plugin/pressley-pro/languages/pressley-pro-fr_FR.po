@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nexe Pressley Pro\n"
+"Project-Id-Version: BeNexe Pressley Pro\n"
 "Report-Msgid-Bugs-To: https://github.com/BeNexeAndorra/pressley\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -72,8 +72,8 @@ msgid "Open the report"
 msgstr "Ouvrir le rapport"
 
 #: includes/admin/class-admin.php:177 includes/admin/class-admin.php:193 includes/admin/class-tabs.php:162
-msgid "Available with an active Nexe Pressley Pro licence."
-msgstr "Disponible avec une licence Nexe Pressley Pro active."
+msgid "Available with an active BeNexe Pressley Pro licence."
+msgstr "Disponible avec une licence BeNexe Pressley Pro active."
 
 #: includes/admin/class-admin.php:180
 msgid "Export the dossier"
@@ -183,8 +183,8 @@ msgid "Your agency’s name in the menu"
 msgstr "Nom de votre agence dans le menu"
 
 #: includes/admin/class-admin.php:262
-msgid "Hide Nexe Pressley Pro from the other administrators of this site"
-msgstr "Masquer Nexe Pressley Pro aux autres administrateurs de ce site"
+msgid "Hide BeNexe Pressley Pro from the other administrators of this site"
+msgstr "Masquer BeNexe Pressley Pro aux autres administrateurs de ce site"
 
 #: includes/admin/class-admin.php:263
 msgid ""
@@ -275,10 +275,10 @@ msgstr "Gérer la licence"
 
 #: includes/admin/class-admin.php:376
 msgid ""
-"The licence server has not answered since %s. Nexe Pressley Pro keeps the "
+"The licence server has not answered since %s. BeNexe Pressley Pro keeps the "
 "licence as it was then; check that this site can make outgoing connections."
 msgstr ""
-"Le serveur de licences ne répond plus depuis le %s. Nexe Pressley Pro "
+"Le serveur de licences ne répond plus depuis le %s. BeNexe Pressley Pro "
 "conserve la licence telle qu’elle était alors ; vérifiez que ce site peut "
 "établir des connexions sortantes."
 
@@ -355,8 +355,8 @@ msgid "Remove the key from this site"
 msgstr "Retirer la clé de ce site"
 
 #: includes/admin/class-admin.php:453
-msgid "Paste the key you received by e-mail after buying Nexe Pressley Pro."
-msgstr "Collez la clé reçue par e-mail après l’achat de Nexe Pressley Pro."
+msgid "Paste the key you received by e-mail after buying BeNexe Pressley Pro."
+msgstr "Collez la clé reçue par e-mail après l’achat de BeNexe Pressley Pro."
 
 #: includes/admin/class-admin.php:458
 msgid "No key yet?"
@@ -392,11 +392,11 @@ msgstr ""
 
 #: includes/admin/class-admin.php:490
 msgid ""
-"That is not a Nexe Pressley Pro licence key. Keys look like "
+"That is not a BeNexe Pressley Pro licence key. Keys look like "
 "PRSLY-XXXX-XXXX-XXXX-XXXX."
 msgstr ""
-"Ce n’est pas une clé de licence Nexe Pressley Pro. Les clés ont cette forme "
-": PRSLY-XXXX-XXXX-XXXX-XXXX."
+"Ce n’est pas une clé de licence BeNexe Pressley Pro. Les clés ont cette "
+"forme : PRSLY-XXXX-XXXX-XXXX-XXXX."
 
 #: includes/admin/class-admin.php:493
 msgid "The licence server could not read the request. Check the key and try again."
@@ -414,11 +414,11 @@ msgstr ""
 
 #: includes/admin/class-admin.php:499
 msgid ""
-"This licence has been cancelled, so the Pro features are off. Contact Nexe "
-"if you think this is a mistake."
+"This licence has been cancelled, so the Pro features are off. Contact "
+"BeNexe if you think this is a mistake."
 msgstr ""
 "Cette licence a été annulée, les fonctions Pro sont donc désactivées. "
-"Contactez Nexe si vous pensez qu’il s’agit d’une erreur."
+"Contactez BeNexe si vous pensez qu’il s’agit d’une erreur."
 
 #: includes/admin/class-admin.php:502
 msgid "This licence has expired. Renew it in your account, then try again."
@@ -924,12 +924,12 @@ msgstr "Mise en ligne le %s. Effacez l’heure et enregistrez pour annuler."
 msgid ""
 "For agencies: see every client site’s waiting changes, this month’s figures "
 "and the site check in one screen, and approve or reject from here. Install "
-"Nexe Pressley Pro on the agency’s own site and on each client site, create "
-"a hub key on each client site, and add the sites below."
+"BeNexe Pressley Pro on the agency’s own site and on each client site, "
+"create a hub key on each client site, and add the sites below."
 msgstr ""
 "Pour les agences : voyez sur un seul écran les modifications en attente de "
 "chaque site client, les chiffres du mois et la vérification du site, et "
-"approuvez ou refusez d’ici. Installez Nexe Pressley Pro sur le site de "
+"approuvez ou refusez d’ici. Installez BeNexe Pressley Pro sur le site de "
 "l’agence et sur chaque site client, créez une clé de centre sur chaque site "
 "client et ajoutez les sites ci-dessous."
 
@@ -1028,21 +1028,21 @@ msgstr "Supprimer la clé"
 
 #: includes/class-plugin.php:29
 msgid ""
-"Nexe Pressley Pro needs the free Nexe Pressley plugin. Install and activate "
-"it from Plugins → Add New."
+"BeNexe Pressley Pro needs the free BeNexe Pressley plugin. Install and "
+"activate it from Plugins → Add New."
 msgstr ""
-"Nexe Pressley Pro a besoin de l’extension gratuite Nexe Pressley. "
+"BeNexe Pressley Pro a besoin de l’extension gratuite BeNexe Pressley. "
 "Installez-la et activez-la depuis Extensions → Ajouter."
 
 #: includes/class-plugin.php:33
 msgid ""
-"Nexe Pressley Pro needs Nexe Pressley 0.5 or newer, and this site has %s. "
-"Update Nexe Pressley; until then the Pro features stay off and nothing else "
-"changes."
+"BeNexe Pressley Pro needs BeNexe Pressley 0.5 or newer, and this site has "
+"%s. Update BeNexe Pressley; until then the Pro features stay off and "
+"nothing else changes."
 msgstr ""
-"Nexe Pressley Pro nécessite Nexe Pressley 0.5 ou plus récent, et ce site a "
-"la %s. Mettez Nexe Pressley à jour ; en attendant, les fonctions Pro "
-"restent désactivées et rien d’autre ne change."
+"BeNexe Pressley Pro nécessite BeNexe Pressley 0.5 ou plus récent, et ce "
+"site a la %s. Mettez BeNexe Pressley à jour ; en attendant, les fonctions "
+"Pro restent désactivées et rien d’autre ne change."
 
 #: includes/design/class-theme-tools.php:235
 msgid "The assistant is not allowed to change theme options."
@@ -1103,8 +1103,8 @@ msgid "Intact, but signed by another site or an earlier key."
 msgstr "Intact, mais signé par un autre site ou une ancienne clé."
 
 #: includes/dossier/class-export.php:400 includes/hub/class-panel.php:116 includes/operations/class-restore-points.php:144 includes/operations/class-schedule.php:135
-msgid "This needs an active Nexe Pressley Pro licence."
-msgstr "Cela nécessite une licence Nexe Pressley Pro active."
+msgid "This needs an active BeNexe Pressley Pro licence."
+msgstr "Cela nécessite une licence BeNexe Pressley Pro active."
 
 #: includes/dossier/class-report.php:36
 msgid "January"
@@ -1301,6 +1301,46 @@ msgstr ""
 "Non compris (chaque ligne doit avoir une adresse https et une clé de "
 "centre) : %s"
 
+#: includes/images/class-providers.php:72
+msgid "OpenAI-compatible API"
+msgstr "API compatible avec OpenAI"
+
+#: includes/images/class-providers.php:95
+msgid "The Hugging Face model must look like “owner/model”."
+msgstr "Le modèle Hugging Face doit être de la forme « propriétaire/modèle »."
+
+#: includes/images/class-providers.php:140
+msgid "The API address must be a public https:// address."
+msgstr "L'adresse de l'API doit être une adresse https:// publique."
+
+#: includes/images/class-providers.php:210
+msgid "The image service could not be reached. Try again in a moment."
+msgstr "Impossible de joindre le service d'images. Réessayez dans un instant."
+
+#: includes/images/class-providers.php:224
+msgid ""
+"The image service rejected the API key. The site owner can check it in "
+"BeNexe Pressley → Images."
+msgstr ""
+"Le service d'images a refusé la clé d'API. Le propriétaire du site peut la "
+"vérifier dans BeNexe Pressley → Images."
+
+#: includes/images/class-providers.php:226
+msgid ""
+"The image service is busy or the account has run out of credit. Try again "
+"later."
+msgstr ""
+"Le service d'images est saturé ou le compte n'a plus de crédit. Réessayez "
+"plus tard."
+
+#: includes/images/class-providers.php:229
+msgid "The image service returned an error (%d)."
+msgstr "Le service d'images a renvoyé une erreur (%d)."
+
+#: includes/images/class-providers.php:238
+msgid "The image service did not return a usable image."
+msgstr "Le service d'images n'a renvoyé aucune image utilisable."
+
 #: includes/jobs/class-hours.php:154
 msgid "Monday"
 msgstr "Lundi"
@@ -1396,12 +1436,12 @@ msgstr "Clé d’accès (Claude Code, Cursor, modèles locaux)"
 #: includes/policy/class-policy.php:68
 msgid ""
 "The site owner gave this connection access until %s, and that time has "
-"passed. Nothing was done. Ask the site owner to extend it in Nexe Pressley "
-"→ Pro → Policy."
+"passed. Nothing was done. Ask the site owner to extend it in BeNexe "
+"Pressley → Pro → Policy."
 msgstr ""
 "Le propriétaire du site a donné accès à cette connexion jusqu’au %s, et ce "
 "moment est passé. Rien n’a été fait. Demandez au propriétaire de le "
-"prolonger dans Nexe Pressley → Pro → Règles."
+"prolonger dans BeNexe Pressley → Pro → Règles."
 
 #: includes/policy/class-policy.php:79
 msgid ""
@@ -1443,11 +1483,11 @@ msgstr ""
 msgid ""
 "This connection may make %d changes a day and has used them all. Nothing "
 "was changed. It can continue tomorrow, or the site owner can raise the "
-"limit in Nexe Pressley → Pro → Policy."
+"limit in BeNexe Pressley → Pro → Policy."
 msgstr ""
 "Cette connexion peut faire %d modifications par jour et les a toutes "
 "utilisées. Rien n’a été modifié. Elle peut continuer demain, ou le "
-"propriétaire peut augmenter la limite dans Nexe Pressley → Pro → Règles."
+"propriétaire peut augmenter la limite dans BeNexe Pressley → Pro → Règles."
 
 #: includes/policy/class-policy.php:171
 msgid ""
@@ -1472,15 +1512,17 @@ msgid "[%s] A page looks broken after an update"
 msgstr "[%s] Une page semble cassée après une mise à jour"
 
 #: includes/reliability/class-watch.php:116
-msgid "Nexe Pressley Pro checked the key pages of the site and found a problem:"
-msgstr "Nexe Pressley Pro a vérifié les pages clés du site et a trouvé un problème :"
+msgid "BeNexe Pressley Pro checked the key pages of the site and found a problem:"
+msgstr ""
+"BeNexe Pressley Pro a vérifié les pages clés du site et a trouvé un "
+"problème :"
 
 #: includes/reliability/class-watch.php:116
 msgid ""
-"Open Nexe Pressley → Pro → Site check to see the details. Changes made by "
+"Open BeNexe Pressley → Pro → Site check to see the details. Changes made by "
 "the assistant can be undone from the change log."
 msgstr ""
-"Ouvrez Nexe Pressley → Pro → Vérification du site pour voir les détails. "
+"Ouvrez BeNexe Pressley → Pro → Vérification du site pour voir les détails. "
 "Les modifications de l’assistant peuvent être annulées depuis le journal "
 "des modifications."
 
@@ -1501,10 +1543,10 @@ msgid "The page lost more than half of its text."
 msgstr "La page a perdu plus de la moitié de son texte."
 
 #: includes/reliability/class-watch.php:217
-msgid "Nexe Pressley Pro: %d key pages look broken since the last update."
+msgid "BeNexe Pressley Pro: %d key pages look broken since the last update."
 msgstr ""
-"Nexe Pressley Pro : %d pages clés semblent cassées depuis la dernière mise "
-"à jour."
+"BeNexe Pressley Pro : %d pages clés semblent cassées depuis la dernière "
+"mise à jour."
 
 #: includes/reliability/class-watch.php:220
 msgid "See the site check"

@@ -94,7 +94,7 @@ final class Installer {
 		}
 		printf(
 			'<div class="notice notice-error"><p>%s</p></div>',
-			esc_html__( 'Nexe Pressley could not create its database tables, so changes are not recorded yet. It tries again every few minutes; if this message stays, check that the database user may create tables.', 'nexe-pressley' )
+			esc_html__( 'BeNexe Pressley could not create its database tables, so changes are not recorded yet. It tries again every few minutes; if this message stays, check that the database user may create tables.', 'benexe-pressley' )
 		);
 	}
 

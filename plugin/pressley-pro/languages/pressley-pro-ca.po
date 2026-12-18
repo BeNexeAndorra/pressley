@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nexe Pressley Pro\n"
+"Project-Id-Version: BeNexe Pressley Pro\n"
 "Report-Msgid-Bugs-To: https://github.com/BeNexeAndorra/pressley\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -72,8 +72,8 @@ msgid "Open the report"
 msgstr "Obre l'informe"
 
 #: includes/admin/class-admin.php:177 includes/admin/class-admin.php:193 includes/admin/class-tabs.php:162
-msgid "Available with an active Nexe Pressley Pro licence."
-msgstr "Disponible amb una llicència activa de Nexe Pressley Pro."
+msgid "Available with an active BeNexe Pressley Pro licence."
+msgstr "Disponible amb una llicència activa de BeNexe Pressley Pro."
 
 #: includes/admin/class-admin.php:180
 msgid "Export the dossier"
@@ -183,8 +183,8 @@ msgid "Your agency’s name in the menu"
 msgstr "Nom de la teva agència al menú"
 
 #: includes/admin/class-admin.php:262
-msgid "Hide Nexe Pressley Pro from the other administrators of this site"
-msgstr "Amaga Nexe Pressley Pro als altres administradors d'aquest web"
+msgid "Hide BeNexe Pressley Pro from the other administrators of this site"
+msgstr "Amaga BeNexe Pressley Pro als altres administradors d'aquest web"
 
 #: includes/admin/class-admin.php:263
 msgid ""
@@ -275,11 +275,11 @@ msgstr "Gestiona la llicència"
 
 #: includes/admin/class-admin.php:376
 msgid ""
-"The licence server has not answered since %s. Nexe Pressley Pro keeps the "
+"The licence server has not answered since %s. BeNexe Pressley Pro keeps the "
 "licence as it was then; check that this site can make outgoing connections."
 msgstr ""
-"El servidor de llicències no respon des del %s. Nexe Pressley Pro manté la "
-"llicència tal com estava llavors; comprova que aquest web pugui fer "
+"El servidor de llicències no respon des del %s. BeNexe Pressley Pro manté "
+"la llicència tal com estava llavors; comprova que aquest web pugui fer "
 "connexions de sortida."
 
 #: includes/admin/class-admin.php:383
@@ -355,9 +355,9 @@ msgid "Remove the key from this site"
 msgstr "Treu la clau d'aquest web"
 
 #: includes/admin/class-admin.php:453
-msgid "Paste the key you received by e-mail after buying Nexe Pressley Pro."
+msgid "Paste the key you received by e-mail after buying BeNexe Pressley Pro."
 msgstr ""
-"Enganxa la clau que vas rebre per correu electrònic en comprar Nexe "
+"Enganxa la clau que vas rebre per correu electrònic en comprar BeNexe "
 "Pressley Pro."
 
 #: includes/admin/class-admin.php:458
@@ -396,10 +396,10 @@ msgstr ""
 
 #: includes/admin/class-admin.php:490
 msgid ""
-"That is not a Nexe Pressley Pro licence key. Keys look like "
+"That is not a BeNexe Pressley Pro licence key. Keys look like "
 "PRSLY-XXXX-XXXX-XXXX-XXXX."
 msgstr ""
-"Això no és una clau de llicència de Nexe Pressley Pro. Les claus tenen "
+"Això no és una clau de llicència de BeNexe Pressley Pro. Les claus tenen "
 "aquesta forma: PRSLY-XXXX-XXXX-XXXX-XXXX."
 
 #: includes/admin/class-admin.php:493
@@ -418,11 +418,11 @@ msgstr ""
 
 #: includes/admin/class-admin.php:499
 msgid ""
-"This licence has been cancelled, so the Pro features are off. Contact Nexe "
-"if you think this is a mistake."
+"This licence has been cancelled, so the Pro features are off. Contact "
+"BeNexe if you think this is a mistake."
 msgstr ""
 "Aquesta llicència s'ha cancel·lat, així que les funcions Pro estan "
-"desactivades. Contacta amb Nexe si creus que és un error."
+"desactivades. Contacta amb BeNexe si creus que és un error."
 
 #: includes/admin/class-admin.php:502
 msgid "This licence has expired. Renew it in your account, then try again."
@@ -925,12 +925,12 @@ msgstr "Es publica el %s. Esborra l'hora i desa per cancel·lar-ho."
 msgid ""
 "For agencies: see every client site’s waiting changes, this month’s figures "
 "and the site check in one screen, and approve or reject from here. Install "
-"Nexe Pressley Pro on the agency’s own site and on each client site, create "
-"a hub key on each client site, and add the sites below."
+"BeNexe Pressley Pro on the agency’s own site and on each client site, "
+"create a hub key on each client site, and add the sites below."
 msgstr ""
 "Per a agències: veu en una sola pantalla els canvis pendents de cada web de "
 "client, les xifres del mes i la revisió del web, i aprova o rebutja des "
-"d'aquí. Instal·la Nexe Pressley Pro al web de l'agència i a cada web de "
+"d'aquí. Instal·la BeNexe Pressley Pro al web de l'agència i a cada web de "
 "client, crea una clau de centre a cada web de client i afegeix els webs "
 "aquí sota."
 
@@ -1029,20 +1029,20 @@ msgstr "Elimina la clau"
 
 #: includes/class-plugin.php:29
 msgid ""
-"Nexe Pressley Pro needs the free Nexe Pressley plugin. Install and activate "
-"it from Plugins → Add New."
+"BeNexe Pressley Pro needs the free BeNexe Pressley plugin. Install and "
+"activate it from Plugins → Add New."
 msgstr ""
-"Nexe Pressley Pro necessita l'extensió gratuïta Nexe Pressley. Instal·la-la "
-"i activa-la des d'Extensions → Afegeix-ne una."
+"BeNexe Pressley Pro necessita l'extensió gratuïta BeNexe Pressley. "
+"Instal·la-la i activa-la des d'Extensions → Afegeix-ne una."
 
 #: includes/class-plugin.php:33
 msgid ""
-"Nexe Pressley Pro needs Nexe Pressley 0.5 or newer, and this site has %s. "
-"Update Nexe Pressley; until then the Pro features stay off and nothing else "
-"changes."
+"BeNexe Pressley Pro needs BeNexe Pressley 0.5 or newer, and this site has "
+"%s. Update BeNexe Pressley; until then the Pro features stay off and "
+"nothing else changes."
 msgstr ""
-"Nexe Pressley Pro necessita Nexe Pressley 0.5 o posterior, i aquest web té "
-"la %s. Actualitza Nexe Pressley; mentrestant les funcions Pro queden "
+"BeNexe Pressley Pro necessita BeNexe Pressley 0.5 o posterior, i aquest web "
+"té la %s. Actualitza BeNexe Pressley; mentrestant les funcions Pro queden "
 "desactivades i no canvia res més."
 
 #: includes/design/class-theme-tools.php:235
@@ -1102,8 +1102,8 @@ msgid "Intact, but signed by another site or an earlier key."
 msgstr "Intacte, però signat per un altre web o amb una clau anterior."
 
 #: includes/dossier/class-export.php:400 includes/hub/class-panel.php:116 includes/operations/class-restore-points.php:144 includes/operations/class-schedule.php:135
-msgid "This needs an active Nexe Pressley Pro licence."
-msgstr "Això necessita una llicència activa de Nexe Pressley Pro."
+msgid "This needs an active BeNexe Pressley Pro licence."
+msgstr "Això necessita una llicència activa de BeNexe Pressley Pro."
 
 #: includes/dossier/class-report.php:36
 msgid "January"
@@ -1300,6 +1300,48 @@ msgstr ""
 "No s'ha entès (cada línia necessita una adreça https i una clau de centre): "
 "%s"
 
+#: includes/images/class-providers.php:72
+msgid "OpenAI-compatible API"
+msgstr "API compatible amb OpenAI"
+
+#: includes/images/class-providers.php:95
+msgid "The Hugging Face model must look like “owner/model”."
+msgstr "El model de Hugging Face ha de tenir la forma «propietari/model»."
+
+#: includes/images/class-providers.php:140
+msgid "The API address must be a public https:// address."
+msgstr "L'adreça de l'API ha de ser una adreça https:// pública."
+
+#: includes/images/class-providers.php:210
+msgid "The image service could not be reached. Try again in a moment."
+msgstr ""
+"No s'ha pogut contactar amb el servei d'imatges. Torna-ho a provar d'aquí a "
+"una estona."
+
+#: includes/images/class-providers.php:224
+msgid ""
+"The image service rejected the API key. The site owner can check it in "
+"BeNexe Pressley → Images."
+msgstr ""
+"El servei d'imatges ha rebutjat la clau d'API. El propietari del web la pot "
+"revisar a BeNexe Pressley → Imatges."
+
+#: includes/images/class-providers.php:226
+msgid ""
+"The image service is busy or the account has run out of credit. Try again "
+"later."
+msgstr ""
+"El servei d'imatges està saturat o el compte s'ha quedat sense crèdit. "
+"Torna-ho a provar més tard."
+
+#: includes/images/class-providers.php:229
+msgid "The image service returned an error (%d)."
+msgstr "El servei d'imatges ha retornat un error (%d)."
+
+#: includes/images/class-providers.php:238
+msgid "The image service did not return a usable image."
+msgstr "El servei d'imatges no ha retornat cap imatge utilitzable."
+
 #: includes/jobs/class-hours.php:154
 msgid "Monday"
 msgstr "Dilluns"
@@ -1395,11 +1437,11 @@ msgstr "Clau d'accés (Claude Code, Cursor, models locals)"
 #: includes/policy/class-policy.php:68
 msgid ""
 "The site owner gave this connection access until %s, and that time has "
-"passed. Nothing was done. Ask the site owner to extend it in Nexe Pressley "
-"→ Pro → Policy."
+"passed. Nothing was done. Ask the site owner to extend it in BeNexe "
+"Pressley → Pro → Policy."
 msgstr ""
 "El propietari del web va donar accés a aquesta connexió fins al %s, i ja ha "
-"passat. No s'ha fet res. Demana al propietari que l'allargui a Nexe "
+"passat. No s'ha fet res. Demana al propietari que l'allargui a BeNexe "
 "Pressley → Pro → Política."
 
 #: includes/policy/class-policy.php:79
@@ -1443,11 +1485,11 @@ msgstr ""
 msgid ""
 "This connection may make %d changes a day and has used them all. Nothing "
 "was changed. It can continue tomorrow, or the site owner can raise the "
-"limit in Nexe Pressley → Pro → Policy."
+"limit in BeNexe Pressley → Pro → Policy."
 msgstr ""
 "Aquesta connexió pot fer %d canvis al dia i ja els ha fet tots. No s'ha "
 "canviat res. Pot continuar demà, o el propietari pot augmentar el límit a "
-"Nexe Pressley → Pro → Política."
+"BeNexe Pressley → Pro → Política."
 
 #: includes/policy/class-policy.php:171
 msgid ""
@@ -1472,17 +1514,17 @@ msgid "[%s] A page looks broken after an update"
 msgstr "[%s] Una pàgina sembla trencada després d'una actualització"
 
 #: includes/reliability/class-watch.php:116
-msgid "Nexe Pressley Pro checked the key pages of the site and found a problem:"
+msgid "BeNexe Pressley Pro checked the key pages of the site and found a problem:"
 msgstr ""
-"Nexe Pressley Pro ha revisat les pàgines clau del web i ha trobat un "
+"BeNexe Pressley Pro ha revisat les pàgines clau del web i ha trobat un "
 "problema:"
 
 #: includes/reliability/class-watch.php:116
 msgid ""
-"Open Nexe Pressley → Pro → Site check to see the details. Changes made by "
+"Open BeNexe Pressley → Pro → Site check to see the details. Changes made by "
 "the assistant can be undone from the change log."
 msgstr ""
-"Obre Nexe Pressley → Pro → Revisió del web per veure'n els detalls. Els "
+"Obre BeNexe Pressley → Pro → Revisió del web per veure'n els detalls. Els "
 "canvis de l'assistent es poden desfer des del registre de canvis."
 
 #: includes/reliability/class-watch.php:182
@@ -1502,9 +1544,9 @@ msgid "The page lost more than half of its text."
 msgstr "La pàgina ha perdut més de la meitat del text."
 
 #: includes/reliability/class-watch.php:217
-msgid "Nexe Pressley Pro: %d key pages look broken since the last update."
+msgid "BeNexe Pressley Pro: %d key pages look broken since the last update."
 msgstr ""
-"Nexe Pressley Pro: %d pàgines clau semblen trencades des de l'última "
+"BeNexe Pressley Pro: %d pàgines clau semblen trencades des de l'última "
 "actualització."
 
 #: includes/reliability/class-watch.php:220

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Hugging Face, OpenAI and any OpenAI-compatible images API, as choices in
- * Nexe Pressley → Images.
+ * BeNexe Pressley → Images.
  *
  * The free plugin only creates images through WordPress's own AI client and
  * calls no AI provider directly. These services are added here through its
@@ -192,7 +192,7 @@ final class Providers {
 	 * @param string $url URL.
 	 */
 	private static function endpoint_allowed( string $url ): bool {
-		/** This filter is documented in nexe-pressley/includes/class-images.php */
+		/** This filter is documented in benexe-pressley/includes/class-images.php */
 		if ( apply_filters( 'pressley_image_allow_private_endpoint', false, $url ) ) {
 			return true;
 		}
@@ -221,7 +221,7 @@ final class Providers {
 		}
 		$detail = Differ::clip( sanitize_text_field( $detail ), 200 );
 		if ( 401 === $code || 403 === $code ) {
-			$message = __( 'The image service rejected the API key. The site owner can check it in Nexe Pressley → Images.', 'pressley-pro' );
+			$message = __( 'The image service rejected the API key. The site owner can check it in BeNexe Pressley → Images.', 'pressley-pro' );
 		} elseif ( 429 === $code ) {
 			$message = __( 'The image service is busy or the account has run out of credit. Try again later.', 'pressley-pro' );
 		} else {

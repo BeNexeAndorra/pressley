@@ -86,11 +86,11 @@ export function CopyField( { id, label, value, hideLabel = false, monospace = fa
 					onFocus={ ( event ) => event.target.select() }
 				/>
 				<Secondary onClick={ async () => setCopied( await copyText( value ) ) }>
-					{ copied ? __( 'Copied', 'nexe-pressley' ) : __( 'Copy', 'nexe-pressley' ) }
+					{ copied ? __( 'Copied', 'benexe-pressley' ) : __( 'Copy', 'benexe-pressley' ) }
 				</Secondary>
 			</div>
 			<span className="screen-reader-text" role="status">
-				{ copied ? __( 'Copied to the clipboard.', 'nexe-pressley' ) : '' }
+				{ copied ? __( 'Copied to the clipboard.', 'benexe-pressley' ) : '' }
 			</span>
 		</div>
 	);

@@ -10,14 +10,14 @@
  *         stdout and exit 0, so new strings can be translated in one go)
  *
  * Inputs
- *   plugin/pressley/nexe-pressley.php, uninstall.php, includes/**\/*.php (PHP gettext calls)
+ *   plugin/pressley/benexe-pressley.php, uninstall.php, includes/**\/*.php (PHP gettext calls)
  *   plugin/pressley/src/**\/*.js                                      (@wordpress/i18n calls)
  *   tools/i18n/translations/{locale}.json                            (human translations)
  *
  * Outputs (plugin/pressley/languages/)
- *   nexe-pressley.pot
- *   nexe-pressley-{locale}.po / .mo
- *   nexe-pressley-{locale}-{md5("build/index.js")}.json   (JED 1.x, script translations)
+ *   benexe-pressley.pot
+ *   benexe-pressley-{locale}.po / .mo
+ *   benexe-pressley-{locale}-{md5("build/index.js")}.json   (JED 1.x, script translations)
  *
  * Exits with code 1 when a string is untranslated, when a translation drops
  * or alters a printf placeholder or an inline tag, or when the sources
@@ -35,8 +35,8 @@ const ROOT = resolve( HERE, '..', '..' );
 const PLUGIN = join( ROOT, 'plugin', 'pressley' );
 const LANG_DIR = join( PLUGIN, 'languages' );
 const TRANSLATIONS_DIR = join( HERE, 'translations' );
-const DOMAIN = 'nexe-pressley';
-const MAIN_FILE = 'nexe-pressley.php';
+const DOMAIN = 'benexe-pressley';
+const MAIN_FILE = 'benexe-pressley.php';
 const SCRIPT_PATH = 'build/index.js'; // Relative to the plugin root, as load_script_textdomain() hashes it.
 const REPORT_MISSING = process.argv.includes( '--report-missing' );
 const CHECK_ONLY = process.argv.includes( '--check' ) || REPORT_MISSING;
@@ -736,7 +736,7 @@ const buildPot = ( date ) =>
 	gettextParser.po.compile(
 		poTable(
 			{
-				'Project-Id-Version': `Nexe Pressley ${ version }`,
+				'Project-Id-Version': `BeNexe Pressley ${ version }`,
 				'Report-Msgid-Bugs-To': 'https://github.com/BeNexeAndorra/pressley/issues',
 				'Last-Translator': 'FULL NAME <EMAIL@ADDRESS>',
 				'Language-Team': 'LANGUAGE <LL@li.org>',
@@ -758,7 +758,7 @@ let pot = buildPot( now );
 if ( existsSync( potFile ) && stripDates( readFileSync( potFile, 'utf8' ) ) === stripDates( pot.toString( 'utf8' ) ) ) {
 	pot = buildPot( previousHeader( potFile, 'POT-Creation-Date' ) || now );
 }
-const potHeader = `# Copyright (C) ${ new Date().getUTCFullYear() } Nexe\n# This file is distributed under the GPL-2.0-or-later.\n`;
+const potHeader = `# Copyright (C) ${ new Date().getUTCFullYear() } BeNexe\n# This file is distributed under the GPL-2.0-or-later.\n`;
 const potText = Buffer.concat( [ Buffer.from( potHeader ), pot, Buffer.from( '\n' ) ] );
 const written = [];
 if ( writeIfChanged( potFile, potText, stripDates ) ) {
@@ -833,7 +833,7 @@ for ( const [ locale, meta ] of Object.entries( LOCALES ) ) {
 
 	const build = ( date ) => {
 		const headers = {
-			'Project-Id-Version': `Nexe Pressley ${ version }`,
+			'Project-Id-Version': `BeNexe Pressley ${ version }`,
 			'Report-Msgid-Bugs-To': 'https://github.com/BeNexeAndorra/pressley/issues',
 			'POT-Creation-Date': previousHeader( potFile, 'POT-Creation-Date' ) || now,
 			'PO-Revision-Date': date,

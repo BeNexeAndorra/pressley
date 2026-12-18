@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name:       Nexe Pressley
+ * Plugin Name:       BeNexe Pressley
  * Description:       The butler for your website. Connect an AI assistant to WordPress safely: you decide what it may touch, every change is logged and can be undone.
- * Version:           0.5.4
+ * Version:           0.5.5
  * Requires at least: 6.9
  * Requires PHP:      8.1
- * Author:            Nexe
+ * Author:            BeNexe
  * Author URI:        https://www.ne-xe.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       nexe-pressley
+ * Text Domain:       benexe-pressley
  * Domain Path:       /languages
  *
  * @package Pressley
@@ -17,10 +17,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PRESSLEY_VERSION', '0.5.4' );
+define( 'PRESSLEY_VERSION', '0.5.5' );
 
 /*
- * Contract with add-ons (Nexe Pressley Pro). It moves only when a hook, filter or
+ * Contract with add-ons (BeNexe Pressley Pro). It moves only when a hook, filter or
  * public method that add-ons rely on changes, not on every release.
  */
 define( 'PRESSLEY_API_VERSION', 3 );
@@ -42,11 +42,11 @@ define( 'PRESSLEY_MIN_WP', '6.9' );
 function pressley_requirements_problem(): string {
 	if ( version_compare( PHP_VERSION, PRESSLEY_MIN_PHP, '<' ) ) {
 		/* translators: 1: required PHP version, 2: current PHP version. */
-		return sprintf( __( 'Pressley needs PHP %1$s or newer. This site runs PHP %2$s.', 'nexe-pressley' ), PRESSLEY_MIN_PHP, PHP_VERSION );
+		return sprintf( __( 'Pressley needs PHP %1$s or newer. This site runs PHP %2$s.', 'benexe-pressley' ), PRESSLEY_MIN_PHP, PHP_VERSION );
 	}
 	if ( ! function_exists( 'wp_register_ability' ) ) {
 		/* translators: %s: required WordPress version. */
-		return sprintf( __( 'Pressley needs WordPress %s or newer.', 'nexe-pressley' ), PRESSLEY_MIN_WP );
+		return sprintf( __( 'Pressley needs WordPress %s or newer.', 'benexe-pressley' ), PRESSLEY_MIN_WP );
 	}
 	return '';
 }

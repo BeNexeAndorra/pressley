@@ -164,10 +164,10 @@ final class Woo_Tools extends Tools {
 		$id        = $product->get_id();
 		$parent_id = $product->get_parent_id();
 		if ( Settings::is_locked( $id ) || ( $parent_id && Settings::is_locked( $parent_id ) ) ) {
-			return new WP_Error( 'pressley_page_locked', __( 'This product is locked: the assistant can never modify it.', 'nexe-pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_page_locked', __( 'This product is locked: the assistant can never modify it.', 'benexe-pressley' ), array( 'status' => 403 ) );
 		}
 		if ( ! current_user_can( 'edit_post', $parent_id ? $parent_id : $id ) ) {
-			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to change this product.', 'nexe-pressley' ), array( 'status' => 403 ) );
+			return new WP_Error( 'pressley_forbidden', __( 'The assistant is not allowed to change this product.', 'benexe-pressley' ), array( 'status' => 403 ) );
 		}
 
 		if ( $product->is_type( 'variable' ) && ( isset( $input['regular_price'] ) || isset( $input['sale_price'] ) ) ) {
@@ -330,12 +330,12 @@ final class Woo_Tools extends Tools {
 	 */
 	private static function label( string $prop, $value ): string {
 		$names = array(
-			'name'           => __( 'Name', 'nexe-pressley' ),
-			'regular_price'  => __( 'Price', 'nexe-pressley' ),
-			'sale_price'     => __( 'Sale price', 'nexe-pressley' ),
-			'stock_quantity' => __( 'Stock', 'nexe-pressley' ),
-			'stock_status'   => __( 'Stock status', 'nexe-pressley' ),
-			'status'         => __( 'Status', 'nexe-pressley' ),
+			'name'           => __( 'Name', 'benexe-pressley' ),
+			'regular_price'  => __( 'Price', 'benexe-pressley' ),
+			'sale_price'     => __( 'Sale price', 'benexe-pressley' ),
+			'stock_quantity' => __( 'Stock', 'benexe-pressley' ),
+			'stock_status'   => __( 'Stock status', 'benexe-pressley' ),
+			'status'         => __( 'Status', 'benexe-pressley' ),
 		);
 		$text  = ( null === $value || '' === $value ) ? '—' : (string) $value;
 		return ( $names[ $prop ] ?? $prop ) . ': ' . $text;

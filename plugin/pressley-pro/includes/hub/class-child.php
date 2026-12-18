@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * A site that an agency's hub may read and act on. The owner creates a hub
- * key in Nexe Pressley → Pro → Hub; the key is shown once and stored only as a
+ * key in BeNexe Pressley → Pro → Hub; the key is shown once and stored only as a
  * hash, tied to the administrator who created it. With it the hub can read a
  * summary (waiting changes, this month's figures, site check), approve or
  * reject waiting changes as that administrator, and apply a policy template.
@@ -113,7 +113,7 @@ final class Child {
 		$stored = get_option( self::KEY_OPTION );
 		$key    = (string) $request->get_header( 'x_pressley_hub' );
 		if ( ! Features::enabled( 'hub' ) || ! is_array( $stored ) || '' === $key || ! hash_equals( (string) $stored['hash'], hash( 'sha256', $key ) ) ) {
-			return new WP_Error( 'pressley_pro_hub_denied', 'Invalid hub key, or this site has no Nexe Pressley Pro licence with the hub.', array( 'status' => 401 ) );
+			return new WP_Error( 'pressley_pro_hub_denied', 'Invalid hub key, or this site has no BeNexe Pressley Pro licence with the hub.', array( 'status' => 401 ) );
 		}
 		$user = get_userdata( (int) $stored['user'] );
 		if ( ! $user || ! user_can( $user, 'manage_options' ) ) {

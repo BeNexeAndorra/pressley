@@ -4,7 +4,7 @@ A one-click install of the Pressley MCP server for Claude Desktop, packaged as
 an MCP Bundle (`.mcpb`, manifest version 0.3). MIT licence.
 
 When installed, Claude Desktop asks for one thing: the **connection code** from
-*Nexe Pressley → Connection* in the WordPress dashboard. The field is marked
+*BeNexe Pressley → Connection* in the WordPress dashboard. The field is marked
 `sensitive`, so Claude Desktop stores it in the operating system's keychain and
 passes it to the server as `PRESSLEY_CONNECTION`. The server runs on Claude
 Desktop's built-in Node.js; nothing else needs installing.
@@ -12,7 +12,7 @@ Desktop's built-in Node.js; nothing else needs installing.
 ## Contents
 
 ```
-manifest.json      name "pressley", display name "Pressley", author Nexe, user_config.connection_code
+manifest.json      name "pressley", display name "Pressley", author BeNexe, user_config.connection_code
 icon.png           512×512, rendered from brand/logo.svg (make-icon.mjs)
 server/            built by build.mjs: packages/mcp-server/dist + production node_modules
 build.mjs          builds, copies, installs production deps, packs and validates

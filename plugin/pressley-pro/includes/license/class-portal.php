@@ -1,6 +1,6 @@
 <?php
 /**
- * Licence keys sold by Nexe: storage, server calls, daily check and the
+ * Licence keys sold by BeNexe: storage, server calls, daily check and the
  * licence form's handler.
  *
  * @package Pressley\Pro

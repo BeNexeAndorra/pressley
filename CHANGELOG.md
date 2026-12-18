@@ -1,8 +1,24 @@
 # Changelog
 
-Notable changes to the Nexe Pressley WordPress plugin. The plugin is free and
-GPL-2.0-or-later. Nexe Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
+Notable changes to the BeNexe Pressley WordPress plugin. The plugin is free and
+GPL-2.0-or-later. BeNexe Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
 in the free plugin is limited because of it.
+
+## 0.5.5 — 18 December 2026
+
+### Free plugin and Pro (WordPress.org ownership check)
+
+- Renamed to **BeNexe Pressley** and **BeNexe Pressley Pro**, after the company, BeNexe.
+  The free plugin's slug, folder, main file and text domain are now `benexe-pressley`;
+  Pro keeps its `pressley-pro` folder and declares `Requires Plugins: benexe-pressley`.
+  Options, tables, the `pressley/v1` REST namespace, abilities and hooks are unchanged,
+  so a site keeps its data. On a site with `nexe-pressley/`, deactivate it first and then
+  activate the new plugin; do not delete the old one from the dashboard, because
+  uninstalling removes the data.
+- Portal, emails, order pages and guides use the new name.
+- Missing Catalan, Spanish and French strings of 0.5.3 and Pro 0.5.4 translated.
+- Tests: the free plugin refuses the image services that moved to Pro; the write-only
+  API key is now tested with Pro.
 
 ## 0.5.4 — 18 December 2026
 

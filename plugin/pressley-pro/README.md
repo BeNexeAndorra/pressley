@@ -1,6 +1,6 @@
-# Nexe Pressley Pro (add-on)
+# BeNexe Pressley Pro (add-on)
 
-Paid add-on for the free Nexe Pressley plugin (slug `nexe-pressley`). GPL-2.0-or-later, like everything that runs
+Paid add-on for the free BeNexe Pressley plugin (slug `benexe-pressley`). GPL-2.0-or-later, like everything that runs
 inside WordPress. Sold and updated outside WordPress.org (Freemius); it never replaces
 the free plugin and it is never registered on the directory.
 
@@ -33,14 +33,14 @@ feature registry, so no licence state can switch them off.
 
 `Pressley\Pro\License` is the only place that asks what was bought. Providers sit
 behind `License\Adapter`, and `License::adapter()` takes the first that applies:
-Freemius, then a Nexe licence key stored on the site, then wp-config.php.
+Freemius, then a BeNexe licence key stored on the site, then wp-config.php.
 
 - **Freemius** (`License\Freemius_Adapter`) — active when `vendor/freemius/start.php`
   (the SDK) and `config/freemius.php` (product ID and public key; copy
   `config/freemius-sample.php`) are both present. Plan names in the Freemius dashboard:
   Solo, Studio, Agency, Agency 200.
-- **Nexe licence key** (`License\Portal_Adapter`, client in `License\Portal`) — when a
-  key (`PRSLY-XXXX-XXXX-XXXX-XXXX`) is stored. The owner pastes it in Nexe Pressley → Pro →
+- **BeNexe licence key** (`License\Portal_Adapter`, client in `License\Portal`) — when a
+  key (`PRSLY-XXXX-XXXX-XXXX-XXXX`) is stored. The owner pastes it in BeNexe Pressley → Pro →
   Licence and presses Activate; the screen then shows the plan, status, expiry, sites
   used, last check, and the *Check now* and *Deactivate on this site* buttons.
   - Server: `PRESSLEY_PRO_LICENSE_SERVER` if defined in wp-config.php, otherwise
@@ -70,7 +70,7 @@ Freemius, then a Nexe licence key stored on the site, then wp-config.php.
     starts (`upgrader_package_options`), since the cached one may have expired.
   - Uninstalling removes the option, the event and the update cache; it does not free the site on the
     server (use *Deactivate on this site* first, or remove the site from the account).
-- **wp-config.php** (`License\Constant_Adapter`) — for development and Nexe's own
+- **wp-config.php** (`License\Constant_Adapter`) — for development and BeNexe's own
   sites, when no SDK is installed:
 
   ```php

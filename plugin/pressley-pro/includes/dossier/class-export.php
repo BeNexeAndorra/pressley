@@ -397,7 +397,7 @@ final class Export {
 		}
 		check_admin_referer( $action );
 		if ( ! Features::readable( $feature ) ) {
-			wp_die( esc_html__( 'This needs an active Nexe Pressley Pro licence.', 'pressley-pro' ), 403 );
+			wp_die( esc_html__( 'This needs an active BeNexe Pressley Pro licence.', 'pressley-pro' ), 403 );
 		}
 	}
 }

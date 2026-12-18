@@ -12,9 +12,9 @@ import { Chip, Danger, PageHeader, Plain, Primary, Secondary } from '../componen
 import { friendlyDate, originLabel, statusInfo, toastMessage, urls } from '../utils';
 
 const periods = () => [
-	{ id: 'all', label: __( 'All', 'nexe-pressley' ) },
-	{ id: 'today', label: __( 'Today', 'nexe-pressley' ) },
-	{ id: 'week', label: __( 'This week', 'nexe-pressley' ) },
+	{ id: 'all', label: __( 'All', 'benexe-pressley' ) },
+	{ id: 'today', label: __( 'Today', 'benexe-pressley' ) },
+	{ id: 'week', label: __( 'This week', 'benexe-pressley' ) },
 ];
 
 /** "Menu · Claude Desktop · Anna". */
@@ -35,11 +35,11 @@ function ReviewField( { field } ) {
 			{ hunks.map( ( hunk, index ) => (
 				<div className="pressley-review__hunk" key={ index }>
 					<div className="pressley-review__side">
-						<span className="pressley-diff__label">{ __( 'Now', 'nexe-pressley' ) }</span>
+						<span className="pressley-diff__label">{ __( 'Now', 'benexe-pressley' ) }</span>
 						<code>{ hunk.before || '—' }</code>
 					</div>
 					<div className="pressley-review__side is-after">
-						<span className="pressley-diff__label">{ __( 'Proposed', 'nexe-pressley' ) }</span>
+						<span className="pressley-diff__label">{ __( 'Proposed', 'benexe-pressley' ) }</span>
 						<code>{ hunk.after || '—' }</code>
 					</div>
 				</div>
@@ -48,7 +48,7 @@ function ReviewField( { field } ) {
 				<span className="pressley-muted">
 					{ sprintf(
 						/* translators: %d: number of other places that change. */
-						_n( 'And %d more place in this field.', 'And %d more places in this field.', field.more, 'nexe-pressley' ),
+						_n( 'And %d more place in this field.', 'And %d more places in this field.', field.more, 'benexe-pressley' ),
 						field.more
 					) }
 				</span>
@@ -67,19 +67,19 @@ function Review( { review } ) {
 		return null;
 	}
 	return (
-		<section className="pressley-review" aria-label={ __( 'What approving changes', 'nexe-pressley' ) }>
-			<h4 className="pressley-review__title">{ __( 'What approving changes', 'nexe-pressley' ) }</h4>
+		<section className="pressley-review" aria-label={ __( 'What approving changes', 'benexe-pressley' ) }>
+			<h4 className="pressley-review__title">{ __( 'What approving changes', 'benexe-pressley' ) }</h4>
 			{ review.text_unchanged && (
 				<Notice status="warning" isDismissible={ false }>
 					{ __(
 						'The visible text stays the same: only the markup, links or settings change. Check them below before you approve.',
-						'nexe-pressley'
+						'benexe-pressley'
 					) }
 				</Notice>
 			) }
 			{ review.links_added.length > 0 && (
 				<div className="pressley-review__links is-added">
-					<span className="pressley-review__label">{ __( 'New or changed links', 'nexe-pressley' ) }</span>
+					<span className="pressley-review__label">{ __( 'New or changed links', 'benexe-pressley' ) }</span>
 					<ul>
 						{ review.links_added.map( ( url ) => (
 							<li key={ url }>
@@ -91,7 +91,7 @@ function Review( { review } ) {
 			) }
 			{ review.links_removed.length > 0 && (
 				<div className="pressley-review__links">
-					<span className="pressley-review__label">{ __( 'Links that disappear', 'nexe-pressley' ) }</span>
+					<span className="pressley-review__label">{ __( 'Links that disappear', 'benexe-pressley' ) }</span>
 					<ul>
 						{ review.links_removed.map( ( url ) => (
 							<li key={ url }>
@@ -108,7 +108,7 @@ function Review( { review } ) {
 						{ item.created && (
 							<>
 								{ ' ' }
-								<Chip tone="gold">{ __( 'New', 'nexe-pressley' ) }</Chip>
+								<Chip tone="gold">{ __( 'New', 'benexe-pressley' ) }</Chip>
 							</>
 						) }
 					</span>
@@ -133,7 +133,7 @@ function Approval( { change, busy, act } ) {
 	return (
 		<div className="pressley-approval">
 			<p className="pressley-approval__lead">
-				{ __( 'Waiting for your approval. The site still shows the version from before.', 'nexe-pressley' ) }
+				{ __( 'Waiting for your approval. The site still shows the version from before.', 'benexe-pressley' ) }
 			</p>
 			{ ! approve.possible && approve.reason && (
 				<Notice status="warning" isDismissible={ false }>
@@ -144,25 +144,25 @@ function Approval( { change, busy, act } ) {
 			{ ! confirming && (
 				<div className="pressley-actions">
 					<Primary isBusy={ busy } disabled={ busy || ! approve.possible } onClick={ () => act( 'approve' ) }>
-						{ __( 'Approve and publish', 'nexe-pressley' ) }
+						{ __( 'Approve and publish', 'benexe-pressley' ) }
 					</Primary>
 					<Danger disabled={ busy } onClick={ () => setConfirming( true ) }>
-						{ __( 'Reject', 'nexe-pressley' ) }
+						{ __( 'Reject', 'benexe-pressley' ) }
 					</Danger>
 					{ change.view_url && (
 						<Secondary href={ change.view_url } target="_blank" rel="noreferrer">
-							{ __( 'View the live page', 'nexe-pressley' ) }
+							{ __( 'View the live page', 'benexe-pressley' ) }
 						</Secondary>
 					) }
 				</div>
 			) }
 
 			{ confirming && (
-				<div className="pressley-confirm" role="alertdialog" aria-label={ __( 'Confirm rejection', 'nexe-pressley' ) }>
+				<div className="pressley-confirm" role="alertdialog" aria-label={ __( 'Confirm rejection', 'benexe-pressley' ) }>
 					<span>
 						{ __(
 							'Reject this change? It will never go live, and anything it created (a draft page, a menu item) is removed, unless you have edited it since.',
-							'nexe-pressley'
+							'benexe-pressley'
 						) }
 					</span>
 					<div className="pressley-actions">
@@ -172,10 +172,10 @@ function Approval( { change, busy, act } ) {
 							disabled={ busy }
 							onClick={ () => act( 'reject' ).then( () => setConfirming( false ) ) }
 						>
-							{ __( 'Yes, reject it', 'nexe-pressley' ) }
+							{ __( 'Yes, reject it', 'benexe-pressley' ) }
 						</Danger>
 						<Secondary disabled={ busy } onClick={ () => setConfirming( false ) }>
-							{ __( 'Cancel', 'nexe-pressley' ) }
+							{ __( 'Cancel', 'benexe-pressley' ) }
 						</Secondary>
 					</div>
 				</div>
@@ -198,7 +198,7 @@ function Detail( { id, onChanged } ) {
 		setError( '' );
 		api.change( id )
 			.then( ( result ) => ! cancelled && setChange( result ) )
-			.catch( ( reason ) => ! cancelled && setError( errorMessage( reason, __( 'This change could not be loaded.', 'nexe-pressley' ) ) ) );
+			.catch( ( reason ) => ! cancelled && setError( errorMessage( reason, __( 'This change could not be loaded.', 'benexe-pressley' ) ) ) );
 		return () => {
 			cancelled = true;
 		};
@@ -214,7 +214,7 @@ function Detail( { id, onChanged } ) {
 				onChanged( result, action );
 			} )
 			.catch( ( reason ) => {
-				setError( errorMessage( reason, __( 'That did not work. Try again.', 'nexe-pressley' ) ) );
+				setError( errorMessage( reason, __( 'That did not work. Try again.', 'benexe-pressley' ) ) );
 				// Show why, as things stand now (a page may have been locked meanwhile).
 				api.change( id ).then( setChange ).catch( () => {} );
 			} )
@@ -223,7 +223,7 @@ function Detail( { id, onChanged } ) {
 
 	if ( ! change ) {
 		return (
-			<aside className="pressley-card pressley-detail" aria-label={ __( 'Change details', 'nexe-pressley' ) }>
+			<aside className="pressley-card pressley-detail" aria-label={ __( 'Change details', 'benexe-pressley' ) }>
 				{ error ? <Notice status="error" isDismissible={ false }>{ error }</Notice> : <Spinner /> }
 			</aside>
 		);
@@ -235,27 +235,27 @@ function Detail( { id, onChanged } ) {
 	const applied = change.status === 'applied';
 	const undo = change.undo || { possible: false, reason: '', exact: true, later: 0 };
 
-	let copy = __( 'Not needed for this kind of change', 'nexe-pressley' );
+	let copy = __( 'Not needed for this kind of change', 'benexe-pressley' );
 	if ( pending ) {
 		copy = change.approve?.expires
 			? sprintf(
 					/* translators: %s: date, e.g. "3 December, 10:42". */
-					__( 'The proposal is kept until %s', 'nexe-pressley' ),
+					__( 'The proposal is kept until %s', 'benexe-pressley' ),
 					friendlyDate( change.approve.expires )
 			  )
-			: __( 'The proposal is kept until you decide', 'nexe-pressley' );
+			: __( 'The proposal is kept until you decide', 'benexe-pressley' );
 	} else if ( closed ) {
-		copy = __( 'Not kept: this change never went live', 'nexe-pressley' );
+		copy = __( 'Not kept: this change never went live', 'benexe-pressley' );
 	} else if ( change.undoable ) {
 		copy = sprintf(
 			/* translators: %d: number of days. */
-			_n( 'Kept for %d day', 'Kept for %d days', change.retention_days, 'nexe-pressley' ),
+			_n( 'Kept for %d day', 'Kept for %d days', change.retention_days, 'benexe-pressley' ),
 			change.retention_days
 		);
 	}
 
 	return (
-		<aside className="pressley-card pressley-detail" aria-label={ __( 'Change details', 'nexe-pressley' ) }>
+		<aside className="pressley-card pressley-detail" aria-label={ __( 'Change details', 'benexe-pressley' ) }>
 			<div>
 				<span className="pressley-muted">
 					{ [ friendlyDate( change.created ), originLabel( change ) ].join( ' · ' ) }
@@ -263,7 +263,7 @@ function Detail( { id, onChanged } ) {
 				<h3 className="pressley-card__title">{ change.summary }</h3>
 				{ pending && (
 					<span className="pressley-muted">
-						{ __( 'Title written by the assistant. Check what really changes below.', 'nexe-pressley' ) }
+						{ __( 'Title written by the assistant. Check what really changes below.', 'benexe-pressley' ) }
 					</span>
 				) }
 				{ ( pending || closed ) && (
@@ -276,12 +276,12 @@ function Detail( { id, onChanged } ) {
 			{ ( change.before || change.after ) && (
 				<div className="pressley-diff">
 					<div className="pressley-diff__side">
-						<span className="pressley-diff__label">{ __( 'Before', 'nexe-pressley' ) }</span>
+						<span className="pressley-diff__label">{ __( 'Before', 'benexe-pressley' ) }</span>
 						<span>{ change.before || '—' }</span>
 					</div>
 					<div className="pressley-diff__side is-after">
 						<span className="pressley-diff__label">
-							{ pending || closed ? __( 'Proposed', 'nexe-pressley' ) : __( 'After', 'nexe-pressley' ) }
+							{ pending || closed ? __( 'Proposed', 'benexe-pressley' ) : __( 'After', 'benexe-pressley' ) }
 						</span>
 						<span>{ change.after || '—' }</span>
 					</div>
@@ -293,39 +293,39 @@ function Detail( { id, onChanged } ) {
 			<dl className="pressley-facts">
 				{ change.object_title && (
 					<>
-						<dt>{ __( 'Where', 'nexe-pressley' ) }</dt>
+						<dt>{ __( 'Where', 'benexe-pressley' ) }</dt>
 						<dd>{ change.object_title }</dd>
 					</>
 				) }
 				{ change.requested_by && (
 					<>
-						<dt>{ __( 'Asked by', 'nexe-pressley' ) }</dt>
+						<dt>{ __( 'Asked by', 'benexe-pressley' ) }</dt>
 						<dd>{ change.requested_by }</dd>
 					</>
 				) }
 				{ change.approval?.state === 'unreviewed' && (
 					<>
-						<dt>{ __( 'Review', 'nexe-pressley' ) }</dt>
-						<dd>{ __( 'Went live without review: this kind of change cannot be held back.', 'nexe-pressley' ) }</dd>
+						<dt>{ __( 'Review', 'benexe-pressley' ) }</dt>
+						<dd>{ __( 'Went live without review: this kind of change cannot be held back.', 'benexe-pressley' ) }</dd>
 					</>
 				) }
 				{ change.approval?.kept > 0 && (
 					<>
-						<dt>{ __( 'Kept', 'nexe-pressley' ) }</dt>
+						<dt>{ __( 'Kept', 'benexe-pressley' ) }</dt>
 						<dd>
-							{ __( 'What this proposal created was kept, because it was edited or used after it was proposed.', 'nexe-pressley' ) }
+							{ __( 'What this proposal created was kept, because it was edited or used after it was proposed.', 'benexe-pressley' ) }
 						</dd>
 					</>
 				) }
 				{ change.approval?.decided && change.approval.state !== 'pending' && (
 					<>
 						<dt>
-							{ change.approval.state === 'approved' ? __( 'Approved', 'nexe-pressley' ) : __( 'Decided', 'nexe-pressley' ) }
+							{ change.approval.state === 'approved' ? __( 'Approved', 'benexe-pressley' ) : __( 'Decided', 'benexe-pressley' ) }
 						</dt>
 						<dd>{ [ friendlyDate( change.approval.decided ), change.approval.decided_by ].filter( Boolean ).join( ' · ' ) }</dd>
 					</>
 				) }
-				<dt>{ _x( 'Copy', 'noun: the saved earlier version', 'nexe-pressley' ) }</dt>
+				<dt>{ _x( 'Copy', 'noun: the saved earlier version', 'benexe-pressley' ) }</dt>
 				<dd>{ copy }</dd>
 			</dl>
 
@@ -340,44 +340,44 @@ function Detail( { id, onChanged } ) {
 			{ closed && (
 				<p className="pressley-muted">
 					{ change.status === 'rejected'
-						? __( 'This change was rejected. The site keeps the version from before.', 'nexe-pressley' )
-						: __( 'Nobody approved this change in time, so it expired. The site keeps the version from before.', 'nexe-pressley' ) }
+						? __( 'This change was rejected. The site keeps the version from before.', 'benexe-pressley' )
+						: __( 'Nobody approved this change in time, so it expired. The site keeps the version from before.', 'benexe-pressley' ) }
 				</p>
 			) }
 
 			{ applied && undo.possible && ! confirming && (
 				<div className="pressley-actions">
-					<Danger onClick={ () => setConfirming( true ) }>{ __( 'Undo this change', 'nexe-pressley' ) }</Danger>
+					<Danger onClick={ () => setConfirming( true ) }>{ __( 'Undo this change', 'benexe-pressley' ) }</Danger>
 					{ change.view_url && (
 						<Secondary href={ change.view_url } target="_blank" rel="noreferrer">
-							{ __( 'View the page', 'nexe-pressley' ) }
+							{ __( 'View the page', 'benexe-pressley' ) }
 						</Secondary>
 					) }
 				</div>
 			) }
 
 			{ applied && undo.possible && confirming && (
-				<div className="pressley-confirm" role="alertdialog" aria-label={ __( 'Confirm undo', 'nexe-pressley' ) }>
+				<div className="pressley-confirm" role="alertdialog" aria-label={ __( 'Confirm undo', 'benexe-pressley' ) }>
 					<span>
 						{ undo.exact
-							? __( 'The version from before this change will be restored. Later changes are not touched.', 'nexe-pressley' )
+							? __( 'The version from before this change will be restored. Later changes are not touched.', 'benexe-pressley' )
 							: sprintf(
 									/* translators: %d: number of later changes. */
 									_n(
 										'The version from before this change will be restored. %d later change to the same place will be undone too.',
 										'The version from before this change will be restored. %d later changes to the same place will be undone too.',
 										undo.later,
-										'nexe-pressley'
+										'benexe-pressley'
 									),
 									undo.later
 							  ) }
 					</span>
 					<div className="pressley-actions">
 						<Danger className="is-solid" isBusy={ busy } disabled={ busy } onClick={ () => act( 'undo' ) }>
-							{ __( 'Yes, undo it', 'nexe-pressley' ) }
+							{ __( 'Yes, undo it', 'benexe-pressley' ) }
 						</Danger>
 						<Secondary disabled={ busy } onClick={ () => setConfirming( false ) }>
-							{ __( 'Cancel', 'nexe-pressley' ) }
+							{ __( 'Cancel', 'benexe-pressley' ) }
 						</Secondary>
 					</div>
 				</div>
@@ -388,11 +388,11 @@ function Detail( { id, onChanged } ) {
 			{ undone && (
 				<>
 					<p className="pressley-muted">
-						{ __( 'This change is undone. The site shows the earlier version.', 'nexe-pressley' ) }
+						{ __( 'This change is undone. The site shows the earlier version.', 'benexe-pressley' ) }
 					</p>
 					<div className="pressley-actions">
 						<Secondary isBusy={ busy } disabled={ busy } onClick={ () => act( 'redo' ) }>
-							{ __( 'Apply it again', 'nexe-pressley' ) }
+							{ __( 'Apply it again', 'benexe-pressley' ) }
 						</Secondary>
 					</div>
 				</>
@@ -412,7 +412,7 @@ function Toast( { toast, onRedo } ) {
 			<span>
 				<strong>{ message.title }</strong> { message.text }
 			</span>
-			{ toast.action === 'undo' && <Plain onClick={ onRedo }>{ __( 'Apply it again', 'nexe-pressley' ) }</Plain> }
+			{ toast.action === 'undo' && <Plain onClick={ onRedo }>{ __( 'Apply it again', 'benexe-pressley' ) }</Plain> }
 		</div>
 	);
 }
@@ -457,7 +457,7 @@ export default function Changes( { reload } ) {
 						setSelected( ( id ) => ( result.items.some( ( item ) => item.id === id ) ? id : result.items[ 0 ]?.id ?? null ) );
 					}
 				} )
-				.catch( ( reason ) => setError( errorMessage( reason, __( 'The change log could not be loaded.', 'nexe-pressley' ) ) ) );
+				.catch( ( reason ) => setError( errorMessage( reason, __( 'The change log could not be loaded.', 'benexe-pressley' ) ) ) );
 		},
 		[ period, query, waiting ]
 	);
@@ -491,30 +491,30 @@ export default function Changes( { reload } ) {
 				setSelected( null );
 				setTimeout( () => setSelected( id ), 0 );
 			} )
-			.catch( ( reason ) => setError( errorMessage( reason, __( 'That did not work. Try again.', 'nexe-pressley' ) ) ) );
+			.catch( ( reason ) => setError( errorMessage( reason, __( 'That did not work. Try again.', 'benexe-pressley' ) ) ) );
 	};
 
 	const filtered = query || period !== 'all' || waiting;
 	const empty = {
-		title: __( 'No changes yet', 'nexe-pressley' ),
-		hint: __( 'When your assistant changes something on the site, it will appear here with the version from before.', 'nexe-pressley' ),
+		title: __( 'No changes yet', 'benexe-pressley' ),
+		hint: __( 'When your assistant changes something on the site, it will appear here with the version from before.', 'benexe-pressley' ),
 	};
 	if ( waiting && ! query && period === 'all' ) {
-		empty.title = __( 'Nothing is waiting for approval', 'nexe-pressley' );
-		empty.hint = __( 'Changes the assistant proposes wait here until you approve or reject them.', 'nexe-pressley' );
+		empty.title = __( 'Nothing is waiting for approval', 'benexe-pressley' );
+		empty.hint = __( 'Changes the assistant proposes wait here until you approve or reject them.', 'benexe-pressley' );
 	} else if ( filtered ) {
-		empty.title = __( 'Nothing matches', 'nexe-pressley' );
-		empty.hint = __( 'Try another period or a different word.', 'nexe-pressley' );
+		empty.title = __( 'Nothing matches', 'benexe-pressley' );
+		empty.hint = __( 'Try another period or a different word.', 'benexe-pressley' );
 	}
 
 	return (
 		<>
 			<PageHeader
-				title={ __( 'Change log', 'nexe-pressley' ) }
-				lead={ __( 'Everything the assistant has changed, with a copy of each earlier version.', 'nexe-pressley' ) }
+				title={ __( 'Change log', 'benexe-pressley' ) }
+				lead={ __( 'Everything the assistant has changed, with a copy of each earlier version.', 'benexe-pressley' ) }
 				action={
 					<div className="pressley-filters">
-						<div className="pressley-segment" role="group" aria-label={ __( 'Period', 'nexe-pressley' ) }>
+						<div className="pressley-segment" role="group" aria-label={ __( 'Period', 'benexe-pressley' ) }>
 							{ periods().map( ( item ) => (
 								<button
 									key={ item.id }
@@ -536,19 +536,19 @@ export default function Changes( { reload } ) {
 							>
 								{ sprintf(
 									/* translators: %d: number of changes waiting for approval. */
-									_n( '%d waiting for approval', '%d waiting for approval', pendingCount, 'nexe-pressley' ),
+									_n( '%d waiting for approval', '%d waiting for approval', pendingCount, 'benexe-pressley' ),
 									pendingCount
 								) }
 							</button>
 						) }
 						<label htmlFor="pressley-search" className="screen-reader-text">
-							{ __( 'Search the change log', 'nexe-pressley' ) }
+							{ __( 'Search the change log', 'benexe-pressley' ) }
 						</label>
 						<input
 							id="pressley-search"
 							type="search"
 							className="pressley-search"
-							placeholder={ __( 'Search for a change or a page', 'nexe-pressley' ) }
+							placeholder={ __( 'Search for a change or a page', 'benexe-pressley' ) }
 							value={ search }
 							onChange={ ( event ) => setSearch( event.target.value ) }
 						/>
@@ -567,7 +567,7 @@ export default function Changes( { reload } ) {
 			{ items === null && (
 				<div className="pressley__loading" role="status">
 					<Spinner />
-					<span>{ __( 'Loading…', 'nexe-pressley' ) }</span>
+					<span>{ __( 'Loading…', 'benexe-pressley' ) }</span>
 				</div>
 			) }
 
@@ -577,7 +577,7 @@ export default function Changes( { reload } ) {
 					<p className="pressley-muted">{ empty.hint }</p>
 					{ ! filtered && (
 						<div className="pressley-actions">
-							<Secondary href={ urls.connect }>{ __( 'Connect an assistant', 'nexe-pressley' ) }</Secondary>
+							<Secondary href={ urls.connect }>{ __( 'Connect an assistant', 'benexe-pressley' ) }</Secondary>
 						</div>
 					) }
 				</div>
@@ -585,7 +585,7 @@ export default function Changes( { reload } ) {
 
 			{ items && items.length > 0 && (
 				<div className="pressley-log">
-					<section className="pressley-card pressley-log__list" aria-label={ __( 'Changes', 'nexe-pressley' ) }>
+					<section className="pressley-card pressley-log__list" aria-label={ __( 'Changes', 'benexe-pressley' ) }>
 						{ items.map( ( change ) => (
 							<button
 								key={ change.id }
@@ -606,7 +606,7 @@ export default function Changes( { reload } ) {
 						) ) }
 						{ items.length < total && (
 							<div className="pressley-log__more">
-								<Plain onClick={ () => load( page + 1 ) }>{ __( 'Show older changes', 'nexe-pressley' ) }</Plain>
+								<Plain onClick={ () => load( page + 1 ) }>{ __( 'Show older changes', 'benexe-pressley' ) }</Plain>
 							</div>
 						) }
 					</section>

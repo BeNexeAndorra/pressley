@@ -261,7 +261,7 @@ final class Changes {
 		}
 		return array(
 			'id'    => (int) $row['id'],
-			'title' => '' !== $title ? $title : __( 'This item', 'nexe-pressley' ),
+			'title' => '' !== $title ? $title : __( 'This item', 'benexe-pressley' ),
 		);
 	}
 
@@ -273,15 +273,15 @@ final class Changes {
 	private static function closed_reason( string $status ): string {
 		switch ( $status ) {
 			case 'applied':
-				return __( 'This change is already live.', 'nexe-pressley' );
+				return __( 'This change is already live.', 'benexe-pressley' );
 			case 'undone':
-				return __( 'This change was applied and later undone.', 'nexe-pressley' );
+				return __( 'This change was applied and later undone.', 'benexe-pressley' );
 			case 'rejected':
-				return __( 'This change was rejected, so it never went live.', 'nexe-pressley' );
+				return __( 'This change was rejected, so it never went live.', 'benexe-pressley' );
 			case 'expired':
-				return __( 'This proposal expired before anyone approved it, so it never went live.', 'nexe-pressley' );
+				return __( 'This proposal expired before anyone approved it, so it never went live.', 'benexe-pressley' );
 		}
-		return __( 'This change is not waiting for approval.', 'nexe-pressley' );
+		return __( 'This change is not waiting for approval.', 'benexe-pressley' );
 	}
 
 	/**
@@ -312,7 +312,7 @@ final class Changes {
 		}
 		$copies = (int) ( $row['meta']['approval']['copies'] ?? 0 );
 		if ( count( $after ) < $copies ) {
-			return new WP_Error( 'pressley_approval_expired', __( 'The proposed version is no longer stored, so this change cannot be approved. Reject it and ask the assistant again.', 'nexe-pressley' ), array( 'status' => 409 ) );
+			return new WP_Error( 'pressley_approval_expired', __( 'The proposed version is no longer stored, so this change cannot be approved. Reject it and ask the assistant again.', 'benexe-pressley' ), array( 'status' => 409 ) );
 		}
 		foreach ( Snapshots::for_change( $id, 'before' ) as $snapshot ) {
 			$key = $snapshot['object_type'] . ':' . $snapshot['object_id'];
@@ -322,14 +322,14 @@ final class Changes {
 				}
 				$post = get_post( (int) $snapshot['object_id'] );
 				if ( ! $post ) {
-					return new WP_Error( 'pressley_approval_gone', __( 'What this change created has been deleted in the meantime, so it cannot be approved. Reject it and ask the assistant again.', 'nexe-pressley' ), array( 'status' => 409 ) );
+					return new WP_Error( 'pressley_approval_gone', __( 'What this change created has been deleted in the meantime, so it cannot be approved. Reject it and ask the assistant again.', 'benexe-pressley' ), array( 'status' => 409 ) );
 				}
 				if ( self::adopted( $row, $post ) ) {
 					return new WP_Error(
 						'pressley_approval_conflict',
 						sprintf(
 							/* translators: %s: page or item title. */
-							__( '“%s” was edited after this change was proposed, so approving it would overwrite the newer version. Your version is kept as it is; reject the proposal to close it.', 'nexe-pressley' ),
+							__( '“%s” was edited after this change was proposed, so approving it would overwrite the newer version. Your version is kept as it is; reject the proposal to close it.', 'benexe-pressley' ),
 							Guard::title( $post )
 						),
 						array( 'status' => 409 )
@@ -342,15 +342,15 @@ final class Changes {
 			}
 			$current = Snapshots::capture( $snapshot['object_type'], $snapshot['object_id'] );
 			if ( is_wp_error( $current ) ) {
-				return new WP_Error( 'pressley_approval_gone', __( 'The item this change was made to no longer exists, so it cannot be approved.', 'nexe-pressley' ), array( 'status' => 409 ) );
+				return new WP_Error( 'pressley_approval_gone', __( 'The item this change was made to no longer exists, so it cannot be approved.', 'benexe-pressley' ), array( 'status' => 409 ) );
 			}
 			if ( ! self::same_state( $current, $snapshot['payload'] ) ) {
 				return new WP_Error(
 					'pressley_approval_conflict',
 					sprintf(
 						/* translators: %s: page or item title. */
-						__( '“%s” was edited after this change was proposed, so approving it would overwrite the newer version. Reject it and ask the assistant again.', 'nexe-pressley' ),
-						'' !== (string) $row['object_title'] ? (string) $row['object_title'] : __( 'This item', 'nexe-pressley' )
+						__( '“%s” was edited after this change was proposed, so approving it would overwrite the newer version. Reject it and ask the assistant again.', 'benexe-pressley' ),
+						'' !== (string) $row['object_title'] ? (string) $row['object_title'] : __( 'This item', 'benexe-pressley' )
 					),
 					array( 'status' => 409 )
 				);
@@ -495,7 +495,7 @@ final class Changes {
 				$pairs[] = array( self::meta_label( $key ), self::meta_text( $key, ! empty( $old['exists'] ) ? (array) ( $old['values'] ?? array() ) : array() ), self::meta_text( $key, ! empty( $new['exists'] ) ? (array) ( $new['values'] ?? array() ) : array() ) );
 				break;
 			default:
-				$pairs[] = array( __( 'Value', 'nexe-pressley' ), ! empty( $old['exists'] ) ? self::value_text( $old['value'] ?? '' ) : '', ! empty( $new['exists'] ) ? self::value_text( $new['value'] ?? '' ) : '' );
+				$pairs[] = array( __( 'Value', 'benexe-pressley' ), ! empty( $old['exists'] ) ? self::value_text( $old['value'] ?? '' ) : '', ! empty( $new['exists'] ) ? self::value_text( $new['value'] ?? '' ) : '' );
 		}
 
 		$fields = array();
@@ -544,7 +544,7 @@ final class Changes {
 			return $post ? Guard::title( $post ) : sprintf( '#%d', (int) $parts[1] );
 		}
 		/* translators: %s: setting name, e.g. "theme_mods_twentytwentyfive". */
-		return sprintf( __( 'Setting “%s”', 'nexe-pressley' ), $object_id );
+		return sprintf( __( 'Setting “%s”', 'benexe-pressley' ), $object_id );
 	}
 
 	/**
@@ -554,14 +554,14 @@ final class Changes {
 	 */
 	private static function field_label( string $field ): string {
 		$labels = array(
-			'post_title'     => __( 'Title', 'nexe-pressley' ),
-			'post_content'   => __( 'Content (markup)', 'nexe-pressley' ),
-			'post_excerpt'   => __( 'Excerpt', 'nexe-pressley' ),
-			'post_status'    => __( 'Status', 'nexe-pressley' ),
-			'post_name'      => __( 'Address (slug)', 'nexe-pressley' ),
-			'post_parent'    => __( 'Parent page', 'nexe-pressley' ),
-			'menu_order'     => __( 'Order', 'nexe-pressley' ),
-			'comment_status' => __( 'Comments', 'nexe-pressley' ),
+			'post_title'     => __( 'Title', 'benexe-pressley' ),
+			'post_content'   => __( 'Content (markup)', 'benexe-pressley' ),
+			'post_excerpt'   => __( 'Excerpt', 'benexe-pressley' ),
+			'post_status'    => __( 'Status', 'benexe-pressley' ),
+			'post_name'      => __( 'Address (slug)', 'benexe-pressley' ),
+			'post_parent'    => __( 'Parent page', 'benexe-pressley' ),
+			'menu_order'     => __( 'Order', 'benexe-pressley' ),
+			'comment_status' => __( 'Comments', 'benexe-pressley' ),
 		);
 		return $labels[ $field ] ?? $field;
 	}
@@ -573,18 +573,18 @@ final class Changes {
 	 */
 	private static function product_label( string $prop ): string {
 		$labels = array(
-			'name'               => __( 'Name', 'nexe-pressley' ),
-			'status'             => __( 'Status', 'nexe-pressley' ),
-			'description'        => __( 'Description', 'nexe-pressley' ),
-			'short_description'  => __( 'Short description', 'nexe-pressley' ),
-			'regular_price'      => __( 'Price', 'nexe-pressley' ),
-			'sale_price'         => __( 'Sale price', 'nexe-pressley' ),
-			'stock_quantity'     => __( 'Stock', 'nexe-pressley' ),
-			'stock_status'       => __( 'Stock status', 'nexe-pressley' ),
-			'manage_stock'       => __( 'Manage stock', 'nexe-pressley' ),
-			'sku'                => __( 'SKU', 'nexe-pressley' ),
-			'catalog_visibility' => __( 'Catalog visibility', 'nexe-pressley' ),
-			'featured'           => __( 'Featured', 'nexe-pressley' ),
+			'name'               => __( 'Name', 'benexe-pressley' ),
+			'status'             => __( 'Status', 'benexe-pressley' ),
+			'description'        => __( 'Description', 'benexe-pressley' ),
+			'short_description'  => __( 'Short description', 'benexe-pressley' ),
+			'regular_price'      => __( 'Price', 'benexe-pressley' ),
+			'sale_price'         => __( 'Sale price', 'benexe-pressley' ),
+			'stock_quantity'     => __( 'Stock', 'benexe-pressley' ),
+			'stock_status'       => __( 'Stock status', 'benexe-pressley' ),
+			'manage_stock'       => __( 'Manage stock', 'benexe-pressley' ),
+			'sku'                => __( 'SKU', 'benexe-pressley' ),
+			'catalog_visibility' => __( 'Catalog visibility', 'benexe-pressley' ),
+			'featured'           => __( 'Featured', 'benexe-pressley' ),
 		);
 		return $labels[ $prop ] ?? $prop;
 	}
@@ -596,20 +596,20 @@ final class Changes {
 	 */
 	private static function meta_label( string $key ): string {
 		$labels = array(
-			'_elementor_data'          => __( 'Elementor content and settings', 'nexe-pressley' ),
-			'_elementor_page_settings' => __( 'Elementor page settings', 'nexe-pressley' ),
-			'_wp_page_template'        => __( 'Template', 'nexe-pressley' ),
-			'_thumbnail_id'            => __( 'Featured image', 'nexe-pressley' ),
-			'_wp_attachment_image_alt' => __( 'Alternative text', 'nexe-pressley' ),
-			'_menu_item_url'           => __( 'Menu link address', 'nexe-pressley' ),
-			'_menu_item_object_id'     => __( 'Menu link target', 'nexe-pressley' ),
-			'_menu_item_target'        => __( 'Menu link opens in', 'nexe-pressley' ),
+			'_elementor_data'          => __( 'Elementor content and settings', 'benexe-pressley' ),
+			'_elementor_page_settings' => __( 'Elementor page settings', 'benexe-pressley' ),
+			'_wp_page_template'        => __( 'Template', 'benexe-pressley' ),
+			'_thumbnail_id'            => __( 'Featured image', 'benexe-pressley' ),
+			'_wp_attachment_image_alt' => __( 'Alternative text', 'benexe-pressley' ),
+			'_menu_item_url'           => __( 'Menu link address', 'benexe-pressley' ),
+			'_menu_item_object_id'     => __( 'Menu link target', 'benexe-pressley' ),
+			'_menu_item_target'        => __( 'Menu link opens in', 'benexe-pressley' ),
 		);
 		if ( isset( $labels[ $key ] ) ) {
 			return $labels[ $key ];
 		}
 		/* translators: %s: field name, e.g. "_yoast_wpseo_title". */
-		return sprintf( __( 'Field “%s”', 'nexe-pressley' ), $key );
+		return sprintf( __( 'Field “%s”', 'benexe-pressley' ), $key );
 	}
 
 	/**
@@ -685,7 +685,7 @@ final class Changes {
 	 */
 	private static function value_text( $value ): string {
 		if ( is_bool( $value ) ) {
-			return $value ? __( 'Yes', 'nexe-pressley' ) : __( 'No', 'nexe-pressley' );
+			return $value ? __( 'Yes', 'benexe-pressley' ) : __( 'No', 'benexe-pressley' );
 		}
 		if ( is_scalar( $value ) || null === $value ) {
 			return (string) $value;
@@ -900,7 +900,7 @@ final class Changes {
 		self::expire_pending();
 		$row = self::get( $id );
 		if ( ! $row ) {
-			return new WP_Error( 'pressley_not_found', __( 'That change does not exist.', 'nexe-pressley' ), array( 'status' => 404 ) );
+			return new WP_Error( 'pressley_not_found', __( 'That change does not exist.', 'benexe-pressley' ), array( 'status' => 404 ) );
 		}
 		if ( 'pending' !== $row['status'] ) {
 			return new WP_Error( 'pressley_not_pending', self::closed_reason( (string) $row['status'] ), array( 'status' => 409 ) );
@@ -985,7 +985,7 @@ final class Changes {
 	public static function reject( int $id ) {
 		$row = self::get( $id );
 		if ( ! $row ) {
-			return new WP_Error( 'pressley_not_found', __( 'That change does not exist.', 'nexe-pressley' ), array( 'status' => 404 ) );
+			return new WP_Error( 'pressley_not_found', __( 'That change does not exist.', 'benexe-pressley' ), array( 'status' => 404 ) );
 		}
 		if ( 'pending' !== $row['status'] ) {
 			return new WP_Error( 'pressley_not_pending', self::closed_reason( (string) $row['status'] ), array( 'status' => 409 ) );
@@ -1200,18 +1200,18 @@ final class Changes {
 			'later'    => 0,
 		);
 		if ( 'pending' === $row['status'] ) {
-			$preview['reason'] = __( 'This change is waiting for approval and is not live, so there is nothing to undo. Approve or reject it instead.', 'nexe-pressley' );
+			$preview['reason'] = __( 'This change is waiting for approval and is not live, so there is nothing to undo. Approve or reject it instead.', 'benexe-pressley' );
 			return $preview;
 		}
 		if ( 'applied' !== $row['status'] ) {
-			$preview['reason'] = 'undone' === $row['status'] ? __( 'This change is already undone.', 'nexe-pressley' ) : self::closed_reason( (string) $row['status'] );
+			$preview['reason'] = 'undone' === $row['status'] ? __( 'This change is already undone.', 'benexe-pressley' ) : self::closed_reason( (string) $row['status'] );
 			return $preview;
 		}
 		$snapshots = Snapshots::for_change( (int) $row['id'], 'before' );
 		if ( ! $snapshots ) {
 			$preview['reason'] = empty( $row['meta']['undoable'] )
-				? __( 'This kind of change has nothing to restore.', 'nexe-pressley' )
-				: __( 'The copy of the previous version has expired.', 'nexe-pressley' );
+				? __( 'This kind of change has nothing to restore.', 'benexe-pressley' )
+				: __( 'The copy of the previous version has expired.', 'benexe-pressley' );
 			return $preview;
 		}
 		$preview['possible'] = true;
@@ -1230,7 +1230,7 @@ final class Changes {
 	public static function undo( int $id ) {
 		$row = self::get( $id );
 		if ( ! $row ) {
-			return new WP_Error( 'pressley_not_found', __( 'That change does not exist.', 'nexe-pressley' ), array( 'status' => 404 ) );
+			return new WP_Error( 'pressley_not_found', __( 'That change does not exist.', 'benexe-pressley' ), array( 'status' => 404 ) );
 		}
 		$preview = self::undo_preview( $row );
 		if ( ! $preview['possible'] ) {
@@ -1286,12 +1286,12 @@ final class Changes {
 	public static function redo( int $id ) {
 		$row = self::get( $id );
 		if ( ! $row ) {
-			return new WP_Error( 'pressley_not_found', __( 'That change does not exist.', 'nexe-pressley' ), array( 'status' => 404 ) );
+			return new WP_Error( 'pressley_not_found', __( 'That change does not exist.', 'benexe-pressley' ), array( 'status' => 404 ) );
 		}
 		if ( 'undone' !== $row['status'] ) {
-			$reason = 'applied' === $row['status'] ? __( 'This change is already applied.', 'nexe-pressley' ) : self::closed_reason( (string) $row['status'] );
+			$reason = 'applied' === $row['status'] ? __( 'This change is already applied.', 'benexe-pressley' ) : self::closed_reason( (string) $row['status'] );
 			if ( 'pending' === $row['status'] ) {
-				$reason = __( 'This change is waiting for approval. Only the site owner can put it live, by approving it in Nexe Pressley → Change log.', 'nexe-pressley' );
+				$reason = __( 'This change is waiting for approval. Only the site owner can put it live, by approving it in BeNexe Pressley → Change log.', 'benexe-pressley' );
 			}
 			return new WP_Error( 'pressley_cannot_redo', $reason, array( 'status' => 409 ) );
 		}
@@ -1306,7 +1306,7 @@ final class Changes {
 				continue;
 			}
 			if ( 'post' !== $snapshot['object_type'] || ! get_post( (int) $snapshot['object_id'] ) ) {
-				return new WP_Error( 'pressley_cannot_redo', __( 'This change created something that was removed when it was undone, so it cannot be applied again. Ask for it again instead.', 'nexe-pressley' ), array( 'status' => 409 ) );
+				return new WP_Error( 'pressley_cannot_redo', __( 'This change created something that was removed when it was undone, so it cannot be applied again. Ask for it again instead.', 'benexe-pressley' ), array( 'status' => 409 ) );
 			}
 			$status = (string) get_post_meta( (int) $snapshot['object_id'], '_wp_trash_meta_status', true );
 			wp_untrash_post( (int) $snapshot['object_id'] );
@@ -1412,7 +1412,7 @@ final class Changes {
 		if ( Guard::requires_approval() ) {
 			return new WP_Error(
 				'pressley_approval_required',
-				__( 'The site owner reviews changes before they go live on this site, so undoing or re-applying a change is done by the owner from Nexe Pressley → Change log. Nothing was changed.', 'nexe-pressley' ),
+				__( 'The site owner reviews changes before they go live on this site, so undoing or re-applying a change is done by the owner from BeNexe Pressley → Change log. Nothing was changed.', 'benexe-pressley' ),
 				array( 'status' => 403 )
 			);
 		}

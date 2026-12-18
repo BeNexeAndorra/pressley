@@ -52,7 +52,7 @@ final class License {
 	/**
 	 * Provider in use, first match wins:
 	 *   1. Freemius, when its SDK and configuration are installed;
-	 *   2. a Nexe licence key, when one is stored on the site;
+	 *   2. a BeNexe licence key, when one is stored on the site;
 	 *   3. the wp-config.php constants.
 	 */
 	public static function adapter(): License\Adapter {

@@ -31,8 +31,8 @@ function Choice( { selected, onSelect, name, hint } ) {
 /** "1 Choose the assistant · 2 Connect", or with "Create an access key" in between. */
 function Steps( { current, withKey } ) {
 	const labels = withKey
-		? [ __( 'Choose the assistant', 'nexe-pressley' ), __( 'Create an access key', 'nexe-pressley' ), __( 'Connect', 'nexe-pressley' ) ]
-		: [ __( 'Choose the assistant', 'nexe-pressley' ), __( 'Connect', 'nexe-pressley' ) ];
+		? [ __( 'Choose the assistant', 'benexe-pressley' ), __( 'Create an access key', 'benexe-pressley' ), __( 'Connect', 'benexe-pressley' ) ]
+		: [ __( 'Choose the assistant', 'benexe-pressley' ), __( 'Connect', 'benexe-pressley' ) ];
 	return (
 		<ol className="pressley-steps">
 			{ labels.map( ( label, index ) => {
@@ -74,13 +74,13 @@ function ConnectionTest( { busy, test, runTest, name } ) {
 	return (
 		<div className={ `pressley-test${ test && test.connected ? ' is-ok' : '' }` }>
 			<Secondary onClick={ runTest } isBusy={ busy } disabled={ busy }>
-				{ __( 'Test the connection', 'nexe-pressley' ) }
+				{ __( 'Test the connection', 'benexe-pressley' ) }
 			</Secondary>
 			<span role="status">
-				{ ! test && __( 'Check that the assistant can see the site before you start.', 'nexe-pressley' ) }
+				{ ! test && __( 'Check that the assistant can see the site before you start.', 'benexe-pressley' ) }
 				{ test && test.connected && (
 					<strong className="pressley-ok">
-						{ __( 'Connected. Try asking it: “Change the lunch menu price to 16 €”.', 'nexe-pressley' ) }
+						{ __( 'Connected. Try asking it: “Change the lunch menu price to 16 €”.', 'benexe-pressley' ) }
 					</strong>
 				) }
 				{ test &&
@@ -89,7 +89,7 @@ function ConnectionTest( { busy, test, runTest, name } ) {
 						/* translators: %s: assistant name. */
 						__(
 							'%s has not reached the site yet. Finish the step above, ask it to “detect my site”, then test again.',
-							'nexe-pressley'
+							'benexe-pressley'
 						),
 						name
 					) }
@@ -152,11 +152,11 @@ function ConnectorCheck( { links } ) {
 			{ problem === 'header'
 				? __(
 						'This site’s server removes the sign-in header (Authorization) before it reaches WordPress, so the assistant will not be able to stay connected. Ask your hosting provider to pass it on.',
-						'nexe-pressley'
+						'benexe-pressley'
 				  )
 				: __(
 						'Something on this site (the server or a security plugin) blocks the addresses the assistant needs: /.well-known/ and /wp-json/pressley/. Ask your hosting provider to allow them, or the connection will fail.',
-						'nexe-pressley'
+						'benexe-pressley'
 				  ) }
 		</Notice>
 	);
@@ -174,15 +174,15 @@ const CONNECTOR_ASSISTANTS = [ 'claude', 'chatgpt' ];
 function connectorSteps( assistant ) {
 	if ( assistant === 'chatgpt' ) {
 		return [
-			__( 'In ChatGPT, open Settings → Apps and turn on developer mode in the advanced settings.', 'nexe-pressley' ),
-			__( 'Create an app, name it Pressley and paste the address.', 'nexe-pressley' ),
-			__( 'Connect it. A WordPress window opens: check that it is your site and click Authorize.', 'nexe-pressley' ),
+			__( 'In ChatGPT, open Settings → Apps and turn on developer mode in the advanced settings.', 'benexe-pressley' ),
+			__( 'Create an app, name it Pressley and paste the address.', 'benexe-pressley' ),
+			__( 'Connect it. A WordPress window opens: check that it is your site and click Authorize.', 'benexe-pressley' ),
 		];
 	}
 	return [
-		__( 'In Claude, open Settings → Connectors.', 'nexe-pressley' ),
-		__( 'Choose “Add custom connector”, name it Pressley and paste the address.', 'nexe-pressley' ),
-		__( 'Click Connect. A WordPress window opens: check that it is your site and click Authorize.', 'nexe-pressley' ),
+		__( 'In Claude, open Settings → Connectors.', 'benexe-pressley' ),
+		__( 'Choose “Add custom connector”, name it Pressley and paste the address.', 'benexe-pressley' ),
+		__( 'Click Connect. A WordPress window opens: check that it is your site and click Authorize.', 'benexe-pressley' ),
 	];
 }
 
@@ -213,7 +213,7 @@ export default function Connect( { status, setStatus } ) {
 				setStep( 3 );
 			} )
 			.catch( ( reason ) =>
-				setError( errorMessage( reason, __( 'The access could not be created. Try again.', 'nexe-pressley' ) ) )
+				setError( errorMessage( reason, __( 'The access could not be created. Try again.', 'benexe-pressley' ) ) )
 			)
 			.finally( () => setBusy( false ) );
 	};
@@ -229,10 +229,10 @@ export default function Connect( { status, setStatus } ) {
 	return (
 		<>
 			<PageHeader
-				title={ __( 'Connect your AI assistant', 'nexe-pressley' ) }
+				title={ __( 'Connect your AI assistant', 'benexe-pressley' ) }
 				lead={ __(
 					'Pressley connects your assistant to the site in a few steps. Every change is logged and can be undone.',
-					'nexe-pressley'
+					'benexe-pressley'
 				) }
 			/>
 			<Steps current={ step } withKey={ keyFlow } />
@@ -247,9 +247,9 @@ export default function Connect( { status, setStatus } ) {
 				{ step === 1 && (
 					<>
 						<div className="pressley-card__head">
-							<h3 className="pressley-card__title">{ __( 'Which assistant do you use?', 'nexe-pressley' ) }</h3>
+							<h3 className="pressley-card__title">{ __( 'Which assistant do you use?', 'benexe-pressley' ) }</h3>
 							<p className="pressley-muted">
-								{ __( 'It works with your own key or with a model on your computer.', 'nexe-pressley' ) }
+								{ __( 'It works with your own key or with a model on your computer.', 'benexe-pressley' ) }
 							</p>
 						</div>
 						<div className="pressley-choices">
@@ -272,7 +272,7 @@ export default function Connect( { status, setStatus } ) {
 							<h3 className="pressley-card__title">
 								{ sprintf(
 									/* translators: %s: assistant name, e.g. "Claude". */
-									__( 'Connect it to %s', 'nexe-pressley' ),
+									__( 'Connect it to %s', 'benexe-pressley' ),
 									name
 								) }
 							</h3>
@@ -281,7 +281,7 @@ export default function Connect( { status, setStatus } ) {
 									/* translators: %s: assistant name, e.g. "Claude". */
 									__(
 										'Copy this address and add it to %s as a connector. It works on the web, the desktop app and mobile, and there is no code to paste.',
-										'nexe-pressley'
+										'benexe-pressley'
 									),
 									name
 								) }
@@ -289,7 +289,7 @@ export default function Connect( { status, setStatus } ) {
 						</div>
 						<CopyField
 							id="pressley-connector"
-							label={ __( 'Connector address', 'nexe-pressley' ) }
+							label={ __( 'Connector address', 'benexe-pressley' ) }
 							value={ links.hosted }
 							monospace
 						/>
@@ -302,7 +302,7 @@ export default function Connect( { status, setStatus } ) {
 						<ConnectionTest busy={ busy } test={ test } runTest={ runTest } name={ name } />
 						<p className="pressley-muted">
 							<Plain onClick={ () => setWithKey( true ) }>
-								{ __( 'Use an access key instead (Claude Code, Cursor, local models)', 'nexe-pressley' ) }
+								{ __( 'Use an access key instead (Claude Code, Cursor, local models)', 'benexe-pressley' ) }
 							</Plain>
 						</p>
 					</>
@@ -311,12 +311,12 @@ export default function Connect( { status, setStatus } ) {
 				{ step === 2 && keyFlow && (
 					<>
 						<div className="pressley-card__head">
-							<h3 className="pressley-card__title">{ __( 'Create an access key', 'nexe-pressley' ) }</h3>
+							<h3 className="pressley-card__title">{ __( 'Create an access key', 'benexe-pressley' ) }</h3>
 							<p className="pressley-muted">
 								{ createInterpolateElement(
 									sprintf(
 										/* translators: %s: what was detected, e.g. "Elementor and WooCommerce". */
-										__( 'We detected <strong>%s</strong> on this site.', 'nexe-pressley' ),
+										__( 'We detected <strong>%s</strong> on this site.', 'benexe-pressley' ),
 										listOf( detected )
 									),
 									{ strong: <strong /> }
@@ -325,19 +325,19 @@ export default function Connect( { status, setStatus } ) {
 						</div>
 						<div className="pressley-choices pressley-choices--wide">
 							<Choice
-								name={ __( 'Full (recommended)', 'nexe-pressley' ) }
+								name={ __( 'Full (recommended)', 'benexe-pressley' ) }
 								hint={ __(
 									'Every tool, including the store when you allow it. Uses this plugin, which you already have installed.',
-									'nexe-pressley'
+									'benexe-pressley'
 								) }
 								selected={ mode === 'full' }
 								onSelect={ () => setMode( 'full' ) }
 							/>
 							<Choice
-								name={ __( 'Light', 'nexe-pressley' ) }
+								name={ __( 'Light', 'benexe-pressley' ) }
 								hint={ __(
 									'Only content, media and menus. It cannot edit the store.',
-									'nexe-pressley'
+									'benexe-pressley'
 								) }
 								selected={ mode === 'light' }
 								onSelect={ () => setMode( 'light' ) }
@@ -347,7 +347,7 @@ export default function Connect( { status, setStatus } ) {
 							<Notice status="warning" isDismissible={ false }>
 								{ __(
 									'An assistant is already connected. A new access key replaces the current one, which stops working at once.',
-									'nexe-pressley'
+									'benexe-pressley'
 								) }
 							</Notice>
 						) }
@@ -355,7 +355,7 @@ export default function Connect( { status, setStatus } ) {
 							<Notice status="error" isDismissible={ false }>
 								{ __(
 									'This site cannot create secure access keys because it does not use HTTPS. Ask your hosting provider to enable it.',
-									'nexe-pressley'
+									'benexe-pressley'
 								) }
 							</Notice>
 						) }
@@ -363,7 +363,7 @@ export default function Connect( { status, setStatus } ) {
 							{ createInterpolateElement(
 								__(
 									'You can limit what the assistant may touch in <a>Permissions</a>. Access can be revoked at any time.',
-									'nexe-pressley'
+									'benexe-pressley'
 								),
 								// eslint-disable-next-line jsx-a11y/anchor-has-content -- content comes from the translation.
 								{ a: <a href={ urls.permissions } /> }
@@ -378,45 +378,45 @@ export default function Connect( { status, setStatus } ) {
 							<h3 className="pressley-card__title">
 								{ sprintf(
 									/* translators: %s: assistant name, e.g. "Claude". */
-									__( 'Connect it to %s', 'nexe-pressley' ),
+									__( 'Connect it to %s', 'benexe-pressley' ),
 									name
 								) }
 							</h3>
 							<p className="pressley-muted">
-								{ __( 'Choose whichever suits you. There is no file to edit by hand.', 'nexe-pressley' ) }
+								{ __( 'Choose whichever suits you. There is no file to edit by hand.', 'benexe-pressley' ) }
 							</p>
 						</div>
 
 						<Notice status="warning" isDismissible={ false }>
 							{ __(
 								'The connection code below works like a password and is shown only this once. Keep this page open until you have finished.',
-								'nexe-pressley'
+								'benexe-pressley'
 							) }
 						</Notice>
 
 						<div className="pressley-ways">
 							<div className="pressley-way">
 								<div>
-									<span className="pressley-way__title">{ __( 'On your computer', 'nexe-pressley' ) }</span>
+									<span className="pressley-way__title">{ __( 'On your computer', 'benexe-pressley' ) }</span>
 									<p className="pressley-muted">
-										{ __( 'Add this configuration to your assistant. The access is already inside it.', 'nexe-pressley' ) }
+										{ __( 'Add this configuration to your assistant. The access is already inside it.', 'benexe-pressley' ) }
 									</p>
 								</div>
 								<CopyField
 									id="pressley-code"
-									label={ __( 'Connection code', 'nexe-pressley' ) }
+									label={ __( 'Connection code', 'benexe-pressley' ) }
 									value={ access.connection_code }
 									monospace
 								/>
 								<div className="pressley-actions">
 									<Secondary onClick={ () => download( 'pressley-mcp.json', access.configs.local ) }>
-										{ __( 'Download the configuration file', 'nexe-pressley' ) }
+										{ __( 'Download the configuration file', 'benexe-pressley' ) }
 									</Secondary>
 								</div>
 								{ ( assistant === 'other' || assistant === 'claude' ) && (
 									<CopyField
 										id="pressley-claude-code"
-										label={ __( 'Command for Claude Code', 'nexe-pressley' ) }
+										label={ __( 'Command for Claude Code', 'benexe-pressley' ) }
 										value={ access.configs.claude_code }
 										monospace
 									/>
@@ -425,20 +425,20 @@ export default function Connect( { status, setStatus } ) {
 
 							<div className="pressley-way">
 								<div>
-									<span className="pressley-way__title">{ __( 'In the browser or on mobile', 'nexe-pressley' ) }</span>
+									<span className="pressley-way__title">{ __( 'In the browser or on mobile', 'benexe-pressley' ) }</span>
 									<p className="pressley-muted">
 										{ links.hosted
-											? __( 'Simpler: add this address as a connector. It needs no code.', 'nexe-pressley' )
+											? __( 'Simpler: add this address as a connector. It needs no code.', 'benexe-pressley' )
 											: __(
-													'Needs a connector address, which comes with the managed service. Ask Nexe to enable it for this site.',
-													'nexe-pressley'
+													'Needs a connector address, which comes with the managed service. Ask BeNexe to enable it for this site.',
+													'benexe-pressley'
 											  ) }
 									</p>
 								</div>
 								{ links.hosted && (
 									<CopyField
 										id="pressley-connector-key"
-										label={ __( 'Connector address', 'nexe-pressley' ) }
+										label={ __( 'Connector address', 'benexe-pressley' ) }
 										hideLabel
 										value={ links.hosted }
 									/>
@@ -453,18 +453,18 @@ export default function Connect( { status, setStatus } ) {
 				<div className="pressley-wizard__footer">
 					{ step === 2 ? (
 						<Plain onClick={ () => ( withKey && connector ? setWithKey( false ) : setStep( 1 ) ) }>
-							{ __( 'Back', 'nexe-pressley' ) }
+							{ __( 'Back', 'benexe-pressley' ) }
 						</Plain>
 					) : (
 						<span />
 					) }
-					{ step === 1 && <Primary onClick={ () => setStep( 2 ) }>{ __( 'Continue', 'nexe-pressley' ) }</Primary> }
+					{ step === 1 && <Primary onClick={ () => setStep( 2 ) }>{ __( 'Continue', 'benexe-pressley' ) }</Primary> }
 					{ step === 2 && keyFlow && (
 						<Primary onClick={ generate } isBusy={ busy } disabled={ busy || ! requirements.app_passwords }>
-							{ __( 'Create the access key', 'nexe-pressley' ) }
+							{ __( 'Create the access key', 'benexe-pressley' ) }
 						</Primary>
 					) }
-					{ step === lastStep && <Primary href={ urls.changes }>{ __( 'Done — see the change log', 'nexe-pressley' ) }</Primary> }
+					{ step === lastStep && <Primary href={ urls.changes }>{ __( 'Done — see the change log', 'benexe-pressley' ) }</Primary> }
 				</div>
 			</Card>
 		</>

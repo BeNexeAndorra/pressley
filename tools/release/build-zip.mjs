@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Builds release/nexe-pressley-<version>.zip: the free plugin (Nexe Pressley, slug
- * nexe-pressley) exactly as it goes to WordPress.org, in a nexe-pressley/
+ * Builds release/benexe-pressley-<version>.zip: the free plugin (BeNexe Pressley, slug
+ * benexe-pressley) exactly as it goes to WordPress.org, in a benexe-pressley/
  * folder: the built dashboard together with its human-readable sources
  * and build configuration (src/, scripts/, package.json, package-lock.json),
  * fonts and the translation template, without node_modules. Translations
@@ -14,7 +14,7 @@
  *
  * Checks that it would be accepted: no Update URI header (WordPress.org would
  * stop updating the plugin), no bundled binaries or archives, and the same
- * version in nexe-pressley.php, PRESSLEY_VERSION and the readme's Stable tag.
+ * version in benexe-pressley.php, PRESSLEY_VERSION and the readme's Stable tag.
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -24,7 +24,7 @@ import { pack } from './pack.mjs';
 const root = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
 const source = path.join( root, 'plugin', 'pressley' );
 const out = path.join( root, 'release' );
-const slug = 'nexe-pressley';
+const slug = 'benexe-pressley';
 const stage = path.join( out, slug );
 
 const main = readFileSync( path.join( source, `${ slug }.php` ), 'utf8' );

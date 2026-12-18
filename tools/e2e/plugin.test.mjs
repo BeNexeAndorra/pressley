@@ -201,7 +201,7 @@ test( 'switched-off areas are refused in plain words', async () => {
 test( 'the free plugin has no site design tools and no Design area', async () => {
 	for ( const name of [ 'theme-mods-update', 'widget-update', 'custom-css-update', 'global-styles-update', 'custom-css-get' ] ) {
 		const call = await assistant.run( `pressley/${ name }`, {} );
-		assert.equal( call.status, 404, `${ name } must not exist without Nexe Pressley Pro` );
+		assert.equal( call.status, 404, `${ name } must not exist without BeNexe Pressley Pro` );
 	}
 	const saved = await admin.call( 'POST', '/pressley/v1/settings', { areas: { design: true } } );
 	assert.equal( saved.status, 200 );
@@ -310,22 +310,17 @@ test( 'image generation says clearly when it is not set up', async () => {
 	assert.equal( response.body.code, 'pressley_images_not_set_up' );
 } );
 
-test( 'the image API key is write-only', async () => {
+test( 'image services with their own API key are not part of the free plugin', async () => {
 	const secret = 'hf_test_key_that_must_never_come_back_123456';
 	const saved = await admin.call( 'POST', '/pressley/v1/images', { provider: 'huggingface', api_key: secret, monthly_limit: 5 } );
-	assert.equal( saved.status, 200, JSON.stringify( saved.body ) );
-	assert.equal( saved.body.has_key, true );
-	assert.equal( saved.body.ready, true );
+	assert.equal( saved.status, 400, JSON.stringify( saved.body ) );
+	assert.equal( saved.body.code, 'pressley_bad_provider' );
 	assert.ok( ! JSON.stringify( saved.body ).includes( secret ) );
 
 	const status = await admin.call( 'GET', '/pressley/v1/status' );
 	assert.ok( ! JSON.stringify( status.body ).includes( secret ) );
 	const detect = await assistant.run( 'pressley/site-detect' );
-	assert.equal( detect.body.image_generation, true );
-	assert.ok( ! JSON.stringify( detect.body ).includes( secret ) );
-
-	const cleared = await admin.call( 'POST', '/pressley/v1/images', { provider: '', api_key: '' } );
-	assert.equal( cleared.body.has_key, false );
+	assert.equal( detect.body.image_generation, false );
 } );
 
 test( 'revoking cuts the assistant off at once and keeps the log', async () => {

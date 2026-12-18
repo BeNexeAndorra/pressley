@@ -1,10 +1,10 @@
-=== Nexe Pressley Pro ===
+=== BeNexe Pressley Pro ===
 Contributors: rasklat
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
-Requires Plugins: nexe-pressley
-Stable tag: 0.5.4
+Requires Plugins: benexe-pressley
+Stable tag: 0.5.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ The record agencies answer for: who approved each AI change, with which role, an
 
 == Description ==
 
-Nexe Pressley Pro is an add-on for the free Nexe Pressley plugin. It does not unlock anything in
+BeNexe Pressley Pro is an add-on for the free BeNexe Pressley plugin. It does not unlock anything in
 Pressley — every safety feature stays in the free plugin — and it adds what an agency
 needs to answer for the AI changes it makes on clients' sites.
 
@@ -70,7 +70,7 @@ it waits for approval too.
 = Site design =
 
 Changes to the whole site's design are not part of the free plugin, which works on
-content only. Pro adds them as a Design area on Nexe Pressley → Permissions (off until you
+content only. Pro adds them as a Design area on BeNexe Pressley → Permissions (off until you
 switch it on), with the same copy before every change, approval mode, change log and
 Undo as every other tool. Changes marked structural are held back on the live site
 unless you allow them.
@@ -84,7 +84,7 @@ unless you allow them.
 = More image services =
 
 The free plugin creates images only through WordPress's own AI client. Pro adds
-Hugging Face, OpenAI and any OpenAI-compatible images API as choices in Nexe Pressley →
+Hugging Face, OpenAI and any OpenAI-compatible images API as choices in BeNexe Pressley →
 Images, with your own API key (stored encrypted by the free plugin) and the same
 monthly cap. Only the description of the image, its size, the model name and your
 key are sent, and only when an image is asked for. Hugging Face:
@@ -104,16 +104,16 @@ Pro is active and licensed.
 = Licence =
 
 Paste the licence key you received after buying (PRSLY-XXXX-XXXX-XXXX-XXXX) in
-Nexe Pressley → Pro and press Activate. The same screen shows the plan, expiry date and
+BeNexe Pressley → Pro and press Activate. The same screen shows the plan, expiry date and
 how many sites use the licence, and lets you check it again or deactivate it on this
 site to free the place for another one.
 
-The key is checked with Nexe's licence server (portal.ne-xe.com) when you activate,
+The key is checked with BeNexe's licence server (portal.ne-xe.com) when you activate,
 check or deactivate it, and once a day. Only the key, this site's address and name,
-and the WordPress and Nexe Pressley Pro versions are sent. If the server cannot be reached,
+and the WordPress and BeNexe Pressley Pro versions are sent. If the server cannot be reached,
 the licence keeps its last known state.
 
-Updates of Nexe Pressley Pro come from the same server and appear in Dashboard → Updates
+Updates of BeNexe Pressley Pro come from the same server and appear in Dashboard → Updates
 like any other plugin. Without an active licence you still see that a new version
 exists, but it can only be installed after renewing.
 
@@ -123,6 +123,9 @@ Pro stops adding new behaviour. What it recorded stays in Pressley's change log,
 can be exported for 30 more days. Pressley's own protections are not affected.
 
 == Changelog ==
+
+= 0.5.5 =
+* Renamed to BeNexe Pressley Pro. It now requires the free plugin under its new slug, benexe-pressley: install BeNexe Pressley 0.5.5 first. Folder, licences and settings are unchanged.
 
 = 0.5.4 =
 * Image services other than WordPress's AI client (Hugging Face, OpenAI, OpenAI-compatible) move from the free plugin to Pro. A site that already used one keeps its settings and key.

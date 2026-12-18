@@ -1,6 +1,6 @@
 <?php
 /**
- * Licence keys sold by Nexe.
+ * Licence keys sold by BeNexe.
  *
  * @package Pressley\Pro
  */
@@ -99,6 +99,6 @@ final class Portal_Adapter implements Adapter {
 	 * {@inheritDoc}
 	 */
 	public function name(): string {
-		return 'Nexe';
+		return 'BeNexe';
 	}
 }

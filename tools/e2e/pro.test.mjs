@@ -5,7 +5,7 @@
  *   node tools/playground/start.mjs --port 9430 --blueprint tools/playground/blueprint-pro.json --with-pro
  *   PRESSLEY_E2E_URL=http://127.0.0.1:9430 node --test tools/e2e/pro.test.mjs
  *
- * The blueprint activates Nexe Pressley Pro with PRESSLEY_PRO_PLAN = "studio".
+ * The blueprint activates BeNexe Pressley Pro with PRESSLEY_PRO_PLAN = "studio".
  */
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,7 +24,7 @@ async function adminGet( path ) {
 	return { status: response.status, text: await response.text(), type: response.headers.get( 'content-type' ) || '' };
 }
 
-/** Nonce of a form on the Nexe Pressley → Pro screen. */
+/** Nonce of a form on the BeNexe Pressley → Pro screen. */
 async function proNonce( action ) {
 	const screen = await adminGet( '/wp-admin/admin.php?page=pressley-pro' );
 	assert.equal( screen.status, 200 );
@@ -270,6 +270,24 @@ test( 'key pages need two different people to approve', async () => {
 	const approved = await second.call( 'POST', `/pressley/v1/changes/${ id }/approve` );
 	assert.equal( approved.status, 200, JSON.stringify( approved.body ) );
 	await save( 'policy', { two_person_ids: '' } );
+} );
+
+test( 'the image API key is write-only', async () => {
+	const secret = 'hf_test_key_that_must_never_come_back_123456';
+	const saved = await admin.call( 'POST', '/pressley/v1/images', { provider: 'huggingface', api_key: secret, monthly_limit: 5 } );
+	assert.equal( saved.status, 200, JSON.stringify( saved.body ) );
+	assert.equal( saved.body.has_key, true );
+	assert.equal( saved.body.ready, true );
+	assert.ok( ! JSON.stringify( saved.body ).includes( secret ) );
+
+	const status = await admin.call( 'GET', '/pressley/v1/status' );
+	assert.ok( ! JSON.stringify( status.body ).includes( secret ) );
+	const detect = await assistant.run( 'pressley/site-detect' );
+	assert.equal( detect.body.image_generation, true );
+	assert.ok( ! JSON.stringify( detect.body ).includes( secret ) );
+
+	const cleared = await admin.call( 'POST', '/pressley/v1/images', { provider: '', api_key: '' } );
+	assert.equal( cleared.body.has_key, false );
 } );
 
 test( 'the menu is updated from a full list, with a readable diff', async () => {

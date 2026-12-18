@@ -21,7 +21,7 @@
 		},
 		{
 			"step": "activatePlugin",
-			"pluginPath": "nexe-pressley/nexe-pressley.php"
+			"pluginPath": "benexe-pressley/benexe-pressley.php"
 		},
 		{
 			"step": "activatePlugin",

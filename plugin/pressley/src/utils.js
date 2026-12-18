@@ -60,9 +60,9 @@ export function friendlyDate( iso ) {
 	);
 	let day;
 	if ( days === 0 ) {
-		day = __( 'Today', 'nexe-pressley' );
+		day = __( 'Today', 'benexe-pressley' );
 	} else if ( days === 1 ) {
-		day = __( 'Yesterday', 'nexe-pressley' );
+		day = __( 'Yesterday', 'benexe-pressley' );
 	} else if ( days > 1 && days < 7 ) {
 		day = capitalize(
 			new Intl.DateTimeFormat( locale, { weekday: 'long' } ).format( date )
@@ -78,7 +78,7 @@ export function friendlyDate( iso ) {
 		} ).format( date );
 	}
 	/* translators: 1: day, e.g. "Today". 2: time, e.g. "10:42". */
-	return sprintf( __( '%1$s, %2$s', 'nexe-pressley' ), day, time );
+	return sprintf( __( '%1$s, %2$s', 'benexe-pressley' ), day, time );
 }
 
 /**
@@ -104,7 +104,7 @@ export function timeAgo( iso ) {
 			return format.format( Math.round( seconds / size ), unit );
 		}
 	}
-	return __( 'just now', 'nexe-pressley' );
+	return __( 'just now', 'benexe-pressley' );
 }
 
 /** Assistants offered by the connection wizard. */
@@ -112,27 +112,27 @@ export const assistants = () => [
 	{
 		id: 'claude',
 		name: 'Claude',
-		hint: __( 'Desktop, web or mobile', 'nexe-pressley' ),
+		hint: __( 'Desktop, web or mobile', 'benexe-pressley' ),
 	},
 	{
 		id: 'chatgpt',
 		name: 'ChatGPT',
-		hint: __( 'With connectors enabled', 'nexe-pressley' ),
+		hint: __( 'With connectors enabled', 'benexe-pressley' ),
 	},
 	{
 		id: 'gemini',
 		name: 'Gemini',
-		hint: __( 'With your own API key', 'nexe-pressley' ),
+		hint: __( 'With your own API key', 'benexe-pressley' ),
 	},
 	{
 		id: 'local',
-		name: __( 'Local model', 'nexe-pressley' ),
-		hint: __( 'Ollama or LM Studio, on your computer', 'nexe-pressley' ),
+		name: __( 'Local model', 'benexe-pressley' ),
+		hint: __( 'Ollama or LM Studio, on your computer', 'benexe-pressley' ),
 	},
 	{
 		id: 'other',
-		name: __( 'Another MCP client', 'nexe-pressley' ),
-		hint: __( 'Cursor, Claude Code and others', 'nexe-pressley' ),
+		name: __( 'Another MCP client', 'benexe-pressley' ),
+		hint: __( 'Cursor, Claude Code and others', 'benexe-pressley' ),
 	},
 ];
 
@@ -144,12 +144,12 @@ export const assistants = () => [
  */
 export function assistantName( id ) {
 	const found = assistants().find( ( item ) => item.id === id );
-	return found ? found.name : __( 'Assistant', 'nexe-pressley' );
+	return found ? found.name : __( 'Assistant', 'benexe-pressley' );
 }
 
 /**
  * Where a change came from, for the change log: the channel when a person
- * asked Nexe, otherwise the program that made the call.
+ * asked BeNexe, otherwise the program that made the call.
  *
  * @param {{channel: string, origin: string}} change Change.
  * @return {string} Origin label.
@@ -157,17 +157,17 @@ export function assistantName( id ) {
 export function originLabel( change ) {
 	switch ( change.channel ) {
 		case 'email':
-			return __( 'Email', 'nexe-pressley' );
+			return __( 'Email', 'benexe-pressley' );
 		case 'whatsapp':
 			return 'WhatsApp';
 		case 'form':
-			return __( 'Form', 'nexe-pressley' );
+			return __( 'Form', 'benexe-pressley' );
 		case 'portal':
-			return __( 'Portal', 'nexe-pressley' );
+			return __( 'Portal', 'benexe-pressley' );
 		case 'admin':
-			return __( 'Dashboard', 'nexe-pressley' );
+			return __( 'Dashboard', 'benexe-pressley' );
 		default:
-			return change.origin || __( 'Assistant', 'nexe-pressley' );
+			return change.origin || __( 'Assistant', 'benexe-pressley' );
 	}
 }
 
@@ -180,15 +180,15 @@ export function originLabel( change ) {
 export function statusInfo( status ) {
 	switch ( status ) {
 		case 'pending':
-			return { label: __( 'Waiting for approval', 'nexe-pressley' ), tone: 'gold' };
+			return { label: __( 'Waiting for approval', 'benexe-pressley' ), tone: 'gold' };
 		case 'rejected':
-			return { label: __( 'Rejected', 'nexe-pressley' ), tone: 'neutral' };
+			return { label: __( 'Rejected', 'benexe-pressley' ), tone: 'neutral' };
 		case 'expired':
-			return { label: __( 'Expired', 'nexe-pressley' ), tone: 'neutral' };
+			return { label: __( 'Expired', 'benexe-pressley' ), tone: 'neutral' };
 		case 'undone':
-			return { label: __( 'Undone', 'nexe-pressley' ), tone: 'neutral' };
+			return { label: __( 'Undone', 'benexe-pressley' ), tone: 'neutral' };
 		default:
-			return { label: __( 'Applied', 'nexe-pressley' ), tone: 'success' };
+			return { label: __( 'Applied', 'benexe-pressley' ), tone: 'success' };
 	}
 }
 
@@ -203,23 +203,23 @@ export function toastMessage( action ) {
 	switch ( action ) {
 		case 'undo':
 			return {
-				title: __( 'Change undone.', 'nexe-pressley' ),
-				text: __( 'The site shows the earlier version again.', 'nexe-pressley' ),
+				title: __( 'Change undone.', 'benexe-pressley' ),
+				text: __( 'The site shows the earlier version again.', 'benexe-pressley' ),
 			};
 		case 'redo':
 			return {
-				title: __( 'Change applied again.', 'nexe-pressley' ),
-				text: __( 'It is live again, and can still be undone from here.', 'nexe-pressley' ),
+				title: __( 'Change applied again.', 'benexe-pressley' ),
+				text: __( 'It is live again, and can still be undone from here.', 'benexe-pressley' ),
 			};
 		case 'approve':
 			return {
-				title: __( 'Change approved.', 'nexe-pressley' ),
-				text: __( 'It is live now, and can still be undone from here.', 'nexe-pressley' ),
+				title: __( 'Change approved.', 'benexe-pressley' ),
+				text: __( 'It is live now, and can still be undone from here.', 'benexe-pressley' ),
 			};
 		case 'reject':
 			return {
-				title: __( 'Change rejected.', 'nexe-pressley' ),
-				text: __( 'The site keeps the version from before.', 'nexe-pressley' ),
+				title: __( 'Change rejected.', 'benexe-pressley' ),
+				text: __( 'The site keeps the version from before.', 'benexe-pressley' ),
 			};
 		default:
 			return null;
@@ -236,29 +236,29 @@ export const areas = ( available ) =>
 	[
 		{
 			id: 'content',
-			name: __( 'Content', 'nexe-pressley' ),
-			hint: __( 'Texts, pages, posts, images and menus', 'nexe-pressley' ),
+			name: __( 'Content', 'benexe-pressley' ),
+			hint: __( 'Texts, pages, posts, images and menus', 'benexe-pressley' ),
 		},
 		{
 			id: 'design',
-			name: __( 'Design', 'nexe-pressley' ),
+			name: __( 'Design', 'benexe-pressley' ),
 			hint: __(
 				'Templates, header, footer, colours and fonts. Tried on staging first.',
-				'nexe-pressley'
+				'benexe-pressley'
 			),
 		},
 		{
 			id: 'store',
-			name: __( 'Store', 'nexe-pressley' ),
+			name: __( 'Store', 'benexe-pressley' ),
 			hint: __(
 				'Products, prices and stock. Orders can only be consulted.',
-				'nexe-pressley'
+				'benexe-pressley'
 			),
 		},
 		{
 			id: 'system',
-			name: __( 'System', 'nexe-pressley' ),
-			hint: __( 'Clearing caches, and tools other plugins add', 'nexe-pressley' ),
+			name: __( 'System', 'benexe-pressley' ),
+			hint: __( 'Clearing caches, and tools other plugins add', 'benexe-pressley' ),
 		},
 	].filter( ( area ) => ! available || available.includes( area.id ) );
 

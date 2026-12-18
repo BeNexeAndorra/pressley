@@ -67,7 +67,7 @@ final class White_Label {
 	}
 
 	/**
-	 * Hides Nexe Pressley Pro from the Plugins screen for other administrators.
+	 * Hides BeNexe Pressley Pro from the Plugins screen for other administrators.
 	 *
 	 * @param array<string,array<string,string>> $plugins Plugins.
 	 * @return array<string,array<string,string>>

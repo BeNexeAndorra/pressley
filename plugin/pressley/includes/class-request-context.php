@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * The MCP server describes the origin of a change in request headers, so the
- * change log can say "Claude Desktop · Anna" or "WhatsApp · Nexe". Headers are
+ * change log can say "Claude Desktop · Anna" or "WhatsApp · BeNexe". Headers are
  * descriptive only: they are never used for authorization.
  */
 final class Request_Context {
@@ -43,7 +43,7 @@ final class Request_Context {
 	}
 
 	/**
-	 * How the request reached Nexe: assistant, email, whatsapp, form, portal or admin.
+	 * How the request reached BeNexe: assistant, email, whatsapp, form, portal or admin.
 	 */
 	public static function channel(): string {
 		$channel = strtolower( self::value( 'channel', 'HTTP_X_PRESSLEY_CHANNEL', 20 ) );

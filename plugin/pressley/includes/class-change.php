@@ -127,7 +127,7 @@ final class Change {
 			'pressley_pending_approval',
 			sprintf(
 				/* translators: 1: page or item title. 2: change ID. */
-				__( '“%1$s” already has a change waiting for the site owner’s approval (change #%2$d), so nothing was changed. Further changes to it are refused until the owner approves or rejects that one, so that approving it cannot overwrite newer work.', 'nexe-pressley' ),
+				__( '“%1$s” already has a change waiting for the site owner’s approval (change #%2$d), so nothing was changed. Further changes to it are refused until the owner approves or rejects that one, so that approving it cannot overwrite newer work.', 'benexe-pressley' ),
 				$pending['title'],
 				$pending['id']
 			),

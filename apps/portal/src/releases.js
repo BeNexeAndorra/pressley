@@ -1,4 +1,4 @@
-// Nexe Pressley Pro releases: the plugin zip is kept in DATA_DIR/releases (never
+// BeNexe Pressley Pro releases: the plugin zip is kept in DATA_DIR/releases (never
 // public) and handed out through short-lived signed links, to licensed sites
 // (update check) and to customers (licence email, staff). The staff screen and
 // scripts/release.js both publish through `publishRelease`.

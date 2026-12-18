@@ -189,7 +189,7 @@ final class Mcp_Server {
 			'capabilities'    => array( 'tools' => array( 'listChanged' => false ) ),
 			'serverInfo'      => array(
 				'name'    => 'pressley',
-				'title'   => 'Nexe Pressley',
+				'title'   => 'BeNexe Pressley',
 				'version' => PRESSLEY_VERSION,
 			),
 			'instructions'    => self::INSTRUCTIONS,

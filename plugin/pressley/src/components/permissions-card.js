@@ -28,7 +28,7 @@ export default function PermissionsCard( { status, setStatus } ) {
 			.saveSettings( changes )
 			.then( setStatus )
 			.catch( ( reason ) =>
-				setError( errorMessage( reason, __( 'That could not be saved. Try again.', 'nexe-pressley' ) ) )
+				setError( errorMessage( reason, __( 'That could not be saved. Try again.', 'benexe-pressley' ) ) )
 			)
 			.finally( () => setSaving( '' ) );
 	};
@@ -64,8 +64,8 @@ export default function PermissionsCard( { status, setStatus } ) {
 	return (
 		<Card
 			aria-labelledby={ titleId }
-			title={ <span id={ titleId }>{ __( 'What the assistant may touch', 'nexe-pressley' ) }</span> }
-			hint={ __( 'Changes that are switched off are refused, and the assistant explains why.', 'nexe-pressley' ) }
+			title={ <span id={ titleId }>{ __( 'What the assistant may touch', 'benexe-pressley' ) }</span> }
+			hint={ __( 'Changes that are switched off are refused, and the assistant explains why.', 'benexe-pressley' ) }
 		>
 			{ error && (
 				<Notice status="error" isDismissible onRemove={ () => setError( '' ) }>
@@ -76,7 +76,7 @@ export default function PermissionsCard( { status, setStatus } ) {
 				<Notice status="info" isDismissible={ false }>
 					{ __(
 						'This connection is in Light mode: only Content is available. Create a new access key in Full mode to use the other areas.',
-						'nexe-pressley'
+						'benexe-pressley'
 					) }
 				</Notice>
 			) }
@@ -104,8 +104,8 @@ export default function PermissionsCard( { status, setStatus } ) {
 
 			<div className="pressley-locked">
 				<div>
-					<span className="pressley-area__name">{ __( 'Locked pages', 'nexe-pressley' ) }</span>
-					<p className="pressley-muted">{ __( 'The assistant can never modify them.', 'nexe-pressley' ) }</p>
+					<span className="pressley-area__name">{ __( 'Locked pages', 'benexe-pressley' ) }</span>
+					<p className="pressley-muted">{ __( 'The assistant can never modify them.', 'benexe-pressley' ) }</p>
 				</div>
 				<ul className="pressley-locked__list">
 					{ settings.locked.map( ( page ) => (
@@ -116,7 +116,7 @@ export default function PermissionsCard( { status, setStatus } ) {
 								className="pressley-pill__remove"
 								disabled={ saving === 'locked' }
 								/* translators: %s: page title. */
-								aria-label={ sprintf( __( 'Unlock “%s”', 'nexe-pressley' ), page.title ) }
+								aria-label={ sprintf( __( 'Unlock “%s”', 'benexe-pressley' ), page.title ) }
 								onClick={ () =>
 									save(
 										{ locked_posts: settings.locked_posts.filter( ( id ) => id !== page.id ) },
@@ -131,7 +131,7 @@ export default function PermissionsCard( { status, setStatus } ) {
 					{ ! adding && (
 						<li>
 							<button type="button" className="pressley-pill pressley-pill--add" onClick={ () => setAdding( true ) }>
-								{ __( 'Add a page', 'nexe-pressley' ) }
+								{ __( 'Add a page', 'benexe-pressley' ) }
 							</button>
 						</li>
 					) }
@@ -141,7 +141,7 @@ export default function PermissionsCard( { status, setStatus } ) {
 						<ComboboxControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
-							label={ __( 'Page to lock', 'nexe-pressley' ) }
+							label={ __( 'Page to lock', 'benexe-pressley' ) }
 							value={ null }
 							options={ options }
 							onFilterValueChange={ setSearch }
@@ -153,7 +153,7 @@ export default function PermissionsCard( { status, setStatus } ) {
 								}
 							} }
 						/>
-						<Plain onClick={ () => setAdding( false ) }>{ __( 'Cancel', 'nexe-pressley' ) }</Plain>
+						<Plain onClick={ () => setAdding( false ) }>{ __( 'Cancel', 'benexe-pressley' ) }</Plain>
 					</div>
 				) }
 			</div>
