@@ -4,6 +4,22 @@ Notable changes to the BeNexe Pressley WordPress plugin. The plugin is free and
 GPL-2.0-or-later. BeNexe Pressley Pro (`plugin/pressley-pro`) is a separate add-on; nothing
 in the free plugin is limited because of it.
 
+## 0.5.6 — 21 December 2026
+
+### Free plugin (WordPress.org review, round 4)
+
+- **No custom CSS through the tools.** `Html_Guard` no longer lets inline styles
+  through. A new `style` attribute must survive `safecss_filter_attr()` unchanged and
+  be made only of `var(--wp--preset--…)` values; a new block comment's `style`
+  attribute may only hold `var:preset|…` references. Colours, sizes and fonts come
+  from the theme (presets, `textColor`, `fontSize`, theme classes). Existing markup
+  is untouched.
+- **Undo/redo authorization.** `Changes::authorize_objects()` checks the before and
+  after copies of post, product and meta (SEO, ACF) objects against the post they
+  belong to, so a field of a locked page can no longer be restored.
+- **Connector permissions.** `Mcp_Server::run()` calls the ability's own
+  `check_permissions()` before running any ability, Pressley's or another plugin's.
+
 ## 0.5.5 — 18 December 2026
 
 ### Free plugin and Pro (WordPress.org ownership check)

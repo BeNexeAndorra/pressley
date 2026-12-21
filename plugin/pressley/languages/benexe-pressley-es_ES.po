@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BeNexe Pressley 0.5.5\n"
+"Project-Id-Version: BeNexe Pressley 0.5.6\n"
 "Report-Msgid-Bugs-To: https://github.com/BeNexeAndorra/pressley/issues\n"
-"POT-Creation-Date: 2026-12-18 12:38+0000\n"
-"PO-Revision-Date: 2026-12-18 12:38+0000\n"
+"POT-Creation-Date: 2026-12-21 11:04+0000\n"
+"PO-Revision-Date: 2026-12-21 11:04+0000\n"
 "Last-Translator: Pressley\n"
 "Language-Team: Spanish (Spain)\n"
 "Language: es_ES\n"
@@ -563,13 +563,17 @@ msgstr "Sin título (#%d)"
 msgid "Too many changes in a short time. Wait a few minutes and try again."
 msgstr "Demasiados cambios en poco tiempo. Espera unos minutos y vuelve a intentarlo."
 
-#: includes/class-html-guard.php:200
+#: includes/class-html-guard.php:316
+msgid "This change adds custom inline CSS (a style attribute). Nothing was changed. Use the theme's styles instead: block attributes with the theme's colours, font sizes and spacing (such as textColor, backgroundColor, fontSize or var(--wp--preset--…) values), or the theme's classes. Custom styling belongs in the theme (Appearance → Editor → Styles), set up by the site owner."
+msgstr "Este cambio añade CSS personalizado en línea (un atributo style). No se ha cambiado nada. Usa los estilos del tema: atributos de bloque con los colores, tamaños de letra y espacios del tema (como textColor, backgroundColor, fontSize o valores var(--wp--preset--…)), o las clases del tema. Los estilos personalizados van en el tema (Apariencia → Editor → Estilos) y los configura el propietario del sitio."
+
+#: includes/class-html-guard.php:329
 #. translators: %s: HTML tag or URL scheme, e.g. "script".
 #, php-format
 msgid "This change adds code the assistant is not allowed to write (%s). Nothing was changed. Embedded code such as scripts, iframes and event handlers has to be added by the site owner."
 msgstr "Este cambio añade código que el asistente no tiene permiso para escribir (%s). No se ha cambiado nada. El código incrustado, como scripts, iframes y controladores de eventos, lo tiene que añadir el propietario de la web."
 
-#: includes/class-html-guard.php:201
+#: includes/class-html-guard.php:330
 msgid "This change contains unfinished HTML. Nothing was changed."
 msgstr "Este cambio contiene HTML incompleto. No se ha cambiado nada."
 
@@ -623,6 +627,12 @@ msgstr "Este servidor no puede cifrar la clave. En su lugar, define PRESSLEY_IMA
 #: includes/class-installer.php:97
 msgid "BeNexe Pressley could not create its database tables, so changes are not recorded yet. It tries again every few minutes; if this message stays, check that the database user may create tables."
 msgstr "BeNexe Pressley no ha podido crear sus tablas en la base de datos, así que los cambios aún no se registran. Vuelve a intentarlo cada pocos minutos; si este mensaje no desaparece, comprueba que el usuario de la base de datos puede crear tablas."
+
+#: includes/class-mcp-server.php:329
+#. translators: %s: ability name.
+#, php-format
+msgid "The assistant is not allowed to run %s on this site. Nothing was changed."
+msgstr "El asistente no tiene permiso para ejecutar %s en este sitio. No se ha cambiado nada."
 
 #: includes/class-oauth.php:400
 msgid "Only an administrator can connect an assistant"

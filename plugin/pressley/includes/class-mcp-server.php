@@ -261,6 +261,16 @@ final class Mcp_Server {
 	 */
 	private static function run( WP_Ability $ability, array $input ): array {
 		$name = $ability->get_name();
+
+		// The bearer token only says who is calling. Whether that user may run
+		// this ability is the ability's own permission_callback, checked here
+		// explicitly before anything else (execute() checks it again), so it
+		// applies even if some other plugin short-circuits execute().
+		$permitted = self::check_permission( $ability, $input );
+		if ( is_wp_error( $permitted ) ) {
+			return self::error_result( $permitted );
+		}
+
 		if ( str_starts_with( $name, 'pressley/' ) ) {
 			$result = $ability->execute( $input ? $input : null );
 			return is_wp_error( $result ) ? self::error_result( $result ) : self::text_result( $result );
@@ -293,6 +303,34 @@ final class Mcp_Server {
 			$result = apply_filters( 'pressley_tool_result', $result, array( 'name' => $name ) );
 		}
 		return is_wp_error( $result ) ? self::error_result( $result ) : self::text_result( $result );
+	}
+
+	/**
+	 * Runs an ability's own permission_callback for the current user.
+	 *
+	 * @param WP_Ability          $ability Ability.
+	 * @param array<string,mixed> $input   Input.
+	 * @return true|WP_Error
+	 */
+	private static function check_permission( WP_Ability $ability, array $input ) {
+		$schema = $ability->get_input_schema();
+		$object = is_array( $schema ) && 'object' === ( $schema['type'] ?? '' ) && ! array_key_exists( 'default', $schema );
+		$result = $ability->check_permissions( $input || $object ? $input : null );
+		if ( true === $result ) {
+			return true;
+		}
+		if ( is_wp_error( $result ) && str_starts_with( $result->get_error_code(), 'pressley_' ) ) {
+			return $result;
+		}
+		return new WP_Error(
+			'pressley_ability_forbidden',
+			sprintf(
+				/* translators: %s: ability name. */
+				__( 'The assistant is not allowed to run %s on this site. Nothing was changed.', 'benexe-pressley' ),
+				$ability->get_name()
+			),
+			array( 'status' => 403 )
+		);
 	}
 
 	/**

@@ -22,6 +22,14 @@ defined( 'ABSPATH' ) || exit;
  * change introduces must survive `wp_kses_post()` untouched. If one does not,
  * the whole change is refused. Tags are read the way a browser reads them
  * (WP_HTML_Tag_Processor), not with regular expressions.
+ *
+ * Styling comes from the theme, never from custom CSS: a new `style`
+ * attribute is only accepted when every declaration survives WordPress's own
+ * CSS filter (safecss_filter_attr) unchanged and its value is made only of
+ * the theme's presets (var(--wp--preset--…)), which is what the block
+ * editor writes for preset colours, font sizes and spacing. Anything else
+ * (a hex colour, a pixel size, a font name) is refused with a hint to use
+ * the theme's presets or block attributes instead.
  */
 final class Html_Guard {
 
@@ -54,6 +62,10 @@ final class Html_Guard {
 			return true;
 		}
 
+		if ( ! self::block_styles_allowed( $old, $new ) ) {
+			return self::style_refusal();
+		}
+
 		$known     = array();
 		$processor = new WP_HTML_Tag_Processor( $old );
 		while ( $processor->next_tag() ) {
@@ -68,6 +80,10 @@ final class Html_Guard {
 			if ( ! empty( $known[ $key ] ) ) {
 				--$known[ $key ];
 				continue;
+			}
+			$style = $processor->get_attribute( 'style' );
+			if ( null !== $style && ! self::style_allowed( true === $style ? '' : (string) $style ) ) {
+				return self::style_refusal();
 			}
 			if ( ! self::is_allowed( $processor ) ) {
 				return self::refusal( strtolower( (string) $processor->get_tag() ) );
@@ -170,10 +186,7 @@ final class Html_Guard {
 		}
 		foreach ( $attributes as $name => $value ) {
 			if ( 'style' === $name ) {
-				// Inline CSS is not a script vector; WordPress merely reformats it. Refuse only the known-bad constructs.
-				if ( preg_match( '/expression\s*\(|javascript\s*:|vbscript\s*:|behaviou?r\s*:|-moz-binding|@import/i', (string) $value ) ) {
-					return false;
-				}
+				// Judged on its own by style_allowed(): WordPress reformats it, so it cannot be compared as text here.
 				continue;
 			}
 			$kept = $clean->get_attribute( $name );
@@ -187,6 +200,122 @@ final class Html_Guard {
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * Whether a new inline style only uses the theme's presets.
+	 *
+	 * Every declaration must be kept by safecss_filter_attr() exactly as
+	 * written, and its value may only consist of var(--wp--preset--…)
+	 * references, so no colour, size, font or URL of the assistant's own
+	 * choosing ever reaches the page. An empty style attribute is harmless.
+	 *
+	 * @param string $style Value of the style attribute.
+	 */
+	private static function style_allowed( string $style ): bool {
+		$declarations = self::declarations( $style );
+		if ( ! $declarations ) {
+			return '' === trim( $style, " \t\n\r\0\x0B;" );
+		}
+		if ( self::declarations( safecss_filter_attr( $style ) ) !== $declarations ) {
+			return false;
+		}
+		foreach ( $declarations as $declaration ) {
+			$value = trim( substr( $declaration, (int) strpos( $declaration, ':' ) + 1 ) );
+			$rest  = preg_replace( '/var\(\s*--wp--preset--[a-z0-9-]+\s*\)/', '', $value );
+			if ( '' === $value || null === $rest || '' !== trim( $rest ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Whether the block comments the change adds only style blocks with the
+	 * theme's presets. A block's "style" attribute (custom colour, size,
+	 * spacing…) may only hold preset references such as
+	 * "var:preset|color|primary"; block comments that were already there are
+	 * left alone.
+	 *
+	 * @param string $old Markup before the change.
+	 * @param string $new Markup after the change.
+	 */
+	private static function block_styles_allowed( string $old, string $new ): bool {
+		if ( ! str_contains( $new, '<!-- wp:' ) ) {
+			return true;
+		}
+		$pattern = '/<!--\s+wp:[a-z0-9\/-]+\s+(\{.*?\})\s+\/?-->/s';
+		preg_match_all( $pattern, $old, $before );
+		$known = array_count_values( $before[1] ?? array() );
+		preg_match_all( $pattern, $new, $after );
+		foreach ( $after[1] ?? array() as $json ) {
+			if ( ! empty( $known[ $json ] ) ) {
+				--$known[ $json ];
+				continue;
+			}
+			$attributes = json_decode( $json, true );
+			if ( ! is_array( $attributes ) || ! isset( $attributes['style'] ) ) {
+				continue;
+			}
+			if ( ! self::preset_values_only( $attributes['style'] ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Whether every value inside a block's "style" attribute is a theme preset.
+	 *
+	 * @param mixed $value Style attribute or part of it.
+	 */
+	private static function preset_values_only( $value ): bool {
+		if ( is_array( $value ) ) {
+			foreach ( $value as $item ) {
+				if ( ! self::preset_values_only( $item ) ) {
+					return false;
+				}
+			}
+			return true;
+		}
+		if ( null === $value || '' === $value ) {
+			return true;
+		}
+		return is_string( $value ) && 1 === preg_match( '/^(var:preset\|[a-z0-9-]+\|[a-z0-9-]+|var\(\s*--wp--preset--[a-z0-9-]+\s*\))$/', $value );
+	}
+
+	/**
+	 * Declarations of an inline style, normalised for comparison.
+	 *
+	 * @param string $style Inline style.
+	 * @return string[] "property:value" pairs, lower-case property, trimmed.
+	 */
+	private static function declarations( string $style ): array {
+		$out = array();
+		foreach ( explode( ';', $style ) as $part ) {
+			$part = trim( $part );
+			if ( '' === $part || ! str_contains( $part, ':' ) ) {
+				if ( '' !== $part ) {
+					$out[] = "\x00" . $part; // Not a declaration: never matches what the filter keeps.
+				}
+				continue;
+			}
+			$property = strtolower( trim( strtok( $part, ':' ) ) );
+			$value    = preg_replace( '/\s+/', ' ', trim( substr( $part, strpos( $part, ':' ) + 1 ) ) );
+			$out[]    = $property . ':' . $value;
+		}
+		return $out;
+	}
+
+	/**
+	 * Refusal for an inline style that is not made of theme presets.
+	 */
+	private static function style_refusal(): WP_Error {
+		return new WP_Error(
+			'pressley_inline_style',
+			__( 'This change adds custom inline CSS (a style attribute). Nothing was changed. Use the theme\'s styles instead: block attributes with the theme\'s colours, font sizes and spacing (such as textColor, backgroundColor, fontSize or var(--wp--preset--…) values), or the theme\'s classes. Custom styling belongs in the theme (Appearance → Editor → Styles), set up by the site owner.', 'benexe-pressley' ),
+			array( 'status' => 400 )
+		);
 	}
 
 	/**

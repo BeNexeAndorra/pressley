@@ -1420,19 +1420,44 @@ final class Changes {
 		if ( is_wp_error( $allowed ) ) {
 			return $allowed;
 		}
-		foreach ( Snapshots::for_change( (int) $row['id'], 'before' ) as $snapshot ) {
+		$snapshots = array_merge(
+			Snapshots::for_change( (int) $row['id'], 'before' ),
+			Snapshots::for_change( (int) $row['id'], 'after' )
+		);
+		foreach ( $snapshots as $snapshot ) {
 			$pending = self::pending_conflict( (string) $snapshot['object_type'], (string) $snapshot['object_id'], (int) $row['id'] );
 			if ( $pending ) {
 				return Change::pending_error( $pending );
 			}
-			if ( 'post' === $snapshot['object_type'] ) {
-				$post = Guard::authorize_post( (int) $snapshot['object_id'] );
+			// Every copy that belongs to a post (the post itself, a product, or
+			// one of its fields such as SEO or ACF) is checked against that post:
+			// locked pages, design areas and the user's own capabilities.
+			$post_id = self::snapshot_post_id( (string) $snapshot['object_type'], (string) $snapshot['object_id'] );
+			if ( $post_id > 0 ) {
+				$post = Guard::authorize_post( $post_id );
 				if ( is_wp_error( $post ) && 'pressley_not_found' !== $post->get_error_code() ) {
 					return $post;
 				}
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * The post a copy belongs to: the post or product itself, or the post a
+	 * field copy ("<post ID>:<meta key>") was taken from. 0 for anything else.
+	 *
+	 * @param string $type      Snapshot object type.
+	 * @param string $object_id Snapshot object ID.
+	 */
+	private static function snapshot_post_id( string $type, string $object_id ): int {
+		if ( in_array( $type, array( 'post', 'product' ), true ) ) {
+			return (int) $object_id;
+		}
+		if ( 'meta' === $type && preg_match( '/^(\d+):/', $object_id, $parts ) ) {
+			return (int) $parts[1];
+		}
+		return 0;
 	}
 
 	/**

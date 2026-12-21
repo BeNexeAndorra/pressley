@@ -4,7 +4,7 @@ Tags: ai, mcp, claude, chatgpt, undo
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.5.5
+Stable tag: 0.5.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -197,6 +197,11 @@ connector.
 6. Permissions: areas and locked pages.
 
 == Changelog ==
+
+= 0.5.6 =
+* Changed: the tools no longer write custom inline CSS. A new style attribute, or a block "style" attribute, is only accepted when it uses the theme's presets (colours, font sizes, spacing); anything else is refused with a hint to use the theme's styles.
+* Fixed: undo and redo check every copy against the page it belongs to, so an SEO or custom field of a locked page cannot be restored by the assistant.
+* Fixed: the connector runs an ability's own permission check before running it, for every ability.
 
 = 0.5.5 =
 * Changed: renamed to BeNexe Pressley (slug benexe-pressley), after the company that makes it, BeNexe. Settings, copies and the change log are kept.

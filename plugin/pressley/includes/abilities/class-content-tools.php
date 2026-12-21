@@ -83,7 +83,7 @@ final class Content_Tools extends Tools {
 				'input'       => array(
 					'post_type' => self::string( 'page (default) or post, or another public content type.' ),
 					'title'     => self::string( 'Title.' ),
-					'content'   => self::string( 'Content as block markup or simple HTML.' ),
+					'content'   => self::string( 'Content as block markup or simple HTML. Style with the theme: preset block attributes such as textColor, backgroundColor or fontSize, or var:preset values; custom inline CSS is refused.' ),
 					'excerpt'   => self::string( 'Short summary.' ),
 					'status'    => self::string( 'draft (default), pending, private or publish.', array( 'draft', 'pending', 'private', 'publish' ) ),
 					'slug'      => self::string( 'URL slug.' ),
@@ -102,7 +102,7 @@ final class Content_Tools extends Tools {
 					'id'             => self::integer( 'Page or post ID.' ),
 					'title'          => self::string( 'New title.' ),
 					'replacements'   => self::replacements(),
-					'content'        => self::string( 'Full new content (block markup or simple HTML). Replaces everything.' ),
+					'content'        => self::string( 'Full new content (block markup or simple HTML). Replaces everything. Style with the theme: preset block attributes such as textColor, backgroundColor or fontSize, or var:preset values; custom inline CSS is refused.' ),
 					'excerpt'        => self::string( 'New short summary.' ),
 					'status'         => self::string( 'New status.', array( 'draft', 'pending', 'private', 'publish' ) ),
 					'slug'           => self::string( 'New URL slug.' ),
