@@ -270,6 +270,46 @@ test( 'MCP: initialize, list tools, read and change the site', async () => {
 	assert.ok( abilities.count > 5 );
 } );
 
+test( 'MCP: another plugin\'s ability runs only if its own permission check says so', async () => {
+	const run = async ( name, input ) => ( await rpc( state.tokens.access_token, 'tools/call', { name: 'ability_run', arguments: { name: `pressley-e2e/${ name }`, ...( input ? { input } : {} ) } } ) ).body.result;
+
+	// Called without input, the check receives the defaults of the schema, as in WordPress.
+	const allowed = await run( 'with-default' );
+	assert.ok( ! allowed.isError, JSON.stringify( allowed ) );
+	assert.deepEqual( toolOutput( allowed ), { ran: true, input: { limit: 5 } } );
+	assert.equal( ( await run( 'with-default', { limit: 6 } ) ).isError, true );
+
+	const forbidden = await run( 'forbidden' );
+	assert.equal( forbidden.isError, true );
+	assert.match( toolOutput( forbidden ), /not allowed to run pressley-e2e\/forbidden/ );
+
+	const broken = await run( 'broken' );
+	assert.equal( broken.isError, true );
+	assert.doesNotMatch( toolOutput( broken ), /secret detail/ );
+
+	// Wrong input is reported as such, and never reaches the check.
+	const missing = await run( 'needs-id' );
+	assert.equal( missing.isError, true );
+	assert.match( toolOutput( missing ), /id/ );
+	assert.ok( ! ( await run( 'needs-id', { id: 7 } ) ).isError );
+	assert.equal( ( await run( 'needs-id', { id: 8 } ) ).isError, true );
+} );
+
+test( 'every method of the MCP endpoint needs a valid token', async () => {
+	for ( const method of [ 'GET', 'POST', 'DELETE' ] ) {
+		for ( const authorization of [ '', 'Bearer nonsense' ] ) {
+			const response = await fetch( MCP, { method, headers: { 'content-type': 'application/json', ...( authorization ? { authorization } : {} ) }, body: method === 'POST' ? '{}' : undefined } );
+			assert.equal( response.status, 401, `${ method } ${ authorization }` );
+			assert.match( response.headers.get( 'www-authenticate' ) || '', /resource_metadata=/ );
+			assert.equal( response.headers.get( 'cache-control' ), 'no-store' );
+			assert.equal( ( await json( response ) ).error, 'invalid_token' );
+		}
+	}
+	const stream = await fetch( MCP, { headers: { authorization: `Bearer ${ state.tokens.access_token }` } } );
+	assert.equal( stream.status, 405 );
+	assert.match( stream.headers.get( 'allow' ), /POST/ );
+} );
+
 test( 'tokens refresh with rotation, and revoking access cuts the app off', async () => {
 	const refresh = ( token ) =>
 		fetch( state.server.token_endpoint, {

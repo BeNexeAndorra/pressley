@@ -199,9 +199,10 @@ connector.
 == Changelog ==
 
 = 0.5.6 =
-* Changed: the tools no longer write custom inline CSS. A new style attribute, or a block "style" attribute, is only accepted when it uses the theme's presets (colours, font sizes, spacing); anything else is refused with a hint to use the theme's styles.
+* Changed: the tools no longer write custom CSS. A new style, inline or in a block's attributes, may only use the theme's presets or a core block's own size (column width, spacer height, image proportions). Styling the page already has, and the patterns of the site, are kept as they are. Excerpts and captions are checked too.
+* Changed: in Elementor, new atomic (V4) styles and style values that carry extra CSS are refused.
 * Fixed: undo and redo check every copy against the page it belongs to, so an SEO or custom field of a locked page cannot be restored by the assistant.
-* Fixed: the connector runs an ability's own permission check before running it, for every ability.
+* Fixed: the connector route verifies the access token in its permission callback, and runs each ability's own permission check, with validated input, before running it.
 
 = 0.5.5 =
 * Changed: renamed to BeNexe Pressley (slug benexe-pressley), after the company that makes it, BeNexe. Settings, copies and the change log are kept.

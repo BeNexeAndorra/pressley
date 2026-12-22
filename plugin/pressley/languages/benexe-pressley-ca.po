@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BeNexe Pressley 0.5.6\n"
 "Report-Msgid-Bugs-To: https://github.com/BeNexeAndorra/pressley/issues\n"
-"POT-Creation-Date: 2026-12-21 11:04+0000\n"
-"PO-Revision-Date: 2026-12-21 11:04+0000\n"
+"POT-Creation-Date: 2026-12-22 06:51+0000\n"
+"PO-Revision-Date: 2026-12-22 06:51+0000\n"
 "Last-Translator: Pressley\n"
 "Language-Team: Catalan\n"
 "Language: ca\n"
@@ -81,39 +81,39 @@ msgstr "Nota"
 msgid "The assistant is not allowed to create this kind of content."
 msgstr "L'assistent no té permís per crear aquest tipus de contingut."
 
-#: includes/abilities/class-content-tools.php:445
+#: includes/abilities/class-content-tools.php:454
 msgid "The assistant is not allowed to publish this item."
 msgstr "L'assistent no té permís per publicar aquest element."
 
-#: includes/abilities/class-content-tools.php:529
+#: includes/abilities/class-content-tools.php:538
 msgid "This is the home page or the blog page of the site, so it cannot be moved to the bin."
 msgstr "Aquesta és la pàgina d'inici o la pàgina del blog del web, així que no es pot moure a la paperera."
 
-#: includes/abilities/class-elementor-tools.php:512
+#: includes/abilities/class-elementor-tools.php:520
 #. translators: %d: number of elements.
 #, php-format
 msgid "Page rebuilt (%d elements)"
 msgstr "Pàgina refeta (%d elements)"
 
-#: includes/abilities/class-elementor-tools.php:540
+#: includes/abilities/class-elementor-tools.php:548
 msgid "Elementor CSS regenerated"
 msgstr "CSS d'Elementor regenerat"
 
-#: includes/abilities/class-elementor-tools.php:965
-msgid "This change writes custom CSS or code, which the assistant is not allowed to do. Nothing was changed. The site owner can add it in Elementor."
-msgstr "Aquest canvi escriu CSS personalitzat o codi, i l'assistent no té permís per fer-ho. No s'ha canviat res. El propietari del lloc ho pot afegir a Elementor."
-
-#: includes/abilities/class-elementor-tools.php:968
+#: includes/abilities/class-elementor-tools.php:983
 msgid "This change adds CSS the assistant is not allowed to write (scripts, imports or a closing style tag). Nothing was changed."
 msgstr "Aquest canvi afegeix CSS que l'assistent no té permís per escriure (scripts, importacions o una etiqueta de tancament d'estil). No s'ha canviat res."
 
-#: includes/abilities/class-elementor-tools.php:980
+#: includes/abilities/class-elementor-tools.php:995
 msgid "This change adds an event handler, which the assistant is not allowed to write. Nothing was changed."
 msgstr "Aquest canvi afegeix un gestor d'esdeveniments, i l'assistent no té permís per escriure'n. No s'ha canviat res."
 
-#: includes/abilities/class-elementor-tools.php:983
+#: includes/abilities/class-elementor-tools.php:998
 msgid "This change adds an attribute the assistant is not allowed to write (an event handler, a script-like name, or a value that breaks out of its quotes). Nothing was changed."
 msgstr "Aquest canvi afegeix un atribut que l'assistent no té permís per escriure (un gestor d'esdeveniments, un nom semblant a un script o un valor que surt de les cometes). No s'ha canviat res."
+
+#: includes/abilities/class-elementor-tools.php:1007
+msgid "This change writes custom CSS or code, which the assistant is not allowed to do. Nothing was changed. The site owner can add it in Elementor."
+msgstr "Aquest canvi escriu CSS personalitzat o codi, i l'assistent no té permís per fer-ho. No s'ha canviat res. El propietari del lloc ho pot afegir a Elementor."
 
 #: includes/abilities/class-image-tools.php:53
 msgid "The assistant is not allowed to add images."
@@ -123,7 +123,7 @@ msgstr "L'assistent no té permís per afegir imatges."
 msgid "Media library"
 msgstr "Biblioteca de mitjans"
 
-#: includes/abilities/class-media-tools.php:182
+#: includes/abilities/class-media-tools.php:187
 msgid "The assistant is not allowed to upload files."
 msgstr "L'assistent no té permís per pujar fitxers."
 
@@ -169,19 +169,19 @@ msgstr "Memòria cau"
 msgid "Cache cleared"
 msgstr "Memòria cau buidada"
 
-#: includes/abilities/class-translation-tools.php:477
+#: includes/abilities/class-translation-tools.php:484
 #. translators: 1: language name, e.g. "English"; 2: title of the original page.
 #, php-format
 msgid "%1$s translation of “%2$s” created"
 msgstr "S'ha creat la traducció a %1$s de «%2$s»"
 
-#: includes/abilities/class-translation-tools.php:537
+#: includes/abilities/class-translation-tools.php:544
 #. translators: 1: language name, e.g. "Català"; 2: page title.
 #, php-format
 msgid "Language set to %1$s: %2$s"
 msgstr "Idioma definit com a %1$s: %2$s"
 
-#: includes/abilities/class-translation-tools.php:541
+#: includes/abilities/class-translation-tools.php:548
 msgid "No language"
 msgstr "Sense idioma"
 
@@ -563,17 +563,17 @@ msgstr "Sense títol (#%d)"
 msgid "Too many changes in a short time. Wait a few minutes and try again."
 msgstr "Massa canvis en poc temps. Espera uns minuts i torna-ho a provar."
 
-#: includes/class-html-guard.php:316
+#: includes/class-html-guard.php:548
 msgid "This change adds custom inline CSS (a style attribute). Nothing was changed. Use the theme's styles instead: block attributes with the theme's colours, font sizes and spacing (such as textColor, backgroundColor, fontSize or var(--wp--preset--…) values), or the theme's classes. Custom styling belongs in the theme (Appearance → Editor → Styles), set up by the site owner."
 msgstr "Aquest canvi afegeix CSS personalitzat en línia (un atribut style). No s'ha canviat res. Fes servir els estils del tema: atributs de bloc amb els colors, mides de lletra i espais del tema (com textColor, backgroundColor, fontSize o valors var(--wp--preset--…)), o les classes del tema. Els estils personalitzats van al tema (Aparença → Editor → Estils) i els configura el propietari del lloc."
 
-#: includes/class-html-guard.php:329
+#: includes/class-html-guard.php:561
 #. translators: %s: HTML tag or URL scheme, e.g. "script".
 #, php-format
 msgid "This change adds code the assistant is not allowed to write (%s). Nothing was changed. Embedded code such as scripts, iframes and event handlers has to be added by the site owner."
 msgstr "Aquest canvi afegeix codi que l'assistent no té permís per escriure (%s). No s'ha canviat res. El codi incrustat, com ara scripts, iframes i gestors d'esdeveniments, l'ha d'afegir el propietari del web."
 
-#: includes/class-html-guard.php:330
+#: includes/class-html-guard.php:562
 msgid "This change contains unfinished HTML. Nothing was changed."
 msgstr "Aquest canvi conté HTML incomplet. No s'ha canviat res."
 
@@ -628,7 +628,7 @@ msgstr "Aquest servidor no pot xifrar la clau. En comptes d'això, defineix PRES
 msgid "BeNexe Pressley could not create its database tables, so changes are not recorded yet. It tries again every few minutes; if this message stays, check that the database user may create tables."
 msgstr "BeNexe Pressley no ha pogut crear les seves taules a la base de dades, així que els canvis encara no es registren. Ho torna a provar cada pocs minuts; si aquest missatge no desapareix, comprova que l'usuari de la base de dades pot crear taules."
 
-#: includes/class-mcp-server.php:329
+#: includes/class-mcp-server.php:399
 #. translators: %s: ability name.
 #, php-format
 msgid "The assistant is not allowed to run %s on this site. Nothing was changed."

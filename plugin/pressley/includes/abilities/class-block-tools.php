@@ -49,7 +49,7 @@ final class Block_Tools extends Tools {
 					'id'           => self::integer( 'Page or post ID.' ),
 					'path'         => self::string( 'Path of the block, from blocks-get.' ),
 					'replacements' => self::replacements(),
-					'markup'       => self::string( 'Complete new block markup that replaces this block (must include the <!-- wp:… --> comments). Style with the theme: preset block attributes such as textColor, backgroundColor or fontSize, or var:preset values; custom inline CSS is refused.' ),
+					'markup'       => self::string( 'Complete new block markup that replaces this block (must include the <!-- wp:… --> comments). Style with the theme: preset block attributes such as textColor, backgroundColor or fontSize, or var:preset values; standard block sizes (column widths, spacer heights, image proportions) and the markup of registered patterns are fine, custom CSS is refused.' ),
 					'remove'       => self::boolean( 'Remove the block.' ),
 				),
 				'required'    => array( 'id', 'path' ),
@@ -63,7 +63,7 @@ final class Block_Tools extends Tools {
 				'write'       => true,
 				'input'       => array(
 					'id'       => self::integer( 'Page or post ID.' ),
-					'markup'   => self::string( 'Block markup to insert (with the <!-- wp:… --> comments). Use patterns-list for ready-made sections. Style with the theme: preset block attributes such as textColor, backgroundColor or fontSize, or var:preset values; custom inline CSS is refused.' ),
+					'markup'   => self::string( 'Block markup to insert (with the <!-- wp:… --> comments). Use patterns-list for ready-made sections. Style with the theme: preset block attributes such as textColor, backgroundColor or fontSize, or var:preset values; standard block sizes (column widths, spacer heights, image proportions) and the markup of registered patterns are fine, custom CSS is refused.' ),
 					'path'     => self::string( 'Path of a top-level or nested block to insert next to. Omit to add at the end.' ),
 					'position' => self::string( 'before or after the block at "path" (default after).', array( 'before', 'after' ) ),
 				),

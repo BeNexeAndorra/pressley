@@ -380,29 +380,96 @@ test( 'undoing a replacement can never turn later text into markup that was neve
 	assert.doesNotMatch( await frontEnd( ids.menu ), /onmouseover/ );
 } );
 
-test( 'CSS the owner wrote with an @import can still be edited, but no new import or script is added', async () => {
+test( 'custom CSS in Elementor is the owner\'s: never written or changed, and never in the way of other edits', async () => {
 	const original = await elementorState( ids.menu );
 	const css = original.settings[ ids.heading ].settings.custom_css;
 	assert.match( css, /@import/ );
 
-	const colour = await write( 'pressley/elementor-replace-text', { id: ids.menu, search: '#7a1f1f', replace: '#8b2f2f', summary: 'Heading colour' } );
-	assert.equal( colour.status, 200, JSON.stringify( colour.body ) );
-	await undo( colour.body.change.id );
-	assert.deepEqual( await elementorState( ids.menu ), original );
+	const colour = await write( 'pressley/elementor-replace-text', { id: ids.menu, search: '#7a1f1f', replace: '#8b2f2f' } );
+	assert.equal( colour.status, 400, JSON.stringify( colour.body ) );
+	assert.equal( colour.body.code, 'pressley_custom_code' );
 
 	for ( const custom_css of [
+		'selector { color: red; }',
 		`${ css }\n@import url(https://evil.example/x.css);`,
 		css.replace( 'fonts.googleapis.com', 'evil.example' ),
-		`${ css }\nselector { background: url(javascript:alert(1)); }`,
-		// The same, written with CSS escapes and comments.
-		`${ css }\n@\\69mport url(https://evil.example/x.css);`,
 		`${ css }\nselector { background: url(java/**/script:alert(1)); }`,
 	] ) {
 		const response = await write( 'pressley/elementor-update-element', { id: ids.menu, element_id: ids.heading, settings: { custom_css } } );
 		assert.equal( response.status, 400, `should refuse ${ custom_css }: ${ JSON.stringify( response.body ) }` );
-		assert.equal( response.body.code, 'pressley_unsafe_html' );
+		assert.equal( response.body.code, 'pressley_custom_code' );
 	}
 	assert.deepEqual( await elementorState( ids.menu ), original );
+
+	// The heading that carries it can still be edited.
+	const title = await write( 'pressley/elementor-update-element', { id: ids.menu, element_id: ids.heading, settings: { title: 'Our dishes' }, summary: 'Heading' } );
+	assert.equal( title.status, 200, JSON.stringify( title.body ) );
+	assert.equal( ( await elementorState( ids.menu ) ).settings[ ids.heading ].settings.custom_css, css );
+	await undo( title.body.change.id );
+	assert.deepEqual( await elementorState( ids.menu ), original );
+} );
+
+test( 'Elementor style fields take a value, not a way out of it into custom CSS', async () => {
+	const original = await elementorState( ids.menu );
+	const set = ( element_id, settings ) => write( 'pressley/elementor-update-element', { id: ids.menu, element_id, settings, summary: 'Style field' } );
+	for ( const [ element_id, settings ] of [
+		[ ids.heading, { title_color: 'red;position:fixed;inset:0' } ],
+		[ ids.heading, { title_color: 'red}body{display:none' } ],
+		[ ids.heading, { title_color_mobile: 'red;}body{display:none' } ],
+		[ ids.heading, { typography_typography: 'custom', typography_font_size: { unit: 'px', size: '20px;position:fixed', sizes: [] } } ],
+		[ ids.button, { button_text_color: 'url(https://evil.example/x)' } ],
+		[ ids.heading, { unheard_of_color: 'red;position:fixed' } ],
+	] ) {
+		const response = await set( element_id, settings );
+		assert.equal( response.status, 400, `should refuse ${ JSON.stringify( settings ) }: ${ JSON.stringify( response.body ) }` );
+		assert.equal( response.body.code, 'pressley_custom_code' );
+	}
+	assert.deepEqual( await elementorState( ids.menu ), original );
+
+	for ( const [ element_id, settings ] of [
+		[ ids.heading, { title_color: '#7a1f1f' } ],
+		[ ids.heading, { title_color: 'rgba(122, 31, 31, 0.8)', typography_typography: 'custom', typography_font_size: { unit: 'px', size: 20, sizes: [] } } ],
+		// Not a style field: braces and semicolons are just text.
+		[ ids.heading, { title: 'Lunch; from 13 h {weekdays}' } ],
+	] ) {
+		const response = await set( element_id, settings );
+		assert.equal( response.status, 200, `should accept ${ JSON.stringify( settings ) }: ${ JSON.stringify( response.body ) }` );
+		await undo( response.body.change.id );
+	}
+	assert.deepEqual( await elementorState( ids.menu ), original );
+} );
+
+test( 'atomic (V4) styles are not accepted from the assistant, unless the page already has them', async () => {
+	const variants = ( color ) => [ { meta: { breakpoint: 'desktop', state: null }, props: { color: { $$type: 'color', value: color }, position: { $$type: 'string', value: 'fixed' } }, custom_css: null } ];
+	const tree = ( id, styles, title = 'Christmas menu' ) => JSON.stringify( [
+		{
+			id, elType: 'widget', widgetType: 'e-heading', settings: { title: { $$type: 'escaped-html', value: title } }, elements: [],
+			styles, editor_settings: [], version: '0.4',
+		},
+	] );
+	const original = await elementorState( ids.cellar );
+	const styled = { 'e-1-a': { id: 'e-1-a', label: 'local', type: 'class', variants: variants( '#ff0000' ) } };
+	const refused = await write( 'pressley/elementor-set-data', { id: ids.cellar, data: tree( 'c1d2e3f', styled ) } );
+	assert.equal( refused.status, 400, JSON.stringify( refused.body ) );
+	assert.equal( refused.body.code, 'pressley_custom_code' );
+	assert.deepEqual( await elementorState( ids.cellar ), original );
+
+	// Styles the owner made can be kept when the page is rebuilt, but not altered.
+	const owner = await adminRun( 'POST', 'pressley/elementor-set-data', { id: ids.cellar, data: tree( 'c1d2e3f', styled ) } );
+	assert.equal( owner.status, 400, 'no tool writes custom CSS, whoever runs it' );
+	const seeded = await admin.call( 'POST', `/pressley-e2e/v1/elementor-data/${ ids.cellar }`, { data: tree( 'c1d2e3f', styled ) } );
+	assert.equal( seeded.status, 200, JSON.stringify( seeded.body ) );
+	try {
+		const kept = await write( 'pressley/elementor-set-data', { id: ids.cellar, data: tree( 'c9d9e9f', { 'e-2-b': { ...styled[ 'e-1-a' ], id: 'e-2-b' } }, 'New title' ), summary: 'Rebuilt' } );
+		assert.equal( kept.status, 200, JSON.stringify( kept.body ) );
+		const altered = await write( 'pressley/elementor-set-data', { id: ids.cellar, data: tree( 'c9d9e9f', { 'e-2-b': { ...styled[ 'e-1-a' ], id: 'e-2-b', variants: variants( '#00ff00' ) } } ) } );
+		assert.equal( altered.status, 400, JSON.stringify( altered.body ) );
+		assert.equal( altered.body.code, 'pressley_custom_code' );
+	} finally {
+		const restored = await admin.call( 'POST', `/pressley-e2e/v1/elementor-data/${ ids.cellar }`, { data: seeded.body.previous } );
+		assert.equal( restored.status, 200 );
+	}
+	assert.deepEqual( await elementorState( ids.cellar ), original );
 } );
 
 test( 'scripts, handlers and script links in Elementor settings are refused and change nothing', async () => {

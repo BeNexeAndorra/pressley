@@ -217,6 +217,25 @@ test( 'language-set gives a language to an unassigned page, and undo takes it aw
 	assert.match( page.body.content, /Monday evenings/ );
 } );
 
+test( 'a translation keeps the look of its original, and adds no styling of its own', async () => {
+	const styled = ( color, text ) => `<!-- wp:heading {"level":3,"style":{"color":{"text":"${ color }"}}} -->\n<h3 class="wp-block-heading has-text-color" style="color:${ color }">${ text }</h3>\n<!-- /wp:heading -->`;
+	const page = await admin.call( 'POST', '/wp/v2/pages', { title: 'Cel·ler', status: 'publish', content: styled( '#7a1f1f', 'Cel·ler' ) } );
+	assert.equal( page.status, 201, JSON.stringify( page.body ) );
+	const id = page.body.id;
+	try {
+		const language = await assistant.run( 'pressley/language-set', { id, language: 'ca' } );
+		assert.ok( [ 200, 409 ].includes( language.status ), JSON.stringify( language.body ) );
+		const other = await assistant.run( 'pressley/translation-create', { id, language: 'en', title: 'Cellar', content: styled( '#00ff00', 'Cellar' ) } );
+		assert.equal( other.status, 400, JSON.stringify( other.body ) );
+		assert.equal( other.body.code, 'pressley_inline_style' );
+		const same = await assistant.run( 'pressley/translation-create', { id, language: 'en', title: 'Cellar', content: styled( '#7a1f1f', 'Cellar' ) } );
+		assert.equal( same.status, 200, JSON.stringify( same.body ) );
+		await admin.call( 'DELETE', `/wp/v2/pages/${ same.body.id }?force=true` );
+	} finally {
+		await admin.call( 'DELETE', `/wp/v2/pages/${ id }?force=true` );
+	}
+} );
+
 test( 'a script in the translated content is refused and nothing is created', async () => {
 	const total = await logTotal();
 	const attempts = [
@@ -251,7 +270,7 @@ test( 'a locked page, or a page with a locked translation, gets no new translati
 	assert.equal( response.status, 403, JSON.stringify( response.body ) );
 	assert.equal( response.body.code, 'pressley_page_locked' );
 	assert.match( response.body.message, /Legal notice/ );
-	assert.match( response.body.message, /unlock it in Pressley/ );
+	assert.match( response.body.message, /unlock it in BeNexe Pressley/ );
 
 	const legal = await translations( pages.legal );
 	assert.equal( legal.translations.en, undefined );

@@ -43,11 +43,13 @@ final class Mcp_Server {
 	 */
 	public static function register(): void {
 		add_action( 'rest_api_init', array( __CLASS__, 'register_routes' ) );
+		add_filter( 'rest_post_dispatch', array( __CLASS__, 'refusal_response' ), 10, 3 );
 	}
 
 	/**
-	 * Registers the endpoint. Authentication happens in the callback, so a
-	 * missing token gets the 401 + WWW-Authenticate that starts OAuth.
+	 * Registers the endpoint. can_connect() verifies the bearer token before
+	 * any callback runs; refusal_response() turns its refusal into the 401 +
+	 * WWW-Authenticate that starts OAuth.
 	 */
 	public static function register_routes(): void {
 		register_rest_route(
@@ -57,26 +59,83 @@ final class Mcp_Server {
 				array(
 					'methods'             => WP_REST_Server::CREATABLE,
 					'callback'            => array( __CLASS__, 'handle' ),
-					'permission_callback' => '__return_true',
+					'permission_callback' => array( __CLASS__, 'can_connect' ),
 				),
 				array(
 					'methods'             => array( 'GET', 'DELETE' ),
 					'callback'            => array( __CLASS__, 'no_stream' ),
-					'permission_callback' => '__return_true',
+					'permission_callback' => array( __CLASS__, 'can_connect' ),
 				),
 			)
 		);
 	}
 
 	/**
-	 * GET (event stream) and DELETE (end session) are not offered.
+	 * Permission callback of the endpoint: only an app the site owner
+	 * authorized, with a valid access token, while the assistant's access is
+	 * switched on. What each tool may then do is decided by that tool's own
+	 * permission callback, for the assistant's user (see run()).
 	 *
 	 * @param WP_REST_Request $request Request.
+	 * @return true|WP_Error
 	 */
-	public static function no_stream( WP_REST_Request $request ): WP_REST_Response {
-		if ( ! self::authenticate( $request ) ) {
-			return self::unauthorized( 'Sign in to use this connector.', '' !== OAuth::bearer( $request ) );
+	public static function can_connect( WP_REST_Request $request ) {
+		if ( ! OAuth::available() ) {
+			return new WP_Error( 'pressley_connector_unavailable', 'This site does not offer the remote connector because it does not use HTTPS.', array( 'status' => 503 ) );
 		}
+		$sent = '' !== OAuth::bearer( $request );
+		if ( ! self::authenticate( $request ) ) {
+			return new WP_Error(
+				'pressley_connector_unauthorized',
+				$sent ? 'The access token is invalid or has expired.' : 'Sign in to use this connector.',
+				array(
+					'status'     => 401,
+					'token_sent' => $sent,
+				)
+			);
+		}
+		if ( ! Assistant_User::is_active() || ! Assistant_User::id() ) {
+			return new WP_Error(
+				'pressley_connector_unauthorized',
+				'Access for the assistant has been revoked on this site.',
+				array(
+					'status'     => 401,
+					'token_sent' => true,
+				)
+			);
+		}
+		return true;
+	}
+
+	/**
+	 * `rest_post_dispatch`: gives a refusal of can_connect() the form MCP
+	 * clients expect, with the header that tells them where to sign in.
+	 *
+	 * @param mixed            $response Response.
+	 * @param \WP_REST_Server  $server   Server instance.
+	 * @param WP_REST_Request  $request  Request.
+	 * @return mixed
+	 */
+	public static function refusal_response( $response, $server, $request ) {
+		unset( $server );
+		if ( ! $response instanceof WP_REST_Response || ! $response->is_error() || '/' . self::NS . '/mcp' !== untrailingslashit( (string) $request->get_route() ) ) {
+			return $response;
+		}
+		$error = $response->as_error();
+		$data  = (array) $error->get_error_data();
+		switch ( $error->get_error_code() ) {
+			case 'pressley_connector_unavailable':
+				return self::plain_error( 503, $error->get_error_message() );
+			case 'pressley_connector_unauthorized':
+				return self::unauthorized( $error->get_error_message(), ! empty( $data['token_sent'] ) );
+		}
+		return $response;
+	}
+
+	/**
+	 * GET (event stream) and DELETE (end session) are not offered.
+	 */
+	public static function no_stream(): WP_REST_Response {
 		$response = new WP_REST_Response( null, 405 );
 		$response->header( 'Allow', 'POST' );
 		return $response;
@@ -88,16 +147,10 @@ final class Mcp_Server {
 	 * @param WP_REST_Request $request Request.
 	 */
 	public static function handle( WP_REST_Request $request ): WP_REST_Response {
-		if ( ! OAuth::available() ) {
-			return self::plain_error( 503, 'This site does not offer the remote connector because it does not use HTTPS.' );
-		}
+		// can_connect() already checked the token; this reads whose it is.
 		$grant = self::authenticate( $request );
-		if ( ! $grant ) {
-			$sent = '' !== OAuth::bearer( $request );
-			return self::unauthorized( $sent ? 'The access token is invalid or has expired.' : 'Sign in to use this connector.', $sent );
-		}
-		if ( ! Assistant_User::is_active() || ! Assistant_User::id() ) {
-			return self::unauthorized( 'Access for the assistant has been revoked on this site.' );
+		if ( ! $grant || ! Assistant_User::id() ) {
+			return self::unauthorized( 'The access token is invalid or has expired.' );
 		}
 
 		wp_set_current_user( Assistant_User::id() );
@@ -262,17 +315,21 @@ final class Mcp_Server {
 	private static function run( WP_Ability $ability, array $input ): array {
 		$name = $ability->get_name();
 
+		$schema = $ability->get_input_schema();
+		$object = is_array( $schema ) && 'object' === ( $schema['type'] ?? '' ) && ! array_key_exists( 'default', $schema );
+		$raw    = $input || $object ? $input : null;
+
 		// The bearer token only says who is calling. Whether that user may run
 		// this ability is the ability's own permission_callback, checked here
 		// explicitly before anything else (execute() checks it again), so it
 		// applies even if some other plugin short-circuits execute().
-		$permitted = self::check_permission( $ability, $input );
+		$permitted = self::check_permission( $ability, $raw );
 		if ( is_wp_error( $permitted ) ) {
 			return self::error_result( $permitted );
 		}
 
 		if ( str_starts_with( $name, 'pressley/' ) ) {
-			$result = $ability->execute( $input ? $input : null );
+			$result = $ability->execute( $raw );
 			return is_wp_error( $result ) ? self::error_result( $result ) : self::text_result( $result );
 		}
 
@@ -282,10 +339,8 @@ final class Mcp_Server {
 		if ( $refusal ) {
 			return self::error_result( $refusal );
 		}
-		$schema = $ability->get_input_schema();
-		$object = is_array( $schema ) && 'object' === ( $schema['type'] ?? '' ) && ! array_key_exists( 'default', $schema );
 		try {
-			$result = $ability->execute( $input || $object ? $input : null );
+			$result = $ability->execute( $raw );
 		} finally {
 			// Whatever happened, the mark enforce() left must not outlive this call.
 			Foreign_Abilities::release( $name );
@@ -308,14 +363,29 @@ final class Mcp_Server {
 	/**
 	 * Runs an ability's own permission_callback for the current user.
 	 *
-	 * @param WP_Ability          $ability Ability.
-	 * @param array<string,mixed> $input   Input.
+	 * In the order WordPress itself follows (WP_Ability::execute() and the
+	 * Abilities REST API): defaults from the schema first, then validation,
+	 * and only then permissions, so the callback always receives input of the
+	 * shape its author declared.
+	 *
+	 * @param WP_Ability $ability Ability.
+	 * @param mixed      $input   Input, as it will be passed to execute().
 	 * @return true|WP_Error
 	 */
-	private static function check_permission( WP_Ability $ability, array $input ) {
-		$schema = $ability->get_input_schema();
-		$object = is_array( $schema ) && 'object' === ( $schema['type'] ?? '' ) && ! array_key_exists( 'default', $schema );
-		$result = $ability->check_permissions( $input || $object ? $input : null );
+	private static function check_permission( WP_Ability $ability, $input ) {
+		$input = $ability->normalize_input( $input );
+		if ( is_wp_error( $input ) ) {
+			return $input;
+		}
+		$valid = $ability->validate_input( $input );
+		if ( is_wp_error( $valid ) ) {
+			return $valid;
+		}
+		try {
+			$result = $ability->check_permissions( $input );
+		} catch ( \Throwable $error ) {
+			$result = false; // WordPress 6.9 does not catch what a callback throws.
+		}
 		if ( true === $result ) {
 			return true;
 		}

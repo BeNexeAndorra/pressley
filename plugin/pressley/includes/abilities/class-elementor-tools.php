@@ -134,7 +134,7 @@ final class Elementor_Tools extends Tools {
 			array(
 				'name'        => 'elementor-set-data',
 				'label'       => 'Replace the whole Elementor document',
-				'description' => 'Replaces the entire element tree of an Elementor page with the JSON you provide. Only for rebuilding a page; for edits use the other elementor tools. The structure is validated before anything is saved.',
+				'description' => 'Replaces the entire element tree of an Elementor page with the JSON you provide. Only for rebuilding a page; for edits use the other elementor tools. The structure is validated before anything is saved. Atomic (V4) elements may keep the "styles" they already have on the page, but new ones are refused: use the site\'s global classes in the "classes" setting.',
 				'area'        => 'content',
 				'write'       => true,
 				'destructive' => true,
@@ -250,6 +250,7 @@ final class Elementor_Tools extends Tools {
 						$hits[] = array(
 							'element_id' => (string) $element['id'],
 							'path'       => $leaf['path'],
+							'css'        => self::prints_css( $element, $leaf['path'] ),
 							'count'      => $count,
 							'value'      => $leaf['value'],
 						);
@@ -278,7 +279,7 @@ final class Elementor_Tools extends Tools {
 		$ops = array();
 		foreach ( $hits as $hit ) {
 			$new   = str_replace( $search, $replace, $hit['value'] );
-			$valid = self::validate_leaf( $hit['path'], $hit['value'], $new );
+			$valid = self::validate_leaf( $hit['path'], $hit['value'], $new, $hit['css'] );
 			if ( is_wp_error( $valid ) ) {
 				return $valid;
 			}
@@ -361,11 +362,13 @@ final class Elementor_Tools extends Tools {
 		}
 		$target = (string) $input['element_id'];
 		$old    = null;
+		$edited = array();
 		self::walk(
 			$elements,
-			static function ( array &$element ) use ( &$old, $target ): void {
+			static function ( array &$element ) use ( &$old, &$edited, $target ): void {
 				if ( null === $old && (string) $element['id'] === $target ) {
-					$old = (array) ( $element['settings'] ?? array() );
+					$edited = $element;
+					$old    = (array) ( $element['settings'] ?? array() );
 				}
 			}
 		);
@@ -391,7 +394,7 @@ final class Elementor_Tools extends Tools {
 		$after  = '';
 		foreach ( self::strings( $settings ) as $leaf ) {
 			$previous = $old_strings[ implode( "\x1f", $leaf['path'] ) ] ?? '';
-			$valid    = self::validate_leaf( $leaf['path'], $previous, $leaf['value'] );
+			$valid    = self::validate_leaf( $leaf['path'], $previous, $leaf['value'], self::prints_css( $edited, $leaf['path'] ) );
 			if ( is_wp_error( $valid ) ) {
 				return $valid;
 			}
@@ -465,10 +468,12 @@ final class Elementor_Tools extends Tools {
 		// their settings, so everything but the children is checked.
 		$current = self::load( $post->ID );
 		$known   = array();
+		$styles  = array();
 		if ( ! is_wp_error( $current ) ) {
 			self::walk(
 				$current,
-				static function ( array &$element ) use ( &$known ): void {
+				static function ( array &$element ) use ( &$known, &$styles ): void {
+					$styles += array_fill_keys( self::style_keys( $element ), true );
 					foreach ( self::element_strings( $element ) as $leaf ) {
 						$known[ implode( "\x1f", $leaf['path'] ) . "\x1e" . $leaf['value'] ] = true;
 					}
@@ -478,10 +483,13 @@ final class Elementor_Tools extends Tools {
 		$problem = null;
 		self::walk(
 			$elements,
-			static function ( array &$element ) use ( &$problem, $known ): void {
+			static function ( array &$element ) use ( &$problem, $known, $styles ): void {
+				if ( null === $problem && array_diff_key( array_fill_keys( self::style_keys( $element ), true ), $styles ) ) {
+					$problem = self::custom_code_refusal();
+				}
 				foreach ( self::element_strings( $element ) as $leaf ) {
 					if ( null === $problem && ! isset( $known[ implode( "\x1f", $leaf['path'] ) . "\x1e" . $leaf['value'] ] ) ) {
-						$valid = self::validate_leaf( $leaf['path'], '', $leaf['value'] );
+						$valid = self::validate_leaf( $leaf['path'], '', $leaf['value'], 'settings' === $leaf['path'][0] && self::prints_css( $element, array_slice( $leaf['path'], 1 ) ) );
 						if ( is_wp_error( $valid ) ) {
 							$problem = $valid;
 						}
@@ -925,14 +933,16 @@ final class Elementor_Tools extends Tools {
 	}
 
 	/**
-	 * Checks one changed string: no new unsafe HTML, no script-like URLs.
+	 * Checks one changed string: no new unsafe HTML, no script-like URLs, no
+	 * custom CSS.
 	 *
-	 * @param string[] $path Key path of the setting.
-	 * @param string   $old  Previous value.
-	 * @param string   $new  New value.
+	 * @param string[] $path       Key path of the setting.
+	 * @param string   $old        Previous value.
+	 * @param string   $new        New value.
+	 * @param bool     $prints_css Whether Elementor prints the value into its CSS.
 	 * @return true|WP_Error
 	 */
-	private static function validate_leaf( array $path, string $old, string $new ) {
+	private static function validate_leaf( array $path, string $old, string $new, bool $prints_css = false ) {
 		$valid = Html_Guard::validate_change( $old, $new );
 		if ( is_wp_error( $valid ) ) {
 			return $valid;
@@ -962,7 +972,12 @@ final class Elementor_Tools extends Tools {
 		if ( $custom_code && $new !== $old && '' !== trim( $new ) ) {
 			// Element and page "Custom CSS" (and any custom code field) is code for
 			// the whole page, not content: the assistant may clear it, never write it.
-			return new WP_Error( 'pressley_custom_code', __( 'This change writes custom CSS or code, which the assistant is not allowed to do. Nothing was changed. The site owner can add it in Elementor.', 'benexe-pressley' ), array( 'status' => 400 ) );
+			return self::custom_code_refusal();
+		}
+		if ( $prints_css && $new !== $old && ! self::plain_css_value( $new ) ) {
+			// A colour or a size is one value of a form field. Anything that could
+			// end the declaration and start another would be custom CSS.
+			return self::custom_code_refusal();
 		}
 		if ( Html_Guard::needed() && $is_css && $new !== $old && self::css_adds_unsafe( $old, $new ) ) {
 			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds CSS the assistant is not allowed to write (scripts, imports or a closing style tag). Nothing was changed.', 'benexe-pressley' ), array( 'status' => 400 ) );
@@ -983,6 +998,120 @@ final class Elementor_Tools extends Tools {
 			return new WP_Error( 'pressley_unsafe_html', __( 'This change adds an attribute the assistant is not allowed to write (an event handler, a script-like name, or a value that breaks out of its quotes). Nothing was changed.', 'benexe-pressley' ), array( 'status' => 400 ) );
 		}
 		return true;
+	}
+
+	/**
+	 * Refusal for custom CSS or code in an Elementor document.
+	 */
+	private static function custom_code_refusal(): WP_Error {
+		return new WP_Error( 'pressley_custom_code', __( 'This change writes custom CSS or code, which the assistant is not allowed to do. Nothing was changed. The site owner can add it in Elementor.', 'benexe-pressley' ), array( 'status' => 400 ) );
+	}
+
+	/**
+	 * Keys of the style definitions an atomic (V4) element carries in its own
+	 * "styles", without the names Elementor gives them, so that styling already
+	 * on the page is recognised wherever a rebuilt page puts it. They hold CSS
+	 * properties as such, not the fields of a form, so new ones are not accepted.
+	 *
+	 * @param array<string,mixed> $element Element.
+	 * @return string[]
+	 */
+	private static function style_keys( array $element ): array {
+		$styles = $element['styles'] ?? array();
+		if ( ! is_array( $styles ) ) {
+			return array( (string) wp_json_encode( $styles ) );
+		}
+		$keys = array();
+		foreach ( $styles as $style ) {
+			if ( is_array( $style ) ) {
+				unset( $style['id'], $style['label'] );
+				if ( empty( $style['variants'] ) ) {
+					continue; // An empty class: no CSS.
+				}
+			}
+			$keys[] = (string) wp_json_encode( $style );
+		}
+		return $keys;
+	}
+
+	/**
+	 * Whether Elementor prints a setting into the page's CSS (a colour, a
+	 * width…), according to the controls the element declares. When Elementor
+	 * does not know the element, the setting's name decides.
+	 *
+	 * @param array<string,mixed> $element Element the setting belongs to.
+	 * @param string[]            $path    Key path inside its settings.
+	 */
+	private static function prints_css( array $element, array $path ): bool {
+		static $cache = array();
+		$type         = (string) ( $element['elType'] ?? '' ) . '/' . (string) ( $element['widgetType'] ?? '' );
+		if ( ! array_key_exists( $type, $cache ) ) {
+			$cache[ $type ] = self::css_controls( $element );
+		}
+		$name = (string) ( $path[0] ?? '' );
+		if ( null === $cache[ $type ] || ! array_key_exists( $name, $cache[ $type ]['known'] ) ) {
+			return 1 === preg_match( '/(?:^|_)(?:color|typography|font|size|width|height|padding|margin|border|radius|background|shadow|spacing|space|gap|align|position|opacity|transform|filters?|index|basis|grow|shrink|offset|duration|delay)(?:_|$)/i', $name );
+		}
+		$fields = $cache[ $type ]['repeaters'][ $name ] ?? null;
+		if ( null !== $fields ) {
+			return isset( $fields[ (string) ( $path[2] ?? '' ) ] );
+		}
+		return isset( $cache[ $type ]['css'][ $name ] );
+	}
+
+	/**
+	 * The controls of an element that print CSS.
+	 *
+	 * @param array<string,mixed> $element Element.
+	 * @return array{known:array<string,bool>,css:array<string,bool>,repeaters:array<string,array<string,bool>>}|null Null when Elementor does not know the element.
+	 */
+	private static function css_controls( array $element ): ?array {
+		try {
+			$instance = \Elementor\Plugin::$instance->elements_manager->create_element_instance(
+				array(
+					'id'         => 'pressley',
+					'elType'     => (string) ( $element['elType'] ?? '' ),
+					'widgetType' => (string) ( $element['widgetType'] ?? '' ),
+					'settings'   => array(),
+					'elements'   => array(),
+				)
+			);
+			$controls = $instance ? $instance->get_controls() : null;
+		} catch ( \Throwable $error ) {
+			$controls = null;
+		}
+		if ( ! is_array( $controls ) || ! $controls ) {
+			return null;
+		}
+		$out = array(
+			'known'     => array(),
+			'css'       => array(),
+			'repeaters' => array(),
+		);
+		foreach ( $controls as $name => $control ) {
+			$out['known'][ $name ] = true;
+			if ( ! empty( $control['selectors'] ) ) {
+				$out['css'][ $name ] = true;
+			}
+			if ( ! empty( $control['fields'] ) && is_array( $control['fields'] ) ) {
+				$out['repeaters'][ $name ] = array();
+				foreach ( $control['fields'] as $key => $field ) {
+					if ( ! empty( $field['selectors'] ) ) {
+						$out['repeaters'][ $name ][ (string) ( $field['name'] ?? $key ) ] = true;
+					}
+				}
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Whether a value stays inside the one CSS declaration it is printed in.
+	 *
+	 * @param string $value New value.
+	 */
+	private static function plain_css_value( string $value ): bool {
+		return 1 !== preg_match( '/[{};<>\\\\]|\/\*|\*\/|(?:url|image|image-set|expression)\s*\(/i', $value );
 	}
 
 	/**

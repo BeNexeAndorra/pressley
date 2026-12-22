@@ -83,7 +83,7 @@ final class Content_Tools extends Tools {
 				'input'       => array(
 					'post_type' => self::string( 'page (default) or post, or another public content type.' ),
 					'title'     => self::string( 'Title.' ),
-					'content'   => self::string( 'Content as block markup or simple HTML. Style with the theme: preset block attributes such as textColor, backgroundColor or fontSize, or var:preset values; custom inline CSS is refused.' ),
+					'content'   => self::string( 'Content as block markup or simple HTML. Style with the theme: preset block attributes such as textColor, backgroundColor or fontSize, or var:preset values; standard block sizes (column widths, spacer heights, image proportions) and the markup of registered patterns are fine, custom CSS is refused.' ),
 					'excerpt'   => self::string( 'Short summary.' ),
 					'status'    => self::string( 'draft (default), pending, private or publish.', array( 'draft', 'pending', 'private', 'publish' ) ),
 					'slug'      => self::string( 'URL slug.' ),
@@ -102,7 +102,7 @@ final class Content_Tools extends Tools {
 					'id'             => self::integer( 'Page or post ID.' ),
 					'title'          => self::string( 'New title.' ),
 					'replacements'   => self::replacements(),
-					'content'        => self::string( 'Full new content (block markup or simple HTML). Replaces everything. Style with the theme: preset block attributes such as textColor, backgroundColor or fontSize, or var:preset values; custom inline CSS is refused.' ),
+					'content'        => self::string( 'Full new content (block markup or simple HTML). Replaces everything. Style with the theme: preset block attributes such as textColor, backgroundColor or fontSize, or var:preset values; standard block sizes (column widths, spacer heights, image proportions) and the markup of registered patterns are fine, custom CSS is refused.' ),
 					'excerpt'        => self::string( 'New short summary.' ),
 					'status'         => self::string( 'New status.', array( 'draft', 'pending', 'private', 'publish' ) ),
 					'slug'           => self::string( 'New URL slug.' ),
@@ -339,7 +339,12 @@ final class Content_Tools extends Tools {
 			$status = 'pending';
 		}
 		$content = (string) ( $input['content'] ?? '' );
-		$valid   = Html_Guard::validate_change( '', $content );
+		$excerpt = (string) ( $input['excerpt'] ?? '' );
+		$valid   = Html_Guard::validate_change( '', $excerpt );
+		if ( is_wp_error( $valid ) ) {
+			return $valid;
+		}
+		$valid = Html_Guard::validate_change( '', $content );
 		if ( is_wp_error( $valid ) ) {
 			return $valid;
 		}
@@ -350,7 +355,7 @@ final class Content_Tools extends Tools {
 					'post_type'    => $type,
 					'post_title'   => sanitize_text_field( (string) $input['title'] ),
 					'post_content' => $content,
-					'post_excerpt' => wp_kses_post( (string) ( $input['excerpt'] ?? '' ) ),
+					'post_excerpt' => wp_kses_post( $excerpt ),
 					'post_status'  => $status,
 					'post_name'    => isset( $input['slug'] ) ? sanitize_title( (string) $input['slug'] ) : '',
 					'post_parent'  => (int) ( $input['parent'] ?? 0 ),
@@ -432,6 +437,10 @@ final class Content_Tools extends Tools {
 			}
 		}
 		if ( isset( $input['excerpt'] ) ) {
+			$valid = Html_Guard::validate_change( (string) $post->post_excerpt, (string) $input['excerpt'] );
+			if ( is_wp_error( $valid ) ) {
+				return $valid;
+			}
 			$data['post_excerpt'] = wp_kses_post( (string) $input['excerpt'] );
 			$fields[]             = 'post_excerpt';
 		}

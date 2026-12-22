@@ -255,7 +255,7 @@ test( 'Yoast: noindex is only written when the visibility changes', async () => 
 	assert.equal( page.body.seo.noindex, false );
 } );
 
-test( 'undo and redo by the assistant are refused once the page is locked', { todo: 'needs the core fix in Changes::authorize_objects (meta snapshots are not checked against locks)' }, async () => {
+test( 'undo and redo by the assistant are refused once the page is locked', async () => {
 	const update = await assistant.run( 'pressley/seo-update', { id: pages.dining, description: 'A private room for up to twenty guests at Restaurant El Roure, for family celebrations, birthdays and company dinners in Andorra.' } );
 	assert.equal( update.status, 200, JSON.stringify( update.body ) );
 	const id = update.body.change.id;

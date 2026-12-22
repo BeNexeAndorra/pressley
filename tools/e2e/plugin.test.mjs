@@ -178,6 +178,110 @@ test( 'model output cannot add scripts, handlers or script URLs', async () => {
 	assert.ok( ! /alert\(1\)/.test( page.body.content ), 'the page must be untouched' );
 } );
 
+test( 'model output cannot add custom CSS, however it is written', async () => {
+	const before = ( await assistant.run( 'pressley/content-get', { id: pages.menu } ) ).body.content;
+	const red = '{"style":{"color":{"background":"#ff0000"}}}';
+	const attempts = [
+		'<p style="color:#ff0000">Hello</p>',
+		'<div style="position:fixed;top:0">Hello</div>',
+		'<p style="color:var(--wp--preset--color--accent, red)">Hello</p>',
+		'<p style="background-image:url(https://evil.example/x.png)">Hello</p>',
+		'<p style="height:40px">Hello</p>',
+		'<div class="wp-block-spacer" style="height:40px;position:fixed">x</div>',
+		'<div class="wp-block-column" style="flex-basis:calc(100% - 1px)">x</div>',
+		// Everything WordPress reads as a block comment counts, not only the usual spelling.
+		`<!-- wp:latest-posts ${ red } /-->`,
+		`<!--  wp:latest-posts ${ red } /-->`,
+		`<!--\twp:latest-posts ${ red } /-->`,
+		`<!--\nwp:latest-posts ${ red }\n/-->`,
+		`<!-- wp:my_plugin/box ${ red } /-->`,
+		`<!-- wp:group --><div class="wp-block-group"><!--  wp:latest-posts ${ red } /--></div><!-- /wp:group -->`,
+		'<!-- wp:group {"style":{"css":"color:red"}} --><div class="wp-block-group"></div><!-- /wp:group -->',
+		'<!-- wp:group {"style":{"spacing":{"padding":{"top":"12px;color:red"}}}} --><div class="wp-block-group"></div><!-- /wp:group -->',
+		'<!-- wp:other/box {"customCSS":"selector{color:red}"} /-->',
+		'<!-- wp:other/box {"settings":{"custom_css":"selector{color:red}"}} /-->',
+	];
+	for ( const content of attempts ) {
+		for ( const [ name, input ] of [
+			[ 'pressley/content-update', { id: pages.menu, content } ],
+			[ 'pressley/content-create', { title: 'Styled', content } ],
+			[ 'pressley/blocks-insert', { id: pages.menu, markup: content } ],
+		] ) {
+			const response = await assistant.run( name, input );
+			assert.equal( response.status, 400, `${ name } should refuse: ${ content } → ${ JSON.stringify( response.body ) }` );
+			if ( name !== 'pressley/blocks-insert' ) {
+				assert.equal( response.body.code, 'pressley_inline_style', content );
+			}
+		}
+	}
+	// Excerpts and captions print HTML too.
+	const media = await assistant.run( 'pressley/media-upload', { filename: 'dot.png', data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==' } );
+	assert.equal( media.status, 200, JSON.stringify( media.body ) );
+	for ( const [ name, input ] of [
+		[ 'pressley/content-update', { id: pages.menu, excerpt: attempts[ 0 ] } ],
+		[ 'pressley/content-create', { title: 'Styled', content: '', excerpt: attempts[ 0 ] } ],
+		[ 'pressley/media-update', { id: media.body.id, caption: attempts[ 0 ] } ],
+	] ) {
+		const response = await assistant.run( name, input );
+		assert.equal( response.status, 400, `${ name }: ${ JSON.stringify( response.body ) }` );
+		assert.equal( response.body.code, 'pressley_inline_style' );
+	}
+	await admin.call( 'DELETE', `/wp/v2/media/${ media.body.id }?force=true` );
+	assert.equal( ( await assistant.run( 'pressley/content-get', { id: pages.menu } ) ).body.content, before );
+} );
+
+test( 'what the block editor writes for the theme\'s styles and block sizes is accepted', async () => {
+	const content = [
+		'<!-- wp:heading {"textColor":"accent-1","style":{"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|40"}}}} -->',
+		'<h2 class="wp-block-heading has-accent-1-color has-text-color" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--40)">Wines</h2>',
+		'<!-- /wp:heading -->',
+		'<!-- wp:columns --><div class="wp-block-columns"><!-- wp:column {"width":"66.66%"} --><div class="wp-block-column" style="flex-basis:66.66%"><!-- wp:paragraph --><p>Red</p><!-- /wp:paragraph --></div><!-- /wp:column --></div><!-- /wp:columns -->',
+		'<!-- wp:spacer {"height":"40px"} --><div style="height:40px" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->',
+		'<!-- wp:image {"width":"300px","aspectRatio":"16/9","scale":"cover"} --><figure class="wp-block-image is-resized"><img src="https://elroure.example/a.jpg" alt="" style="aspect-ratio:16/9;object-fit:cover;width:300px"/></figure><!-- /wp:image -->',
+		'<!-- wp:media-text {"mediaWidth":30} --><div class="wp-block-media-text is-stacked-on-mobile" style="grid-template-columns:30% auto"><figure class="wp-block-media-text__media"></figure><div class="wp-block-media-text__content"><!-- wp:paragraph --><p>x</p><!-- /wp:paragraph --></div></div><!-- /wp:media-text -->',
+		'<!-- wp:group {"style":{"dimensions":{"minHeight":"50vh"},"layout":{"selfStretch":"fixed","flexSize":"200px"}},"layout":{"type":"flex"}} --><div class="wp-block-group" style="min-height:50vh"></div><!-- /wp:group -->',
+	].join( '\n' );
+	const created = await assistant.run( 'pressley/content-create', { title: 'Wines', content, summary: 'Wines page' } );
+	assert.equal( created.status, 200, JSON.stringify( created.body ) );
+	const page = await assistant.run( 'pressley/content-get', { id: created.body.id } );
+	// New pages go through WordPress's own filter, which may reorder attributes.
+	const styles = ( markup ) => [ ...markup.matchAll( /<!-- wp:.*?-->| style="[^"]*"/g ) ].map( ( [ match ] ) => match );
+	assert.deepEqual( styles( page.body.content ), styles( content ), 'every block and style is kept' );
+	await admin.call( 'DELETE', `/wp/v2/pages/${ created.body.id }?force=true` );
+} );
+
+test( 'every pattern of the site can be inserted as it comes, unless it carries code', async () => {
+	const list = await assistant.run( 'pressley/patterns-list', {} );
+	assert.equal( list.status, 200, JSON.stringify( list.body ) );
+	assert.ok( list.body.patterns.length > 5, 'the theme brings patterns' );
+	const created = await assistant.run( 'pressley/content-create', { title: 'Patterns', content: '<!-- wp:paragraph --><p>x</p><!-- /wp:paragraph -->' } );
+	let inserted = 0;
+	for ( const { name } of list.body.patterns.slice( 0, 40 ) ) {
+		const { markup } = ( await assistant.run( 'pressley/patterns-list', { name } ) ).body;
+		const response = await assistant.run( 'pressley/blocks-insert', { id: created.body.id, markup } );
+		assert.notEqual( response.body.code, 'pressley_inline_style', `${ name }: ${ JSON.stringify( response.body ) }` );
+		inserted += response.status === 200 ? 1 : 0;
+	}
+	assert.ok( inserted > 5, `${ inserted } patterns inserted` );
+	await admin.call( 'DELETE', `/wp/v2/pages/${ created.body.id }?force=true` );
+} );
+
+test( 'styling the owner already gave a page does not get in the way of editing it', async () => {
+	const styled = '<!-- wp:heading {"style":{"color":{"text":"#7a1f1f"}}} -->\n<h2 class="wp-block-heading has-text-color" style="color:#7a1f1f"><a href="/a" style="letter-spacing:3px">Wines</a></h2>\n<!-- /wp:heading -->';
+	const page = await admin.call( 'POST', '/wp/v2/pages', { title: 'Styled by the owner', status: 'publish', content: styled } );
+	assert.equal( page.status, 201, JSON.stringify( page.body ) );
+	const id = page.body.id;
+	const edit = ( search, replace ) => assistant.run( 'pressley/content-update', { id, replacements: [ { search, replace } ], summary: 'Edit' } );
+	for ( const [ search, replace ] of [ [ '>Wines<', '>Our wines<' ], [ 'href="/a"', 'href="/b"' ], [ 'wp:heading {"style"', 'wp:heading {"level":2,"style"' ] ] ) {
+		const response = await edit( search, replace );
+		assert.equal( response.status, 200, `${ replace }: ${ JSON.stringify( response.body ) }` );
+	}
+	const recolour = await edit( 'style="color:#7a1f1f"', 'style="color:#00ff00"' );
+	assert.equal( recolour.status, 400 );
+	assert.equal( recolour.body.code, 'pressley_inline_style' );
+	await admin.call( 'DELETE', `/wp/v2/pages/${ id }?force=true` );
+} );
+
 test( 'an embed the owner added survives an edit by the assistant', async () => {
 	const update = await assistant.run( 'pressley/content-update', {
 		id: pages.about,

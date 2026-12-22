@@ -380,7 +380,14 @@ final class Translation_Tools extends Tools {
 			$status = 'pending';
 		}
 		$content = (string) ( $input['content'] ?? '' );
-		$valid   = Html_Guard::validate_change( '', $content );
+
+		$excerpt = (string) ( $input['excerpt'] ?? '' );
+		$valid   = Html_Guard::validate_change( '', $excerpt, (string) $source->post_excerpt );
+		if ( is_wp_error( $valid ) ) {
+			return $valid;
+		}
+		// A translation keeps the look of the page it translates.
+		$valid = Html_Guard::validate_change( '', $content, (string) $source->post_content );
 		if ( is_wp_error( $valid ) ) {
 			return $valid;
 		}
@@ -428,7 +435,7 @@ final class Translation_Tools extends Tools {
 					'post_type'      => $source->post_type,
 					'post_title'     => $title,
 					'post_content'   => $content,
-					'post_excerpt'   => wp_kses_post( (string) ( $input['excerpt'] ?? '' ) ),
+					'post_excerpt'   => wp_kses_post( $excerpt ),
 					'post_status'    => $status,
 					'post_name'      => isset( $input['slug'] ) ? sanitize_title( (string) $input['slug'] ) : '',
 					'post_parent'    => $parent,

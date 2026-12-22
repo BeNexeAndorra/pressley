@@ -232,6 +232,23 @@ add_action(
 				},
 			)
 		);
+		// Stores a document as the owner's editor would have left it, past every tool.
+		register_rest_route(
+			'pressley-e2e/v1',
+			'/elementor-data/(?P<id>\d+)',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => static function () {
+					return current_user_can( 'manage_options' );
+				},
+				'callback'            => static function ( $request ) {
+					$id       = (int) $request['id'];
+					$previous = (string) get_post_meta( $id, '_elementor_data', true );
+					update_post_meta( $id, '_elementor_data', wp_slash( (string) $request['data'] ) );
+					return array( 'previous' => $previous );
+				},
+			)
+		);
 	}
 );
 PHP;

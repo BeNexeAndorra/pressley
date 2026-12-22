@@ -9,6 +9,7 @@ namespace Pressley\Abilities;
 
 use Pressley\Change;
 use Pressley\Guard;
+use Pressley\Html_Guard;
 use WP_Error;
 use WP_Query;
 
@@ -136,6 +137,10 @@ final class Media_Tools extends Tools {
 			$after              = $data['post_title'];
 		}
 		if ( isset( $input['caption'] ) ) {
+			$valid = Html_Guard::validate_change( (string) $post->post_excerpt, (string) $input['caption'] );
+			if ( is_wp_error( $valid ) ) {
+				return $valid;
+			}
 			$data['post_excerpt'] = wp_kses_post( (string) $input['caption'] );
 			$fields[]             = 'post_excerpt';
 			$before               = $post->post_excerpt;

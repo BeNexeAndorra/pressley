@@ -363,9 +363,7 @@ test( 'can_edit is false while Content (or, for a product, Store) is switched of
 	}
 } );
 
-// Needs a core fix outside the ACF files: Changes::authorize_objects() (class-changes.php)
-// must also check the page of 'meta' snapshots. Remove the todo once it lands.
-test( 'undo and redo by the assistant are refused once the page is locked', { todo: 'needs the meta-snapshot lock check in Changes::authorize_objects()' }, async () => {
+test( 'undo and redo by the assistant are refused once the page is locked', async () => {
 	const update = await assistant.run( 'pressley/acf-fields-update', { id: pages.menu, fields: { allergens: 'Locked-page check.' } } );
 	assert.equal( update.status, 200, JSON.stringify( update.body ) );
 	const id = update.body.change.id;

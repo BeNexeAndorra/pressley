@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BeNexe Pressley 0.5.6\n"
 "Report-Msgid-Bugs-To: https://github.com/BeNexeAndorra/pressley/issues\n"
-"POT-Creation-Date: 2026-12-21 11:04+0000\n"
-"PO-Revision-Date: 2026-12-21 11:04+0000\n"
+"POT-Creation-Date: 2026-12-22 06:51+0000\n"
+"PO-Revision-Date: 2026-12-22 06:51+0000\n"
 "Last-Translator: Pressley\n"
 "Language-Team: Spanish (Spain)\n"
 "Language: es_ES\n"
@@ -81,39 +81,39 @@ msgstr "Nota"
 msgid "The assistant is not allowed to create this kind of content."
 msgstr "El asistente no tiene permiso para crear este tipo de contenido."
 
-#: includes/abilities/class-content-tools.php:445
+#: includes/abilities/class-content-tools.php:454
 msgid "The assistant is not allowed to publish this item."
 msgstr "El asistente no tiene permiso para publicar este elemento."
 
-#: includes/abilities/class-content-tools.php:529
+#: includes/abilities/class-content-tools.php:538
 msgid "This is the home page or the blog page of the site, so it cannot be moved to the bin."
 msgstr "Esta es la página de inicio o la página del blog de la web, así que no se puede mover a la papelera."
 
-#: includes/abilities/class-elementor-tools.php:512
+#: includes/abilities/class-elementor-tools.php:520
 #. translators: %d: number of elements.
 #, php-format
 msgid "Page rebuilt (%d elements)"
 msgstr "Página rehecha (%d elementos)"
 
-#: includes/abilities/class-elementor-tools.php:540
+#: includes/abilities/class-elementor-tools.php:548
 msgid "Elementor CSS regenerated"
 msgstr "CSS de Elementor regenerado"
 
-#: includes/abilities/class-elementor-tools.php:965
-msgid "This change writes custom CSS or code, which the assistant is not allowed to do. Nothing was changed. The site owner can add it in Elementor."
-msgstr "Este cambio escribe CSS personalizado o código, y el asistente no tiene permiso para hacerlo. No se ha cambiado nada. El propietario del sitio puede añadirlo en Elementor."
-
-#: includes/abilities/class-elementor-tools.php:968
+#: includes/abilities/class-elementor-tools.php:983
 msgid "This change adds CSS the assistant is not allowed to write (scripts, imports or a closing style tag). Nothing was changed."
 msgstr "Este cambio añade CSS que el asistente no tiene permiso para escribir (scripts, importaciones o una etiqueta de cierre de estilo). No se ha cambiado nada."
 
-#: includes/abilities/class-elementor-tools.php:980
+#: includes/abilities/class-elementor-tools.php:995
 msgid "This change adds an event handler, which the assistant is not allowed to write. Nothing was changed."
 msgstr "Este cambio añade un controlador de eventos, y el asistente no tiene permiso para escribirlos. No se ha cambiado nada."
 
-#: includes/abilities/class-elementor-tools.php:983
+#: includes/abilities/class-elementor-tools.php:998
 msgid "This change adds an attribute the assistant is not allowed to write (an event handler, a script-like name, or a value that breaks out of its quotes). Nothing was changed."
 msgstr "Este cambio añade un atributo que el asistente no tiene permiso para escribir (un manejador de eventos, un nombre parecido a un script o un valor que se sale de las comillas). No se ha cambiado nada."
+
+#: includes/abilities/class-elementor-tools.php:1007
+msgid "This change writes custom CSS or code, which the assistant is not allowed to do. Nothing was changed. The site owner can add it in Elementor."
+msgstr "Este cambio escribe CSS personalizado o código, y el asistente no tiene permiso para hacerlo. No se ha cambiado nada. El propietario del sitio puede añadirlo en Elementor."
 
 #: includes/abilities/class-image-tools.php:53
 msgid "The assistant is not allowed to add images."
@@ -123,7 +123,7 @@ msgstr "El asistente no tiene permiso para añadir imágenes."
 msgid "Media library"
 msgstr "Biblioteca de medios"
 
-#: includes/abilities/class-media-tools.php:182
+#: includes/abilities/class-media-tools.php:187
 msgid "The assistant is not allowed to upload files."
 msgstr "El asistente no tiene permiso para subir archivos."
 
@@ -169,19 +169,19 @@ msgstr "Caché"
 msgid "Cache cleared"
 msgstr "Caché vaciada"
 
-#: includes/abilities/class-translation-tools.php:477
+#: includes/abilities/class-translation-tools.php:484
 #. translators: 1: language name, e.g. "English"; 2: title of the original page.
 #, php-format
 msgid "%1$s translation of “%2$s” created"
 msgstr "Se ha creado la traducción a %1$s de «%2$s»"
 
-#: includes/abilities/class-translation-tools.php:537
+#: includes/abilities/class-translation-tools.php:544
 #. translators: 1: language name, e.g. "Català"; 2: page title.
 #, php-format
 msgid "Language set to %1$s: %2$s"
 msgstr "Idioma establecido en %1$s: %2$s"
 
-#: includes/abilities/class-translation-tools.php:541
+#: includes/abilities/class-translation-tools.php:548
 msgid "No language"
 msgstr "Sin idioma"
 
@@ -563,17 +563,17 @@ msgstr "Sin título (#%d)"
 msgid "Too many changes in a short time. Wait a few minutes and try again."
 msgstr "Demasiados cambios en poco tiempo. Espera unos minutos y vuelve a intentarlo."
 
-#: includes/class-html-guard.php:316
+#: includes/class-html-guard.php:548
 msgid "This change adds custom inline CSS (a style attribute). Nothing was changed. Use the theme's styles instead: block attributes with the theme's colours, font sizes and spacing (such as textColor, backgroundColor, fontSize or var(--wp--preset--…) values), or the theme's classes. Custom styling belongs in the theme (Appearance → Editor → Styles), set up by the site owner."
 msgstr "Este cambio añade CSS personalizado en línea (un atributo style). No se ha cambiado nada. Usa los estilos del tema: atributos de bloque con los colores, tamaños de letra y espacios del tema (como textColor, backgroundColor, fontSize o valores var(--wp--preset--…)), o las clases del tema. Los estilos personalizados van en el tema (Apariencia → Editor → Estilos) y los configura el propietario del sitio."
 
-#: includes/class-html-guard.php:329
+#: includes/class-html-guard.php:561
 #. translators: %s: HTML tag or URL scheme, e.g. "script".
 #, php-format
 msgid "This change adds code the assistant is not allowed to write (%s). Nothing was changed. Embedded code such as scripts, iframes and event handlers has to be added by the site owner."
 msgstr "Este cambio añade código que el asistente no tiene permiso para escribir (%s). No se ha cambiado nada. El código incrustado, como scripts, iframes y controladores de eventos, lo tiene que añadir el propietario de la web."
 
-#: includes/class-html-guard.php:330
+#: includes/class-html-guard.php:562
 msgid "This change contains unfinished HTML. Nothing was changed."
 msgstr "Este cambio contiene HTML incompleto. No se ha cambiado nada."
 
@@ -628,7 +628,7 @@ msgstr "Este servidor no puede cifrar la clave. En su lugar, define PRESSLEY_IMA
 msgid "BeNexe Pressley could not create its database tables, so changes are not recorded yet. It tries again every few minutes; if this message stays, check that the database user may create tables."
 msgstr "BeNexe Pressley no ha podido crear sus tablas en la base de datos, así que los cambios aún no se registran. Vuelve a intentarlo cada pocos minutos; si este mensaje no desaparece, comprueba que el usuario de la base de datos puede crear tablas."
 
-#: includes/class-mcp-server.php:329
+#: includes/class-mcp-server.php:399
 #. translators: %s: ability name.
 #, php-format
 msgid "The assistant is not allowed to run %s on this site. Nothing was changed."
